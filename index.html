@@ -589,6 +589,54 @@
         .kv-sw input:checked + span { background: #16a34a; }
         .kv-sw input:checked + span::before { transform: translateX(20px); }
 
+        /* ===== Pantalla completa, compacta y adaptable ===== */
+        main.flex-grow, header > div { max-width: 1760px !important; }
+        main.flex-grow { padding: 1rem clamp(12px, 2.2vw, 40px) 1.5rem !important; }
+        header > div { padding-left: clamp(12px, 2.2vw, 40px) !important; padding-right: clamp(12px, 2.2vw, 40px) !important; }
+        @media (min-width: 1024px) {
+            #operationalContainer { grid-template-columns: minmax(340px, 400px) minmax(0, 1fr) !important; align-items: start; gap: 1.25rem !important; }
+            #operationalContainer > div:first-child { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; }
+        }
+        @media (min-width: 1280px) {
+            #operationalContainer > div:nth-child(2) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
+            #operationalContainer > div:nth-child(2) > * { margin: 0 !important; min-width: 0; }
+            #operationalContainer > div:nth-child(2) > .kv-span { grid-column: 1 / -1; }
+        }
+        #workerSection.space-y-6 > * + * { margin-top: .9rem !important; }
+        #workerSection .p-6 { padding: 1rem !important; }
+        #weekSummary { padding: .7rem 1rem !important; }
+        #weekSummary .space-y-4 > * + * { margin-top: .4rem !important; }
+        #weekSummary .gap-6 { gap: .75rem !important; }
+        #wkDays { gap: .35rem !important; }
+        #wkDays .w-11 { width: 2.1rem !important; height: 2.1rem !important; font-size: 12px !important; }
+        #wkGauge svg { width: 58px !important; height: 58px !important; }
+        #weekSummary + div { padding: .55rem 1rem !important; }
+        #weekSummary + div .w-12 { width: 2.2rem !important; height: 2.2rem !important; font-size: 12px !important; }
+        #lvlPanel { padding: .6rem .9rem !important; }
+        .kv-hide-tab { display: none !important; }
+        #kvWTabs { display: flex; gap: .4rem; flex-wrap: wrap; }
+        #kvWTabs button { padding: .45rem 1rem; border-radius: .75rem; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; background: #1e293b; color: #cbd5e1; border: 1px solid #334155; cursor: pointer; }
+        #kvWTabs button.on { background: var(--kv-acc, #dc2626); color: #fff; border-color: transparent; }
+        body.light-mode #kvWTabs button { background: #e2e8f0; color: #334155; border-color: #cbd5e1; }
+        body.light-mode #kvWTabs button.on { color: #fff; }
+        #bcvWidget { display: none !important; }
+        body.kv-collab #bcvWidget { display: block !important; }
+        body.kv-admin #adminNavTabs, body.kv-admin #workerSection, body.kv-admin #kvNav, body.kv-admin #kvHelpBtn { display: none !important; }
+        details > summary { list-style: none; }
+        details > summary::-webkit-details-marker { display: none; }
+        details > summary::after { content: "▾"; margin-left: .5rem; opacity: .6; }
+        details[open] > summary::after { content: "▴"; }
+
+        /* ===== Colores por tema (festividad) ===== */
+        body[data-kv-theme] header { background-image: linear-gradient(90deg, var(--kv-hd1), var(--kv-hd2), var(--kv-hd1)) !important; border-color: var(--kv-acc) !important; }
+        body[data-kv-theme] .bg-red-600 { background-color: var(--kv-acc) !important; }
+        body[data-kv-theme] .hover\:bg-red-500:hover { background-color: color-mix(in srgb, var(--kv-acc) 82%, #fff) !important; }
+        body[data-kv-theme] .text-red-400, body[data-kv-theme] .text-red-500, body[data-kv-theme] .text-red-300, body[data-kv-theme] .text-red-200 { color: color-mix(in srgb, var(--kv-acc) 52%, #fff) !important; }
+        body[data-kv-theme] .focus\:border-red-600:focus { border-color: var(--kv-acc) !important; }
+        body[data-kv-theme] .border-red-500\/30, body[data-kv-theme] .border-red-600\/30 { border-color: color-mix(in srgb, var(--kv-acc) 40%, transparent) !important; }
+        body[data-kv-theme] .bg-red-600\/20, body[data-kv-theme] .bg-red-600\/10, body[data-kv-theme] .bg-red-600\/30 { background-color: color-mix(in srgb, var(--kv-acc) 20%, transparent) !important; }
+        body[data-kv-theme]::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--kv-glow1) 24%, transparent), transparent 46%), radial-gradient(circle at 88% 92%, color-mix(in srgb, var(--kv-glow2) 20%, transparent), transparent 52%); }
+
         /* Accesibilidad: sin movimiento si el usuario lo pide */
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -2937,7 +2985,7 @@
                 bar.innerHTML = tk + (isClosed(r)
                     ? '<span class="text-[10px] text-slate-500">Semana cerrada</span>'
                     : '<button type="button" data-i="' + i + '" onclick="editRecord(this.dataset.i)" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg border border-slate-700 font-semibold"><i class="kv-i kv-i-edit"></i> Editar</button><button type="button" data-i="' + i + '" onclick="deleteRecord(this.dataset.i)" class="text-[10px] bg-red-600/20 hover:bg-red-600/40 text-red-300 px-2.5 py-1 rounded-lg border border-red-500/30 font-semibold"><i class="kv-i kv-i-trash"></i> Borrar</button>');
-                var ex = []; if (r.vacios) ex.push('Introducciones de vacío: ' + r.vacios); if (r.ventaBotella) ex.push('Botellas vendidas: ' + r.ventaBotella);
+                var ex = []; if (r.vacios) ex.push('Introducciones de vacío: ' + r.vacios); if (r.ventaBotella) ex.push('Botellas vendidas: ' + r.ventaBotella); if (r.editadoAdmin) ex.push('Corregido por administración');
                 if (ex.length) { var info = document.createElement('div'); info.className = 'text-[10px] text-slate-400'; info.textContent = ex.join(' · '); card.appendChild(info); }
                 card.appendChild(bar);
             });
@@ -3065,7 +3113,7 @@
                 return '<div class="bg-slate-950 p-2 rounded-lg border border-slate-800 flex flex-wrap justify-between gap-1"><span>' + escapeHTML(x.desde) + ' al ' + escapeHTML(x.hasta) + '</span><span>Efectividad ' + escapeHTML(x.efectividadPromedio) + '%</span><strong class="text-emerald-400">$' + escapeHTML(Number(x.montoACobrar || 0).toFixed(2)) + '</strong>' + (x.montoBs ? '<span>Bs. ' + escapeHTML(fmtBs(x.montoBs)) + '</span>' : '') + '<span class="text-amber-300">Cobra: ' + escapeHTML(x.fechaCobro) + '</span></div>';
             }).join('') : '<p class="text-slate-500">Sin incentivos generados.</p>';
             var r = recs.length ? recs.map(function (x) {
-                return '<div class="bg-slate-950 p-2 rounded-lg border border-slate-800 flex flex-wrap justify-between gap-1"><span>' + escapeHTML(x.fecha) + '</span><span>Ruta ' + escapeHTML(x.ruta) + '</span><span>Neta ' + escapeHTML(x.cargaNetaDia) + '</span><span>' + escapeHTML(x.efectividad) + '%</span><strong class="text-emerald-400">$' + escapeHTML(x.incentivoDiarioUSD) + '</strong></div>';
+                return '<div class="bg-slate-950 p-2 rounded-lg border border-slate-800 flex flex-wrap justify-between gap-1"><span>' + escapeHTML(x.fecha) + '</span><span>Ruta ' + escapeHTML(x.ruta) + '</span><span>Neta ' + escapeHTML(x.cargaNetaDia) + '</span><span>' + escapeHTML(x.efectividad) + '%</span><strong class="text-emerald-400">$' + escapeHTML(x.incentivoDiarioUSD) + '</strong>' + (x.editadoAdmin ? '<span class="text-amber-300">corregido</span>' : '') + ((window.kvCanAdminEdit && kvCanAdminEdit(h, x)) ? '<button type="button" class="kv-redit text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-2 py-0.5 rounded-lg font-semibold" data-e="' + escapeHTML(email) + '" data-f="' + escapeHTML(x.fecha) + '">Editar</button>' : '') + '</div>';
             }).join('') : '<p class="text-slate-500">Sin registros.</p>';
             $('colabBody').innerHTML = head + '<div><h4 class="text-[11px] font-extrabold text-red-400 uppercase tracking-wider mb-2">Incentivos generados</h4><div class="space-y-1">' + c + '</div></div><div><h4 class="text-[11px] font-extrabold text-red-400 uppercase tracking-wider mb-2">Últimos registros</h4><div class="space-y-1">' + r + '</div></div>';
         };
@@ -3532,7 +3580,7 @@
         var esc = function (v) { return escapeHTML(v); };
         var TIERS = [300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200];
         var VERSION = '1.0.0';
-        var SECS = [['resumen', 'Resumen', 'chart'], ['colaboradores', 'Colaboradores', 'users'], ['montos', 'Montos', 'dollar'], ['avisos', 'Avisos', 'bell'], ['temas', 'Temas', 'flag'], ['publicidad', 'Publicidad', 'mega'], ['sistema', 'Sistema', 'gear']];
+        var SECS = [['resumen', 'Resumen', 'chart'], ['colaboradores', 'Colaboradores', 'users'], ['soporte', 'Soporte', 'clip'], ['montos', 'Montos', 'dollar'], ['avisos', 'Avisos', 'bell'], ['temas', 'Temas', 'flag'], ['publicidad', 'Publicidad', 'mega'], ['sistema', 'Sistema', 'gear']];
         var cur = 'resumen', lastPending = 0;
         function pd(ymd) { var a = String(ymd || '').split('-').map(Number); return a.length === 3 && a[0] ? new Date(a[0], a[1] - 1, a[2]) : null; }
         function mondayOf(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
@@ -3588,12 +3636,13 @@
                 });
                 $('sm_act').textContent = res[0].size; $('sm_hoy').textContent = hoy; $('sm_tk').textContent = tk;
                 if (window.kvRenderActivity) kvRenderActivity(act);
+                if (window.kvRenderInsights) kvRenderInsights(res[0], res[1]);
                 $('sm_ef').textContent = n ? (sum / n).toFixed(1) + '%' : '-';
                 sumAt = Date.now(); $('sm_upd').textContent = 'Actualizado ' + ago(sumAt);
             }).catch(function () { $('sm_upd').textContent = 'No se pudo cargar el resumen.'; }).then(function () { sumBusy = false; });
         }
         $('sm_btn').addEventListener('click', function () { loadSummary(true); });
-        setInterval(function () { if (cur === 'resumen' && !document.hidden && !sec.classList.contains('hidden')) loadSummary(true); }, 60000);
+        setInterval(function () { if (cur === 'resumen' && !document.hidden && !sec.classList.contains('hidden')) loadSummary(true); }, 300000);
         var upb = window.updatePendingBadge;
         window.updatePendingBadge = function (n) {
             upb(n); lastPending = n;
@@ -3665,7 +3714,7 @@
         function runStatus() {
             var u = firebase.auth().currentUser;
             setRow('sys_au', !!u, u ? 'Activa: ' + u.email : 'Sin sesión de Firebase');
-            setRow('sys_ver', true, 'Versión ' + VERSION);
+            setRow('sys_ver', true, 'Versión ' + (window.KV_VERSION || VERSION));
             var bi = window.kvBcvInfo ? kvBcvInfo() : null;
             if (!bi) setRow('sys_bcv', null, 'Aún sin datos de la tasa');
             else setRow('sys_bcv', !bi.off, 'Bs. ' + Number(bi.rate).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (bi.src ? ' · fuente: ' + bi.src : '') + ' · ' + (bi.off ? 'sin conexión, ' : '') + 'actualizada ' + ago(bi.fetched));
@@ -3703,16 +3752,20 @@
                     .then(function () { var b = $('bitList'); if (b && b.offsetParent !== null) loadBit(); }).catch(function () {});
             } catch (e) {}
         };
+        var CAT = { 'Aprobación': 'Cuentas', 'Rechazo': 'Cuentas', 'Suspensión': 'Cuentas', 'Reactivación': 'Cuentas', 'Eliminación de cuenta': 'Cuentas', 'Acceso': 'Cuentas', 'Corrección': 'Cuentas', 'Montos': 'Montos', 'Publicidad': 'Publicidad', 'Aviso': 'Avisos', 'Tema': 'Temas', 'Soporte': 'Soporte', 'Mantenimiento': 'Sistema', 'Ajustes': 'Sistema', 'Respaldo': 'Sistema' };
+        var CATS = ['Cuentas', 'Montos', 'Publicidad', 'Avisos', 'Temas', 'Soporte', 'Sistema', 'Otros'];
         function loadBit() {
             var box = $('bitList'); if (!box) return;
-            var q; try { q = db.collection('bitacora').orderBy('ts', 'desc').limit(20).get(); } catch (e0) { q = Promise.reject(e0); }
+            var q; try { q = db.collection('bitacora').orderBy('ts', 'desc').limit(200).get(); } catch (e0) { q = Promise.reject(e0); }
             q.then(function (snap) {
-                var rows = []; snap.forEach(function (d) { rows.push(d.data()); });
-                box.innerHTML = rows.length ? rows.map(function (r) { return '<div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-[11px] flex flex-wrap gap-x-3 gap-y-0.5"><span class="text-slate-500 tabular-nums">' + esc(fmtTs(r.ts)) + '</span><b class="text-red-400">' + esc(r.accion) + '</b><span class="text-slate-300 break-words min-w-0">' + esc(r.detalle) + '</span></div>'; }).join('') : '<p class="text-xs text-slate-500 text-center py-4">Todavía no hay acciones registradas.</p>';
+                var g = {}; CATS.forEach(function (c) { g[c] = []; }); snap.forEach(function (d) { var r = d.data(); (g[CAT[r.accion] || 'Otros'] || g.Otros).push(r); });
+                var row = function (r) { return '<div class="bg-slate-950 p-2 rounded-lg border border-slate-800 text-[11px] flex flex-wrap gap-x-3 gap-y-0.5"><span class="text-slate-500 tabular-nums">' + esc(fmtTs(r.ts)) + '</span><b class="text-red-400">' + esc(r.accion) + '</b><span class="text-slate-300 break-words min-w-0">' + esc(r.detalle) + '</span></div>'; };
+                box.innerHTML = CATS.map(function (c) { var l = g[c]; return l.length ? '<details class="bg-slate-950/60 rounded-xl border border-slate-800"><summary class="cursor-pointer px-3 py-2 text-xs font-bold text-slate-200 flex justify-between"><span>' + c + '</span><span class="text-slate-400">' + l.length + '</span></summary><div class="p-2 space-y-1.5">' + l.slice(0, 25).map(row).join('') + '</div></details>' : ''; }).join('') || '<p class="text-xs text-slate-500 text-center py-4">Todavía no hay acciones registradas.</p>';
             }).catch(function () { box.innerHTML = '<p class="text-xs text-amber-400 text-center py-4">No se pudo cargar la bitácora.</p>'; });
         }
-        var pB = addPane('sistema', '<div class="flex justify-between items-center border-b border-slate-800 pb-3"><h4 class="text-sm font-extrabold text-white">Bitácora de acciones <span class="text-[10px] text-slate-400 font-bold">(últimas 20)</span></h4><button type="button" id="bitBtn" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1 rounded-lg border border-slate-700 font-semibold">Actualizar</button></div><div id="bitList" class="space-y-1.5"></div>');
-        $('bitBtn').addEventListener('click', loadBit);
+        var pB = addPane('sistema', '<details id="bitDet"><summary class="cursor-pointer flex justify-between items-center text-sm font-extrabold text-white"><span>Bitácora de acciones <span class="text-[10px] text-slate-400 font-bold">(por categoría, toca para abrir)</span></span><button type="button" id="bitBtn" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1 rounded-lg border border-slate-700 font-semibold">Actualizar</button></summary><div id="bitList" class="space-y-1.5 mt-3"></div></details>');
+        $('bitBtn').addEventListener('click', function (e) { e.stopPropagation(); loadBit(); });
+        $('bitDet').addEventListener('toggle', function () { if (this.open) loadBit(); });
 
         // ---------- 8) Correo automático al aprobar o rechazar ----------
         window.kvOnApproval = async function (email, ok) {
@@ -3820,7 +3873,7 @@
         var lo = window.logoutApp;
         window.logoutApp = async function () { stopAv(); var r = await lo.apply(this, arguments); applyMaint(); return r; };
         var as = window.admShow;
-        window.admShow = function (n) { as(n); if (n === 'sistema') loadBit(); if (n === 'avisos') renderAvAdmin(); };
+        window.admShow = function (n) { as(n); if (n === 'sistema' && $('bitDet') && $('bitDet').open) loadBit(); if (n === 'avisos') renderAvAdmin(); };
         applyMaint();
     })();
     </script>
@@ -3846,8 +3899,31 @@
             findeano: { n: 'Fin de Año', f: '31 de diciembre', say: '¡Feliz Fin de Año!', a: '#fde68a', b: '#fbbf24', bar: 'linear-gradient(90deg,transparent,#fbbf24,transparent)', ico: '<circle cx="20" cy="20" r="15" fill="none" stroke="#fbbf24" stroke-width="3"/><path d="M20 10v10l7 4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="35" cy="6" r="1.500" fill="#fbbf24"/><circle cx="5" cy="34" r="1.500" fill="#fbbf24"/>' },
             embotellador: { n: 'Día del Embotellador', f: 'Fecha especial de la industria (la eliges tú)', say: '¡Feliz Día del Embotellador!', a: '#fecaca', b: '#ffffff', bar: 'linear-gradient(90deg,#dc2626,#ffffff,#dc2626)', ico: '<rect x="15" y="2" width="10" height="4" rx="1" fill="#e5e7eb"/><path d="M17 6h6v5c0 3 6 4 6 10v14a3 3 0 0 1-3 3H14a3 3 0 0 1-3-3V21c0-6 6-7 6-10z" fill="#dc2626"/><path d="M12 22h16v9H12z" fill="#fff" opacity=".92"/>' }
         };
-        var ORDER = ['anonuevo', 'carnaval', 'semanasanta', 'abril19', 'trabajador', 'carabobo', 'julio5', 'natalicio', 'resistencia', 'navidad', 'findeano', 'embotellador'];
+        var ORDER = ['anonuevo', 'carnaval', 'semanasanta', 'abril19', 'trabajador', 'carabobo', 'julio5', 'natalicio', 'resistencia', 'vispera', 'navidad', 'findeano', 'embotellador'];
         window.kvThemes = T;
+        T.vispera = { n: 'Víspera de Navidad', f: '24 de diciembre', say: '¡Feliz Nochebuena!', a: '#fde68a', b: '#fde047', bar: 'linear-gradient(90deg,#16a34a,#fde047,#16a34a)', ico: '<path d="M20 3l4 11 12 .5-9.500 7.500 3.500 11.500L20 27l-10 6.500 3.500-11.500L4 14.500 16 14z" fill="#fde047"/><circle cx="8" cy="34" r="1.500" fill="#86efac"/><circle cx="33" cy="6" r="1.500" fill="#fff"/>' };
+        T.navidad.f = '25 de diciembre';
+        var PAL = { anonuevo: ['#d97706', '#78350f', '#b45309', '#fbbf24', '#f59e0b'], carnaval: ['#c026d3', '#701a75', '#a21caf', '#f472b6', '#22d3ee'], semanasanta: ['#7c3aed', '#2e1065', '#5b21b6', '#a78bfa', '#c4b5fd'], abril19: ['#1d4ed8', '#1e3a8a', '#1d4ed8', '#facc15', '#dc2626'], trabajador: ['#ea580c', '#7c2d12', '#c2410c', '#fb923c', '#fbbf24'], carabobo: ['#1d4ed8', '#1e3a8a', '#1d4ed8', '#facc15', '#dc2626'], julio5: ['#1d4ed8', '#1e3a8a', '#1d4ed8', '#facc15', '#dc2626'], natalicio: ['#1d4ed8', '#1e3a8a', '#1d4ed8', '#facc15', '#dc2626'], resistencia: ['#15803d', '#14532d', '#166534', '#4ade80', '#f59e0b'], vispera: ['#a16207', '#052e16', '#14532d', '#fde68a', '#22c55e'], navidad: ['#15803d', '#166534', '#b91c1c', '#ef4444', '#22c55e'], findeano: ['#b45309', '#1c1917', '#78350f', '#fbbf24', '#e5e7eb'], embotellador: ['#dc2626', '#7f1d1d', '#dc2626', '#ef4444', '#ffffff'] };
+        var FXC = { anonuevo: ['fireworks', ['#fbbf24', '#f472b6', '#22d3ee', '#ffffff']], carnaval: ['confetti', ['#f472b6', '#a855f7', '#22d3ee', '#fde047', '#4ade80']], semanasanta: ['glow', ['#a78bfa', '#ddd6fe', '#ffffff']], abril19: ['stars', ['#facc15', '#2563eb', '#dc2626']], trabajador: ['sparks', ['#fb923c', '#fbbf24', '#fde68a']], carabobo: ['stars', ['#facc15', '#2563eb', '#dc2626']], julio5: ['stars', ['#facc15', '#2563eb', '#dc2626']], natalicio: ['stars', ['#facc15', '#2563eb', '#dc2626']], resistencia: ['leaves', ['#16a34a', '#65a30d', '#f59e0b', '#b45309']], vispera: ['snow', ['#ffffff', '#fde68a'], 'stars'], navidad: ['snow', ['#ffffff']], findeano: ['fireworks', ['#fbbf24', '#fde68a', '#ffffff']], embotellador: ['bubbles', ['#ffffff', '#fecaca']] };
+        var ALT = {
+            anonuevo: ['<path d="M9 6h9l-1 10a3.500 3.500 0 0 1-7 0z" fill="#fde68a"/><path d="M22 6h9l-1 10a3.500 3.500 0 0 1-7 0z" fill="#fbbf24"/><path d="M13.500 19v13M26.500 19v13M9 33h9M22 33h9" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="20" cy="4" r="1.500" fill="#fff"/>', '<path d="M6 34l8-20 12 12z" fill="#f59e0b"/><path d="M14 14l12 12" stroke="#fde68a" stroke-width="2"/><circle cx="26" cy="9" r="2" fill="#f472b6"/><circle cx="32" cy="16" r="2" fill="#22d3ee"/><circle cx="21" cy="5" r="1.500" fill="#fff"/><path d="M30 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#fbbf24"/>'],
+            carnaval: ['<path d="M20 4l11 28H9z" fill="#ec4899"/><path d="M13 22h14M16 14h8" stroke="#fde047" stroke-width="3"/><circle cx="20" cy="4" r="3" fill="#22d3ee"/><ellipse cx="20" cy="33" rx="12" ry="3" fill="#a855f7"/>', '<circle cx="13" cy="13" r="7" fill="#22d3ee"/><circle cx="27" cy="13" r="7" fill="#f472b6"/><path d="M13 20l-6 15M27 20l6 15" stroke="#fde047" stroke-width="3" stroke-linecap="round"/><path d="M9 11h8M23 11h8" stroke="#fff" stroke-width="1.500"/>'],
+            semanasanta: ['<path d="M20 36V14" stroke="#a78bfa" stroke-width="3" stroke-linecap="round"/><path d="M20 16c-8 0-12-5-14-9 7 0 11 3 14 9zM20 16c8 0 12-5 14-9-7 0-11 3-14 9zM20 20c-7 1-11-2-14-6 7-1 11 1 14 6zM20 20c7 1 11-2 14-6-7-1-11 1-14 6z" fill="#c4b5fd"/>', '<rect x="15" y="16" width="10" height="18" rx="2" fill="#f5f3ff"/><path d="M20 4c3 4 4 6 0 10-4-4-3-6 0-10z" fill="#fbbf24"/><rect x="10" y="33" width="20" height="3" rx="1.500" fill="#7c3aed"/>'],
+            abril19: ['<path d="M20 5l3.500 8 8.500.8-6.500 5.700 2 8.500L20 23l-7.500 5 2-8.500L8 13.800 16.500 13z" fill="#facc15"/><circle cx="20" cy="20" r="17" fill="none" stroke="#2563eb" stroke-width="3"/>', '<path d="M8 8h20a3 3 0 0 1 0 6H12v18H8z" fill="#fde68a"/><rect x="12" y="14" width="22" height="18" rx="2" fill="#fef3c7"/><path d="M16 20h14M16 25h14" stroke="#2563eb" stroke-width="2"/>'],
+            trabajador: ['<path d="M7 26a13 13 0 0 1 26 0z" fill="#fbbf24"/><rect x="5" y="26" width="30" height="5" rx="2" fill="#f59e0b"/><rect x="18" y="9" width="4" height="9" fill="#fde68a"/>', '<path d="M10 32L24 18" stroke="#e5e7eb" stroke-width="4" stroke-linecap="round"/><circle cx="27" cy="13" r="6" fill="none" stroke="#fbbf24" stroke-width="4"/><path d="M31 31l-7-7" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>'],
+            carabobo: ['<path d="M8 8l24 24M32 8L8 32" stroke="#e5e7eb" stroke-width="3" stroke-linecap="round"/><path d="M6 12l4-4M30 36l4-4M34 12l-4-4M10 36l-4-4" stroke="#facc15" stroke-width="3" stroke-linecap="round"/>', '<path d="M20 4l14 5v10c0 9-6 14-14 17C12 33 6 28 6 19V9z" fill="#2563eb"/><path d="M20 10l2.500 6 6.500.5-5 4 1.500 6.500-5.500-3.500-5.500 3.500L17 20.500l-5-4 6.500-.5z" fill="#facc15"/>'],
+            julio5: ['<path d="M20 5c-6 0-9 5-9 11 0 6-3 8-4 10h26c-1-2-4-4-4-10 0-6-3-11-9-11z" fill="#facc15"/><circle cx="20" cy="31" r="3" fill="#dc2626"/><circle cx="20" cy="4" r="1.800" fill="#fff"/>', '<path d="M6 22c6-2 9-8 14-8 3 0 5 2 5 4 4 0 8-3 9-7 1 8-4 15-12 16-6 1-11-1-16-5z" fill="#f8fafc"/><circle cx="26" cy="17" r="1" fill="#1e3a8a"/>'],
+            natalicio: ['<path d="M10 32C4 24 4 14 10 8M30 32c6-8 6-18 0-24" stroke="#4ade80" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M20 12l2 5 5 .5-4 3.500 1 5-4-2.500-4 2.500 1-5-4-3.500 5-.5z" fill="#facc15"/>', '<rect x="9" y="20" width="22" height="13" rx="2" fill="#f472b6"/><rect x="9" y="17" width="22" height="5" rx="2" fill="#fde68a"/><path d="M15 11v6M20 9v8M25 11v6" stroke="#fff" stroke-width="2.500" stroke-linecap="round"/><path d="M15 7c2 2 0 3 0 3s-2-1 0-3zM20 5c2 2 0 3 0 3s-2-1 0-3zM25 7c2 2 0 3 0 3s-2-1 0-3z" fill="#fbbf24"/>'],
+            resistencia: ['<path d="M10 34C10 18 20 8 32 6c-1 12-8 22-22 28z" fill="#16a34a"/><path d="M12 32L28 12" stroke="#fde68a" stroke-width="1.800"/>', '<circle cx="20" cy="20" r="6" fill="#f59e0b"/><path d="M20 3v6M20 31v6M3 20h6M31 20h6M8 8l4 4M28 28l4 4M32 8l-4 4M12 28l-4 4" stroke="#b45309" stroke-width="2.500" stroke-linecap="round"/>'],
+            vispera: ['<rect x="7" y="17" width="26" height="17" rx="2" fill="#16a34a"/><rect x="5" y="12" width="30" height="7" rx="2" fill="#15803d"/><rect x="18" y="12" width="4" height="22" fill="#fde047"/><path d="M20 12c-6-8-12-4-8 0M20 12c6-8 12-4 8 0" stroke="#fde047" stroke-width="2.500" fill="none"/>', '<path d="M24 34V14a6 6 0 1 0-12 0" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M24 34V14a6 6 0 1 0-12 0" stroke="#dc2626" stroke-width="6" fill="none" stroke-dasharray="5 5"/>'],
+            navidad: ['<circle cx="20" cy="24" r="10" fill="#fcd9b6"/><path d="M8 24c0 10 5 14 12 14s12-4 12-14c-3 3-8 4-12 4s-9-1-12-4z" fill="#fff"/><path d="M8 18C9 8 20 3 30 8c-3 1-4 5-2 9z" fill="#dc2626"/><rect x="8" y="16" width="24" height="5" rx="2.500" fill="#fff"/><circle cx="16" cy="25" r="1.300" fill="#111"/><circle cx="24" cy="25" r="1.300" fill="#111"/><circle cx="20" cy="28" r="2" fill="#ef4444"/>', '<path d="M20 3l9 12h-5l8 11H22l8 9H10l8-9H8l8-11h-5z" fill="#16a34a"/><rect x="18" y="33" width="4" height="5" fill="#92400e"/><circle cx="17" cy="14" r="1.500" fill="#fde047"/><circle cx="23" cy="22" r="1.500" fill="#ef4444"/><circle cx="16" cy="28" r="1.500" fill="#60a5fa"/>'],
+            findeano: ['<rect x="16" y="14" width="8" height="22" rx="3" fill="#15803d"/><rect x="17" y="6" width="6" height="9" fill="#15803d"/><rect x="17" y="4" width="6" height="3" fill="#fbbf24"/><path d="M26 6l3-3M30 10l4-1M28 14l5 2" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>', '<path d="M10 4h20M10 36h20M12 4c0 10 8 10 8 16s-8 6-8 16M28 4c0 10-8 10-8 16s8 6 8 16" stroke="#fbbf24" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M14 33h12l-6-6z" fill="#fde68a"/>'],
+            embotellador: ['<circle cx="20" cy="20" r="14" fill="#dc2626"/><circle cx="20" cy="20" r="14" fill="none" stroke="#e5e7eb" stroke-width="3" stroke-dasharray="3 2.500"/><circle cx="20" cy="20" r="6" fill="#fff" opacity=".9"/>', '<rect x="5" y="22" width="30" height="13" rx="2" fill="#7f1d1d"/><rect x="9" y="8" width="5" height="16" rx="2" fill="#dc2626"/><rect x="17.500" y="8" width="5" height="16" rx="2" fill="#dc2626"/><rect x="26" y="8" width="5" height="16" rx="2" fill="#dc2626"/><rect x="9" y="6" width="5" height="3" fill="#e5e7eb"/><rect x="17.500" y="6" width="5" height="3" fill="#e5e7eb"/><rect x="26" y="6" width="5" height="3" fill="#e5e7eb"/>']
+        };
+        Object.keys(T).forEach(function (k) { var t = T[k]; t.alt = ALT[k] || []; t.pal = PAL[k]; t.fx = FXC[k]; });
+        // El ícono cambia cada año nuevo (1 de enero): 3 diseños por tema que rotan
+        function vIco(t) { var i = ((new Date().getFullYear() - 2026) % 3 + 3) % 3; return i === 0 || !t.alt || !t.alt[i - 1] ? t.ico : t.alt[i - 1]; }
+        window.kvThemeIcon = vIco;
         var svg = function (inner) { return '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + inner + '</svg>'; };
 
         // ---- Estructura del logo (se crea una sola vez; sin tema queda invisible) ----
@@ -3862,17 +3938,20 @@
             if (!t) {
                 delete b.dataset.kvTheme; ico.innerHTML = ''; bar.style.display = 'none'; say.style.display = 'none';
                 root.removeProperty('--kv-th-a'); root.removeProperty('--kv-th-b');
+                ['--kv-acc', '--kv-hd1', '--kv-hd2', '--kv-glow1', '--kv-glow2'].forEach(function (n) { root.removeProperty(n); });
                 try { localStorage.removeItem('kv_tema'); } catch (e) {}
                 return;
             }
-            b.dataset.kvTheme = id; ico.innerHTML = svg(t.ico);
+            b.dataset.kvTheme = id; ico.innerHTML = svg(vIco(t));
             bar.style.background = t.bar; bar.style.display = 'block'; say.textContent = t.say; say.style.display = 'block';
             root.setProperty('--kv-th-a', t.a); root.setProperty('--kv-th-b', t.b);
-            Array.prototype.forEach.call(document.querySelectorAll('h2.brand-heavy'), function (h) { var s = document.createElement('span'); s.className = 'kv-h2-ico'; s.innerHTML = svg(t.ico); h.insertBefore(s, h.firstChild); });
+            ['--kv-acc', '--kv-hd1', '--kv-hd2', '--kv-glow1', '--kv-glow2'].forEach(function (n, i) { root.setProperty(n, t.pal[i]); });
+            Array.prototype.forEach.call(document.querySelectorAll('h2.brand-heavy'), function (h) { var s = document.createElement('span'); s.className = 'kv-h2-ico'; s.innerHTML = svg(vIco(t)); h.insertBefore(s, h.firstChild); });
             try { localStorage.setItem('kv_tema', id); } catch (e) {}
             markActive();
         }
-var manualId = null, sched = [], curSch = false;
+var manualId = null, sched = [], curSch = false, fxOn = true;
+        function fxApply() { var id = document.body.dataset.kvTheme || null; if (window.kvFx) kvFx.set(id && T[id] ? T[id] : null, fxOn); }
         function pickTheme() {
             var t = ymdLocal(new Date()), best = null;
             sched.forEach(function (x) { if (T[x.tema] && x.desde <= t && t <= x.hasta && (!best || x.desde >= best.desde)) best = x; });
@@ -3881,12 +3960,13 @@ var manualId = null, sched = [], curSch = false;
         function refresh() {
             var p = pickTheme(); curSch = p.sch;
             if (p.id !== (document.body.dataset.kvTheme || null)) applyTheme(p.id);
+            fxApply();
             try { localStorage.setItem('kv_tema_m', manualId || ''); } catch (e) {}
             markActive();
         }
         try { var c = localStorage.getItem('kv_tema_m'); if (c && T[c]) manualId = c; var sp = JSON.parse(localStorage.getItem('kv_tema_prog') || '[]'); if (Array.isArray(sp)) sched = sp; } catch (e) {}
         refresh();
-        try { db.collection('config').doc('tema').onSnapshot(function (s) { var d = s.exists ? s.data() : null; manualId = (d && d.id !== 'normal' && T[d.id]) ? d.id : null; refresh(); }, function () {}); } catch (e) {}
+        try { db.collection('config').doc('tema').onSnapshot(function (s) { var d = s.exists ? s.data() : null; manualId = (d && d.id !== 'normal' && T[d.id]) ? d.id : null; fxOn = !(d && d.fx === false); var sw = $('thFx'); if (sw) sw.checked = fxOn; refresh(); }, function () {}); } catch (e) {}
         try { db.collection('config').doc('temasProgramados').onSnapshot(function (s) { var d = s.exists ? s.data() : null; sched = (d && Array.isArray(d.items)) ? d.items : []; try { localStorage.setItem('kv_tema_prog', JSON.stringify(sched)); } catch (e) {} refresh(); if (window.__kvRenderSched) window.__kvRenderSched(); }, function () {}); } catch (e) {}
         setInterval(refresh, 60000);
 
@@ -3895,11 +3975,11 @@ var manualId = null, sched = [], curSch = false;
         var pT = document.createElement('div'); pT.setAttribute('data-sec', 'temas'); pT.style.display = 'none';
         pT.className = 'lg:col-span-2 bg-slate-900/90 backdrop-blur-xl rounded-2xl p-6 border border-slate-800 space-y-4 shadow-xl';
         pT.innerHTML = '<div class="flex flex-col sm:flex-row justify-between sm:items-center gap-3 border-b border-slate-800 pb-3"><div><h4 class="text-sm font-extrabold text-white">Temas del logo</h4><p class="text-xs text-slate-400 mt-0.5">Al pulsar un tema, el logo cambia al instante en los perfiles de todos. Solo cambia la decoración: el logo siempre se mantiene.</p></div><button type="button" id="thOrig" class="bg-red-600 hover:bg-red-500 text-white text-xs font-bold px-5 py-2.5 rounded-xl uppercase tracking-wider whitespace-nowrap">Logo original</button></div>' +
-            '<p class="text-xs text-slate-300">Tema activo: <b id="thCur" class="text-white">Logo original</b></p><div id="thGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>';
+            '<div class="flex items-center justify-between gap-3 flex-wrap"><p class="text-xs text-slate-300">Tema activo: <b id="thCur" class="text-white">Logo original</b></p><label class="flex items-center gap-2 text-xs text-slate-300">Animación de fondo <span class="kv-sw"><input type="checkbox" id="thFx" checked><span></span></span></label></div><div id="thGrid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3"></div>';
         grid.appendChild(pT);
         $('thGrid').innerHTML = ORDER.map(function (id) {
             var t = T[id];
-            return '<button type="button" data-t="' + id + '" class="th-card text-left flex items-center gap-3 bg-slate-950 p-3 rounded-xl border border-slate-800 hover:border-red-600 transition"><span style="width:44px;height:44px;flex:none;display:block">' + svg(t.ico) + '</span><span class="min-w-0"><b class="block text-xs text-white">' + esc(t.n) + '</b><span class="block text-[10px] text-slate-400">' + esc(t.f) + '</span><span class="th-on hidden text-[10px] font-bold text-emerald-400">Activo ahora</span></span></button>';
+            return '<button type="button" data-t="' + id + '" class="th-card text-left flex items-center gap-3 bg-slate-950 p-3 rounded-xl border border-slate-800 hover:border-red-600 transition"><span style="width:44px;height:44px;flex:none;display:block">' + svg(vIco(t)) + '</span><span class="min-w-0"><b class="block text-xs text-white">' + esc(t.n) + '</b><span class="block text-[10px] text-slate-400">' + esc(t.f) + '</span><span class="th-on hidden text-[10px] font-bold text-emerald-400">Activo ahora</span></span></button>';
         }).join('');
         function markActive() {
             var id = document.body.dataset.kvTheme || '';
@@ -3913,19 +3993,24 @@ var manualId = null, sched = [], curSch = false;
             var prev = manualId;
             manualId = id === 'normal' ? null : id; refresh();
             try {
-                await db.collection('config').doc('tema').set({ id: id, nombre: id === 'normal' ? 'Logo original' : T[id].n, ts: new Date().toISOString(), por: currentUser ? currentUser.email : '' });
+                await db.collection('config').doc('tema').set({ id: id, nombre: id === 'normal' ? 'Logo original' : T[id].n, ts: new Date().toISOString(), por: currentUser ? currentUser.email : '', fx: fxOn });
                 window.kvLog && kvLog('Tema', id === 'normal' ? 'Volvió al logo original' : 'Aplicó el tema: ' + T[id].n);
                 alert(id === 'normal' ? 'Logo original restaurado con éxito en todos los perfiles.' : 'Tema "' + T[id].n + '" aplicado con éxito en todos los perfiles.');
             } catch (e) { manualId = prev; refresh(); alert('Error al cambiar el tema: ' + (e.code || e.message)); }
         }
         $('thGrid').addEventListener('click', function (e) { var b = e.target.closest('button[data-t]'); if (b) setTheme(b.getAttribute('data-t')); });
         $('thOrig').addEventListener('click', function () { setTheme('normal'); });
+        $('thFx').addEventListener('change', async function () {
+            fxOn = this.checked; fxApply();
+            try { await db.collection('config').doc('tema').set({ fx: fxOn }, { merge: true }); window.kvLog && kvLog('Tema', fxOn ? 'Activó la animación de fondo' : 'Desactivó la animación de fondo'); alert(fxOn ? 'Animación de fondo activada para todos.' : 'Animación de fondo desactivada para todos.'); }
+            catch (e) { fxOn = !fxOn; this.checked = fxOn; fxApply(); alert('Error al cambiar la animación.'); }
+        });
         markActive();
 
         // ---- Programar temas con fecha de inicio y de fin (se activan y se quitan solos) ----
         function easter(y) { var a = y % 19, b = Math.floor(y / 100), c2 = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c2 / 4), k = c2 % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), mo = Math.floor((h + l - 7 * m + 114) / 31), da = ((h + l - 7 * m + 114) % 31) + 1; return new Date(y, mo - 1, da); }
         var addD = function (d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); };
-        var FIX = { anonuevo: [1, 1, 1, 1], trabajador: [5, 1, 5, 1], abril19: [4, 19, 4, 19], carabobo: [6, 24, 6, 24], julio5: [7, 5, 7, 5], natalicio: [7, 24, 7, 24], resistencia: [10, 12, 10, 12], navidad: [12, 24, 12, 25], findeano: [12, 31, 12, 31] };
+        var FIX = { anonuevo: [1, 1, 1, 1], trabajador: [5, 1, 5, 1], abril19: [4, 19, 4, 19], carabobo: [6, 24, 6, 24], julio5: [7, 5, 7, 5], natalicio: [7, 24, 7, 24], resistencia: [10, 12, 10, 12], navidad: [12, 25, 12, 25], vispera: [12, 24, 12, 24], findeano: [12, 31, 12, 31] };
         function nextRange(id) {
             var now = new Date(), t = ymdLocal(now), y = now.getFullYear();
             for (var k = 0; k < 2; k++) {
@@ -3960,7 +4045,7 @@ var manualId = null, sched = [], curSch = false;
             var t = ymdLocal(new Date()), rows = sched.slice().sort(function (a, b) { return String(a.desde).localeCompare(String(b.desde)); });
             box.innerHTML = rows.length ? rows.map(function (x) {
                 var st = t < x.desde ? ['Próximo', '#60a5fa'] : (t > x.hasta ? ['Finalizado', '#94a3b8'] : ['Activo ahora', '#22c55e']);
-                return '<div class="flex items-center gap-3 bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs"><span style="width:34px;height:34px;flex:none;display:block">' + svg((T[x.tema] || { ico: '' }).ico) + '</span><div class="min-w-0 flex-1"><b class="text-white">' + esc((T[x.tema] || { n: x.tema }).n) + '</b><div class="text-[11px] text-slate-400">' + esc(x.desde) + ' al ' + esc(x.hasta) + '</div></div><b style="color:' + st[1] + '" class="text-[11px] whitespace-nowrap">' + st[0] + '</b><button type="button" data-i="' + esc(x.id) + '" class="sc-del text-red-300 hover:text-red-200 text-lg leading-none px-2" aria-label="Quitar">&times;</button></div>';
+                return '<div class="flex items-center gap-3 bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs"><span style="width:34px;height:34px;flex:none;display:block">' + svg(vIco(T[x.tema] || { ico: '' })) + '</span><div class="min-w-0 flex-1"><b class="text-white">' + esc((T[x.tema] || { n: x.tema }).n) + '</b><div class="text-[11px] text-slate-400">' + esc(x.desde) + ' al ' + esc(x.hasta) + '</div></div><b style="color:' + st[1] + '" class="text-[11px] whitespace-nowrap">' + st[0] + '</b><button type="button" data-i="' + esc(x.id) + '" class="sc-del text-red-300 hover:text-red-200 text-lg leading-none px-2" aria-label="Quitar">&times;</button></div>';
             }).join('') : '<p class="text-xs text-slate-500 text-center py-3">No hay temas programados.</p>';
         };
         window.__kvRenderSched();
@@ -4067,19 +4152,19 @@ var manualId = null, sched = [], curSch = false;
         var lp = $('lvlPanel');
         if (lp) {
             var sp = document.createElement('div'); sp.id = 'simPanel';
-            sp.className = 'bg-slate-900/90 backdrop-blur-xl p-4 rounded-2xl border border-slate-800 shadow-lg space-y-3';
-            sp.innerHTML = '<div class="flex justify-between items-center"><span class="text-[10px] font-extrabold text-red-400 uppercase tracking-wider">Simulador: ¿cuánto ganaría?</span><span class="text-[10px] text-slate-500">Cajas netas = carga − devueltas − pepitos</span></div>' +
-                '<div class="flex gap-2"><input type="number" id="simCajas" min="0" inputmode="numeric" placeholder="Cajas netas del día (ej. 450)" class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600"><button type="button" id="simClear" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold px-4 rounded-xl border border-slate-700">Limpiar</button></div>' +
-                '<div id="simChips" class="flex flex-wrap gap-1.5">' + TIERS.map(function (t) { return '<button type="button" data-v="' + t + '" class="text-[10px] font-bold px-2.5 py-1 rounded-full border border-slate-700 text-slate-300 hover:border-red-500">' + t + '</button>'; }).join('') + '</div>' +
-                '<div id="simOut" class="grid grid-cols-1 sm:grid-cols-3 gap-2" style="display:none"><div class="bg-slate-950 rounded-xl border border-slate-800 p-3 text-center"><div class="text-[9px] font-bold text-slate-400 uppercase">Nivel que alcanzas</div><div id="simLvl" class="text-lg font-black text-white"></div></div><div class="bg-slate-950 rounded-xl border border-slate-800 p-3 text-center"><div class="text-[9px] font-bold text-slate-400 uppercase">Cobras (USD)</div><div id="simUsd" class="text-lg font-black text-emerald-400"></div></div><div class="bg-slate-950 rounded-xl border border-slate-800 p-3 text-center"><div class="text-[9px] font-bold text-slate-400 uppercase">Equivale (Bs, tasa BCV)</div><div id="simBs" class="text-lg font-black text-white"></div></div></div>' +
-                '<p id="simTx" class="text-[11px] text-slate-300"></p>';
+            sp.className = 'bg-slate-900/90 backdrop-blur-xl px-4 py-3 rounded-2xl border border-slate-800 shadow-lg space-y-1.5';
+            sp.innerHTML = '<div class="flex flex-wrap items-center gap-2"><span class="text-[10px] font-extrabold text-red-400 uppercase tracking-wider">¿Cuánto ganaría?</span><input type="number" id="simCajas" min="0" inputmode="numeric" placeholder="Cajas netas" class="w-28 bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-red-600">' +
+                '<div id="simOut" class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]" style="display:none"><span class="text-slate-400">Nivel <b id="simLvl" class="text-white"></b></span><b id="simUsd" class="text-emerald-400 text-sm"></b><b id="simBs" class="text-slate-200"></b></div>' +
+                '<span class="ml-auto flex gap-1"><button type="button" id="simMore" class="text-[10px] font-bold px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:border-red-500">Niveles</button><button type="button" id="simClear" class="text-[10px] font-bold px-2.5 py-1 rounded-lg border border-slate-700 text-slate-300 hover:border-red-500" aria-label="Limpiar">✕</button></span></div>' +
+                '<div id="simChips" class="flex flex-wrap gap-1.5" style="display:none">' + TIERS.map(function (t) { return '<button type="button" data-v="' + t + '" class="text-[10px] font-bold px-2.5 py-1 rounded-full border border-slate-700 text-slate-300 hover:border-red-500">' + t + '</button>'; }).join('') + '</div>' +
+                '<p id="simTx" class="text-[11px] text-slate-400"></p>';
             lp.parentNode.insertBefore(sp, lp.nextSibling);
             window.kvSimUpdate = function () {
                 var raw = $('simCajas').value, out = $('simOut'), tx = $('simTx');
                 if (raw === '' || isNaN(parseInt(raw))) { out.style.display = 'none'; tx.textContent = 'Escribe cuántas cajas netas crees que harás y verás cuánto cobrarías.'; return; }
                 var c = Math.max(0, parseInt(raw)), idx = -1; TIERS.forEach(function (t, i) { if (c >= t) idx = i; });
                 var amt = getIncentiveByRole(c, role()), rate = window.kvGetRate ? kvGetRate() : null;
-                out.style.display = 'grid';
+                out.style.display = 'flex';
                 $('simLvl').textContent = idx < 0 ? 'Sin nivel' : tl(TIERS[idx]);
                 $('simUsd').textContent = money(amt);
                 $('simBs').textContent = rate ? 'Bs. ' + fmtBs(amt * rate) : 'Tasa no disponible';
@@ -4094,6 +4179,7 @@ var manualId = null, sched = [], curSch = false;
             };
             $('simCajas').addEventListener('input', kvSimUpdate);
             $('simClear').addEventListener('click', function () { $('simCajas').value = ''; kvSimUpdate(); });
+            $('simMore').addEventListener('click', function () { var c = $('simChips'); c.style.display = c.style.display === 'none' ? 'flex' : 'none'; });
             $('simChips').addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (b) { $('simCajas').value = b.getAttribute('data-v'); kvSimUpdate(); } });
             kvSimUpdate();
             var cr = window.calculateRealTime;
@@ -4263,16 +4349,18 @@ var manualId = null, sched = [], curSch = false;
         var sm = $('settingsModal');
         if (sm && sm.firstElementChild) {
             var bk = document.createElement('div'); bk.className = 'space-y-3 bg-slate-950 p-4 rounded-2xl border border-slate-800 shadow-inner';
-            bk.innerHTML = '<h4 class="text-[11px] font-extrabold text-red-400 uppercase tracking-wider">Mi información</h4><p class="text-[11px] text-slate-400">Descarga una copia de todo lo que tienes guardado: tu perfil, tus jornadas y tus incentivos semanales.</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-2"><button type="button" id="bkJson" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold py-2.5 rounded-xl border border-slate-700 uppercase tracking-wider">Respaldo completo (JSON)</button><button type="button" id="bkCsv" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold py-2.5 rounded-xl border border-slate-700 uppercase tracking-wider">Mis jornadas (Excel/CSV)</button></div>';
+            bk.innerHTML = '<h4 class="text-[11px] font-extrabold text-red-400 uppercase tracking-wider">Mi información</h4><p class="text-[11px] text-slate-400">Descarga todo lo que tienes guardado (tu perfil, tus jornadas y tus incentivos semanales) en un archivo que abre en Excel.</p><button type="button" id="bkCsv" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold py-2.5 rounded-xl border border-slate-700 uppercase tracking-wider">Mis respaldos de jornadas (Excel/CSV)</button>';
             sm.firstElementChild.appendChild(bk);
-            $('bkJson').addEventListener('click', async function () { try { var d = await collect(); download('respaldo_kolaboradorf_' + ymd(new Date()) + '.json', JSON.stringify(d, null, 2), 'application/json'); alert('¡Respaldo descargado con éxito!'); } catch (e) { alert('Error al preparar el respaldo.'); } });
             $('bkCsv').addEventListener('click', async function () {
                 try {
-                    var d = await collect(), q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""').replace(/[\r\n]+/g, ' ') + '"'; };
-                    var rows = [['Fecha', 'Ruta', 'Ticket', 'Carga inicial', 'Carga neta', 'Devueltas', 'Pepitos', 'Asignación de vacíos', 'Botellas vendidas', 'Efectividad %', 'Incentivo USD', 'Pendientes']];
-                    d.registros.forEach(function (r) { var e = r.entradas || {}; rows.push([r.fecha, r.ruta, r.ticket || '', r.cargaInicial, r.cargaNetaDia, e.dev != null ? e.dev : '', e.pep != null ? e.pep : '', r.vacios || 0, r.ventaBotella || 0, r.efectividad, r.incentivoDiarioUSD, r.productosPendientes || '']); });
-                    download('jornadas_kolaboradorf_' + ymd(new Date()) + '.csv', '\ufeff' + rows.map(function (r) { return r.map(q).join(';'); }).join('\r\n'), 'text/csv;charset=utf-8');
-                    alert('¡Jornadas descargadas con éxito!');
+                    var d = await collect(), q = function (v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""').replace(/[\r\n]+/g, ' ') + '"'; }, line = function (r) { return r.map(q).join(';'); }, p = d.perfil || {};
+                    var out = [line(['PERFIL']), line(['Nombre', p.name || (currentUser && currentUser.name) || '']), line(['Correo', d.correo]), line(['Cargo', p.role || (currentUser && currentUser.role) || '']), line(['Rubro', p.empresa || '']), line(['Fecha de ingreso', p.fechaIngreso || '']), '', line(['JORNADAS']),
+                        line(['Fecha', 'Ruta', 'Ticket', 'Carga inicial', 'Carga neta', 'Devueltas', 'Pepitos', 'Asignación de vacíos', 'Botellas vendidas', 'Efectividad %', 'Incentivo USD', 'Pendientes'])];
+                    d.registros.forEach(function (r) { var e = r.entradas || {}; out.push(line([r.fecha, r.ruta, r.ticket || '', r.cargaInicial, r.cargaNetaDia, e.dev != null ? e.dev : '', e.pep != null ? e.pep : '', r.vacios || 0, r.ventaBotella || 0, r.efectividad, r.incentivoDiarioUSD, r.productosPendientes || ''])); });
+                    out.push('', line(['INCENTIVOS SEMANALES']), line(['Desde', 'Hasta', 'Ticket', 'Efectividad promedio %', 'Bono USD', 'Total a cobrar USD', 'Total Bs', 'Fecha de cobro', 'Cobrado']));
+                    d.incentivos_semanales.forEach(function (c) { out.push(line([c.desde, c.hasta, c.ticket || '', c.efectividadPromedio, c.bonoEfectividad || 0, c.montoACobrar, c.montoBs || '', c.fechaCobro, c.cobrado ? 'Sí' : 'No'])); });
+                    download('mis_datos_kolaboradorf_' + ymd(new Date()) + '.csv', '\ufeff' + out.join('\r\n'), 'text/csv;charset=utf-8');
+                    alert('¡Tus datos se descargaron con éxito!');
                 } catch (e) { alert('Error al preparar el archivo.'); }
             });
         }
@@ -4406,7 +4494,7 @@ var manualId = null, sched = [], curSch = false;
             await la(a); kvRenderWeeks(); renderQ(); syncQ(false);
             var tryTour = function (n) {
                 var seen = false; try { seen = localStorage.getItem(tourKey()) === '1'; } catch (e) {}
-                if (seen || tour.style.display === 'block') return;
+                if (seen || tour.style.display === 'block' || (currentUser && currentUser.isAdmin)) return;
                 var m = $('mainAppView');
                 if (m && !m.classList.contains('hidden') && $('empresaModal').classList.contains('hidden')) kvStartTour();
                 else if (n < 20) setTimeout(function () { tryTour(n + 1); }, 3000);
@@ -4435,7 +4523,7 @@ var manualId = null, sched = [], curSch = false;
             if (forg) forg.style.display = acc.olvidoActivo ? '' : 'none';
             var lf = $('loginForm'), note = $('kvAccNote');
             if (lf && !note) { note = document.createElement('p'); note.id = 'kvAccNote'; note.className = 'text-[11px] text-amber-300 text-center'; lf.insertBefore(note, lf.lastElementChild); }
-            if (note) { var t = []; if (!acc.registroActivo) t.push('El registro de cuentas nuevas está cerrado por ahora.'); if (!acc.olvidoActivo) t.push('La recuperación de contraseña está desactivada: si la olvidaste, comunícate con el administrador.'); note.textContent = t.join(' '); note.style.display = t.length ? 'block' : 'none'; }
+            if (note) { var t = []; if (!acc.registroActivo) t.push('El registro de cuentas nuevas está cerrado por ahora.'); if (!acc.olvidoActivo) t.push('La recuperación de contraseña está desactivada: si la olvidaste, comunícate con el administrador.'); note.textContent = ''; note.style.display = 'none'; }
             if (!acc.registroActivo && ($('registerForm') && !$('registerForm').classList.contains('hidden') || $('verifyCodeForm') && !$('verifyCodeForm').classList.contains('hidden'))) switchAuthMode('login');
             if (!acc.olvidoActivo && $('forgotForm') && !$('forgotForm').classList.contains('hidden')) switchAuthMode('login');
         }
@@ -4448,8 +4536,8 @@ var manualId = null, sched = [], curSch = false;
         try { db.collection('config').doc('acceso').onSnapshot(function (s) { var d = s.exists ? s.data() : {}; acc.registroActivo = d.registroActivo !== false; acc.olvidoActivo = d.olvidoActivo !== false; applyAcceso(); updSw(); }, function () {}); } catch (e) {}
         var sam = window.switchAuthMode;
         window.switchAuthMode = function (m) {
-            if (m === 'register' && !acc.registroActivo) { alert('El registro de cuentas nuevas está cerrado por ahora.'); m = 'login'; }
-            else if ((m === 'forgot' || m === 'reset') && !acc.olvidoActivo) { alert('La recuperación de contraseña está desactivada. Comunícate con el administrador.'); m = 'login'; }
+            if (m === 'register' && !acc.registroActivo) { m = 'login'; }
+            else if ((m === 'forgot' || m === 'reset') && !acc.olvidoActivo) { m = 'login'; }
             return sam(m);
         };
         async function cleanOrphan() {
@@ -4461,9 +4549,9 @@ var manualId = null, sched = [], curSch = false;
             } catch (e) {}
         }
         var hr = window.handleRegister, hv = window.handleVerifyCode, hf = window.handleForgotRequest;
-        window.handleRegister = function (ev) { if (!acc.registroActivo) { if (ev && ev.preventDefault) ev.preventDefault(); alert('El registro de cuentas nuevas está cerrado por ahora.'); return; } return hr.apply(this, arguments); };
-        window.handleVerifyCode = async function (ev) { if (!acc.registroActivo) { if (ev && ev.preventDefault) ev.preventDefault(); alert('El registro de cuentas nuevas está cerrado por ahora.'); return; } await cleanOrphan(); return hv.apply(this, arguments); };
-        window.handleForgotRequest = function (ev) { if (!acc.olvidoActivo) { if (ev && ev.preventDefault) ev.preventDefault(); alert('La recuperación de contraseña está desactivada. Comunícate con el administrador.'); return; } return hf.apply(this, arguments); };
+        window.handleRegister = function (ev) { if (!acc.registroActivo) { if (ev && ev.preventDefault) ev.preventDefault(); return; } return hr.apply(this, arguments); };
+        window.handleVerifyCode = async function (ev) { if (!acc.registroActivo) { if (ev && ev.preventDefault) ev.preventDefault(); return; } await cleanOrphan(); return hv.apply(this, arguments); };
+        window.handleForgotRequest = function (ev) { if (!acc.olvidoActivo) { if (ev && ev.preventDefault) ev.preventDefault(); return; } return hf.apply(this, arguments); };
         var sw = function (id, key, label, desc) { return '<div class="flex items-center justify-between gap-4 bg-slate-950 p-3 rounded-xl border border-slate-800"><div class="min-w-0"><div class="text-xs font-bold text-slate-200">' + label + ' <span id="' + id + 'St" class="text-[11px] font-bold"></span></div><p class="text-[11px] text-slate-400">' + desc + '</p></div><label class="kv-sw"><input type="checkbox" id="' + id + '" checked aria-label="' + label + '"><span></span></label></div>'; };
         addPane('sistema', '<div class="border-b border-slate-800 pb-3"><h4 class="text-sm font-extrabold text-white">Acceso a la aplicación</h4><p class="text-xs text-slate-400 mt-0.5">Para frenar los registros innecesarios. Al desactivar, la opción desaparece de la pantalla de acceso para todos.</p></div>' +
             sw('swReg', 'registroActivo', 'Registro de cuentas nuevas', 'Desactivado: nadie puede crear una cuenta nueva (tampoco se envían códigos de verificación).') +
@@ -4489,14 +4577,13 @@ var manualId = null, sched = [], curSch = false;
         $('colabList').addEventListener('click', async function (e) {
             var b = e.target.closest('button.kv-del'); if (!b) return;
             var em = b.getAttribute('data-email'), row = b.closest('#colabList > div'), nm = (row && row.querySelector('strong') ? row.querySelector('strong').textContent : em);
-            if (!(await kvConfirm('¿Eliminar la cuenta de ' + nm + ' (' + em + ')?\n\nSe borra TODA su información: perfil, jornadas, incentivos y tickets. No se puede deshacer.\n\nSi esa persona intenta entrar, verá que no está registrada y tendrá que registrarse de nuevo.'))) return;
+            if (!(await kvConfirm('¿Eliminar la cuenta de ' + nm + ' (' + em + ')?\n\nSe borra TODO lo suyo y no queda ningún rastro: perfil, jornadas, incentivos, tickets, reportes de soporte, su huella en la analítica y las líneas de la bitácora que lo mencionan. No se puede deshacer.\n\nSi esa persona intenta entrar, verá que no está registrada y tendrá que registrarse de nuevo.'))) return;
             try {
-                await db.collection('historial_jornadas').doc(em).delete();
-                await db.collection('usuarios').doc(em).delete();
-                window.kvLog && kvLog('Eliminación de cuenta', nm + ' (' + em + ')');
+                await kvPurgeAccount(em);
+                window.kvLog && kvLog('Eliminación de cuenta', 'Se eliminó 1 cuenta con todos sus datos');
                 alert('Cuenta eliminada con éxito: se borró toda su información.');
                 if (window.loadColabs) loadColabs(); if (window.loadPendingApprovals) loadPendingApprovals(); if ($('sm_btn')) $('sm_btn').click();
-            } catch (er) { alert('Error al eliminar la cuenta: ' + (er.code || er.message)); }
+            } catch (er) { alert('Error al eliminar la cuenta: ' + (er.code || er.message) + '. Intenta de nuevo.'); }
         });
 
         // ---------- Aprobar todos ----------
@@ -4520,7 +4607,7 @@ var manualId = null, sched = [], curSch = false;
         }
 
         // ---------- Historial de cambios de montos ----------
-        addPane('montos', '<div class="flex justify-between items-center border-b border-slate-800 pb-3"><h4 class="text-sm font-extrabold text-white">Historial de cambios de montos <span class="text-[10px] text-slate-400 font-bold">(últimos 20)</span></h4><button type="button" id="mhBtn" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1 rounded-lg border border-slate-700 font-semibold">Actualizar</button></div><div class="overflow-x-auto"><table class="w-full text-xs"><thead><tr class="text-left text-[10px] uppercase tracking-wider text-slate-400"><th class="py-1 pr-3">Fecha</th><th class="py-1 pr-3">Quién</th><th class="py-1">Cambios (antes → ahora)</th></tr></thead><tbody id="mhBody"></tbody></table></div>');
+        addPane('montos', '<details><summary class="cursor-pointer flex justify-between items-center text-sm font-extrabold text-white"><span>Historial de cambios de montos <span class="text-[10px] text-slate-400 font-bold">(toca para abrir)</span></span><button type="button" id="mhBtn" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1 rounded-lg border border-slate-700 font-semibold">Actualizar</button></summary><div class="overflow-x-auto mt-3"><table class="w-full text-xs"><thead><tr class="text-left text-[10px] uppercase tracking-wider text-slate-400"><th class="py-1 pr-3">Fecha</th><th class="py-1 pr-3">Quién</th><th class="py-1">Cambios (antes → ahora)</th></tr></thead><tbody id="mhBody"></tbody></table></div></details>');
         function loadMh() {
             var tb = $('mhBody'); if (!tb) return;
             var q; try { q = db.collection('historial_montos').orderBy('ts', 'desc').limit(20).get(); } catch (e) { q = Promise.reject(e); }
@@ -4531,7 +4618,7 @@ var manualId = null, sched = [], curSch = false;
                 }).join('') : '<tr><td colspan="3" class="py-4 text-center text-slate-500">Todavía no hay cambios de montos registrados.</td></tr>';
             }).catch(function () { tb.innerHTML = '<tr><td colspan="3" class="py-4 text-center text-amber-400">No se pudo cargar el historial.</td></tr>'; });
         }
-        $('mhBtn').addEventListener('click', loadMh);
+        $('mhBtn').addEventListener('click', function (e) { e.stopPropagation(); loadMh(); });
         window.kvLogMontos = function (ch) {
             try { db.collection('historial_montos').add({ ts: new Date().toISOString(), por: currentUser.email, cambios: ch.slice(0, 40).map(function (c) { return { c: String(c.c), a: c.a, d: c.d }; }) }).then(loadMh).catch(function () {}); } catch (e) {}
         };
@@ -4557,16 +4644,25 @@ var manualId = null, sched = [], curSch = false;
         };
         document.addEventListener('click', function (e) { var r = e.target.closest ? e.target.closest('#actChart rect[data-tip]') : null; if (r && $('actCap')) $('actCap').textContent = r.getAttribute('data-tip'); });
 
-        // ---------- Publicidad segura: comprime, muestra vista previa y admite fechas ----------
-        var fi = $('adminAdImageFile');
+        // ---------- Publicidad segura + presentación al lado ----------
+        var fi = $('adminAdImageFile'), srcAd = $('globalPublicidadContainer');
+        var pres = addPane('publicidad', '<div class="flex justify-between items-center border-b border-slate-800 pb-3"><h4 class="text-sm font-extrabold text-white">Presentación</h4><span id="adBadge" class="text-[11px] font-bold text-slate-400"></span></div><p class="text-xs text-slate-400">Así lo ven los colaboradores en su perfil.</p><div id="adPresBox" class="flex justify-center py-2"></div><p id="adPresInfo" class="text-[11px] text-slate-400 text-center"></p>');
+        pres.classList.remove('lg:col-span-2');
+        function presShow(src) {
+            var box = $('adPresBox'); if (!box) return;
+            if (!src) { box.innerHTML = '<div class="text-xs text-slate-500 py-10 text-center">No hay publicidad publicada.</div>'; return; }
+            var c = srcAd ? srcAd.cloneNode(true) : document.createElement('div'); c.removeAttribute('id'); c.classList.remove('hidden');
+            Array.prototype.forEach.call(c.querySelectorAll('[id]'), function (x) { x.removeAttribute('id'); });
+            var im = c.querySelector('img'); if (!im) { im = document.createElement('img'); c.appendChild(im); } im.src = src;
+            box.innerHTML = ''; box.appendChild(c);
+        }
         if (fi) {
-            var box2 = fi.parentNode, extra = document.createElement('div'); extra.className = 'space-y-2';
-            extra.innerHTML = '<div id="adPrev" style="display:none"><img id="adPrevImg" alt="Vista previa" class="rounded-lg border border-slate-800" style="max-height:150px"><p id="adPrevInfo" class="text-[11px] text-slate-400 mt-1"></p></div>' +
-                '<div class="grid grid-cols-2 gap-2"><div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Mostrar desde</label><input type="date" id="adDesde" class="' + INP + '"></div><div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Hasta (opcional)</label><input type="date" id="adHasta" class="' + INP + '"></div></div><p id="adCur" class="text-[11px] text-slate-400"></p>';
+            var box2 = fi.parentNode, extra = document.createElement('div'); extra.className = 'grid grid-cols-2 gap-2';
+            extra.innerHTML = '<div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Mostrar desde</label><input type="date" id="adDesde" class="' + INP + '"></div><div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Hasta (opcional)</label><input type="date" id="adHasta" class="' + INP + '"></div>';
             box2.insertBefore(extra, box2.querySelector('.flex.gap-2') || null);
             $('adDesde').value = today();
             fi.addEventListener('change', function () {
-                var f = fi.files && fi.files[0]; window.__adData = null; $('adPrev').style.display = 'none'; if (!f) return;
+                var f = fi.files && fi.files[0]; window.__adData = null; if (!f) { loadAd(); return; }
                 var img = new Image(), url = URL.createObjectURL(f);
                 img.onload = function () {
                     URL.revokeObjectURL(url);
@@ -4575,8 +4671,9 @@ var manualId = null, sched = [], curSch = false;
                     var q = .85, out = c.toDataURL('image/jpeg', q); while (out.length * .75 > 350 * 1024 && q > .4) { q -= .1; out = c.toDataURL('image/jpeg', q); }
                     var kb = Math.round(out.length * .75 / 1024);
                     if (kb > 700) { alert('La imagen sigue siendo muy pesada (' + kb + ' KB). Elige una más sencilla.'); return; }
-                    window.__adData = out; window.__adKB = kb; $('adPrevImg').src = out;
-                    $('adPrevInfo').textContent = 'Lista para publicar: ' + w + '×' + h + ' px · ' + kb + ' KB (original: ' + Math.round(f.size / 1024) + ' KB).'; $('adPrev').style.display = 'block';
+                    window.__adData = out; window.__adKB = kb; presShow(out);
+                    $('adBadge').textContent = 'Vista previa (sin publicar)'; $('adBadge').className = 'text-[11px] font-bold text-amber-400';
+                    $('adPresInfo').textContent = w + '×' + h + ' px · ' + kb + ' KB (original: ' + Math.round(f.size / 1024) + ' KB)';
                 };
                 img.onerror = function () { URL.revokeObjectURL(url); alert('No se pudo leer esa imagen. Prueba con otra.'); };
                 img.src = url;
@@ -4590,22 +4687,507 @@ var manualId = null, sched = [], curSch = false;
                     await db.collection('config').doc('publicidad').set({ imageUrl: window.__adData, desde: d || '', hasta: h || '', pesoKB: window.__adKB, ts: new Date().toISOString() });
                     window.kvLog && kvLog('Publicidad', 'Publicó una imagen (' + window.__adKB + ' KB) ' + (d ? 'desde ' + d : '') + (h ? ' hasta ' + h : ''));
                     alert('¡Publicidad publicada exitosamente!');
-                    fi.value = ''; window.__adData = null; $('adPrev').style.display = 'none'; if (window.loadGlobalPublicidad) loadGlobalPublicidad(); loadAd();
+                    fi.value = ''; window.__adData = null; if (window.loadGlobalPublicidad) loadGlobalPublicidad(); loadAd();
                 } catch (e) { alert('Error al guardar la publicidad: ' + (e.code || e.message)); }
             };
         }
         function loadAd() {
-            var c = $('adCur'); if (!c) return;
+            if (!$('adPresBox')) return;
             db.collection('config').doc('publicidad').get().then(function (d) {
                 var a = d.exists ? d.data() : null, t = today();
-                if (!a || !a.imageUrl) { c.textContent = 'No hay publicidad publicada.'; return; }
+                if (!a || !a.imageUrl) { presShow(null); $('adBadge').textContent = ''; $('adPresInfo').textContent = ''; return; }
                 var vig = (!a.desde || t >= a.desde) && (!a.hasta || t <= a.hasta);
-                c.innerHTML = '<b class="' + (vig ? 'text-emerald-400' : 'text-amber-400') + '">' + (vig ? 'Publicidad vigente' : 'Publicidad fuera de fecha') + '</b>' + (a.desde ? ' desde ' + esc(a.desde) : '') + (a.hasta ? ' hasta ' + esc(a.hasta) : ' sin fecha de fin') + (a.pesoKB ? ' · ' + esc(a.pesoKB) + ' KB' : '');
+                presShow(a.imageUrl);
+                $('adBadge').textContent = vig ? 'Publicada y vigente' : 'Fuera de fecha (no se muestra)'; $('adBadge').className = 'text-[11px] font-bold ' + (vig ? 'text-emerald-400' : 'text-amber-400');
+                $('adPresInfo').textContent = (a.desde ? 'Desde ' + a.desde : '') + (a.hasta ? ' hasta ' + a.hasta : ' · sin fecha de fin') + (a.pesoKB ? ' · ' + a.pesoKB + ' KB' : '');
             }).catch(function () {});
         }
 
         var as = window.admShow;
         window.admShow = function (n) { as(n); if (n === 'montos') loadMh(); if (n === 'publicidad') loadAd(); };
+    })();
+    </script>
+
+    <script>
+    /* Animación de fondo según la festividad (nieve, fuegos artificiales, confeti, burbujas...) */
+    (function () {
+        var cv = document.createElement('canvas'); cv.id = 'kvFx'; cv.setAttribute('aria-hidden', 'true');
+        cv.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:35;display:none';
+        document.body.appendChild(cv);
+        var ctx = cv.getContext('2d'), W = 0, H = 0, P = [], B = [], cfg = null, raf = 0, last = 0, nextFw = 0, run = false;
+        var mq = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+        var R = function (a, b) { return b === undefined ? Math.random() * a : a + Math.random() * (b - a); };
+        var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+        function size() { var d = Math.min(window.devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+        function count(k) { var n = Math.round(W * H / (k === 'snow' ? 9000 : 20000)); n = Math.max(18, Math.min(k === 'snow' ? 150 : 70, n)); return navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2 ? Math.round(n * .6) : n; }
+        function spawn(k, cols, init) {
+            var c = pick(cols), y = init ? R(H) : -12;
+            switch (k) {
+                case 'snow': return { k: k, x: R(W), y: y, r: R(1, 3.2), vy: R(.5, 1.5), ph: R(6.28), a: R(.45, .95), c: c };
+                case 'confetti': return { k: k, x: R(W), y: y, w: R(5, 9), h: R(3, 6), vy: R(1, 2.4), vx: R(-.5, .5), rot: R(6.28), vr: R(-.12, .12), a: .9, c: c };
+                case 'bubbles': return { k: k, x: R(W), y: init ? R(H) : H + 12, r: R(3, 11), vy: -R(.4, 1.3), ph: R(6.28), a: R(.25, .5), c: c };
+                case 'stars': return { k: k, x: R(W), y: init ? R(H) : H + 12, r: R(3, 7), vy: -R(.25, .7), ph: R(6.28), rot: R(6.28), vr: R(-.02, .02), a: R(.4, .85), c: c };
+                case 'sparks': return { k: k, x: R(W), y: init ? R(H) : H + 8, r: R(1, 2.6), vy: -R(.7, 2), vx: R(-.4, .4), ph: R(6.28), a: R(.5, 1), c: c };
+                case 'leaves': return { k: k, x: R(W), y: y, r: R(4, 8), vy: R(.6, 1.4), ph: R(6.28), rot: R(6.28), vr: R(-.05, .05), a: .85, c: c };
+                default: return { k: 'glow', x: R(W), y: init ? R(H) : H + 30, r: R(18, 48), vy: -R(.15, .45), ph: R(6.28), a: R(.08, .2), c: c };
+            }
+        }
+        function star(x, y, r, rot) { ctx.beginPath(); for (var i = 0; i < 10; i++) { var a = rot + i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * .45 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); }
+        function draw(p) {
+            ctx.globalAlpha = p.a; ctx.fillStyle = p.c;
+            switch (p.k) {
+                case 'snow': case 'bubbles': ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); if (p.k === 'bubbles') { ctx.strokeStyle = p.c; ctx.lineWidth = 1.2; ctx.stroke(); ctx.globalAlpha = p.a * .25; } ctx.fill(); break;
+                case 'confetti': ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); ctx.restore(); break;
+                case 'stars': ctx.globalAlpha = p.a * (.6 + .4 * Math.sin((p.t || 0) * .08 + p.ph)); star(p.x, p.y, p.r, p.rot); break;
+                case 'sparks': ctx.globalAlpha = p.a * (.5 + .5 * Math.sin((p.t || 0) * .25 + p.ph)); ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill(); break;
+                case 'leaves': ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.beginPath(); ctx.ellipse(0, 0, p.r, p.r * .5, 0, 0, 6.283); ctx.fill(); ctx.restore(); break;
+                default: var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r); g.addColorStop(0, p.c); g.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+            }
+        }
+        function burst() { var x = R(W * .12, W * .88), y = R(H * .1, H * .5), c = pick(cfg.c), n = R(26, 44); for (var i = 0; i < n; i++) { var a = R(6.283), v = R(1.2, 4); B.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, l: R(55, 90), m: 90, c: c }); } }
+        function frame(t) {
+            raf = requestAnimationFrame(frame); var dt = Math.min(2.5, (t - last) / 16.7 || 1); last = t; if (document.hidden || !cfg) return;
+            ctx.clearRect(0, 0, W, H);
+            for (var i = 0; i < P.length; i++) {
+                var p = P[i]; p.y += p.vy * dt; if (p.vx) p.x += p.vx * dt; if (p.vr) p.rot += p.vr * dt;
+                if (p.ph !== undefined) { p.ph += .03 * dt; if (p.k === 'snow' || p.k === 'leaves' || p.k === 'bubbles' || p.k === 'glow') p.x += Math.sin(p.ph) * .5 * dt; if (p.k === 'sparks') p.x += Math.sin(p.ph * 3) * .3 * dt; }
+                if (p.k === 'stars' || p.k === 'sparks') p.t = (p.t || 0) + dt;
+                if ((p.vy > 0 ? p.y > H + 16 : p.y < -60) || p.x < -40 || p.x > W + 40) { P[i] = spawn(p.k, p.k === cfg.k ? cfg.c : ['#fde047', '#fde68a'], false); continue; }
+                draw(p);
+            }
+            if (cfg.k === 'fireworks') {
+                if (t > nextFw) { burst(); nextFw = t + R(700, 1500); }
+                for (var j = B.length - 1; j >= 0; j--) { var b = B[j]; b.x += b.vx * dt; b.y += b.vy * dt; b.vy += .035 * dt; b.vx *= .992; b.l -= dt; if (b.l <= 0) { B.splice(j, 1); continue; } ctx.globalAlpha = Math.max(0, b.l / b.m); ctx.fillStyle = b.c; ctx.beginPath(); ctx.arc(b.x, b.y, 2, 0, 6.283); ctx.fill(); }
+            }
+            ctx.globalAlpha = 1;
+        }
+        function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; P = []; B = []; ctx.clearRect(0, 0, W, H); cv.style.display = 'none'; run = false; cfg = null; }
+        window.kvFx = {
+            set: function (t, on) {
+                var f = t && t.fx;
+                if (!f || !on || (mq && mq.matches)) { stop(); return; }
+                var key = f[0] + f[1].join() + (f[2] || ''); if (run && cfg && cfg.key === key) return;
+                stop(); size(); cfg = { k: f[0], c: f[1], key: key };
+                if (cfg.k !== 'fireworks') { var n = count(cfg.k), i; for (i = 0; i < n; i++) P.push(spawn(cfg.k, cfg.c, true)); } else nextFw = 0;
+                if (f[2]) for (var e = 0; e < 14; e++) P.push(spawn(f[2], ['#fde047', '#fde68a'], true));
+                cv.style.display = 'block'; run = true; last = performance.now(); raf = requestAnimationFrame(frame);
+            },
+            active: function () { return run; }
+        };
+        addEventListener('resize', function () { if (run) size(); });
+    })();
+    </script>
+
+    <script>
+    /* Experiencia del colaborador v2: pestañas, calculadora, soporte, analítica de uso, cierre forzado, manual (no modifica funciones existentes) */
+    (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var esc = function (v) { return escapeHTML(v); };
+        var today = function () { return ymdLocal(new Date()); };
+        var pad = function (n) { return String(n).padStart(2, '0'); };
+        window.KV_VERSION = '2.0.0';
+        window.KV_NEWS = [{ v: '2.0.0', d: '28 de noviembre de 2026', items: [
+            'Pantalla completa y más compacta, adaptable a teléfono, tablet y computador.',
+            'Pestañas del colaborador: Operativa, Calculadora y Soporte.',
+            'Calculadora de dólares y bolívares con la tasa del BCV.',
+            'Reportes de problemas y sugerencias, con respuesta del administrador.',
+            'Campos nuevos en la jornada: asignación de vacíos y venta de botella.',
+            'Simulador de ganancias, aviso del día de cobro, control de errores y guardado sin señal.',
+            'Historial de 8 semanas y descarga de tus datos.',
+            'Temas por festividad con animación, colores propios e íconos que cambian cada año.',
+            'Centro de mando del administrador con analítica de uso, alertas, bitácora por categorías y corrección de jornadas.',
+            'Las cuentas eliminadas se borran por completo.'] }];
+        window.kvHash = function (str) { var h = 5381; str = String(str).toLowerCase(); for (var i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36); };
+        var ws = $('workerSection'); if (!ws) return;
+
+        // ---------- Analítica de uso (solo contadores agregados) ----------
+        var A = {}, act = Date.now();
+        var inc = function (k, n) { A[k] = (A[k] || 0) + (n || 1); };
+        window.kvTrack = inc;
+        var on = function () { return !!(currentUser && !currentUser.isAdmin && document.body.classList.contains('kv-collab')); };
+        var device = function () { var w = innerWidth; return w < 640 ? 'movil' : (w < 1100 ? 'tablet' : 'pc'); };
+        document.addEventListener('click', function () { if (on()) { inc('clics'); act = Date.now(); } }, true);
+        ['keydown', 'touchstart', 'scroll'].forEach(function (e) { addEventListener(e, function () { act = Date.now(); }, { passive: true }); });
+        setInterval(function () { if (on() && !document.hidden && Date.now() - act < 60000) inc('segundos', 15); }, 15000);
+        function flush() {
+            try {
+                if (!on()) return; var keys = Object.keys(A); if (!keys.length) return;
+                var FV = firebase.firestore.FieldValue, o = {}, snap = A; keys.forEach(function (k) { o[k] = FV.increment(snap[k]); });
+                o.activos = FV.arrayUnion(kvHash(currentUser.email)); A = {};
+                var back = function () { keys.forEach(function (k) { inc(k, snap[k]); }); };
+                try { db.collection('analitica').doc(today()).set(o, { merge: true }).catch(back); } catch (e) { back(); }
+            } catch (e) { A = {}; }
+        }
+        setInterval(flush, 60000);
+        document.addEventListener('visibilitychange', function () { if (document.hidden) flush(); }); addEventListener('pagehide', flush);
+        addEventListener('error', function () { if (on()) inc('errores'); });
+        function hook(name, key) { var f = window[name]; if (typeof f !== 'function') return; window[name] = function () { if (on()) inc(key); return f.apply(this, arguments); }; }
+        hook('saveDailyRecord', 'f_jornada'); hook('generateWeeklyIncentive', 'f_cierre'); hook('saveRecEdit', 'f_edicion'); hook('kvOpenHelp', 'f_ayuda'); hook('kvStartTour', 'f_tour');
+        var kto = window.kvTrySaveOffline; if (typeof kto === 'function') window.kvTrySaveOffline = async function () { var r = await kto.apply(this, arguments); if (r && on()) inc('f_offline'); return r; };
+        var once = {}; function first(k) { if (!once[k]) { once[k] = 1; inc(k); } }
+        if ($('simCajas')) $('simCajas').addEventListener('input', function () { first('f_sim'); });
+        if ($('bkCsv')) $('bkCsv').addEventListener('click', function () { inc('f_respaldo'); });
+
+        // ---------- Pestañas del colaborador ----------
+        var wk = $('weekSummary'), oc = $('operationalContainer'), dp = wk ? wk.nextElementSibling : null, va = $('vacationAlert');
+        var op = [wk, dp, va, oc].filter(Boolean);
+        var right = oc && oc.children[1];
+        if (right) Array.prototype.forEach.call(right.children, function (el, i, arr) { if (i === 0 || el.id === 'lvlPanel' || el.id === 'simPanel' || i === arr.length - 1 || (el.querySelector && el.querySelector('#cierreResult'))) el.classList.add('kv-span'); });
+        var CARD = 'bg-slate-900/90 backdrop-blur-xl rounded-2xl p-4 border border-slate-800 shadow-xl space-y-3';
+        var INP = 'w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600';
+        var tb = document.createElement('div'); tb.id = 'kvWTabs';
+        tb.innerHTML = '<button type="button" data-w="op" class="on">Operativa</button><button type="button" data-w="calc">Calculadora</button><button type="button" data-w="sop">Soporte</button>';
+        if (wk) ws.insertBefore(tb, wk);
+        var calc = document.createElement('div'); calc.id = 'kvPaneCalc'; calc.className = 'kv-hide-tab';
+        calc.innerHTML = '<div class="' + CARD + ' max-w-xl mx-auto w-full"><div class="flex justify-between items-center"><h4 class="text-sm font-extrabold text-white">Calculadora USD ⇄ Bs.</h4><span class="text-[11px] text-slate-400">Tasa BCV: <b id="calcRate" class="text-white">--</b></span></div>' +
+            '<div class="grid grid-cols-2 gap-3"><div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Dólares ($)</label><input id="calcUsd" inputmode="decimal" placeholder="0.00" class="' + INP + '"></div><div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Bolívares (Bs.)</label><input id="calcBs" inputmode="decimal" placeholder="0,00" class="' + INP + '"></div></div>' +
+            '<div id="calcChips" class="flex flex-wrap gap-1.5">' + [1, 5, 10, 20, 50, 100].map(function (n) { return '<button type="button" data-v="' + n + '" class="text-[10px] font-bold px-2.5 py-1 rounded-full border border-slate-700 text-slate-300 hover:border-red-500">$' + n + '</button>'; }).join('') + '</div>' +
+            '<div class="flex flex-wrap items-center gap-2"><button type="button" id="calcMine" class="bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">Mi incentivo por cobrar</button><button type="button" id="calcClr" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold px-3 py-1.5 rounded-lg border border-slate-700">Limpiar</button><span id="calcTx" class="text-[11px] text-slate-400"></span></div></div>';
+        var sop = document.createElement('div'); sop.id = 'kvPaneSop'; sop.className = 'kv-hide-tab';
+        sop.innerHTML = '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4"><div class="' + CARD + '"><h4 class="text-sm font-extrabold text-white">Reportar un problema o enviar una sugerencia</h4>' +
+            '<select id="sopTipo" class="' + INP + '"><option value="problema">Problema</option><option value="sugerencia">Sugerencia</option></select><input id="sopAsunto" maxlength="80" placeholder="Asunto (corto)" class="' + INP + '">' +
+            '<textarea id="sopMsg" maxlength="500" rows="4" placeholder="Cuéntanos con detalle qué pasa o qué propones" class="' + INP + ' resize-none"></textarea><div class="text-[10px] text-slate-500 text-right"><span id="sopCnt">0</span>/500</div>' +
+            '<div class="flex gap-2"><button type="button" id="sopSend" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 rounded-xl uppercase tracking-wider">Enviar</button><button type="button" id="sopHelp" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-4 rounded-xl border border-slate-700">Ayuda</button></div><p class="text-[11px] text-slate-500">Máximo 5 reportes al día. Aquí verás la respuesta del administrador.</p></div>' +
+            '<div class="' + CARD + '"><h4 class="text-sm font-extrabold text-white">Mis reportes</h4><div id="sopList" class="space-y-2"></div></div></div>';
+        if (oc) { oc.parentNode.insertBefore(calc, oc.nextSibling); oc.parentNode.insertBefore(sop, calc.nextSibling); }
+        window.kvWTab = function (t) {
+            op.forEach(function (e) { e.classList.toggle('kv-hide-tab', t !== 'op'); });
+            calc.classList.toggle('kv-hide-tab', t !== 'calc'); sop.classList.toggle('kv-hide-tab', t !== 'sop');
+            Array.prototype.forEach.call(tb.children, function (b) { b.classList.toggle('on', b.getAttribute('data-w') === t); });
+            if (on()) inc('t_' + t); if (t === 'sop') loadMine(); if (t === 'calc') calcRate();
+        };
+        tb.addEventListener('click', function (e) { var b = e.target.closest('button[data-w]'); if (b) kvWTab(b.getAttribute('data-w')); });
+        if ($('kvNav')) $('kvNav').addEventListener('click', function () { kvWTab('op'); }, true);
+
+        // ---------- Calculadora ----------
+        function num(v) { v = String(v).trim().replace(/\s/g, ''); if (!v) return NaN; if (v.indexOf(',') > -1 && v.indexOf('.') > -1) v = v.replace(/\./g, '').replace(',', '.'); else v = v.replace(',', '.'); return parseFloat(v); }
+        function rate() { return window.kvGetRate ? kvGetRate() : null; }
+        function calcRate() { var r = rate(); $('calcRate').textContent = r ? 'Bs. ' + fmtBs(r) : 'no disponible'; }
+        function fromUsd() { var r = rate(), u = num($('calcUsd').value); if (!r) { $('calcTx').textContent = 'Tasa no disponible por ahora.'; return; } if (isNaN(u)) { $('calcBs').value = ''; $('calcTx').textContent = ''; return; } $('calcBs').value = fmtBs(u * r); $('calcTx').textContent = '$' + u.toFixed(2) + ' = Bs. ' + fmtBs(u * r); first('f_calc'); }
+        function fromBs() { var r = rate(), b = num($('calcBs').value); if (!r) { $('calcTx').textContent = 'Tasa no disponible por ahora.'; return; } if (isNaN(b)) { $('calcUsd').value = ''; $('calcTx').textContent = ''; return; } $('calcUsd').value = (b / r).toFixed(2); $('calcTx').textContent = 'Bs. ' + fmtBs(b) + ' = $' + (b / r).toFixed(2); first('f_calc'); }
+        $('calcUsd').addEventListener('input', fromUsd); $('calcBs').addEventListener('input', fromBs);
+        $('calcChips').addEventListener('click', function (e) { var b = e.target.closest('button[data-v]'); if (b) { $('calcUsd').value = b.getAttribute('data-v'); fromUsd(); } });
+        $('calcClr').addEventListener('click', function () { $('calcUsd').value = ''; $('calcBs').value = ''; $('calcTx').textContent = ''; });
+        $('calcMine').addEventListener('click', function () {
+            var t = (typeof cachedCierres !== 'undefined' ? cachedCierres : []).filter(function (c) { return !c.cobrado; }).reduce(function (a, c) { return a + (Number(c.montoACobrar) || 0); }, 0);
+            if (!t) { alert('No tienes incentivos pendientes de cobro.'); return; } $('calcUsd').value = t.toFixed(2); fromUsd();
+        });
+        setInterval(function () { if (!calc.classList.contains('kv-hide-tab')) { calcRate(); } }, 4000);
+
+        // ---------- Soporte: reportar y ver mis reportes ----------
+        var ST = { abierto: ['Abierto', '#f59e0b'], proceso: ['En proceso', '#38bdf8'], resuelto: ['Resuelto', '#22c55e'] };
+        $('sopMsg').addEventListener('input', function () { $('sopCnt').textContent = this.value.length; });
+        $('sopHelp').addEventListener('click', function () { if (window.kvOpenHelp) kvOpenHelp(); });
+        function loadMine() {
+            var box = $('sopList'); if (!box || !currentUser) return;
+            db.collection('soporte').where('email', '==', currentUser.email).get().then(function (snap) {
+                var rows = []; snap.forEach(function (d) { var x = d.data(); x.id = d.id; rows.push(x); });
+                rows.sort(function (a, b) { return String(b.ts).localeCompare(String(a.ts)); });
+                box.innerHTML = rows.length ? rows.slice(0, 20).map(function (r) {
+                    var st = ST[r.estado] || ST.abierto;
+                    return '<div class="bg-slate-950 rounded-xl border border-slate-800 p-3 text-xs space-y-1"><div class="flex justify-between gap-2"><b class="text-white">' + esc(r.asunto) + '</b><b style="color:' + st[1] + '" class="whitespace-nowrap">' + st[0] + '</b></div><div class="text-[10px] text-slate-500">' + (r.tipo === 'sugerencia' ? 'Sugerencia' : 'Problema') + ' · ' + esc(new Date(r.ts).toLocaleDateString('es-VE')) + '</div><p class="text-slate-300 break-words">' + esc(r.mensaje) + '</p>' + (r.respuesta ? '<div class="bg-emerald-950/40 border border-emerald-700/30 rounded-lg p-2 text-emerald-200"><b>Respuesta del administrador:</b> ' + esc(r.respuesta) + '</div>' : '') + '</div>';
+                }).join('') : '<p class="text-xs text-slate-500 text-center py-4">Todavía no has enviado reportes.</p>';
+            }).catch(function () { box.innerHTML = '<p class="text-xs text-amber-400 text-center py-4">No se pudieron cargar tus reportes.</p>'; });
+        }
+        $('sopSend').addEventListener('click', async function () {
+            var tipo = $('sopTipo').value, asunto = $('sopAsunto').value.trim(), msg = $('sopMsg').value.trim();
+            if (asunto.length < 4 || msg.length < 10) { alert('Escribe un asunto y un mensaje con un poco más de detalle.'); return; }
+            var key = 'kv_sop_' + currentUser.email + '_' + today(), n = 0; try { n = parseInt(localStorage.getItem(key) || '0'); } catch (e) {}
+            if (n >= 5) { alert('Ya enviaste 5 reportes hoy. Intenta de nuevo mañana.'); return; }
+            try {
+                await db.collection('soporte').add({ email: currentUser.email, nombre: currentUser.name || '', rol: currentUser.role || '', tipo: tipo, asunto: asunto, mensaje: msg, estado: 'abierto', ts: new Date().toISOString() });
+                try { localStorage.setItem(key, String(n + 1)); } catch (e) {} inc('f_reporte');
+                $('sopAsunto').value = ''; $('sopMsg').value = ''; $('sopCnt').textContent = '0';
+                alert('¡Reporte enviado con éxito! El administrador ya fue notificado.'); loadMine();
+                try { emailjs.send('service_p63esgd', 'template_dl48xbt', { email: ADMIN_EMAIL, to_email: ADMIN_EMAIL, name: 'Administrador', colaborador_nombre: currentUser.name || '', cargo_colaborador: (tipo === 'sugerencia' ? 'Sugerencia: ' : 'Problema: ') + asunto, anos_servicio: 'N/A', fecha: today(), nro_ruta: 'NUEVO REPORTE DE SOPORTE', total_entregado: tipo === 'sugerencia' ? 'SUGERENCIA' : 'PROBLEMA', productos_pendientes: ((currentUser.name || '') + ' (' + currentUser.email + '): ' + asunto + ' — ' + msg).slice(0, 400) }).catch(function () {}); } catch (e) {}
+            } catch (e) { alert('No se pudo enviar el reporte. Intenta de nuevo.'); }
+        });
+
+        // ---------- Si el administrador elimina o suspende la cuenta, se cierra la sesión ----------
+        var unsub = null;
+        var forced = false;
+        function force(msg, del) {
+            if (forced) return; forced = true;
+            try { if (del && firebase.auth().currentUser) firebase.auth().currentUser.delete().catch(function () {}); } catch (e) {}
+            alert(msg); try { logoutApp(); } catch (e) {}
+        }
+        function watchSelf() {
+            if (unsub) { unsub(); unsub = null; } forced = false; if (!currentUser || currentUser.isAdmin) return;
+            var em = currentUser.email, seen = false;
+            try {
+                unsub = db.collection('usuarios').doc(em).onSnapshot(function (s) {
+                    if (s.exists) { seen = true; if ((s.data() || {}).suspendido) force('Tu cuenta fue suspendida por el administrador.', false); }
+                    else if (seen) { try { Object.keys(localStorage).forEach(function (k) { if (k.indexOf(em) > -1) localStorage.removeItem(k); }); } catch (e) {} force('Tu cuenta fue eliminada por el administrador. Para volver a usar la aplicación debes registrarte de nuevo.', true); }
+                }, function () {});
+            } catch (e) {}
+        }
+
+        // ---------- Manual de uso (dentro de Ayuda) ----------
+        var MAN = [
+            ['1. Primeros pasos', ['Regístrate con tu correo y espera la aprobación del administrador: te llegará un correo cuando esté lista.', 'Inicia sesión con tu correo y contraseña. La primera vez verás un recorrido guiado de 5 pasos, que puedes repetir desde Ayuda.']],
+            ['2. Tu pantalla', ['Arriba tienes tres pestañas: Operativa (tu trabajo diario), Calculadora y Soporte.', 'El resumen de la semana muestra tus días de lunes a viernes y el medidor de efectividad frente a la meta del 97%.', 'La tasa del dólar del BCV aparece en una pequeña ventana flotante que puedes minimizar.']],
+            ['3. Registrar tu jornada', ['Escribe tus cajas de carga (F1, F2, G1, G2), las devueltas y los pepitos. Si hoy no tuviste carga, marca Exprés.', 'Asignación de vacíos: cuántas introducciones hiciste (cada una cuenta como 1 caja). Venta de botella: cuántas botellas vendió la compañía (cada botella cuenta como 1 caja). No son obligatorios.', 'La app te avisa si ve un error probable. Puedes editar o borrar un registro del histórico mientras la semana no esté cerrada.', 'Sin internet, tu registro queda guardado en el teléfono y se envía solo cuando vuelva la señal.']],
+            ['4. Cómo se calcula', ['Cajas netas = carga − devueltas − pepitos − introducciones de vacío − botellas vendidas. Con esas cajas se ubica tu nivel de incentivo y su monto en dólares.', 'Efectividad del día = (carga − devueltas) ÷ carga. Los pepitos, vacíos y botellas cuentan como entregados. La semanal es el promedio de tus días de reparto, y con 97% o más cobras el bono.', 'El simulador (¿Cuánto ganaría?) te dice qué nivel alcanzas y cuánto cobrarías con unas cajas.']],
+            ['5. Generar y cobrar tu incentivo', ['Al terminar la semana pulsa "Generar incentivo de la semana". Se cobra el jueves de la semana siguiente.', 'Ese día verás un aviso con el monto por cobrar. Cuando cobres, pulsa "Marcar como cobrado".']],
+            ['6. Calculadora', ['Escribe dólares y verás los bolívares, o al revés, con la tasa oficial del BCV. El botón "Mi incentivo por cobrar" carga tu monto pendiente.']],
+            ['7. Soporte', ['En la pestaña Soporte puedes reportar un problema o enviar una sugerencia (máximo 5 al día). El administrador recibe una notificación y su respuesta aparece en "Mis reportes".']],
+            ['8. Tu cuenta y seguridad', ['En Configuración cambias tu nombre, cargo, fecha de ingreso, correo o contraseña, y puedes descargar todos tus datos en Excel.', 'No compartas tu contraseña. Por seguridad, la sesión se cierra tras 60 segundos sin actividad.', 'Si el administrador elimina tu cuenta, se borra toda tu información y debes registrarte de nuevo.']]
+        ];
+        var hb = document.querySelector('#kvHelp > div');
+        if (hb) hb.insertAdjacentHTML('beforeend', '<h4 class="text-[11px] font-extrabold text-red-400 uppercase tracking-wider">Manual de uso</h4><div class="space-y-2">' + MAN.map(function (c) { return '<details class="bg-slate-950 rounded-xl border border-slate-800 p-3"><summary class="text-xs font-bold text-slate-200 cursor-pointer">' + esc(c[0]) + '</summary><div class="text-[11px] text-slate-400 mt-2 leading-relaxed space-y-1.5">' + c[1].map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div></details>'; }).join('') + '</div><h4 class="text-[11px] font-extrabold text-red-400 uppercase tracking-wider">Novedades · versión ' + KV_VERSION + '</h4><div class="space-y-2">' + KV_NEWS.map(function (n) { return '<div class="bg-slate-950 rounded-xl border border-slate-800 p-3 text-[11px] text-slate-400"><b class="text-slate-200">' + esc(n.v) + ' · ' + esc(n.d) + '</b><ul class="list-disc pl-4 mt-1 space-y-0.5">' + n.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>');
+        var tc = $('termsScrollContainer');
+        if (tc) tc.insertAdjacentHTML('beforeend', '<p><strong>Actualización del 28 de noviembre de 2026:</strong> (1) La aplicación registra estadísticas de uso agregadas y anónimas (por ejemplo, número de sesiones, clics y tiempo de uso) para mejorar el servicio; en ellas no se guarda el contenido de lo que escribes. (2) El administrador puede consultar tus registros (protegidos con su clave) y corregir jornadas de la semana en curso, que quedan marcadas como corregidas. (3) Puedes enviar reportes y sugerencias desde la pestaña Soporte, que el administrador podrá leer. (4) Si el administrador elimina tu cuenta, se borra toda tu información de la aplicación y deberás registrarte de nuevo.</p>');
+
+        // ---------- Sesión: modo colaborador / modo administrador ----------
+        var la = window.launchAppSession;
+        window.launchAppSession = async function (a) {
+            document.body.classList.toggle('kv-admin', !!a); document.body.classList.toggle('kv-collab', !a);
+            await la(a);
+            if (a) { try { switchAppTab('admin'); } catch (e) {} return; }
+            kvWTab('op'); inc('sesiones'); inc('logins'); inc('d_' + device()); inc('h' + pad(new Date().getHours())); flush(); watchSelf();
+            try { var k = 'kv_seen_' + currentUser.email; if (localStorage.getItem(k) !== today()) { localStorage.setItem(k, today()); db.collection('usuarios').doc(currentUser.email).update({ ultimoAcceso: new Date().toISOString() }).catch(function () {}); } } catch (e) {}
+        };
+        var lo = window.logoutApp;
+        window.logoutApp = async function () { flush(); if (unsub) { unsub(); unsub = null; } var r = await lo.apply(this, arguments); document.body.classList.remove('kv-collab'); document.body.classList.remove('kv-admin'); return r; };
+    })();
+    </script>
+
+    <script>
+    /* Centro de mando v2: clave para ver registros, corrección de jornadas, borrado total de cuentas, soporte, analítica, respaldo y manual (no modifica funciones existentes) */
+    (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var esc = function (v) { return escapeHTML(v); };
+        var grid = document.querySelector('#admMain > .grid'); if (!grid) return;
+        var today = function () { return ymdLocal(new Date()); };
+        var pd = function (y) { var a = String(y || '').split('-').map(Number); return a.length === 3 && a[0] ? new Date(a[0], a[1] - 1, a[2]) : null; };
+        var CARD = 'bg-slate-900/90 backdrop-blur-xl rounded-2xl p-6 border border-slate-800 space-y-3 shadow-xl lg:col-span-2';
+        var INP = 'w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600';
+        function addPane(sec, html) { var d = document.createElement('div'); d.setAttribute('data-sec', sec); d.className = CARD; d.style.display = 'none'; d.innerHTML = html; grid.appendChild(d); return d; }
+        function download(name, text) { var b = new Blob([text], { type: 'application/json' }), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 800); }
+
+        // ---------- Clave del administrador para ver registros de colaboradores ----------
+        var unlockUntil = 0;
+        var lk = document.createElement('div'); lk.id = 'kvLock'; lk.className = 'fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4'; lk.style.cssText = 'display:none;z-index:88';
+        lk.innerHTML = '<div class="bg-slate-900 rounded-3xl max-w-sm w-full p-6 border border-slate-800 shadow-2xl space-y-3"><h3 class="text-base font-black text-white">Confirma tu clave</h3><p class="text-xs text-slate-400">Para ver o corregir los registros de un colaborador escribe tu clave de administrador. Quedará desbloqueado por 5 minutos.</p><input type="password" id="lkPass" autocomplete="current-password" class="' + INP + '"><p id="lkErr" class="text-[11px] text-red-400 min-h-[16px]"></p><div class="flex gap-2"><button type="button" id="lkCancel" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold py-2.5 rounded-xl border border-slate-700">Cancelar</button><button type="button" id="lkOk" class="flex-1 bg-red-600 hover:bg-red-500 text-white text-xs font-bold py-2.5 rounded-xl">Desbloquear</button></div></div>';
+        document.body.appendChild(lk);
+        var unlocked = function () { return Date.now() < unlockUntil; };
+        window.kvUnlock = function () {
+            if (unlocked()) return Promise.resolve(true);
+            return new Promise(function (res) {
+                $('lkPass').value = ''; $('lkErr').textContent = ''; lk.style.display = 'flex'; setTimeout(function () { $('lkPass').focus(); }, 50);
+                var done = function (v) { lk.style.display = 'none'; $('lkPass').value = ''; res(v); };
+                $('lkCancel').onclick = function () { done(false); };
+                $('lkPass').onkeydown = function (e) { if (e.key === 'Enter') $('lkOk').click(); };
+                $('lkOk').onclick = async function () {
+                    var pw = $('lkPass').value; if (!pw) { $('lkErr').textContent = 'Escribe tu clave.'; return; }
+                    $('lkOk').disabled = true;
+                    try { await firebase.auth().currentUser.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(ADMIN_EMAIL, pw)); unlockUntil = Date.now() + 5 * 60 * 1000; renderLock(); done(true); }
+                    catch (e) { $('lkErr').textContent = 'Clave incorrecta. Intenta de nuevo.'; }
+                    $('lkOk').disabled = false;
+                };
+            });
+        };
+        var cp = document.querySelector('#admMain > .grid > [data-sec="colaboradores"]');
+        if (cp) { var lr = document.createElement('div'); lr.className = 'flex items-center justify-between gap-3 text-xs bg-slate-950 border border-slate-800 rounded-xl px-3 py-2'; lr.innerHTML = '<span id="lockTx" class="text-slate-300"></span><button type="button" id="lockBtn" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold px-3 py-1 rounded-lg border border-slate-700"></button>'; cp.insertBefore(lr, cp.firstChild); }
+        function renderLock() {
+            var t = $('lockTx'), b = $('lockBtn'); if (!t) return;
+            if (unlocked()) { var m = Math.ceil((unlockUntil - Date.now()) / 60000); t.textContent = 'Registros de colaboradores: desbloqueados (' + m + ' min)'; b.textContent = 'Bloquear ahora'; }
+            else { t.textContent = 'Registros de colaboradores: protegidos con tu clave'; b.textContent = 'Desbloquear'; }
+        }
+        if ($('lockBtn')) $('lockBtn').addEventListener('click', function () { if (unlocked()) { unlockUntil = 0; renderLock(); } else kvUnlock(); });
+        setInterval(renderLock, 15000); renderLock();
+        var vc = window.viewColab; window.viewColab = async function (email) { if (!(await kvUnlock())) return; return vc(email); };
+
+        // ---------- Corrección de jornadas por el administrador (semana en curso) ----------
+        window.kvCanAdminEdit = function (h, x) {
+            if (!x || !x.fecha) return false; var d = pd(x.fecha), n = new Date(), mon = new Date(n.getFullYear(), n.getMonth(), n.getDate() - ((n.getDay() + 6) % 7)), nxt = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 7);
+            if (!d || d < mon || d >= nxt) return false;
+            return !(h.cierres || []).some(function (c) { return c.desde <= x.fecha && x.fecha <= c.hasta; });
+        };
+        var FL = [['aeF1', 'F1'], ['aeF2', 'F2'], ['aeG1', 'G1'], ['aeG2', 'G2'], ['aeDev', 'Devueltas'], ['aePep', 'Pepitos'], ['aeVac', 'Asignación de vacíos'], ['aeVta', 'Venta de botella']];
+        var ae = document.createElement('div'); ae.id = 'admEdit'; ae.className = 'fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4'; ae.style.cssText = 'display:none;z-index:70';
+        ae.innerHTML = '<div class="bg-slate-900 rounded-3xl max-w-md w-full p-6 border border-slate-800 shadow-2xl space-y-3 max-h-[90vh] overflow-y-auto"><h3 class="text-base font-black text-white">Corregir jornada <span id="aeFecha" class="text-red-400"></span></h3><p id="aeNote" class="text-[11px] text-slate-400"></p><div class="grid grid-cols-2 gap-3"><div class="col-span-2"><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Ruta</label><input id="aeRuta" class="' + INP + '"></div>' +
+            FL.map(function (f) { return '<div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">' + f[1] + '</label><input type="number" min="0" id="' + f[0] + '" class="' + INP + '"></div>'; }).join('') + '</div><p id="aeRes" class="text-[11px] text-emerald-400 min-h-[16px]"></p><div class="flex gap-2"><button type="button" id="aeCancel" class="flex-1 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold py-2.5 rounded-xl border border-slate-700">Cancelar</button><button type="button" id="aeSave" class="flex-1 bg-red-600 hover:bg-red-500 text-white text-xs font-bold py-2.5 rounded-xl">Guardar corrección</button></div></div>';
+        document.body.appendChild(ae);
+        var cur = null;
+        function calcAe() {
+            var g = function (id) { return parseInt($(id).value) || 0; }, ini = g('aeF1') + g('aeF2') + g('aeG1') + g('aeG2'), dev = g('aeDev'), pep = g('aePep'), vac = g('aeVac'), vta = g('aeVta');
+            var net = Math.max(0, ini - dev - pep - vac - vta), role = (cur && cur.rec.userRole) || 'Ayudante', inc = getIncentiveByRole(net, role), ef = ini > 0 ? Math.min(100, Math.max(0, Math.max(0, net + pep + vac + vta) / ini * 100)) : 100;
+            return { g: g, ini: ini, dev: dev, pep: pep, vac: vac, vta: vta, net: net, inc: inc, ef: ef };
+        }
+        FL.forEach(function (f) { $(f[0]).addEventListener('input', function () { var c = calcAe(); $('aeRes').textContent = 'Resultado: carga neta ' + c.net + ' · efectividad ' + c.ef.toFixed(1) + '% · incentivo $' + c.inc.toFixed(2); }); });
+        $('colabBody').addEventListener('click', async function (e) {
+            var b = e.target.closest('button.kv-redit'); if (!b) return;
+            if (!(await kvUnlock())) return;
+            var em = b.getAttribute('data-e'), fecha = b.getAttribute('data-f');
+            try {
+                var d = await db.collection('historial_jornadas').doc(em).get(), h = d.exists ? d.data() : {}, rec = (h.registros || []).filter(function (r) { return r.fecha === fecha; })[0];
+                if (!rec) { alert('No se encontró esa jornada.'); return; }
+                if (!kvCanAdminEdit(h, rec)) { alert('Esa jornada ya no se puede corregir (semana cerrada o fuera de la semana en curso).'); return; }
+                cur = { email: em, rec: rec }; var en = rec.entradas;
+                $('aeFecha').textContent = fecha; $('aeRuta').value = rec.ruta || '';
+                $('aeNote').textContent = en ? 'Cambia los valores que necesites. Se recalculan la efectividad y el incentivo, y la jornada queda marcada como corregida.' : 'Es un registro anterior sin detalle: escribe todos los valores.';
+                FL.forEach(function (f) { var k = { aeF1: 'f1', aeF2: 'f2', aeG1: 'g1', aeG2: 'g2', aeDev: 'dev', aePep: 'pep', aeVac: 'vac', aeVta: 'vta' }[f[0]]; $(f[0]).value = en && en[k] != null ? en[k] : 0; });
+                $('aeRes').textContent = ''; ae.style.display = 'flex';
+            } catch (er) { alert('No se pudo abrir la jornada.'); }
+        });
+        $('aeCancel').addEventListener('click', function () { ae.style.display = 'none'; });
+        $('aeSave').addEventListener('click', async function () {
+            if (!cur || !(await kvUnlock())) return;
+            var c = calcAe();
+            if (c.ini <= 0) { alert('La carga no puede ser 0.'); return; }
+            if (c.dev > c.ini || c.pep > c.ini || c.vac > c.ini || c.vta > c.ini) { alert('Devueltas, pepitos, vacíos o botellas no pueden ser mayores que la carga.'); return; }
+            try {
+                var ref = db.collection('historial_jornadas').doc(cur.email), d = await ref.get(), h = d.exists ? d.data() : {}, regs = h.registros || [], i = -1;
+                regs.forEach(function (r, k) { if (r.fecha === cur.rec.fecha) i = k; });
+                if (i < 0 || !kvCanAdminEdit(h, regs[i])) { alert('Esa jornada ya no se puede corregir.'); return; }
+                regs[i] = Object.assign({}, regs[i], { ruta: $('aeRuta').value.trim() || 'Sin Ruta', cargaInicial: c.ini, cargaNetaDia: c.net, incentivoDiarioUSD: c.inc.toFixed(2), efectividad: c.ef.toFixed(1), isQualified: c.ef >= 97, vacios: c.vac, ventaBotella: c.vta, entradas: { f1: c.g('aeF1'), f2: c.g('aeF2'), g1: c.g('aeG1'), g2: c.g('aeG2'), dev: c.dev, pep: c.pep, vac: c.vac, vta: c.vta }, editadoAdmin: { ts: new Date().toISOString() } });
+                await ref.set({ registros: regs }, { merge: true });
+                window.kvLog && kvLog('Corrección', 'Corrigió la jornada ' + cur.rec.fecha + ' de ' + cur.email);
+                ae.style.display = 'none'; alert('¡Jornada corregida con éxito! El colaborador la verá actualizada.'); viewColab(cur.email);
+            } catch (er) { alert('Error al guardar la corrección: ' + (er.code || er.message)); }
+        });
+
+        // ---------- Borrado total de una cuenta ----------
+        window.kvPurgeAccount = async function (em) {
+            var low = em.toLowerCase(), H = window.kvHash(em), FV = firebase.firestore.FieldValue;
+            var s1 = await db.collection('soporte').where('email', '==', em).get(), p1 = []; s1.forEach(function (d) { p1.push(db.collection('soporte').doc(d.id).delete()); }); await Promise.all(p1);
+            var s2 = await db.collection('bitacora').orderBy('ts', 'desc').limit(500).get(), p2 = []; s2.forEach(function (d) { if (String((d.data() || {}).detalle || '').toLowerCase().indexOf(low) >= 0) p2.push(db.collection('bitacora').doc(d.id).delete()); }); await Promise.all(p2);
+            var s3 = await db.collection('analitica').get(), p3 = []; s3.forEach(function (d) { if (((d.data() || {}).activos || []).indexOf(H) >= 0) p3.push(db.collection('analitica').doc(d.id).update({ activos: FV.arrayRemove(H) })); }); await Promise.all(p3);
+            await db.collection('historial_jornadas').doc(em).delete();
+            await db.collection('usuarios').doc(em).delete();
+        };
+
+        // ---------- Bandeja de soporte ----------
+        var spData = [], spEst = 'abierto', spTipo = 'todos', unsubSop = null, firstSnap = true;
+        var ST = { abierto: ['Abierto', '#f59e0b'], proceso: ['En proceso', '#38bdf8'], resuelto: ['Resuelto', '#22c55e'] };
+        var pSop = addPane('soporte', '<div class="border-b border-slate-800 pb-3 flex flex-wrap justify-between items-center gap-2"><h4 class="text-sm font-extrabold text-white">Bandeja de soporte</h4><button type="button" id="spRef" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1 rounded-lg border border-slate-700 font-semibold">Actualizar</button></div><div id="spChips" class="flex flex-wrap gap-2"></div><div id="spList" class="space-y-4"></div>');
+        function chip(k, label, on, grp) { return '<button type="button" data-g="' + grp + '" data-k="' + k + '" class="text-[11px] font-bold px-3 py-1 rounded-full border ' + (on ? 'bg-red-600 text-white border-transparent' : 'border-slate-700 text-slate-300') + '">' + label + '</button>'; }
+        function renderSop() {
+            var cnt = { abierto: 0, proceso: 0, resuelto: 0 }; spData.forEach(function (r) { cnt[r.estado] = (cnt[r.estado] || 0) + 1; });
+            $('spChips').innerHTML = [['abierto', 'Abiertos'], ['proceso', 'En proceso'], ['resuelto', 'Resueltos'], ['todos', 'Todos']].map(function (e) { return chip(e[0], e[1] + (e[0] === 'todos' ? ' (' + spData.length + ')' : ' (' + (cnt[e[0]] || 0) + ')'), spEst === e[0], 'e'); }).join('') + '<span class="w-3"></span>' + [['todos', 'Todo tipo'], ['sugerencia', 'Sugerencias'], ['problema', 'Problemas']].map(function (t) { return chip(t[0], t[1], spTipo === t[0], 't'); }).join('');
+            var rows = spData.filter(function (r) { return (spEst === 'todos' || r.estado === spEst) && (spTipo === 'todos' || r.tipo === spTipo); });
+            var card = function (r) {
+                var st = ST[r.estado] || ST.abierto;
+                return '<div class="bg-slate-950 rounded-xl border border-slate-800 p-3 text-xs space-y-2" data-id="' + esc(r.id) + '"><div class="flex justify-between gap-2 flex-wrap"><b class="text-white">' + esc(r.asunto) + '</b><b style="color:' + st[1] + '">' + st[0] + '</b></div><div class="text-[10px] text-slate-500">' + esc(r.nombre || r.email) + ' · ' + esc(r.rol || '') + ' · ' + esc(r.email) + ' · ' + esc(new Date(r.ts).toLocaleString('es-VE', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })) + '</div><p class="text-slate-300 break-words">' + esc(r.mensaje) + '</p><div class="grid grid-cols-1 sm:grid-cols-4 gap-2"><select class="sp-st ' + INP + '">' + Object.keys(ST).map(function (k) { return '<option value="' + k + '"' + (r.estado === k ? ' selected' : '') + '>' + ST[k][0] + '</option>'; }).join('') + '</select><input class="sp-res sm:col-span-2 ' + INP + '" maxlength="300" placeholder="Respuesta para el colaborador (opcional)" value="' + esc(r.respuesta || '') + '"><div class="flex gap-1"><button type="button" class="sp-save flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold rounded-xl">Guardar</button><button type="button" class="sp-del bg-red-700/30 hover:bg-red-700/50 text-red-200 border border-red-600/40 text-[11px] font-bold px-3 rounded-xl">Borrar</button></div></div></div>';
+            };
+            var sec = function (title, list) { return list.length ? '<div><h5 class="text-[11px] font-extrabold text-red-400 uppercase tracking-wider mb-2">' + title + ' (' + list.length + ')</h5><div class="space-y-2">' + list.map(card).join('') + '</div></div>' : ''; };
+            $('spList').innerHTML = rows.length ? sec('Sugerencias', rows.filter(function (r) { return r.tipo === 'sugerencia'; })) + sec('Problemas', rows.filter(function (r) { return r.tipo !== 'sugerencia'; })) : '<p class="text-xs text-slate-500 text-center py-6">No hay reportes con este filtro.</p>';
+        }
+        function loadSop() {
+            var q; try { q = db.collection('soporte').orderBy('ts', 'desc').limit(150).get(); } catch (e) { q = Promise.reject(e); }
+            q.then(function (snap) { spData = []; snap.forEach(function (d) { var x = d.data(); x.id = d.id; spData.push(x); }); renderSop(); }).catch(function () { $('spList').innerHTML = '<p class="text-xs text-amber-400 text-center py-4">No se pudo cargar la bandeja.</p>'; });
+        }
+        $('spRef').addEventListener('click', loadSop);
+        $('spChips').addEventListener('click', function (e) { var b = e.target.closest('button[data-k]'); if (!b) return; if (b.getAttribute('data-g') === 'e') spEst = b.getAttribute('data-k'); else spTipo = b.getAttribute('data-k'); renderSop(); });
+        $('spList').addEventListener('click', async function (e) {
+            var c = e.target.closest('[data-id]'); if (!c) return; var id = c.getAttribute('data-id');
+            if (e.target.closest('.sp-save')) {
+                var est = c.querySelector('.sp-st').value, res = c.querySelector('.sp-res').value.trim();
+                try { await db.collection('soporte').doc(id).update({ estado: est, respuesta: res, ts_resp: new Date().toISOString() }); window.kvLog && kvLog('Soporte', 'Actualizó un reporte a "' + ST[est][0] + '"'); alert('Reporte actualizado con éxito.'); loadSop(); } catch (er) { alert('Error al guardar el reporte.'); }
+            } else if (e.target.closest('.sp-del')) {
+                if (!(await kvConfirm('¿Borrar este reporte? No se puede deshacer.'))) return;
+                try { await db.collection('soporte').doc(id).delete(); alert('Reporte eliminado.'); loadSop(); } catch (er) { alert('Error al borrar el reporte.'); }
+            }
+        });
+        function setBadge(n) {
+            window.__kvOpenReports = n;
+            var btn = Array.prototype.filter.call(document.querySelectorAll('#admNav .adm-tab'), function (b) { return /Soporte/.test(b.textContent); })[0]; if (!btn) return;
+            var bd = btn.querySelector('.sp-bd'); if (!bd) { bd = document.createElement('span'); bd.className = 'kv-badge sp-bd'; btn.appendChild(bd); }
+            bd.textContent = n; bd.style.display = n > 0 ? '' : 'none';
+        }
+        function startSop() {
+            if (unsubSop) { unsubSop(); unsubSop = null; } firstSnap = true;
+            try {
+                unsubSop = db.collection('soporte').where('estado', '==', 'abierto').onSnapshot(function (snap) {
+                    setBadge(snap.size);
+                    if (!firstSnap && snap.docChanges) snap.docChanges().forEach(function (c) { if (c.type === 'added') { var x = c.doc.data(); alert('Nuevo ' + (x.tipo === 'sugerencia' ? 'comentario' : 'reporte') + ' de ' + (x.nombre || x.email) + ': ' + x.asunto); } });
+                    firstSnap = false; if (pSop.style.display !== 'none') loadSop();
+                }, function () {});
+            } catch (e) {}
+        }
+
+        // ---------- Analítica de uso y alertas ----------
+        var KP = function (l, v, sub) { return '<div class="bg-slate-950 border border-slate-800 rounded-xl p-3"><div class="text-[10px] uppercase tracking-wider text-slate-400">' + l + '</div><div class="text-lg font-black text-white tabular-nums">' + v + '</div><div class="text-[10px] text-slate-500">' + (sub || '&nbsp;') + '</div></div>'; };
+        var pAn = addPane('resumen', '<div class="border-b border-slate-800 pb-3"><h4 class="text-sm font-extrabold text-white">Analítica de uso <span class="text-[10px] text-slate-400 font-bold">(últimos 30 días, solo datos agregados)</span></h4></div><div id="anKpis" class="grid grid-cols-2 md:grid-cols-4 xl:grid-cols-6 gap-2"></div><div id="anCharts" class="grid grid-cols-1 xl:grid-cols-3 gap-4"></div>');
+        var pAl = addPane('resumen', '<div class="border-b border-slate-800 pb-3"><h4 class="text-sm font-extrabold text-white">Alertas útiles</h4></div><div id="anAlerts" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>');
+        function bars(vals, labs, color, tipFn) {
+            var W = 360, H = 120, pl = 6, max = Math.max.apply(null, vals.concat([1])), n = vals.length, sl = (W - pl * 2) / n, bw = Math.max(3, sl * .62);
+            return '<svg viewBox="0 0 ' + W + ' ' + (H + 16) + '" width="100%" style="max-height:150px">' + vals.map(function (v, i) { var h = v / max * H; return '<rect x="' + (pl + sl * i + (sl - bw) / 2).toFixed(1) + '" y="' + (H - h).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(h, v ? 1.5 : 0).toFixed(1) + '" rx="2" fill="' + color + '"><title>' + esc(tipFn ? tipFn(i, v) : v) + '</title></rect>' + (labs[i] ? '<text x="' + (pl + sl * i + sl / 2).toFixed(1) + '" y="' + (H + 12) + '" text-anchor="middle" font-size="9" style="fill:var(--kv-axis)">' + labs[i] + '</text>' : ''); }).join('') + '</svg>';
+        }
+        var hb = function (rows) { var m = Math.max.apply(null, rows.map(function (r) { return r[1]; }).concat([1])); return rows.map(function (r) { return '<div class="flex items-center gap-2 text-[11px]"><span class="w-32 text-slate-400 truncate">' + r[0] + '</span><div class="flex-1 bg-slate-950 rounded-full h-2.5 overflow-hidden"><div style="width:' + (r[1] / m * 100).toFixed(0) + '%;background:#dc2626;height:100%"></div></div><b class="w-10 text-right text-slate-200 tabular-nums">' + r[1] + '</b></div>'; }).join(''); };
+        var anDocs = null, anT = 0;
+        window.kvRenderInsights = function (users, hist) {
+            var cut = new Date(); cut.setDate(cut.getDate() - 29); var cutS = ymdLocal(cut), t0 = today();
+            if (anDocs && Date.now() - anT < 300000) { paint(anDocs); }
+            else {
+                var q; try { q = db.collection('analitica').where(firebase.firestore.FieldPath.documentId(), '>=', cutS).get(); } catch (e) { q = Promise.reject(e); }
+                q.then(function (s) { var d = []; s.forEach(function (x) { d.push({ id: x.id, d: x.data() || {} }); }); anDocs = d; anT = Date.now(); paint(d); }).catch(function () { paint(anDocs || []); });
+            }
+            function paint(docs) {
+                var S = {}, setT = {}, set7 = {}, set30 = {}, c7 = new Date(); c7.setDate(c7.getDate() - 6); var c7s = ymdLocal(c7);
+                docs.forEach(function (x) { Object.keys(x.d).forEach(function (k) { if (typeof x.d[k] === 'number') S[k] = (S[k] || 0) + x.d[k]; }); (x.d.activos || []).forEach(function (h) { set30[h] = 1; if (x.id >= c7s) set7[h] = 1; if (x.id === t0) setT[h] = 1; }); });
+                var g = function (k) { return S[k] || 0; }, n = function (o) { return Object.keys(o).length; };
+                var ses = g('sesiones'), mins = g('segundos') / 60;
+                var acc = 0, susp = 0, roles = { Entregador: 0, Ayudante: 0 }; users.forEach(function (u) { var x = u.data() || {}; acc++; if (x.suspendido) susp++; if (roles[x.role] != null) roles[x.role]++; });
+                var regs = 0, tks = 0; hist.forEach(function (h) { var x = h.data() || {}; (x.registros || []).forEach(function (r) { var ts = r.timestamp ? new Date(r.timestamp) : null; if (ts && ts >= cut) { regs++; if (r.ticket) tks++; } }); (x.cierres || []).forEach(function (c) { var ts = c.generadoEn ? new Date(c.generadoEn) : null; if (ts && ts >= cut && c.ticket) tks++; }); });
+                $('anKpis').innerHTML = KP('Sesiones', ses) + KP('Clics', g('clics'), ses ? (g('clics') / ses).toFixed(1) + ' por sesión' : '') + KP('Tiempo de uso', mins >= 60 ? (mins / 60).toFixed(1) + ' h' : Math.round(mins) + ' min', ses ? 'Promedio ' + (mins / ses).toFixed(1) + ' min por sesión' : '') +
+                    KP('Activos hoy', n(setT), '7 días: ' + n(set7) + ' · 30 días: ' + n(set30)) + KP('Cuentas activas', acc - susp, 'Entregadores ' + roles.Entregador + ' · Ayudantes ' + roles.Ayudante) + KP('Suspendidas', susp, 'Pendientes: ' + (($('sm_pen') || {}).textContent || 0)) +
+                    KP('Jornadas guardadas', regs, 'últimos 30 días') + KP('Tickets emitidos', tks, 'últimos 30 días') + KP('Incentivos generados', g('f_cierre'), 'Ediciones: ' + g('f_edicion')) + KP('Reportes abiertos', window.__kvOpenReports || 0, 'Enviados: ' + g('f_reporte')) + KP('Sin señal', g('f_offline'), 'registros guardados offline') + KP('Errores', g('errores'), 'detectados en pantallas');
+                if (!docs.length) { $('anCharts').innerHTML = '<p class="text-xs text-slate-500 xl:col-span-3 text-center py-6">Aún no hay datos de uso: se llenarán cuando los colaboradores usen la aplicación.</p>'; return; }
+                var days = [], i; for (i = 29; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); days.push(d); }
+                var byDay = {}; docs.forEach(function (x) { byDay[x.id] = x.d; });
+                var sd = days.map(function (d) { return (byDay[ymdLocal(d)] || {}).sesiones || 0; }), sl = days.map(function (d, k) { return k % 5 === 0 || k === 29 ? String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0') : ''; });
+                var hrs = []; for (i = 0; i < 24; i++) hrs.push(g('h' + String(i).padStart(2, '0')));
+                var hl = hrs.map(function (v, k) { return k % 3 === 0 ? String(k) : ''; });
+                var dv = g('d_movil') + g('d_tablet') + g('d_pc') || 1, pc = function (k) { return Math.round(g(k) / dv * 100); };
+                var fn = [['Jornadas guardadas', g('f_jornada')], ['Incentivos generados', g('f_cierre')], ['Pestaña Operativa', g('t_op')], ['Pestaña Calculadora', g('t_calc')], ['Pestaña Soporte', g('t_sop')], ['Simulador', g('f_sim')], ['Calculadora (usos)', g('f_calc')], ['Ayuda abierta', g('f_ayuda')], ['Recorrido guiado', g('f_tour')], ['Descarga de datos', g('f_respaldo')]].sort(function (a, b) { return b[1] - a[1]; });
+                var C = function (t, b) { return '<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-2"><div class="text-[11px] font-bold text-slate-300">' + t + '</div>' + b + '</div>'; };
+                $('anCharts').innerHTML = C('Sesiones por día', bars(sd, sl, '#dc2626', function (k, v) { return days[k].toLocaleDateString('es-VE', { day: 'numeric', month: 'long' }) + ': ' + v + ' sesiones'; })) + C('Horas de mayor uso (sesiones por hora)', bars(hrs, hl, '#38bdf8', function (k, v) { return 'Hora ' + k + ': ' + v + ' sesiones'; })) +
+                    C('Dispositivos y uso de funciones', hb([['Teléfono', pc('d_movil')], ['Tablet', pc('d_tablet')], ['Computador', pc('d_pc')]]).replace(/<b class="w-10 text-right text-slate-200 tabular-nums">(\d+)<\/b>/g, '<b class="w-10 text-right text-slate-200 tabular-nums">$1%</b>') + '<div class="border-t border-slate-800 pt-2 space-y-1.5">' + hb(fn.slice(0, 6)) + '</div>');
+            }
+            // alertas
+            var now = new Date(), byMail = {}; hist.forEach(function (h) { byMail[h.id] = h.data() || {}; });
+            var noReg = [], noIn = [];
+            users.forEach(function (u) {
+                var x = u.data() || {}; if (x.suspendido) return; var h = byMail[u.id] || {}, last = null;
+                (h.registros || []).forEach(function (r) { var f = pd(r.fecha); if (f && (!last || f > last)) last = f; });
+                var created = x.createdAt ? new Date(x.createdAt) : null, nm = x.name || u.id;
+                var dr = last ? Math.floor((now - last) / 86400000) : (created ? Math.floor((now - created) / 86400000) : 0);
+                if (dr >= 4) noReg.push([nm, last ? 'sin registrar hace ' + dr + ' días' : 'nunca ha registrado una jornada (' + dr + ' días desde su registro)', dr]);
+                var seen = x.ultimoAcceso ? new Date(x.ultimoAcceso) : null, di = seen ? Math.floor((now - seen) / 86400000) : (created ? Math.floor((now - created) / 86400000) : 0);
+                if (di >= 7) noIn.push([nm, seen ? 'sin entrar hace ' + di + ' días' : 'no hay registro de ingreso (' + di + ' días desde su registro)', di]);
+            });
+            var al = function (t, l) { l.sort(function (a, b) { return b[2] - a[2]; }); return '<div class="bg-slate-950 border border-slate-800 rounded-xl p-3 space-y-1.5"><div class="text-[11px] font-bold text-slate-300">' + t + ' (' + l.length + ')</div>' + (l.length ? l.slice(0, 12).map(function (r) { return '<div class="text-[11px] flex justify-between gap-2"><b class="text-slate-200 truncate">' + esc(r[0]) + '</b><span class="text-amber-300 text-right">' + esc(r[1]) + '</span></div>'; }).join('') : '<p class="text-[11px] text-emerald-400">Todo en orden.</p>') + '</div>'; };
+            $('anAlerts').innerHTML = al('Colaboradores sin registrar jornadas (4 días o más)', noReg) + al('Colaboradores sin entrar a la app (7 días o más)', noIn);
+        };
+
+        // ---------- Sistema: respaldo del administrador y manual ----------
+        addPane('sistema', '<div class="border-b border-slate-800 pb-3"><h4 class="text-sm font-extrabold text-white">Respaldo de datos (administrador)</h4></div><p class="text-xs text-slate-400">Descarga una copia de los datos de la aplicación (cuentas sin contraseñas, jornadas, ajustes, reportes, analítica). Contiene información personal: guárdala en un lugar seguro. Te pedirá tu clave.</p><button type="button" id="bkAdm" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-5 py-2.5 rounded-xl border border-slate-700 uppercase tracking-wider">Descargar respaldo con un clic</button>');
+        $('bkAdm').addEventListener('click', async function () {
+            if (!(await kvUnlock())) return;
+            try {
+                var out = { app: 'Kolaboradorf VE', generado: new Date().toISOString() }, cols = ['usuarios', 'historial_jornadas', 'config', 'soporte', 'analitica', 'historial_montos', 'bitacora'];
+                for (var i = 0; i < cols.length; i++) { var s = await db.collection(cols[i]).get(), o = {}; s.forEach(function (d) { var x = d.data() || {}; delete x.password; o[d.id] = x; }); out[cols[i]] = o; }
+                download('respaldo_admin_kolaboradorf_' + today() + '.json', JSON.stringify(out, null, 1)); window.kvLog && kvLog('Respaldo', 'Descargó un respaldo de datos'); alert('¡Respaldo descargado con éxito! Guárdalo en un lugar seguro.');
+            } catch (e) { alert('Error al preparar el respaldo.'); }
+        });
+        var AM = [
+            ['1. Centro de mando', ['Tu cuenta es solo de administración: al entrar ves el Centro de mando con las pestañas Resumen, Colaboradores, Soporte, Montos, Avisos, Temas, Publicidad y Sistema.', 'El Resumen muestra indicadores, la analítica de uso de los últimos 30 días y las alertas.']],
+            ['2. Colaboradores', ['Aprobar: cada solicitud muestra cargo, ingreso y rubro; puedes aprobar una por una o "Aprobar todos" (se les envía un correo).', 'Ver historial y corregir jornadas: te pide tu clave y queda desbloqueado 5 minutos. Solo se pueden corregir jornadas de la semana en curso que no estén cerradas; quedan marcadas como "corregidas" y el colaborador las ve actualizadas.', 'Eliminar cuenta: borra por completo perfil, jornadas, incentivos, reportes, huella en la analítica y líneas de la bitácora que lo mencionan. Si intenta entrar verá que no está registrado y debe registrarse de nuevo. Su cuenta de acceso (correo y clave) se limpia sola cuando lo intenta.']],
+            ['3. Montos', ['Cambia los montos en la tabla o aplica un porcentaje a ambos cargos o a uno. Antes de guardar ves qué cambia. El historial de cambios queda en una tabla retraíble.']],
+            ['4. Avisos y temas', ['Avisos: un cartel para todos con fecha de vencimiento.', 'Temas: decoran el logo, los colores y el fondo animado según la festividad; los íconos cambian cada año nuevo. Puedes elegirlos al instante o programarlos con fecha de inicio y fin. "Logo original" lo deja todo normal.']],
+            ['5. Publicidad', ['La imagen se comprime sola. A la derecha ves la presentación tal como la ven los colaboradores. Puedes fijar fechas de inicio y fin.']],
+            ['6. Soporte', ['Recibes una notificación en cuanto un colaborador envía un reporte. Se organiza por sugerencias y problemas, con estados Abierto, En proceso y Resuelto, y puedes responderle.']],
+            ['7. Sistema', ['Acceso: interruptores para cerrar el registro y el olvido de contraseña. Mantenimiento: bloquea la entrada con un aviso. Horas de entrada y salida: mostrar u ocultar. Bitácora: acciones por categoría, retraída. Respaldo: descarga de datos con tu clave.']],
+            ['8. Seguridad', ['Limita tus claves de Firebase (Google Cloud > Credenciales) y de EmailJS a tu dominio de GitHub Pages.', 'Activa alertas de presupuesto en Firebase y revisa el uso cada mes.', 'Usa una clave larga y activa la verificación en dos pasos del correo del administrador.', 'Publica siempre las reglas más recientes (archivo firestore.rules) cuando te las entregue.', 'Pide una revisión legal de los Términos con una persona con formación legal.']]
+        ];
+        addPane('sistema', '<details><summary class="cursor-pointer text-sm font-extrabold text-white">Manual del administrador <span class="text-[10px] text-slate-400 font-bold">(toca para abrir)</span></summary><div class="space-y-2 mt-3">' + AM.map(function (c) { return '<details class="bg-slate-950 rounded-xl border border-slate-800 p-3"><summary class="text-xs font-bold text-slate-200 cursor-pointer">' + esc(c[0]) + '</summary><div class="text-[11px] text-slate-400 mt-2 leading-relaxed space-y-1.5">' + c[1].map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div></details>'; }).join('') + '<details class="bg-slate-950 rounded-xl border border-slate-800 p-3"><summary class="text-xs font-bold text-slate-200 cursor-pointer">Novedades · versión ' + esc(window.KV_VERSION || '') + '</summary><div class="text-[11px] text-slate-400 mt-2 space-y-2">' + (window.KV_NEWS || []).map(function (n) { return '<div><b class="text-slate-200">' + esc(n.v) + ' · ' + esc(n.d) + '</b><ul class="list-disc pl-4 mt-1 space-y-0.5">' + n.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div></details></div></details>');
+
+        // ---------- Enganches ----------
+        var as = window.admShow; window.admShow = function (n) { as(n); if (n === 'soporte') loadSop(); };
+        var la = window.launchAppSession; window.launchAppSession = async function (a) { await la(a); if (a) startSop(); };
+        var lo = window.logoutApp; window.logoutApp = async function () { if (unsubSop) { unsubSop(); unsubSop = null; } return lo.apply(this, arguments); };
     })();
     </script>
 </body>
