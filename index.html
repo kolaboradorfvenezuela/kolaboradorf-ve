@@ -595,7 +595,8 @@
         header > div { padding-left: clamp(12px, 2.2vw, 40px) !important; padding-right: clamp(12px, 2.2vw, 40px) !important; }
         @media (min-width: 1024px) {
             #operationalContainer { grid-template-columns: minmax(340px, 400px) minmax(0, 1fr) !important; align-items: start; gap: 1.25rem !important; }
-            #operationalContainer > div:first-child { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; }
+            #operationalContainer > div:first-child { grid-column: 1 !important; grid-row: 1; position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; }
+            #operationalContainer > div:nth-child(2) { grid-column: 2 !important; grid-row: 1; }
         }
         @media (min-width: 1280px) {
             #operationalContainer > div:nth-child(2) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }
@@ -614,6 +615,14 @@
         #weekSummary + div .w-12 { width: 2.2rem !important; height: 2.2rem !important; font-size: 12px !important; }
         #lvlPanel { padding: .6rem .9rem !important; }
         .kv-hide-tab { display: none !important; }
+        body.kv-collab main.flex-grow, body.kv-admin main.flex-grow { justify-content: flex-start !important; }
+        header h1 { white-space: nowrap; }
+        @media (max-width: 640px) {
+            header { position: static !important; }
+            header > div { padding-top: .5rem !important; padding-bottom: .5rem !important; gap: .4rem !important; }
+            header .flex { flex-wrap: wrap; justify-content: center; gap: .35rem !important; }
+            header button, header #userHeaderBadge { padding: .3rem .6rem !important; font-size: 10px !important; }
+        }
         #kvWTabs { display: flex; gap: .4rem; flex-wrap: wrap; }
         #kvWTabs button { padding: .45rem 1rem; border-radius: .75rem; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; background: #1e293b; color: #cbd5e1; border: 1px solid #334155; cursor: pointer; }
         #kvWTabs button.on { background: var(--kv-acc, #dc2626); color: #fff; border-color: transparent; }
@@ -4839,10 +4848,10 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         tb.innerHTML = '<button type="button" data-w="op" class="on">Operativa</button><button type="button" data-w="calc">Calculadora</button><button type="button" data-w="sop">Soporte</button>';
         if (wk) ws.insertBefore(tb, wk);
         var calc = document.createElement('div'); calc.id = 'kvPaneCalc'; calc.className = 'kv-hide-tab';
-        calc.innerHTML = '<div class="' + CARD + ' max-w-xl mx-auto w-full"><div class="flex justify-between items-center"><h4 class="text-sm font-extrabold text-white">Calculadora USD ⇄ Bs.</h4><span class="text-[11px] text-slate-400">Tasa BCV: <b id="calcRate" class="text-white">--</b></span></div>' +
+        calc.innerHTML = '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full"><div class="' + CARD + '"><div class="flex justify-between items-center"><h4 class="text-sm font-extrabold text-white">Calculadora USD ⇄ Bs.</h4><span class="text-[11px] text-slate-400">Tasa BCV: <b id="calcRate" class="text-white">--</b></span></div>' +
             '<div class="grid grid-cols-2 gap-3"><div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Dólares ($)</label><input id="calcUsd" inputmode="decimal" placeholder="0.00" class="' + INP + '"></div><div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Bolívares (Bs.)</label><input id="calcBs" inputmode="decimal" placeholder="0,00" class="' + INP + '"></div></div>' +
             '<div id="calcChips" class="flex flex-wrap gap-1.5">' + [1, 5, 10, 20, 50, 100].map(function (n) { return '<button type="button" data-v="' + n + '" class="text-[10px] font-bold px-2.5 py-1 rounded-full border border-slate-700 text-slate-300 hover:border-red-500">$' + n + '</button>'; }).join('') + '</div>' +
-            '<div class="flex flex-wrap items-center gap-2"><button type="button" id="calcMine" class="bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">Mi incentivo por cobrar</button><button type="button" id="calcClr" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold px-3 py-1.5 rounded-lg border border-slate-700">Limpiar</button><span id="calcTx" class="text-[11px] text-slate-400"></span></div></div>';
+            '<div class="flex flex-wrap items-center gap-2"><button type="button" id="calcMine" class="bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg">Mi incentivo por cobrar</button><button type="button" id="calcClr" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold px-3 py-1.5 rounded-lg border border-slate-700">Limpiar</button><span id="calcTx" class="text-[11px] text-slate-400"></span></div></div><div class="' + CARD + '"><h4 class="text-sm font-extrabold text-white">Equivalencias rápidas</h4><div id="calcTable" class="space-y-1.5 text-xs"></div><p class="text-[10px] text-slate-500">Calculadas con la tasa oficial del BCV.</p></div></div>';
         var sop = document.createElement('div'); sop.id = 'kvPaneSop'; sop.className = 'kv-hide-tab';
         sop.innerHTML = '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4"><div class="' + CARD + '"><h4 class="text-sm font-extrabold text-white">Reportar un problema o enviar una sugerencia</h4>' +
             '<select id="sopTipo" class="' + INP + '"><option value="problema">Problema</option><option value="sugerencia">Sugerencia</option></select><input id="sopAsunto" maxlength="80" placeholder="Asunto (corto)" class="' + INP + '">' +
@@ -4862,7 +4871,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         // ---------- Calculadora ----------
         function num(v) { v = String(v).trim().replace(/\s/g, ''); if (!v) return NaN; if (v.indexOf(',') > -1 && v.indexOf('.') > -1) v = v.replace(/\./g, '').replace(',', '.'); else v = v.replace(',', '.'); return parseFloat(v); }
         function rate() { return window.kvGetRate ? kvGetRate() : null; }
-        function calcRate() { var r = rate(); $('calcRate').textContent = r ? 'Bs. ' + fmtBs(r) : 'no disponible'; }
+        function calcRate() { var r = rate(); $('calcRate').textContent = r ? 'Bs. ' + fmtBs(r) : 'no disponible'; $('calcTable').innerHTML = r ? [1, 5, 10, 20, 50, 100].map(function (n) { return '<div class="flex justify-between bg-slate-950 border border-slate-800 rounded-lg px-3 py-1.5"><b class="text-white">$' + n + '</b><span class="text-slate-300">Bs. ' + fmtBs(n * r) + '</span></div>'; }).join('') : '<p class="text-slate-500">La tasa no está disponible por ahora.</p>'; }
         function fromUsd() { var r = rate(), u = num($('calcUsd').value); if (!r) { $('calcTx').textContent = 'Tasa no disponible por ahora.'; return; } if (isNaN(u)) { $('calcBs').value = ''; $('calcTx').textContent = ''; return; } $('calcBs').value = fmtBs(u * r); $('calcTx').textContent = '$' + u.toFixed(2) + ' = Bs. ' + fmtBs(u * r); first('f_calc'); }
         function fromBs() { var r = rate(), b = num($('calcBs').value); if (!r) { $('calcTx').textContent = 'Tasa no disponible por ahora.'; return; } if (isNaN(b)) { $('calcUsd').value = ''; $('calcTx').textContent = ''; return; } $('calcUsd').value = (b / r).toFixed(2); $('calcTx').textContent = 'Bs. ' + fmtBs(b) + ' = $' + (b / r).toFixed(2); first('f_calc'); }
         $('calcUsd').addEventListener('input', fromUsd); $('calcBs').addEventListener('input', fromBs);
@@ -4944,7 +4953,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             document.body.classList.toggle('kv-admin', !!a); document.body.classList.toggle('kv-collab', !a);
             await la(a);
             if (a) { try { switchAppTab('admin'); } catch (e) {} return; }
-            kvWTab('op'); inc('sesiones'); inc('logins'); inc('d_' + device()); inc('h' + pad(new Date().getHours())); flush(); watchSelf();
+            kvWTab('op'); try { var bw = $('bcvWidget'); if (bw) bw.classList.add('kv-collapsed'); } catch (e) {} inc('sesiones'); inc('logins'); inc('d_' + device()); inc('h' + pad(new Date().getHours())); flush(); watchSelf();
             try { var k = 'kv_seen_' + currentUser.email; if (localStorage.getItem(k) !== today()) { localStorage.setItem(k, today()); db.collection('usuarios').doc(currentUser.email).update({ ultimoAcceso: new Date().toISOString() }).catch(function () {}); } } catch (e) {}
         };
         var lo = window.logoutApp;
