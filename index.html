@@ -4794,8 +4794,12 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         var esc = function (v) { return escapeHTML(v); };
         var today = function () { return ymdLocal(new Date()); };
         var pad = function (n) { return String(n).padStart(2, '0'); };
-        window.KV_VERSION = '2.0.0';
-        window.KV_NEWS = [{ v: '2.0.0', d: '28 de noviembre de 2026', items: [
+        window.KV_VERSION = '2.1.0';
+        window.KV_NEWS = [{ v: '2.1.0', d: '29 de noviembre de 2026', items: [
+            'Notificaciones push en el teléfono, incluso con la app cerrada, con el ícono del tema activo.',
+            'Permiso obligatorio de cookies al registrarte o al entrar desde un equipo nuevo, con registro de equipos habituales.',
+            'Desbloqueo con huella digital o reconocimiento facial.',
+            'Efectos de fondo programables con fecha de inicio y de fin.'] }, { v: '2.0.0', d: '28 de noviembre de 2026', items: [
             'Pantalla completa y más compacta, adaptable a teléfono, tablet y computador.',
             'Pestañas del colaborador: Operativa, Calculadora y Soporte.',
             'Calculadora de dólares y bolívares con la tasa del BCV.',
@@ -4940,7 +4944,8 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             ['5. Generar y cobrar tu incentivo', ['Al terminar la semana pulsa "Generar incentivo de la semana". Se cobra el jueves de la semana siguiente.', 'Ese día verás un aviso con el monto por cobrar. Cuando cobres, pulsa "Marcar como cobrado".']],
             ['6. Calculadora', ['Escribe dólares y verás los bolívares, o al revés, con la tasa oficial del BCV. El botón "Mi incentivo por cobrar" carga tu monto pendiente.']],
             ['7. Soporte', ['En la pestaña Soporte puedes reportar un problema o enviar una sugerencia (máximo 5 al día). El administrador recibe una notificación y su respuesta aparece en "Mis reportes".']],
-            ['8. Tu cuenta y seguridad', ['En Configuración cambias tu nombre, cargo, fecha de ingreso, correo o contraseña, y puedes descargar todos tus datos en Excel.', 'No compartas tu contraseña. Por seguridad, la sesión se cierra tras 60 segundos sin actividad.', 'Si el administrador elimina tu cuenta, se borra toda tu información y debes registrarte de nuevo.']]
+            ['8. Tu cuenta y seguridad', ['En Configuración cambias tu nombre, cargo, fecha de ingreso, correo o contraseña, y puedes descargar todos tus datos en Excel.', 'No compartas tu contraseña. Por seguridad, la sesión se cierra tras 60 segundos sin actividad.', 'Si el administrador elimina tu cuenta, se borra toda tu información y debes registrarte de nuevo.']],
+            ['9. Notificaciones, equipo y huella', ['Notificaciones: toca "Activar" en el aviso azul (o en Configuración) y acepta el permiso del teléfono; recibirás avisos aunque la app esté cerrada. En iPhone primero agrega la app a la pantalla de inicio (Compartir > Agregar a pantalla de inicio).', 'La primera vez que entras desde un equipo nuevo, o justo al registrarte, aparece el permiso obligatorio de cookies: al aceptarlo, ese equipo queda como habitual de tu cuenta y no se vuelve a pedir.', 'Huella o rostro: actívalo en Configuración. Al abrir la app o tras un rato de inactividad se bloquea y la desbloqueas con tu huella o rostro; siempre puedes entrar con tu contraseña.']]
         ];
         var hb = document.querySelector('#kvHelp > div');
         if (hb) hb.insertAdjacentHTML('beforeend', '<h4 class="text-[11px] font-extrabold text-red-400 uppercase tracking-wider">Manual de uso</h4><div class="space-y-2">' + MAN.map(function (c) { return '<details class="bg-slate-950 rounded-xl border border-slate-800 p-3"><summary class="text-xs font-bold text-slate-200 cursor-pointer">' + esc(c[0]) + '</summary><div class="text-[11px] text-slate-400 mt-2 leading-relaxed space-y-1.5">' + c[1].map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div></details>'; }).join('') + '</div><h4 class="text-[11px] font-extrabold text-red-400 uppercase tracking-wider">Novedades · versión ' + KV_VERSION + '</h4><div class="space-y-2">' + KV_NEWS.map(function (n) { return '<div class="bg-slate-950 rounded-xl border border-slate-800 p-3 text-[11px] text-slate-400"><b class="text-slate-200">' + esc(n.v) + ' · ' + esc(n.d) + '</b><ul class="list-disc pl-4 mt-1 space-y-0.5">' + n.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div>');
@@ -5185,11 +5190,12 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             ['1. Centro de mando', ['Tu cuenta es solo de administración: al entrar ves el Centro de mando con las pestañas Resumen, Colaboradores, Soporte, Montos, Avisos, Temas, Publicidad y Sistema.', 'El Resumen muestra indicadores, la analítica de uso de los últimos 30 días y las alertas.']],
             ['2. Colaboradores', ['Aprobar: cada solicitud muestra cargo, ingreso y rubro; puedes aprobar una por una o "Aprobar todos" (se les envía un correo).', 'Ver historial y corregir jornadas: te pide tu clave y queda desbloqueado 5 minutos. Solo se pueden corregir jornadas de la semana en curso que no estén cerradas; quedan marcadas como "corregidas" y el colaborador las ve actualizadas.', 'Eliminar cuenta: borra por completo perfil, jornadas, incentivos, reportes, huella en la analítica y líneas de la bitácora que lo mencionan. Si intenta entrar verá que no está registrado y debe registrarse de nuevo. Su cuenta de acceso (correo y clave) se limpia sola cuando lo intenta.']],
             ['3. Montos', ['Cambia los montos en la tabla o aplica un porcentaje a ambos cargos o a uno. Antes de guardar ves qué cambia. El historial de cambios queda en una tabla retraíble.']],
-            ['4. Avisos y temas', ['Avisos: un cartel para todos con fecha de vencimiento.', 'Temas: decoran el logo, los colores y el fondo animado según la festividad; los íconos cambian cada año nuevo. Puedes elegirlos al instante o programarlos con fecha de inicio y fin. "Logo original" lo deja todo normal.']],
+            ['4. Avisos y temas', ['Avisos: un cartel para todos con fecha de vencimiento.', 'Temas: decoran el logo, los colores y el fondo animado según la festividad; los íconos cambian cada año nuevo. Puedes elegirlos al instante o programarlos con fecha de inicio y fin. "Logo original" lo deja todo normal.', 'Efectos de fondo: en Temas > Programar efectos eliges nieve, fuegos artificiales, confeti y más, con fecha de inicio y de fin, sin importar el tema activo. Con "Mostrar solo los efectos programados", el tema no anima por sí solo.']],
             ['5. Publicidad', ['La imagen se comprime sola. A la derecha ves la presentación tal como la ven los colaboradores. Puedes fijar fechas de inicio y fin.']],
             ['6. Soporte', ['Recibes una notificación en cuanto un colaborador envía un reporte. Se organiza por sugerencias y problemas, con estados Abierto, En proceso y Resuelto, y puedes responderle.']],
             ['7. Sistema', ['Acceso: interruptores para cerrar el registro y el olvido de contraseña. Mantenimiento: bloquea la entrada con un aviso. Horas de entrada y salida: mostrar u ocultar. Bitácora: acciones por categoría, retraída. Respaldo: descarga de datos con tu clave.']],
-            ['8. Seguridad', ['Limita tus claves de Firebase (Google Cloud > Credenciales) y de EmailJS a tu dominio de GitHub Pages.', 'Activa alertas de presupuesto en Firebase y revisa el uso cada mes.', 'Usa una clave larga y activa la verificación en dos pasos del correo del administrador.', 'Publica siempre las reglas más recientes (archivo firestore.rules) cuando te las entregue.', 'Pide una revisión legal de los Términos con una persona con formación legal.']]
+            ['8. Seguridad', ['Limita tus claves de Firebase (Google Cloud > Credenciales) y de EmailJS a tu dominio de GitHub Pages.', 'Activa alertas de presupuesto en Firebase y revisa el uso cada mes.', 'Usa una clave larga y activa la verificación en dos pasos del correo del administrador.', 'Publica siempre las reglas más recientes (archivo firestore.rules) cuando te las entregue.', 'Pide una revisión legal de los Términos con una persona con formación legal.']],
+            ['9. Equipos y notificaciones', ['Cada cuenta registra sus equipos habituales cuando el colaborador acepta el permiso de cookies. Un equipo bloqueado por el administrador no puede volver a entrar hasta que lo desbloquees tú.', 'Las notificaciones push usan el ícono y los colores del tema activo.']]
         ];
         addPane('sistema', '<details><summary class="cursor-pointer text-sm font-extrabold text-white">Manual del administrador <span class="text-[10px] text-slate-400 font-bold">(toca para abrir)</span></summary><div class="space-y-2 mt-3">' + AM.map(function (c) { return '<details class="bg-slate-950 rounded-xl border border-slate-800 p-3"><summary class="text-xs font-bold text-slate-200 cursor-pointer">' + esc(c[0]) + '</summary><div class="text-[11px] text-slate-400 mt-2 leading-relaxed space-y-1.5">' + c[1].map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div></details>'; }).join('') + '<details class="bg-slate-950 rounded-xl border border-slate-800 p-3"><summary class="text-xs font-bold text-slate-200 cursor-pointer">Novedades · versión ' + esc(window.KV_VERSION || '') + '</summary><div class="text-[11px] text-slate-400 mt-2 space-y-2">' + (window.KV_NEWS || []).map(function (n) { return '<div><b class="text-slate-200">' + esc(n.v) + ' · ' + esc(n.d) + '</b><ul class="list-disc pl-4 mt-1 space-y-0.5">' + n.items.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul></div>'; }).join('') + '</div></details></div></details>');
 
@@ -5199,5 +5205,495 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         var lo = window.logoutApp; window.logoutApp = async function () { if (unsubSop) { unsubSop(); unsubSop = null; } return lo.apply(this, arguments); };
     })();
     </script>
+
+    <script>
+    /* Módulo 3: equipo habitual y permiso obligatorio de cookies (100 % aditivo) */
+    (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var TERMS = 'v1.0'; window.KV_TERMS_VERSION = TERMS;
+        function deviceId() {
+            var k = 'kv_device_id', v = null; try { v = localStorage.getItem(k); } catch (e) {}
+            if (!v) { v = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 12); try { localStorage.setItem(k, v); } catch (e) {} }
+            return v;
+        }
+        window.kvDeviceId = deviceId; deviceId();
+        // Documento donde se guardan los equipos y tokens: colaborador -> usuarios/{correo}; administrador -> admin_private/profile
+        window.kvUserRef = function () { if (!currentUser) return null; return currentUser.isAdmin ? db.collection('admin_private').doc('profile') : db.collection('usuarios').doc(currentUser.email); };
+
+        var m = document.createElement('div'); m.id = 'kvCookies'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); m.setAttribute('aria-labelledby', 'kvCkT');
+        m.style.cssText = 'display:none;position:fixed;inset:0;z-index:97;background:rgba(3,7,18,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:16px;overflow-y:auto';
+        m.innerHTML = '<div class="bg-slate-900 rounded-3xl max-w-lg w-full p-6 border border-slate-800 shadow-2xl space-y-4">' +
+            '<div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-red-600/20 border border-red-500/30 flex items-center justify-center text-red-300 flex-none"><i class="kv-i kv-i-gear"></i></div><h3 id="kvCkT" class="text-base font-black text-white">Permiso obligatorio de cookies y almacenamiento local</h3></div>' +
+            '<p class="text-xs text-slate-300 leading-relaxed">Para usar Kolaboradorf VE en este equipo necesitamos guardar cookies y datos locales. Son obligatorios para:</p>' +
+            '<ul class="text-xs text-slate-300 space-y-1.5 list-disc pl-5"><li>Mantener tu sesión segura.</li><li>Recibir notificaciones push en este dispositivo.</li><li>Permitir el desbloqueo con huella o rostro.</li><li>Habilitar el funcionamiento sin conexión.</li></ul>' +
+            '<p class="text-[11px] text-slate-400 leading-relaxed">Al aceptar, este equipo quedará registrado como equipo habitual de tu cuenta: se guarda un identificador del equipo, su sistema, su navegador y la fecha y hora de la aceptación. Si no aceptas, no podrás usar la aplicación en este equipo.</p>' +
+            '<button type="button" id="kvCkOk" class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-3 rounded-xl text-xs uppercase tracking-wider">Aceptar y continuar</button>' +
+            '<button type="button" id="kvCkNo" class="w-full text-[11px] text-slate-400 hover:text-slate-200 underline">No acepto: cerrar sesión</button></div>';
+        document.body.appendChild(m);
+        var open = false, TARGETS = ['mainAppView', 'pendingView', 'authView'];
+        function inert(on) { TARGETS.forEach(function (id) { var e = $(id); if (e) { if (on) e.setAttribute('inert', ''); else e.removeAttribute('inert'); } }); }
+        // Imposible cerrarlo con Escape ni tocando fuera; el foco se queda dentro del recuadro
+        document.addEventListener('keydown', function (e) {
+            if (!open) return;
+            if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); return; }
+            if (e.key === 'Tab') { var a = $('kvCkOk'), b = $('kvCkNo'); e.preventDefault(); (document.activeElement === a ? b : a).focus(); }
+        }, true);
+        function showModal() {
+            return new Promise(function (res) {
+                open = true; m.style.display = 'flex'; inert(true);
+                var close = function (v) { open = false; m.style.display = 'none'; inert(false); res(v); };
+                $('kvCkOk').onclick = function () { close(true); };
+                $('kvCkNo').onclick = function () { close(false); };
+                setTimeout(function () { $('kvCkOk').focus(); }, 30);
+            });
+        }
+        window.kvShowCookies = showModal;
+        function saveLocal(email, id) { try { localStorage.setItem('kv_consent_' + String(email).toLowerCase(), JSON.stringify({ deviceId: id, ts: Date.now(), v: TERMS })); } catch (e) {} }
+        function localOk(email) { try { var r = JSON.parse(localStorage.getItem('kv_consent_' + String(email).toLowerCase()) || 'null'); return r && r.deviceId; } catch (e) { return null; } }
+        async function addDevice(ref, isAdmin, id) {
+            var FV = firebase.firestore.FieldValue;
+            try { if (isAdmin) await ref.set({ authorizedDevices: FV.arrayUnion(id) }, { merge: true }); else await ref.update({ authorizedDevices: FV.arrayUnion(id) }); return true; } catch (e) { return false; }
+        }
+        function audit(tipo, email, nombre, id, origen) { try { if (window.kvConsentAudit) window.kvConsentAudit({ tipo: tipo, email: email, nombre: nombre, deviceId: id, origen: origen }); } catch (e) {} }
+        function leave() { try { firebase.auth().signOut().then(function () { location.reload(); }, function () { location.reload(); }); } catch (e) { location.reload(); } }
+
+        var checking = false;
+        // Inicio de sesión: ¿es un equipo habitual de la cuenta?
+        async function check() {
+            if (checking || !currentUser) return; checking = true;
+            try {
+                var ref = kvUserRef(), id = deviceId(), email = currentUser.email, isAdmin = !!currentUser.isAdmin, d = {};
+                try { var sn = await ref.get(); d = sn.exists ? (sn.data() || {}) : {}; } catch (e) { return; }
+                // Un equipo bloqueado por el administrador no se vuelve a autorizar aceptando cookies: solo el administrador lo desbloquea
+                if ((d.revokedDevices || []).indexOf(id) >= 0) {
+                    alert('El acceso desde este dispositivo ha sido revocado por el administrador.');
+                    try { if (window.kvBio) kvBio.clear(email); } catch (e) {}
+                    try { await logoutApp(); } catch (e) { leave(); } return;
+                }
+                var list = d.authorizedDevices || [];
+                if (list.indexOf(id) >= 0) { saveLocal(email, id); return; }
+                if (!list.length && localOk(email) === id) { await addDevice(ref, isAdmin, id); return; }
+                var ok = await showModal();
+                if (!ok) { leave(); return; }
+                saveLocal(email, id); await addDevice(ref, isAdmin, id);
+                audit('Cookies y Equipo Habitual', email, currentUser.name || '', id, 'inicio de sesión');
+            } finally { checking = false; }
+        }
+        window.kvDeviceCheck = check;
+        var la = window.launchAppSession;
+        window.launchAppSession = async function (a) { await la(a); setTimeout(check, 60); };
+
+        // Registro de cuenta nueva: el modal aparece justo después de crear la cuenta
+        var hv = window.handleVerifyCode;
+        window.handleVerifyCode = async function (ev) {
+            var email = ''; try { email = String(pendingVerificationData.email || '').trim().toLowerCase(); } catch (e) {}
+            var r = await hv.apply(this, arguments);
+            try {
+                var pv = $('pendingView'), fu = firebase.auth().currentUser;
+                if (email && pv && !pv.classList.contains('hidden') && fu && String(fu.email || '').toLowerCase() === email) {
+                    var id = deviceId(), ok = await showModal();
+                    if (!ok) { leave(); return r; }
+                    saveLocal(email, id); await addDevice(db.collection('usuarios').doc(email), false, id);
+                    audit('Cookies y Equipo Habitual', email, '', id, 'registro');
+                    audit('Términos de Seguridad (Registro)', email, '', id, 'registro');
+                }
+            } catch (e) {}
+            return r;
+        };
+        var tc = $('termsScrollContainer');
+        if (tc) tc.insertAdjacentHTML('beforeend', '<p><strong>Equipos, notificaciones y huella (29 de noviembre de 2026):</strong> (1) Para usar la aplicación debes aceptar el uso de cookies y almacenamiento local; al hacerlo, tu equipo queda registrado como equipo habitual de tu cuenta. (2) Si activas las notificaciones, se guarda un identificador técnico de tu dispositivo para poder enviarte avisos. (3) El desbloqueo con huella o rostro lo realiza tu propio teléfono; la aplicación no recibe ni guarda tus datos biométricos. (4) El administrador puede bloquear un equipo, y en ese caso se cerrará la sesión en él.</p>');
+    })();
+    </script>
+
+    <script>
+    /* Módulos 1 y 2: notificaciones push (Firebase Cloud Messaging) + ícono adaptado al tema (100 % aditivo) */
+    const VAPID_KEY = "AQUI_TU_CLAVE_VAPID";
+    (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var esc = function (v) { return escapeHTML(v); };
+        var SW_URL = './firebase-messaging-sw.js', SW_SCOPE = './firebase-cloud-messaging-push-scope';
+        var ua = navigator.userAgent || '';
+        var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        var configured = function () { return !!VAPID_KEY && VAPID_KEY.indexOf('AQUI_') !== 0; };
+        var standalone = function () { return (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true; };
+        var supported = function () { return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window && location.protocol.indexOf('http') === 0; };
+        var messaging = null, swReg = null, fgBound = false;
+        function platform() {
+            var p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+            var b = /SamsungBrowser/.test(ua) ? 'Samsung Internet' : /Edg\//.test(ua) ? 'Edge' : /OPR\//.test(ua) ? 'Opera' : /Firefox/.test(ua) ? 'Firefox' : /Chrome/.test(ua) ? 'Chrome' : /Safari/.test(ua) ? 'Safari' : 'Navegador';
+            return (p + ' · ' + b).slice(0, 60);
+        }
+        function loadSdk() {
+            return new Promise(function (res, rej) {
+                if (window.firebase && firebase.messaging) return res();
+                var s = document.createElement('script'); s.src = 'https://www.gstatic.com/firebasejs/9.22.2/firebase-messaging-compat.js';
+                s.onload = function () { res(); }; s.onerror = function () { rej(new Error('No se pudo cargar el módulo de notificaciones')); }; document.head.appendChild(s);
+            });
+        }
+        // El service worker de notificaciones usa su propio ámbito: no pisa a sw.js (la caché offline)
+        async function getReg() {
+            if (swReg) return swReg;
+            var reg = await navigator.serviceWorker.register(SW_URL, { scope: SW_SCOPE });
+            if (!reg.active) {
+                var w = reg.installing || reg.waiting;
+                if (w) await new Promise(function (res) { if (w.state === 'activated') return res(); w.addEventListener('statechange', function () { if (w.state === 'activated') res(); }); setTimeout(res, 10000); });
+            }
+            swReg = reg; return reg;
+        }
+        async function saveToken(token) {
+            var ref = kvUserRef(), id = kvDeviceId(), sn = await ref.get(), cur = (sn.exists && sn.data().fcmTokens) || [];
+            var entry = { deviceId: id, token: token, ts: new Date().toISOString(), plataforma: platform(), modo: standalone() ? 'pwa' : 'web' };
+            var next = cur.filter(function (t) { return t.deviceId !== id && t.token !== token; }); next.push(entry); if (next.length > 20) next = next.slice(-20);
+            if (currentUser.isAdmin) await ref.set({ fcmTokens: next }, { merge: true }); else await ref.update({ fcmTokens: next });
+            try { localStorage.setItem('kv_push_tok', token); } catch (e) {}
+        }
+        async function dropToken() {
+            var ref = kvUserRef(), id = kvDeviceId(), sn = await ref.get(), cur = (sn.exists && sn.data().fcmTokens) || [];
+            var next = cur.filter(function (t) { return t.deviceId !== id; });
+            if (currentUser.isAdmin) await ref.set({ fcmTokens: next }, { merge: true }); else await ref.update({ fcmTokens: next });
+        }
+        function refreshData() {
+            try { if (currentUser && !currentUser.isAdmin && window.loadUserHistory) loadUserHistory(); if (currentUser && currentUser.isAdmin && window.loadPendingApprovals) loadPendingApprovals(); } catch (e) {}
+        }
+        // b) Primer plano / app abierta: aviso elegante arriba + datos actualizados sin recargar
+        function showBanner(title, body) {
+            var b = $('kvFgBanner');
+            if (!b) {
+                b = document.createElement('div'); b.id = 'kvFgBanner'; b.setAttribute('role', 'status');
+                b.style.cssText = 'position:fixed;top:10px;left:50%;transform:translate(-50%,-150%);transition:transform .35s ease;width:min(94vw,440px);z-index:96;background:#0f172a;color:#e2e8f0;border:1px solid var(--kv-acc,#dc2626);border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.55);padding:12px 14px;display:flex;gap:12px;align-items:flex-start;cursor:pointer';
+                document.body.appendChild(b); b.addEventListener('click', function () { b.style.transform = 'translate(-50%,-150%)'; });
+            }
+            var th = document.body.dataset.kvTheme, hasT = th && window.kvThemes && kvThemes[th];
+            var ico = hasT ? '<svg viewBox="0 0 40 40" width="36" height="36">' + kvThemeIcon(kvThemes[th]) + '</svg>' : '<img src="icon-192.png" width="36" height="36" style="border-radius:8px" alt="">';
+            b.innerHTML = '<div style="flex:none">' + ico + '</div><div style="min-width:0;flex:1"><div style="font-size:12px;font-weight:900;color:#fff">' + esc(title) + '</div><div style="font-size:12px;color:#cbd5e1;margin-top:2px;word-break:break-word">' + esc(body) + '</div></div><span aria-hidden="true" style="color:#94a3b8;font-size:18px;line-height:1">×</span>';
+            requestAnimationFrame(function () { b.style.transform = 'translate(-50%,0)'; });
+            clearTimeout(b._t); b._t = setTimeout(function () { b.style.transform = 'translate(-50%,-150%)'; }, 8000);
+        }
+        function onFg(p) {
+            var d = (p && p.data) || {}, n = (p && p.notification) || {};
+            showBanner(d.title || n.title || 'Kolaboradorf VE', d.body || n.body || '');
+            try { window.dispatchEvent(new CustomEvent('kv:push', { detail: p })); } catch (e) {}
+            refreshData();
+        }
+        function bindFg() { if (fgBound || !messaging) return; fgBound = true; messaging.onMessage(onFg); }
+        async function enable() {
+            if (!currentUser) return { ok: false, msg: 'Inicia sesión primero.' };
+            if (isIOS && !standalone()) return { ok: false, ios: true, msg: 'En iPhone o iPad toca Compartir → Agregar a pantalla de inicio y abre la app desde ese ícono para activar las notificaciones.' };
+            if (!supported()) return { ok: false, msg: 'Este navegador no admite notificaciones push.' };
+            if (!configured()) return { ok: false, msg: 'Faltan configurar las notificaciones (clave VAPID). Avisa al administrador.' };
+            var perm = Notification.permission; if (perm === 'default') perm = await Notification.requestPermission();
+            if (perm !== 'granted') return { ok: false, msg: 'Las notificaciones están bloqueadas en este navegador. Actívalas desde los ajustes del sitio.' };
+            try {
+                await loadSdk(); var reg = await getReg(); messaging = firebase.messaging();
+                var token = await messaging.getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+                if (!token) throw new Error('sin token'); await saveToken(token); bindFg();
+                try { localStorage.setItem('kv_push_on', '1'); } catch (e) {}
+                return { ok: true, msg: '¡Notificaciones activadas en este dispositivo!' };
+            } catch (e) { return { ok: false, msg: 'No se pudieron activar las notificaciones: ' + (e.code || e.message || 'error') }; }
+        }
+        async function disable() {
+            try { await dropToken(); } catch (e) {}
+            try { if (messaging && messaging.deleteToken) await messaging.deleteToken(); } catch (e) {}
+            try { localStorage.removeItem('kv_push_on'); localStorage.removeItem('kv_push_tok'); } catch (e) {}
+            return { ok: true, msg: 'Notificaciones desactivadas en este dispositivo.' };
+        }
+        // Al volver a abrir la app se renueva el token en silencio (los tokens cambian)
+        async function silent() {
+            try {
+                if (!supported() || !configured() || Notification.permission !== 'granted' || localStorage.getItem('kv_push_on') !== '1') return;
+                await loadSdk(); var reg = await getReg(); messaging = firebase.messaging();
+                var token = await messaging.getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+                if (token && token !== localStorage.getItem('kv_push_tok')) await saveToken(token); bindFg();
+            } catch (e) {}
+        }
+        window.kvPush = { enable: enable, disable: disable, onForeground: onFg };
+
+        // Aviso discreto con un toque para activar (los navegadores móviles exigen un gesto del usuario)
+        function renderPrompt() {
+            var ws = $('workerSection'); if (!ws || !currentUser || currentUser.isAdmin) return;
+            var b = $('kvPushBanner');
+            if (!b) {
+                b = document.createElement('div'); b.id = 'kvPushBanner'; b.setAttribute('role', 'status');
+                b.className = 'flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl px-5 py-3 text-xs font-bold shadow-lg';
+                b.style.cssText = 'display:none;background:rgba(14,165,233,.1);border:1px solid rgba(14,165,233,.45);color:#bae6fd';
+                b.innerHTML = '<span id="kvPushTx"></span><span class="flex gap-2"><button type="button" id="kvPushOk" class="bg-sky-500 hover:bg-sky-400 text-slate-950 text-[11px] font-black px-4 py-1.5 rounded-lg uppercase tracking-wider">Activar</button><button type="button" id="kvPushNo" class="text-[11px] font-bold px-3 py-1.5 rounded-lg border border-sky-400/40 text-sky-200">Ahora no</button></span>';
+                ws.insertBefore(b, $('kvWTabs') || ws.firstChild);
+                $('kvPushNo').addEventListener('click', function () { try { localStorage.setItem('kv_push_dismiss', String(Date.now())); } catch (e) {} b.style.display = 'none'; });
+                $('kvPushOk').addEventListener('click', async function () {
+                    if (b.getAttribute('data-ios') === '1') { try { localStorage.setItem('kv_push_dismiss', String(Date.now())); } catch (e) {} b.style.display = 'none'; return; }
+                    var r = await enable(); alert(r.msg); renderPrompt(); updCard();
+                });
+            }
+            var dismissed = Date.now() - Number((function () { try { return localStorage.getItem('kv_push_dismiss'); } catch (e) { return 0; } })() || 0) < 7 * 864e5;
+            if (dismissed) { b.style.display = 'none'; return; }
+            if (isIOS && !standalone()) { b.setAttribute('data-ios', '1'); $('kvPushTx').textContent = 'Para recibir notificaciones en iPhone o iPad: toca Compartir → Agregar a pantalla de inicio y abre la app desde ese ícono.'; $('kvPushOk').textContent = 'Entendido'; b.style.display = 'flex'; return; }
+            if (supported() && configured() && Notification.permission === 'default') { b.removeAttribute('data-ios'); $('kvPushTx').textContent = 'Activa las notificaciones para recibir avisos en tu teléfono, incluso con la app cerrada.'; $('kvPushOk').textContent = 'Activar'; b.style.display = 'flex'; }
+            else b.style.display = 'none';
+        }
+        // Interruptor en Configuración
+        var sm = $('settingsModal');
+        if (sm && sm.firstElementChild) {
+            var pc = document.createElement('div'); pc.id = 'pushCard'; pc.className = 'space-y-3 bg-slate-950 p-4 rounded-2xl border border-slate-800 shadow-inner';
+            pc.innerHTML = '<h4 class="text-[11px] font-extrabold text-red-400 uppercase tracking-wider">Notificaciones en este dispositivo</h4><p id="pushSt" class="text-[11px] text-slate-400"></p><button type="button" id="pushBtn" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-[11px] font-bold py-2.5 rounded-xl border border-slate-700 uppercase tracking-wider"></button>';
+            sm.firstElementChild.appendChild(pc);
+            $('pushBtn').addEventListener('click', async function () {
+                var on = (supported() && Notification.permission === 'granted' && localStorage.getItem('kv_push_on') === '1');
+                var r = on ? await disable() : await enable(); alert(r.msg); updCard(); renderPrompt();
+            });
+        }
+        function updCard() {
+            var st = $('pushSt'), bt = $('pushBtn'); if (!st) return;
+            if (isIOS && !standalone()) { st.textContent = 'En iPhone o iPad: toca Compartir → Agregar a pantalla de inicio y abre la app desde ese ícono para poder activarlas.'; bt.style.display = 'none'; return; }
+            if (!supported()) { st.textContent = 'Este navegador no admite notificaciones push.'; bt.style.display = 'none'; return; }
+            if (Notification.permission === 'denied') { st.textContent = 'Están bloqueadas en este navegador. Actívalas desde los ajustes del sitio.'; bt.style.display = 'none'; return; }
+            var on = Notification.permission === 'granted' && localStorage.getItem('kv_push_on') === '1';
+            st.textContent = on ? 'Activadas en este dispositivo.' : 'Desactivadas en este dispositivo.'; bt.textContent = on ? 'Desactivar' : 'Activar'; bt.style.display = '';
+        }
+        var os = window.openSettings; if (typeof os === 'function') window.openSettings = function () { var r = os.apply(this, arguments); updCard(); return r; };
+
+        // ---- Módulo 2: puente de tema para el service worker (IndexedDB) ----
+        function idbPut(key, val) {
+            return new Promise(function (res) {
+                try {
+                    var rq = indexedDB.open('kv-push', 1);
+                    rq.onupgradeneeded = function () { try { rq.result.createObjectStore('kv'); } catch (e) {} };
+                    rq.onerror = function () { res(false); };
+                    rq.onsuccess = function () { var db = rq.result, tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put(val, key); tx.oncomplete = function () { db.close(); res(true); }; tx.onerror = function () { db.close(); res(false); }; };
+                } catch (e) { res(false); }
+            });
+        }
+        function loadImg(src) { return new Promise(function (res) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = function () { res(null); }; i.src = src; }); }
+        function rr(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+        async function renderIcons(id) {
+            var t = id && window.kvThemes && kvThemes[id] ? kvThemes[id] : null, primary = t ? t.pal[0] : '#dc2626', dark = t ? t.pal[1] : '#7f1d1d';
+            var c = document.createElement('canvas'); c.width = c.height = 192; var x = c.getContext('2d'), img = null;
+            if (t) {
+                var g = x.createLinearGradient(0, 0, 192, 192); g.addColorStop(0, primary); g.addColorStop(1, dark); rr(x, 0, 0, 192, 192, 40); x.fillStyle = g; x.fill();
+                var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="140" height="140">' + kvThemeIcon(t) + '</svg>';
+                img = await loadImg('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg)); if (img) x.drawImage(img, 26, 26, 140, 140);
+            } else { img = await loadImg('icon-192.png'); if (img) x.drawImage(img, 0, 0, 192, 192); else { rr(x, 0, 0, 192, 192, 40); x.fillStyle = primary; x.fill(); } }
+            var out = { themeName: t ? t.n : 'Logo original', primaryColor: primary, iconDataUrl: c.toDataURL('image/png'), badgeDataUrl: null, ts: Date.now() };
+            if (t && img) { var b = document.createElement('canvas'); b.width = b.height = 96; var y = b.getContext('2d'); y.drawImage(img, 8, 8, 80, 80); y.globalCompositeOperation = 'source-in'; y.fillStyle = '#fff'; y.fillRect(0, 0, 96, 96); out.badgeDataUrl = b.toDataURL('image/png'); }
+            return out;
+        }
+        var tmr = 0;
+        function saveTheme() { clearTimeout(tmr); tmr = setTimeout(async function () { try { await idbPut('theme', await renderIcons(document.body.dataset.kvTheme || null)); } catch (e) {} }, 500); }
+        window.kvSaveThemeBridge = saveTheme;
+        try { new MutationObserver(saveTheme).observe(document.body, { attributes: true, attributeFilter: ['data-kv-theme'] }); } catch (e) {}
+        setTimeout(saveTheme, 1800);
+
+        var la = window.launchAppSession;
+        window.launchAppSession = async function (a) { await la(a); setTimeout(function () { renderPrompt(); updCard(); silent(); saveTheme(); }, 900); };
+    })();
+    </script>
+
+    <script>
+    /* Módulo 4: desbloqueo con huella digital o reconocimiento facial (WebAuthn, solo local) · 100 % aditivo */
+    (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var RELOCK_MS = 30000, supported = false, enc = new TextEncoder();
+        function b64u(buf) { var b = new Uint8Array(buf), s = ''; for (var i = 0; i < b.length; i++) s += String.fromCharCode(b[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+        function unb64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var r = atob(s), a = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) a[i] = r.charCodeAt(i); return a.buffer; }
+        function rnd(n) { var a = new Uint8Array(n); crypto.getRandomValues(a); return a; }
+        var KEY = function (e) { return 'kv_bio_' + String(e).toLowerCase(); };
+        function rec(e) { try { return JSON.parse(localStorage.getItem(KEY(e)) || 'null'); } catch (x) { return null; } }
+        function last() { try { return localStorage.getItem('kv_bio_last') || ''; } catch (x) { return ''; } }
+        function linkedFor(e) { var r = e && rec(e); return !!(r && r.id && r.device === kvDeviceId()); }
+        window.kvBio = {
+            clear: function (e) { try { localStorage.removeItem(KEY(e)); if (last() === String(e).toLowerCase()) localStorage.removeItem('kv_bio_last'); } catch (x) {} },
+            linked: linkedFor, supported: function () { return supported; }
+        };
+        var probe = (window.PublicKeyCredential && PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable) ?
+            PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().then(function (v) { supported = !!v; updCard(); }).catch(function () { supported = false; }) : Promise.resolve();
+
+        // ---- Pantalla de bloqueo ----
+        var lk = document.createElement('div'); lk.id = 'kvLock2'; lk.setAttribute('role', 'dialog'); lk.setAttribute('aria-modal', 'true');
+        lk.style.cssText = 'display:none;position:fixed;inset:0;z-index:99;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;color:#e2e8f0;background:radial-gradient(circle at 20% 10%, color-mix(in srgb, var(--kv-glow1, #7f1d1d) 32%, #030712), #030712 62%)';
+        lk.innerHTML = '<div id="kvLkIco" style="width:88px;height:88px"></div><h2 style="font-size:24px;font-weight:900;margin:12px 0 2px">Kolaboradorf <span style="color:var(--kv-th-b,#f87171)">VE</span></h2><p id="kvLkTheme" style="font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--kv-th-a,#fecaca)"></p><p id="kvLkUser" style="font-size:12px;color:#94a3b8;margin-top:4px"></p>' +
+            '<p style="font-size:12px;color:#cbd5e1;margin:18px 0 8px">La aplicación está bloqueada.</p><button type="button" id="kvLkBio" style="background:var(--kv-acc,#dc2626);color:#fff;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:14px 24px;border-radius:14px;border:0;cursor:pointer">Desbloquear con huella o rostro</button>' +
+            '<p id="kvLkErr" style="font-size:11px;color:#f87171;min-height:16px;margin-top:8px;max-width:320px"></p><button type="button" id="kvLkPw" style="background:none;border:0;color:#94a3b8;font-size:12px;text-decoration:underline;cursor:pointer;margin-top:6px">Usar contraseña / iniciar sesión normal</button>';
+        document.body.appendChild(lk);
+        var locked = false, lockEmail = '';
+        function themeIcon() { var id = document.body.dataset.kvTheme; return (id && window.kvThemes && kvThemes[id]) ? '<svg viewBox="0 0 40 40" width="88" height="88">' + kvThemeIcon(kvThemes[id]) + '</svg>' : '<img src="icon-192.png" width="88" height="88" style="border-radius:20px" alt="">'; }
+        function showLock(email) {
+            lockEmail = String(email).toLowerCase(); locked = true; lk.style.display = 'flex';
+            $('kvLkIco').innerHTML = themeIcon(); $('kvLkUser').textContent = lockEmail; $('kvLkErr').textContent = '';
+            var id = document.body.dataset.kvTheme; $('kvLkTheme').textContent = (id && window.kvThemes && kvThemes[id]) ? kvThemes[id].n : '';
+            ['mainAppView', 'authView', 'pendingView'].forEach(function (i) { var e = $(i); if (e) e.setAttribute('inert', ''); });
+            setTimeout(function () { try { $('kvLkBio').focus(); } catch (e) {} }, 40);
+        }
+        function hideLock() { locked = false; lk.style.display = 'none'; ['mainAppView', 'authView', 'pendingView'].forEach(function (i) { var e = $(i); if (e) e.removeAttribute('inert'); }); }
+        async function unlock() {
+            var r = rec(lockEmail); if (!r) { hideLock(); return; }
+            $('kvLkErr').textContent = '';
+            try {
+                var ch = rnd(32);
+                var cred = await navigator.credentials.get({ publicKey: { challenge: ch, rpId: location.hostname, allowCredentials: [{ type: 'public-key', id: unb64u(r.id), transports: ['internal'] }], userVerification: 'required', timeout: 60000 } });
+                var cd = JSON.parse(new TextDecoder().decode(cred.response.clientDataJSON));
+                if (cred && b64u(cred.rawId) === r.id && cd.type === 'webauthn.get' && cd.challenge === b64u(ch)) hideLock(); else throw new Error('x');
+            } catch (e) { $('kvLkErr').textContent = 'No se pudo verificar. Intenta de nuevo o entra con tu contraseña.'; }
+        }
+        // Respaldo obligatorio: entrar con las credenciales de siempre
+        async function useLogin() { hideLock(); try { await logoutApp(); } catch (e) { try { firebase.auth().signOut().then(function () { location.reload(); }); } catch (x) { location.reload(); } } }
+        $('kvLkBio').addEventListener('click', unlock); $('kvLkPw').addEventListener('click', useLogin);
+
+        // Al abrir o recargar la app con sesión activa y huella/rostro vinculado en este equipo
+        var em = last(); if (em && linkedFor(em)) showLock(em);
+        try { firebase.auth().onAuthStateChanged(function (u) { if (!u) { hideLock(); return; } if (locked && String(u.email || '').toLowerCase() !== lockEmail) hideLock(); }); } catch (e) {}
+
+        // Bloqueo por inactividad: con huella vinculada, en vez de cerrar la sesión se bloquea la pantalla
+        var idleAt = 0, kt = window.kvToast;
+        if (typeof kt === 'function') window.kvToast = function (msg, kind) {
+            try { if (typeof msg === 'string' && msg.indexOf('Sesión cerrada por inactividad') === 0 && currentUser && linkedFor(currentUser.email)) { idleAt = Date.now(); msg = 'Pantalla bloqueada por inactividad. Desbloquéala con tu huella o rostro.'; } } catch (e) {}
+            return kt.call(this, msg, kind);
+        };
+        var lo = window.logoutApp;
+        window.logoutApp = async function () {
+            if (idleAt && Date.now() - idleAt < 1500 && currentUser && linkedFor(currentUser.email)) { idleAt = 0; showLock(currentUser.email); return; }
+            return lo.apply(this, arguments);
+        };
+        // Al volver a la app tras un rato en segundo plano
+        var hiddenAt = 0;
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) { hiddenAt = Date.now(); return; }
+            var mv = $('mainAppView');
+            if (hiddenAt && Date.now() - hiddenAt > RELOCK_MS && currentUser && linkedFor(currentUser.email) && mv && !mv.classList.contains('hidden') && !locked) showLock(currentUser.email);
+        });
+
+        // ---- Vincular / desvincular desde Configuración ----
+        async function link() {
+            if (!currentUser) return false; var email = String(currentUser.email).toLowerCase();
+            try {
+                var cred = await navigator.credentials.create({ publicKey: {
+                    rp: { name: 'Kolaboradorf VE', id: location.hostname }, user: { id: enc.encode(email).slice(0, 64), name: email, displayName: currentUser.name || email }, challenge: rnd(32),
+                    pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+                    authenticatorSelection: { authenticatorAttachment: 'platform', userVerification: 'required', residentKey: 'discouraged', requireResidentKey: false }, timeout: 60000, attestation: 'none' } });
+                localStorage.setItem(KEY(email), JSON.stringify({ id: b64u(cred.rawId), device: kvDeviceId(), ts: Date.now() })); localStorage.setItem('kv_bio_last', email); return true;
+            } catch (e) { return false; }
+        }
+        var sm = $('settingsModal');
+        if (sm && sm.firstElementChild) {
+            var bc = document.createElement('div'); bc.id = 'bioCard'; bc.style.display = 'none'; bc.className = 'space-y-3 bg-slate-950 p-4 rounded-2xl border border-slate-800 shadow-inner';
+            bc.innerHTML = '<div class="flex items-center justify-between gap-3"><div><h4 class="text-[11px] font-extrabold text-red-400 uppercase tracking-wider">Desbloqueo con huella o rostro</h4><p id="bioSt" class="text-[11px] text-slate-400 mt-0.5"></p></div><label class="kv-sw"><input type="checkbox" id="bioSw" aria-label="Desbloqueo con huella o rostro"><span></span></label></div>';
+            sm.firstElementChild.appendChild(bc);
+            $('bioSw').addEventListener('change', async function () {
+                var sw = this;
+                if (sw.checked) { var ok = await link(); if (!ok) { sw.checked = false; alert('No se pudo activar el desbloqueo con huella o rostro en este dispositivo.'); } else alert('¡Desbloqueo con huella o rostro activado en este dispositivo!'); }
+                else { if (currentUser) kvBio.clear(currentUser.email); alert('Desbloqueo con huella o rostro desactivado.'); }
+                updCard();
+            });
+        }
+        function updCard() {
+            var c = $('bioCard'); if (!c) return;
+            c.style.display = supported ? '' : 'none';   // sin sensor compatible: la opción se oculta sin mostrar errores
+            if (!supported) return; var on = !!(currentUser && linkedFor(currentUser.email));
+            $('bioSw').checked = on; $('bioSt').textContent = on ? 'Activado en este dispositivo.' : 'Desactivado en este dispositivo.';
+        }
+        var os = window.openSettings; if (typeof os === 'function') window.openSettings = function () { var r = os.apply(this, arguments); probe.then(updCard); return r; };
+
+        // Aviso opcional tras iniciar sesión (solo colaboradores, una vez cada 14 días)
+        function offer() {
+            var ws = $('workerSection'); if (!supported || !currentUser || currentUser.isAdmin || !ws || linkedFor(currentUser.email)) return;
+            var d = Number((function () { try { return localStorage.getItem('kv_bio_dismiss'); } catch (e) { return 0; } })() || 0); if (Date.now() - d < 14 * 864e5) return;
+            if ($('kvBioBanner')) return;
+            var b = document.createElement('div'); b.id = 'kvBioBanner'; b.setAttribute('role', 'status'); b.className = 'flex-col sm:flex-row items-center justify-between gap-3 rounded-2xl px-5 py-3 text-xs font-bold shadow-lg';
+            b.style.cssText = 'display:flex;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.45);color:#e9d5ff';
+            b.innerHTML = '<span>¿Quieres desbloquear la app con tu huella o rostro?</span><span class="flex gap-2"><button type="button" id="kvBioOk" class="bg-purple-500 hover:bg-purple-400 text-white text-[11px] font-black px-4 py-1.5 rounded-lg uppercase tracking-wider">Activar</button><button type="button" id="kvBioNo" class="text-[11px] font-bold px-3 py-1.5 rounded-lg border border-purple-400/40 text-purple-200">Ahora no</button></span>';
+            ws.insertBefore(b, $('kvWTabs') || ws.firstChild);
+            $('kvBioNo').addEventListener('click', function () { try { localStorage.setItem('kv_bio_dismiss', String(Date.now())); } catch (e) {} b.remove(); });
+            $('kvBioOk').addEventListener('click', async function () { var ok = await link(); alert(ok ? '¡Desbloqueo con huella o rostro activado en este dispositivo!' : 'No se pudo activar el desbloqueo en este dispositivo.'); if (ok) b.remove(); updCard(); });
+        }
+        var la = window.launchAppSession;
+        window.launchAppSession = async function (a) { await la(a); probe.then(function () { updCard(); setTimeout(offer, 1200); }); };
+    })();
+    </script>
+
+    <script>
+    /* Efectos de fondo programables (inicio y fin), independientes del tema · 100 % aditivo */
+    (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        var esc = function (v) { return escapeHTML(v); };
+        var today = function () { return ymdLocal(new Date()); };
+        var KINDS = [['snow', 'Nieve'], ['fireworks', 'Fuegos artificiales'], ['confetti', 'Confeti'], ['glow', 'Luces suaves'], ['stars', 'Estrellas'], ['sparks', 'Chispas'], ['leaves', 'Hojas'], ['bubbles', 'Burbujas']];
+        var COL = { snow: ['#ffffff'], fireworks: ['#fbbf24', '#f472b6', '#22d3ee', '#ffffff'], confetti: ['#f472b6', '#a855f7', '#22d3ee', '#fde047', '#4ade80'], glow: ['#a78bfa', '#ddd6fe', '#ffffff'], stars: ['#facc15', '#2563eb', '#dc2626'], sparks: ['#fb923c', '#fbbf24', '#fde68a'], leaves: ['#16a34a', '#65a30d', '#f59e0b', '#b45309'], bubbles: ['#ffffff', '#fecaca'] };
+        var NAME = { tema: 'Efecto del tema activo' }; KINDS.forEach(function (k) { NAME[k[0]] = k[1]; });
+        var items = [], solo = false, lastT = null, lastOn = true, seen = false;
+        try { var c = JSON.parse(localStorage.getItem('kv_fx_prog') || 'null'); if (c) { items = c.items || []; solo = !!c.solo; } } catch (e) {}
+        function active() { var t = today(), best = null; items.forEach(function (x) { if ((COL[x.efecto] || x.efecto === 'tema') && x.desde <= t && t <= x.hasta && (!best || x.desde >= best.desde)) best = x; }); return best; }
+        // Prioridad: efecto programado vigente > (si se pidió "solo programados") nada > efecto propio del tema
+        if (window.kvFx) {
+            var base = kvFx.set;
+            var decide = function (t, on) {
+                if (!on) return { t: null, why: 'apagado' };
+                var it = active();
+                if (it) return it.efecto === 'tema' ? { t: t, why: 'programado (efecto del tema)' } : { t: { fx: [it.efecto, COL[it.efecto]] }, why: 'programado: ' + it.efecto };
+                if (solo) return { t: null, why: 'solo programados' };
+                return { t: t, why: 'tema' };
+            };
+            window.kvFxDecide = decide;
+            kvFx.set = function (t, on) { seen = true; lastT = t; lastOn = on; var d = decide(t, on); return base.call(kvFx, d.t, !!d.t && on); };
+        }
+        function reapply() { if (window.kvFx && seen) kvFx.set(lastT, lastOn); }
+        setInterval(reapply, 60000);
+        try {
+            db.collection('config').doc('efectosProgramados').onSnapshot(function (s) {
+                var d = s.exists ? s.data() : null; items = (d && Array.isArray(d.items)) ? d.items : []; solo = !!(d && d.solo);
+                try { localStorage.setItem('kv_fx_prog', JSON.stringify({ items: items, solo: solo })); } catch (e) {}
+                render(); reapply();
+            }, function () {});
+        } catch (e) {}
+
+        // ---- Panel del administrador: Temas > Programar efectos ----
+        var grid = document.querySelector('#admMain > .grid');
+        var INP = 'w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600';
+        function plus(n) { var d = new Date(); d.setDate(d.getDate() + n); return ymdLocal(d); }
+        function render() {
+            var box = $('efList'); if (!box) return; var t = today();
+            var rows = items.slice().sort(function (a, b) { return String(a.desde).localeCompare(String(b.desde)); });
+            box.innerHTML = rows.length ? rows.map(function (x) {
+                var st = t < x.desde ? ['Próximo', '#60a5fa'] : (t > x.hasta ? ['Finalizado', '#94a3b8'] : ['Activo ahora', '#22c55e']);
+                return '<div class="flex items-center gap-3 bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs"><div class="min-w-0 flex-1"><b class="text-white">' + esc(NAME[x.efecto] || x.efecto) + '</b><div class="text-[11px] text-slate-400">' + esc(x.desde) + ' al ' + esc(x.hasta) + '</div></div><b style="color:' + st[1] + '" class="text-[11px] whitespace-nowrap">' + st[0] + '</b><button type="button" data-i="' + esc(x.id) + '" class="ef-del text-red-300 hover:text-red-200 text-lg leading-none px-2" aria-label="Quitar">&times;</button></div>';
+            }).join('') : '<p class="text-xs text-slate-500 text-center py-3">No hay efectos programados.</p>';
+            var sw = $('efSolo'); if (sw) sw.checked = solo;
+        }
+        function save(next, nextSolo) { return db.collection('config').doc('efectosProgramados').set({ items: next, solo: nextSolo, ts: new Date().toISOString(), por: currentUser ? currentUser.email : '' }); }
+        if (grid) {
+            var pE = document.createElement('div'); pE.setAttribute('data-sec', 'temas'); pE.style.display = 'none';
+            pE.className = 'lg:col-span-2 bg-slate-900/90 backdrop-blur-xl rounded-2xl p-6 border border-slate-800 space-y-4 shadow-xl';
+            pE.innerHTML = '<div class="border-b border-slate-800 pb-3"><h4 class="text-sm font-extrabold text-white">Programar efectos de fondo</h4><p class="text-xs text-slate-400 mt-0.5">Elige un efecto (nieve, fuegos artificiales, confeti...) y los días en que se muestra, sin importar qué tema esté activo. Se enciende y se apaga solo. Si ninguno está vigente, vuelve el efecto propio del tema.</p></div>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-4 gap-3"><div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Efecto</label><select id="efKind" class="' + INP + '"><option value="tema">Efecto del tema activo</option>' + KINDS.map(function (k) { return '<option value="' + k[0] + '">' + k[1] + '</option>'; }).join('') + '</select></div>' +
+                '<div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Desde</label><input type="date" id="efDesde" class="' + INP + '"></div><div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Hasta (inclusive)</label><input type="date" id="efHasta" class="' + INP + '"></div>' +
+                '<div class="flex items-end"><button type="button" id="efAdd" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 rounded-xl uppercase tracking-wider">Programar</button></div></div>' +
+                '<label class="flex items-center gap-3 text-xs text-slate-300"><span class="kv-sw"><input type="checkbox" id="efSolo"><span></span></span> Mostrar solo los efectos programados (el tema no anima por sí solo)</label>' +
+                '<div id="efList" class="space-y-2"></div><button type="button" id="efClean" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1 rounded-lg border border-slate-700 font-semibold">Quitar los finalizados</button>';
+            grid.appendChild(pE); $('efDesde').value = today(); $('efHasta').value = plus(7); render();
+            $('efAdd').addEventListener('click', async function () {
+                var k = $('efKind').value, d = $('efDesde').value, h = $('efHasta').value;
+                if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || !/^\d{4}-\d{2}-\d{2}$/.test(h)) { alert('Escriba las dos fechas: desde y hasta.'); return; }
+                if (h < d) { alert('La fecha final no puede ser anterior a la inicial.'); return; }
+                if (h < today()) { alert('La fecha final ya pasó: elija fechas desde hoy en adelante.'); return; }
+                if (items.length >= 60) { alert('Hay demasiados efectos programados: quite los finalizados primero.'); return; }
+                try { await save(items.concat([{ id: String(Date.now()), efecto: k, desde: d, hasta: h }]), solo); window.kvLog && kvLog('Tema', 'Programó el efecto "' + NAME[k] + '" del ' + d + ' al ' + h); alert('¡Efecto programado con éxito! Se encenderá solo el ' + d + ' y se apagará después del ' + h + '.'); }
+                catch (e) { alert('Error al programar el efecto: ' + (e.code || e.message)); }
+            });
+            $('efList').addEventListener('click', async function (e) {
+                var b = e.target.closest('button.ef-del'); if (!b) return; var id = b.getAttribute('data-i'), x = items.filter(function (y) { return y.id === id; })[0]; if (!x) return;
+                if (!(await kvConfirm('¿Quitar la programación del efecto "' + (NAME[x.efecto] || x.efecto) + '" (' + x.desde + ' al ' + x.hasta + ')?'))) return;
+                try { await save(items.filter(function (y) { return y.id !== id; }), solo); window.kvLog && kvLog('Tema', 'Quitó la programación de un efecto'); alert('Programación eliminada.'); } catch (er) { alert('Error al quitar la programación.'); }
+            });
+            $('efClean').addEventListener('click', async function () {
+                var t = today(), keep = items.filter(function (x) { return x.hasta >= t; });
+                if (keep.length === items.length) { alert('No hay efectos finalizados para quitar.'); return; }
+                try { await save(keep, solo); alert('Se quitaron los efectos finalizados.'); } catch (e) { alert('Error al limpiar.'); }
+            });
+            $('efSolo').addEventListener('change', async function () {
+                var v = this.checked;
+                try { await save(items, v); window.kvLog && kvLog('Tema', v ? 'Activó "solo efectos programados"' : 'Desactivó "solo efectos programados"'); alert(v ? 'Ahora solo se mostrarán los efectos programados.' : 'El tema vuelve a animar por sí solo.'); }
+                catch (e) { this.checked = !v; alert('Error al cambiar el ajuste.'); }
+            });
+        }
+    })();
+    </script>
+
 </body>
 </html>
