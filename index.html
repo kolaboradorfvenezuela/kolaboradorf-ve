@@ -1042,6 +1042,15 @@
                             <button type="button" onclick="generateWeeklyIncentive()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl transition text-xs shadow-lg shadow-emerald-600/30 uppercase tracking-wider flex items-center justify-center gap-2"><i class="kv-i kv-i-save"></i> Generar incentivo de la semana</button>
                             <h4 class="text-[11px] font-extrabold text-slate-300 uppercase tracking-wider pt-2">Mis incentivos generados</h4>
                             <div id="cierreResult" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+                            <div class="border-t border-slate-800 pt-4 mt-4 space-y-3">
+                                <div class="flex flex-wrap justify-between items-center gap-2">
+                                    <h4 class="text-[11px] font-extrabold text-white uppercase tracking-wider">Historial de reportes archivados</h4>
+                                    <span class="text-[10px] text-slate-400">Cada semana se archiva al generar su cierre</span>
+                                </div>
+                                <div id="weeklyArchiveHistory" class="space-y-3">
+                                    <p class="text-[11px] text-slate-400 text-center py-2">Cargando archivos semanales...</p>
+                                </div>
+                            </div>
                         </div>
 
                         <div class="flex justify-end pt-2">
@@ -2209,12 +2218,18 @@
                     </div>
                     ${pendientesHtml}
                 `;
+                const actions = document.createElement('div');
+                actions.className = 'flex flex-wrap gap-2 pt-2';
+                actions.innerHTML = '<button type="button" class="text-[10px] bg-emerald-700/80 hover:bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg font-bold">Enviar por WhatsApp</button><button type="button" class="text-[10px] bg-sky-700/80 hover:bg-sky-600 text-white px-2.5 py-1.5 rounded-lg font-bold">Enviar por correo</button>';
+                actions.children[0].addEventListener('click', function () { shareDailyReport(rec, 'whatsapp'); });
+                actions.children[1].addEventListener('click', function () { shareDailyReport(rec, 'email'); });
+                card.appendChild(actions);
                 container.appendChild(card);
             });
         }
 
         async function clearAllHistory() {
-            if (!(await kvConfirm("⚠️ ¿Estás seguro de que deseas borrar por completo todo el historial acumulado?"))) return;
+            if (!(await kvConfirm("⚠️ ¿Deseas borrar los registros operativos de jornadas? Los cierres y archivos semanales ya archivados NO se borrarán."))) return;
 
             try {
                 const docRef = db.collection("historial_jornadas").doc(currentUser.email);
@@ -2225,7 +2240,7 @@
                 renderScreenDashboardChart(cachedUserRecords);
                 updateWeeklyCardFromHistory(cachedUserRecords);
 
-                alert("🗑️ ¡Historial borrado y reiniciado con éxito!");
+                alert("🗑️ Registros operativos limpiados. Los cierres y archivos semanales archivados se conservaron.");
             } catch (error) {
                 alert("Error al limpiar el historial en la nube.");
             }
@@ -2367,6 +2382,7 @@
 
         // ===== INCENTIVO SEMANAL: generar, guardar y mostrar fecha de cobro =====
         let cachedCierres = [];
+        let cachedWeeklyArchives = [];
 
         function ymdLocal(d) {
             return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -2391,14 +2407,46 @@
                 const doc = await db.collection("historial_jornadas").doc(currentUser.email).get();
                 cachedCierres = (doc.exists && doc.data().cierres) ? doc.data().cierres : [];
             } catch (e) { cachedCierres = []; }
+            await loadWeeklyArchives();
             renderCierres();
             updateWeeklyCardFromHistory(cachedUserRecords);
         }
 
-        // Solo cuentan los registros posteriores al último incentivo generado
+        async function loadWeeklyArchives() {
+            if (!currentUser || !currentUser.email) return;
+            try {
+                const snap = await db.collection('historial_jornadas').doc(currentUser.email)
+                    .collection('archivos_semanales').orderBy('weekStart', 'desc').get();
+                cachedWeeklyArchives = snap.docs.map(function (d) { return Object.assign({ archiveId: d.id }, d.data()); });
+            } catch (e) {
+                cachedWeeklyArchives = [];
+                console.warn('No se pudieron cargar los archivos semanales:', e);
+            }
+            // Mostrar también los cierres antiguos que no tienen copia detallada (antes de esta actualización).
+            const archiveWeeks = new Set(cachedWeeklyArchives.map(function (a) { return a.weekStart || a.archiveId; }));
+            (cachedCierres || []).forEach(function (c) {
+                if (!c.hasta) return;
+                const parts = c.hasta.split('-').map(Number);
+                const dow = (new Date(parts[0], parts[1] - 1, parts[2]).getDay() + 6) % 7;
+                const monday = ymdLocal(new Date(parts[0], parts[1] - 1, parts[2] - dow));
+                if (!archiveWeeks.has(monday)) {
+                    cachedWeeklyArchives.push({ archiveId: 'legacy-' + monday, weekStart: monday, monthKey: monday.slice(0, 7), desde: c.desde, hasta: c.hasta, cierre: c, records: [], registrosCount: c.registros || 0, cajasEntregadas: c.cajasEntregadas || 0, cajasDevueltas: c.cajasDevueltas || 0 });
+                    archiveWeeks.add(monday);
+                }
+            });
+            renderWeeklyArchives();
+        }
+
+        // Excluye jornadas ya archivadas, aunque sigan visibles en el historial operativo.
         function recordsSinceLastClose() {
+            const closedTickets = new Set();
+            (cachedCierres || []).forEach(function (c) { (c.recordTickets || []).forEach(function (t) { if (t != null) closedTickets.add(String(t)); }); });
+            (cachedWeeklyArchives || []).forEach(function (a) { (a.recordTickets || []).forEach(function (t) { if (t != null) closedTickets.add(String(t)); }); });
             const last = cachedCierres.length ? cachedCierres[0].generadoEn : null;
-            return cachedUserRecords.filter(r => !last || !r.timestamp || r.timestamp > last);
+            return (cachedUserRecords || []).filter(function (r) {
+                if (r.ticket != null && closedTickets.has(String(r.ticket))) return false;
+                return !last || !r.timestamp || r.timestamp > last;
+            });
         }
 
         function fmtBs(n) { return Number(n).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
@@ -2446,88 +2494,198 @@
                 </div>`).join('');
         }
 
+        function archiveMonthLabel(monthKey) {
+            const parts = String(monthKey || '').split('-').map(Number);
+            if (parts.length !== 2 || !parts[0] || !parts[1]) return monthKey || 'Sin fecha';
+            return new Date(parts[0], parts[1] - 1, 1).toLocaleDateString('es-VE', { month: 'long', year: 'numeric' });
+        }
+
+        function renderWeeklyArchives() {
+            const box = document.getElementById('weeklyArchiveHistory');
+            if (!box) return;
+            if (!cachedWeeklyArchives || !cachedWeeklyArchives.length) {
+                box.innerHTML = '<p class="text-[11px] text-slate-400 text-center py-2">Todavía no hay semanas archivadas. Al generar un incentivo, la semana se guardará aquí de inmediato.</p>';
+                return;
+            }
+            const groups = {};
+            cachedWeeklyArchives.forEach(function (a) {
+                const key = a.monthKey || String(a.weekStart || a.desde || '').slice(0, 7) || 'sin-fecha';
+                (groups[key] = groups[key] || []).push(a);
+            });
+            box.innerHTML = Object.keys(groups).sort().reverse().map(function (monthKey) {
+                const weeks = groups[monthKey].sort(function (a, b) { return String(b.weekStart || b.desde).localeCompare(String(a.weekStart || a.desde)); });
+                const items = weeks.map(function (a) {
+                    const c = a.cierre || a;
+                    const rows = (a.records || []).map(function (r) {
+                        const e = r.entradas || {};
+                        return '<div class="grid grid-cols-2 sm:grid-cols-4 gap-1 border-t border-slate-800/80 py-2 text-[10px] text-slate-300">' +
+                            '<span><b class="text-white">' + escapeHTML(r.fecha || '-') + '</b> · Ruta ' + escapeHTML(r.ruta || '-') + '</span>' +
+                            '<span>Carga: <b>' + escapeHTML(r.cargaInicial || 0) + '</b></span>' +
+                            '<span>Entregadas: <b class="text-emerald-300">' + escapeHTML((Number(r.cargaNetaDia) || 0) + (Number(e.pep) || 0) + (Number(e.vac) || 0) + (Number(e.vta) || 0)) + '</b></span>' +
+                            '<span>Devueltas: <b class="text-amber-300">' + escapeHTML(e.dev != null ? e.dev : 0) + '</b> · Incentivo: $' + escapeHTML(Number(r.incentivoDiarioUSD || 0).toFixed(2)) + '</span>' +
+                            '<span class="col-span-2 sm:col-span-4">F1: ' + escapeHTML(e.f1 || 0) + ' · F2: ' + escapeHTML(e.f2 || 0) + ' · G1: ' + escapeHTML(e.g1 || 0) + ' · G2: ' + escapeHTML(e.g2 || 0) + ' · Dev.: ' + escapeHTML(e.dev || 0) + ' · Pep.: ' + escapeHTML(e.pep || 0) + ' · Vacíos: ' + escapeHTML(e.vac || 0) + ' · Botellas: ' + escapeHTML(e.vta || 0) + '</span>' +
+                            (r.productosPendientes ? '<span class="col-span-2 sm:col-span-4 text-amber-300">Pendientes: ' + escapeHTML(r.productosPendientes) + '</span>' : '') +
+                            '</div>';
+                    }).join('');
+                    const id = escapeHTML(a.archiveId || a.weekStart || '');
+                    return '<details class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-xs space-y-2">' +
+                        '<summary class="cursor-pointer flex flex-wrap justify-between gap-2 text-white font-bold"><span>Semana ' + escapeHTML(c.desde || a.desde || '-') + ' al ' + escapeHTML(c.hasta || a.hasta || '-') + '</span><span class="text-emerald-300">$' + escapeHTML(Number(c.montoACobrar || 0).toFixed(2)) + ' USD</span></summary>' +
+                        '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px] text-slate-300 pt-2">' +
+                        '<span>Jornadas: <b>' + escapeHTML(a.registrosCount != null ? a.registrosCount : (a.records || []).length) + '</b></span>' +
+                        '<span>Entregadas: <b class="text-emerald-300">' + escapeHTML(a.cajasEntregadas || 0) + '</b></span>' +
+                        '<span>Devueltas: <b class="text-amber-300">' + escapeHTML(a.cajasDevueltas || 0) + '</b></span>' +
+                        '<span>Efectividad: <b>' + escapeHTML(c.efectividadPromedio || '0') + '%</b></span>' +
+                        '<span>Incentivo: <b>$' + escapeHTML(Number(c.totalAcumulado || 0).toFixed(2)) + '</b></span>' +
+                        '<span>Bono: <b>$' + escapeHTML(Number(c.bonoEfectividad || 0).toFixed(2)) + '</b></span>' +
+                        '<span>Total Bs.: <b>' + (c.montoBs ? 'Bs. ' + escapeHTML(fmtBs(c.montoBs)) : 'No disponible') + '</b></span>' +
+                        '<span>Ticket: <b>#' + escapeHTML(c.ticket || '-') + '</b></span></div>' +
+                        '<div class="flex flex-wrap gap-2 pt-2"><button type="button" data-archive="' + id + '" data-channel="whatsapp" class="kvArchiveShare text-[10px] bg-emerald-700 hover:bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg font-bold">Enviar por WhatsApp</button><button type="button" data-archive="' + id + '" data-channel="email" class="kvArchiveShare text-[10px] bg-sky-700 hover:bg-sky-600 text-white px-2.5 py-1.5 rounded-lg font-bold">Enviar por correo</button></div>' +
+                        '<div class="pt-2"><p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Detalle de jornadas archivadas (' + (a.records || []).length + ')</p>' + (rows || '<p class="text-[10px] text-amber-300 py-2">Este cierre es anterior a la función de archivo detallado. Solo se conserva el resumen original.</p>') + '</div>' +
+                        '</details>';
+                }).join('');
+                return '<section class="space-y-2"><h5 class="text-[11px] font-extrabold text-red-300 uppercase tracking-wider">' + escapeHTML(archiveMonthLabel(monthKey)) + '</h5>' + items + '</section>';
+            }).join('');
+            box.querySelectorAll('.kvArchiveShare').forEach(function (btn) {
+                btn.addEventListener('click', function () { shareWeeklyArchive(btn.getAttribute('data-archive'), btn.getAttribute('data-channel')); });
+            });
+        }
+
+        function dailyReportText(r) {
+            const e = r.entradas || {};
+            return 'REPORTE DIARIO · KOLABORADORF VE\nColaborador: ' + (r.colaboradorNombre || (currentUser && currentUser.name) || '') +
+                '\nCargo: ' + (r.userRole || (currentUser && currentUser.role) || '') + '\nFecha: ' + (r.fecha || '-') + '\nRuta: ' + (r.ruta || '-') +
+                '\nCarga inicial: ' + (r.cargaInicial || 0) + '\nCarga neta: ' + (r.cargaNetaDia || 0) +
+                '\nCajas entregadas: ' + ((Number(r.cargaNetaDia) || 0) + (Number(e.pep) || 0) + (Number(e.vac) || 0) + (Number(e.vta) || 0)) +
+                '\nCajas devueltas: ' + (e.dev || 0) + '\nEfectividad: ' + (r.efectividad || 0) + '%\nIncentivo: $' + Number(r.incentivoDiarioUSD || 0).toFixed(2) +
+                '\nEntradas F1/F2/G1/G2: ' + [e.f1 || 0, e.f2 || 0, e.g1 || 0, e.g2 || 0].join('/') +
+                '\nPepitos: ' + (e.pep || 0) + ' · Vacíos: ' + (e.vac || 0) + ' · Botellas: ' + (e.vta || 0) +
+                '\nProductos pendientes: ' + (r.productosPendientes || 'Ninguno') + '\nTicket: ' + (r.ticket || '-');
+        }
+
+        async function sendReportEmail(subject, body) {
+            const recipient = prompt('¿A qué correo deseas enviar este reporte?');
+            if (!recipient) return;
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(recipient.trim())) { alert('Escribe una dirección de correo válida.'); return; }
+            try {
+                await emailjs.send('service_p63esgd', 'template_dl48xbt', {
+                    email: recipient.trim(), to_email: recipient.trim(), name: currentUser.name || 'Colaborador',
+                    colaborador_nombre: currentUser.name || 'Colaborador', cargo_colaborador: currentUser.role || '',
+                    anos_servicio: 'Reporte Kolaboradorf VE', fecha: ymdLocal(new Date()), nro_ruta: subject,
+                    total_entregado: subject, productos_pendientes: body
+                });
+                alert('Reporte enviado por correo a ' + recipient.trim() + '.');
+            } catch (e) { alert('No se pudo enviar el correo: ' + (e.text || e.message || 'Error de EmailJS')); }
+        }
+
+        function shareDailyReport(record, channel) {
+            const body = dailyReportText(record);
+            if (channel === 'whatsapp') window.open('https://wa.me/?text=' + encodeURIComponent(body), '_blank', 'noopener');
+            else sendReportEmail('Reporte diario · Ruta ' + (record.ruta || ''), body);
+        }
+
+        function shareWeeklyArchive(archiveId, channel) {
+            const a = (cachedWeeklyArchives || []).find(function (x) { return String(x.archiveId) === String(archiveId); });
+            if (!a) { alert('No se encontró el archivo semanal. Actualiza el historial e inténtalo nuevamente.'); return; }
+            const c = a.cierre || a;
+            let body = 'CIERRE SEMANAL · KOLABORADORF VE\nColaborador: ' + (a.colaboradorNombre || (currentUser && currentUser.name) || '') +
+                '\nSemana: ' + (c.desde || a.desde) + ' al ' + (c.hasta || a.hasta) + '\nJornadas: ' + (a.registrosCount || (a.records || []).length) +
+                '\nCajas entregadas: ' + (a.cajasEntregadas || 0) + '\nCajas devueltas: ' + (a.cajasDevueltas || 0) +
+                '\nEfectividad promedio: ' + (c.efectividadPromedio || 0) + '%\nIncentivo acumulado: $' + Number(c.totalAcumulado || 0).toFixed(2) +
+                '\nBono: $' + Number(c.bonoEfectividad || 0).toFixed(2) + '\nTotal a cobrar: $' + Number(c.montoACobrar || 0).toFixed(2) +
+                '\nEquivalente Bs.: ' + (c.montoBs ? fmtBs(c.montoBs) : 'No disponible') + '\nTicket: ' + (c.ticket || '-');
+            (a.records || []).forEach(function (r, i) { body += '\n\nJORNADA ' + (i + 1) + '\n' + dailyReportText(r); });
+            if (channel === 'whatsapp') window.open('https://wa.me/?text=' + encodeURIComponent(body), '_blank', 'noopener');
+            else sendReportEmail('Cierre semanal · ' + (c.desde || a.desde) + ' al ' + (c.hasta || a.hasta), body);
+        }
+
         async function generateWeeklyIncentive() {
             if (!currentUser || !currentUser.email) return;
             const recs = recordsSinceLastClose();
-            if (recs.length === 0) {
-                alert("No hay registros nuevos para generar el incentivo. Guarda tus jornadas primero.");
-                return;
-            }
+            if (!recs.length) { alert('No hay jornadas nuevas para archivar. Guarda tus jornadas primero.'); return; }
 
-            let total = 0, sumEf = 0, dias = 0;
+            let total = 0, sumEf = 0, dias = 0, cajasEntregadas = 0, cajasDevueltas = 0;
             const fechas = [];
-            recs.forEach(r => {
-                total += parseFloat(r.incentivoDiarioUSD) || 0;
-                // Los días Exprés (sin carga) no suman ni restan en la efectividad
-                if ((parseFloat(r.cargaInicial) || 0) > 0) { sumEf += parseFloat(r.efectividad) || 0; dias++; }
+            recs.forEach(function (r) {
+                const e = r.entradas || {};
+                total += Number(r.incentivoDiarioUSD) || 0;
+                if ((Number(r.cargaInicial) || 0) > 0) { sumEf += Number(r.efectividad) || 0; dias++; }
+                cajasEntregadas += (Number(r.cargaNetaDia) || 0) + (Number(e.pep) || 0) + (Number(e.vac) || 0) + (Number(e.vta) || 0);
+                cajasDevueltas += Number(e.dev != null ? e.dev : r.devueltas) || 0;
                 if (r.fecha) fechas.push(r.fecha);
             });
             fechas.sort();
-            const promedio = dias > 0 ? sumEf / dias : 0;
-            const califica = dias > 0 && promedio >= 97.0;
+            const promedio = dias ? sumEf / dias : 0;
+            const califica = dias > 0 && promedio >= 97;
             const desde = fechas[0] || ymdLocal(new Date());
             const hasta = fechas[fechas.length - 1] || desde;
-
-            // El incentivo y la efectividad se cobran una sola vez por semana
-            const lunesDe = ymd => { const [y, m, d] = ymd.split('-').map(Number); const dow = (new Date(y, m - 1, d).getDay() + 6) % 7; return ymdLocal(new Date(y, m - 1, d - dow)); };
-            if (cachedCierres.some(c => lunesDe(c.hasta) === lunesDe(hasta))) {
-                alert("No se pudo generar: ya generaste el incentivo de esa semana. El incentivo y la efectividad se cobran una sola vez por semana.");
+            const lunesDe = function (ymd) { const p = ymd.split('-').map(Number); const dow = (new Date(p[0], p[1] - 1, p[2]).getDay() + 6) % 7; return ymdLocal(new Date(p[0], p[1] - 1, p[2] - dow)); };
+            const weekStart = lunesDe(hasta);
+            const semanasIncluidas = new Set(recs.filter(function (r) { return r.fecha; }).map(function (r) { return lunesDe(r.fecha); }));
+            if (semanasIncluidas.size > 1) {
+                alert('Hay jornadas de más de una semana pendientes. Para evitar mezclar incentivos, cierra cada semana por separado.');
                 return;
             }
+            const archiveId = weekStart;
+            if ((cachedCierres || []).some(function (c) { return lunesDe(c.hasta) === weekStart; }) || (cachedWeeklyArchives || []).some(function (a) { return String(a.archiveId || a.weekStart) === archiveId; })) {
+                alert('Esta semana ya tiene un cierre generado. No se creará un duplicado.'); return;
+            }
 
-            // Bono de efectividad definido por el administrador (monto único)
             let bono = 0;
-            try {
-                const cfg = await db.collection("config").doc("incentivos").get();
-                const d = cfg.exists ? cfg.data() : {};
-                bono = parseFloat(d.efe_monto) || 0;
-            } catch (e) {}
+            try { const cfg = await db.collection('config').doc('incentivos').get(); bono = parseFloat(cfg.exists ? cfg.data().efe_monto : 0) || 0; } catch (e) {}
             const bonoAplicado = califica ? bono : 0;
             const totalUSD = total + bonoAplicado;
-
-            // Tasa BCV actual (widget)
             try { if (window.kvRefreshRate) await window.kvRefreshRate(); } catch (e) {}
             const tasa = window.kvGetRate ? window.kvGetRate() : null;
             const totalBs = tasa ? totalUSD * tasa : null;
-
-            const resumen = `Semana ${desde} al ${hasta} (${recs.length} registro(s)).\nIncentivo acumulado: $${total.toFixed(2)}\nEfectividad promedio: ${promedio.toFixed(1)}% (${dias} día(s) de reparto; los días Exprés no cuentan)\n` +
-                (califica ? `Bono de efectividad: $${bonoAplicado.toFixed(2)}` : `No califica (menos de 97%): sin bono de efectividad`) +
-                `\nTotal a cobrar: $${totalUSD.toFixed(2)} USD` +
-                (totalBs ? `\nEquivale a Bs. ${fmtBs(totalBs)} (tasa BCV ${fmtBs(tasa)})` : `\nTasa BCV no disponible en este momento`) +
-                `\nFecha de cobro: ${fmtLongDate(payDateFor(hasta))}\n\n¿Generar mi incentivo de la semana?`;
+            const fechaCobro = payDateFor(hasta);
+            const resumen = 'Se archivarán de forma permanente ' + recs.length + ' jornada(s) de la semana ' + desde + ' al ' + hasta +
+                '.\nCajas entregadas: ' + cajasEntregadas + '\nCajas devueltas: ' + cajasDevueltas +
+                '\nIncentivo acumulado: $' + total.toFixed(2) + '\nEfectividad promedio: ' + promedio.toFixed(1) + '%\nBono: $' + bonoAplicado.toFixed(2) +
+                '\nTotal a cobrar: $' + totalUSD.toFixed(2) + ' USD' + (totalBs ? '\nEquivale a Bs. ' + fmtBs(totalBs) : '') +
+                '\n\nLa semana y todos sus detalles se guardarán ahora en el historial mensual. ¿Confirmas el cierre?';
             if (!(await kvConfirm(resumen))) return;
 
             const cierre = {
-                generadoEn: new Date().toISOString(),
-                desde, hasta,
-                registros: recs.length,
-                diasReparto: dias,
-                cobrado: false,
-                totalAcumulado: Number(total.toFixed(2)),
-                efectividadPromedio: promedio.toFixed(1),
-                califica,
-                bonoEfectividad: Number(bonoAplicado.toFixed(2)),
-                montoACobrar: Number(totalUSD.toFixed(2)),
-                moneda: "USD",
-                tasaBCV: tasa || null,
-                montoBs: totalBs ? Number(totalBs.toFixed(2)) : null,
-                fechaCobro: payDateFor(hasta),
+                generadoEn: new Date().toISOString(), desde: desde, hasta: hasta, weekStart: weekStart, monthKey: weekStart.slice(0, 7),
+                registros: recs.length, diasReparto: dias, cajasEntregadas: cajasEntregadas, cajasDevueltas: cajasDevueltas,
+                recordTickets: recs.map(function (r) { return r.ticket; }).filter(function (t) { return t != null; }),
+                cobrado: false, totalAcumulado: Number(total.toFixed(2)), efectividadPromedio: promedio.toFixed(1), califica: califica,
+                bonoEfectividad: Number(bonoAplicado.toFixed(2)), montoACobrar: Number(totalUSD.toFixed(2)), moneda: 'USD',
+                tasaBCV: tasa || null, montoBs: totalBs ? Number(totalBs.toFixed(2)) : null, fechaCobro: fechaCobro,
                 rol: currentUser.role || 'Ayudante'
+            };
+            const snapshotRecords = JSON.parse(JSON.stringify(recs));
+            const archive = {
+                archiveId: archiveId, email: currentUser.email, colaboradorNombre: currentUser.name || '', rol: currentUser.role || 'Ayudante',
+                weekStart: weekStart, monthKey: weekStart.slice(0, 7), desde: desde, hasta: hasta, createdAt: cierre.generadoEn,
+                registrosCount: snapshotRecords.length, cajasEntregadas: cajasEntregadas, cajasDevueltas: cajasDevueltas,
+                recordTickets: cierre.recordTickets, cierre: cierre, records: snapshotRecords
             };
 
             try {
-                const docRef = db.collection("historial_jornadas").doc(currentUser.email);
-                const doc = await docRef.get();
-                const previos = (doc.exists && doc.data().cierres) ? doc.data().cierres : [];
+                const parentRef = db.collection('historial_jornadas').doc(currentUser.email);
+                const archiveRef = parentRef.collection('archivos_semanales').doc(archiveId);
                 cierre.ticket = await kvNextTicket();
-                previos.unshift(cierre);
-                await docRef.set({ cierres: previos }, { merge: true });
-                cachedCierres = previos;
-                renderCierres();
-                updateWeeklyCardFromHistory(cachedUserRecords);
-                alert("¡Incentivo de la semana generado con éxito! Cobras el " + fmtLongDate(cierre.fechaCobro) + ".");
+                archive.cierre.ticket = cierre.ticket;
+                await db.runTransaction(async function (tx) {
+                    const parentSnap = await tx.get(parentRef);
+                    const archiveSnap = await tx.get(archiveRef);
+                    if (archiveSnap.exists) throw new Error('ARCHIVE_ALREADY_EXISTS');
+                    const data = parentSnap.exists ? parentSnap.data() : {};
+                    const previos = Array.isArray(data.cierres) ? data.cierres : [];
+                    if (previos.some(function (c) { return c.weekStart === weekStart || (c.hasta && lunesDe(c.hasta) === weekStart); })) throw new Error('WEEK_ALREADY_CLOSED');
+                    tx.set(archiveRef, archive);
+                    previos.unshift(cierre);
+                    tx.set(parentRef, { cierres: previos }, { merge: true });
+                });
+                cachedCierres = [cierre].concat(cachedCierres || []);
+                cachedWeeklyArchives = [archive].concat((cachedWeeklyArchives || []).filter(function (a) { return a.archiveId !== archiveId; }));
+                renderCierres(); renderWeeklyArchives(); updateWeeklyCardFromHistory(cachedUserRecords);
+                alert('¡Semana archivada correctamente! Se guardaron ' + snapshotRecords.length + ' jornadas con todos sus detalles. El historial operativo no se borró.');
             } catch (error) {
-                alert("Error al guardar el incentivo de la semana.");
+                console.error('Error al archivar el cierre semanal:', error);
+                if (error && (error.message === 'ARCHIVE_ALREADY_EXISTS' || error.message === 'WEEK_ALREADY_CLOSED')) alert('No se guardó un duplicado: esa semana ya está archivada.');
+                else alert('No se pudo confirmar el archivo semanal en Firebase. Tus jornadas operativas se conservaron sin cambios. Verifica tu conexión e inténtalo de nuevo.');
             }
         }
 
@@ -2939,6 +3097,23 @@
                 var data = ud.data(); delete data.cambioEmail; data.email = nuevo; data.migradoDe = old;
                 await db.collection('usuarios').doc(nuevo).set(data);
                 if (hd.exists) await db.collection('historial_jornadas').doc(nuevo).set(hd.data());
+                // Migrar también los archivos semanales independientes antes de retirar el correo anterior.
+                try {
+                    var oldArchives = await oldHist.collection('archivos_semanales').get();
+                    var batchArchives = db.batch();
+                    oldArchives.docs.forEach(function (ad) {
+                        var archiveData = ad.data(); archiveData.email = nuevo;
+                        batchArchives.set(db.collection('historial_jornadas').doc(nuevo).collection('archivos_semanales').doc(ad.id), archiveData);
+                    });
+                    if (!oldArchives.empty) await batchArchives.commit();
+                    if (!oldArchives.empty) {
+                        var removeOldArchives = db.batch();
+                        oldArchives.docs.forEach(function (ad) { removeOldArchives.delete(ad.ref); });
+                        await removeOldArchives.commit();
+                    }
+                } catch (archiveMigrationError) {
+                    throw new Error('El correo cambió, pero no se pudieron migrar los archivos semanales: ' + archiveMigrationError.message);
+                }
                 await oldHist.delete().catch(function () {});
                 await oldUser.delete().catch(function () {});
                 currentUser.email = nuevo;
