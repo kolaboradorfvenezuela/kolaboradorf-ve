@@ -1044,8 +1044,13 @@
                             <div id="cierreResult" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
                             <div class="border-t border-slate-800 pt-4 mt-4 space-y-3">
                                 <div class="flex flex-wrap justify-between items-center gap-2">
-                                    <h4 class="text-[11px] font-extrabold text-white uppercase tracking-wider">Historial de reportes archivados</h4>
-                                    <span class="text-[10px] text-slate-400">Cada semana se archiva al generar su cierre</span>
+                                    <div>
+                                        <h4 class="text-[11px] font-extrabold text-white uppercase tracking-wider">Historial de reportes archivados</h4>
+                                        <span class="text-[10px] text-slate-400">Cada semana se archiva al generar su cierre</span>
+                                    </div>
+                                    <button type="button" onclick="openWeeklyReportsModal()" class="text-[10px] bg-red-600 hover:bg-red-500 text-white px-3 py-2 rounded-lg font-bold transition shadow">
+                                        <i class="kv-i kv-i-calendar"></i> Abrir historial completo
+                                    </button>
                                 </div>
                                 <div id="weeklyArchiveHistory" class="space-y-3">
                                     <p class="text-[11px] text-slate-400 text-center py-2">Cargando archivos semanales...</p>
@@ -2501,10 +2506,10 @@
         }
 
         function renderWeeklyArchives() {
-            const box = document.getElementById('weeklyArchiveHistory');
-            if (!box) return;
+            const boxes = ['weeklyArchiveHistory', 'weeklyArchiveHistoryModal'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+            if (!boxes.length) return;
             if (!cachedWeeklyArchives || !cachedWeeklyArchives.length) {
-                box.innerHTML = '<p class="text-[11px] text-slate-400 text-center py-2">Todavía no hay semanas archivadas. Al generar un incentivo, la semana se guardará aquí de inmediato.</p>';
+                boxes.forEach(function (box) { box.innerHTML = '<p class="text-[11px] text-slate-400 text-center py-3">Todavía no hay semanas archivadas. Al generar un incentivo, la semana se guardará aquí de inmediato.</p>'; });
                 return;
             }
             const groups = {};
@@ -2512,7 +2517,7 @@
                 const key = a.monthKey || String(a.weekStart || a.desde || '').slice(0, 7) || 'sin-fecha';
                 (groups[key] = groups[key] || []).push(a);
             });
-            box.innerHTML = Object.keys(groups).sort().reverse().map(function (monthKey) {
+            const html = Object.keys(groups).sort().reverse().map(function (monthKey) {
                 const weeks = groups[monthKey].sort(function (a, b) { return String(b.weekStart || b.desde).localeCompare(String(a.weekStart || a.desde)); });
                 const items = weeks.map(function (a) {
                     const c = a.cierre || a;
@@ -2545,9 +2550,33 @@
                 }).join('');
                 return '<section class="space-y-2"><h5 class="text-[11px] font-extrabold text-red-300 uppercase tracking-wider">' + escapeHTML(archiveMonthLabel(monthKey)) + '</h5>' + items + '</section>';
             }).join('');
-            box.querySelectorAll('.kvArchiveShare').forEach(function (btn) {
-                btn.addEventListener('click', function () { shareWeeklyArchive(btn.getAttribute('data-archive'), btn.getAttribute('data-channel')); });
+            boxes.forEach(function (box) {
+                box.innerHTML = html;
+                box.querySelectorAll('.kvArchiveShare').forEach(function (btn) {
+                    btn.addEventListener('click', function () { shareWeeklyArchive(btn.getAttribute('data-archive'), btn.getAttribute('data-channel')); });
+                });
             });
+        }
+
+        function openWeeklyReportsModal() {
+            const modal = document.getElementById('weeklyReportsModal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            renderWeeklyArchives();
+            if (!cachedWeeklyArchives || !cachedWeeklyArchives.length) loadWeeklyArchives();
+        }
+
+        function closeWeeklyReportsModal() {
+            const modal = document.getElementById('weeklyReportsModal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function refreshWeeklyReportsModal() {
+            await loadCierres();
+            renderWeeklyArchives();
         }
 
         function dailyReportText(r) {
@@ -5843,6 +5872,29 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         var lo = window.logoutApp; window.logoutApp = async function () { if (unsubRev) { unsubRev(); unsubRev = null; } return lo.apply(this, arguments); };
     })();
     </script>
+
+
+    <!-- HISTORIAL DE REPORTES: vista ampliada, conserva el tema visual actual -->
+    <div id="weeklyReportsModal" class="fixed inset-0 bg-black/85 backdrop-blur-md hidden items-center justify-center p-3 sm:p-5" style="z-index:95" role="dialog" aria-modal="true" aria-labelledby="weeklyReportsTitle">
+        <div class="w-full max-w-4xl max-h-[92vh] overflow-hidden bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl flex flex-col">
+            <div class="flex items-center justify-between gap-3 p-4 sm:p-5 border-b border-slate-800 bg-gradient-to-r from-slate-900 via-slate-900 to-red-950/40">
+                <div>
+                    <h2 id="weeklyReportsTitle" class="text-base sm:text-lg font-black text-white">Historial de reportes</h2>
+                    <p class="text-[10px] sm:text-xs text-slate-400 mt-1">Cierres semanales organizados por mes y año</p>
+                </div>
+                <button type="button" onclick="closeWeeklyReportsModal()" class="bg-slate-800 hover:bg-red-700 text-white rounded-lg px-3 py-2 text-xs font-bold" aria-label="Cerrar historial">✕ Cerrar</button>
+            </div>
+            <div class="p-3 sm:p-5 overflow-y-auto space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[10px] text-slate-400">Selecciona una semana para consultar su resumen y jornadas.</span>
+                    <button type="button" onclick="refreshWeeklyReportsModal()" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-2 rounded-lg font-bold">Actualizar historial</button>
+                </div>
+                <div id="weeklyArchiveHistoryModal" class="space-y-3">
+                    <p class="text-[11px] text-slate-400 text-center py-3">Cargando archivos semanales...</p>
+                </div>
+            </div>
+        </div>
+    </div>
 
 </body>
 </html>
