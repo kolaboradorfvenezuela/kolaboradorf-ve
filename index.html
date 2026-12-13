@@ -626,6 +626,24 @@
         #kvWTabs { display: flex; gap: .4rem; flex-wrap: wrap; }
         #kvWTabs button { padding: .45rem 1rem; border-radius: .75rem; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; background: #1e293b; color: #cbd5e1; border: 1px solid #334155; cursor: pointer; }
         #kvWTabs button.on { background: var(--kv-acc, #dc2626); color: #fff; border-color: transparent; }
+        #kvWTabs button.kv-tab-reports { opacity: .84; font-size: 10px; padding-left: .8rem; padding-right: .8rem; }
+        #kvWTabs button.kv-tab-reports:not(.on) { background: transparent; border-color: #475569; }
+        #kvPaneReports .kv-report-stat { min-width: 0; border: 1px solid #334155; border-radius: 1rem; padding: .8rem; background: linear-gradient(145deg, rgba(30,41,59,.96), rgba(15,23,42,.96)); display:flex; flex-direction:column; gap:.3rem; animation: kvReportRise .45s ease both; }
+        #kvPaneReports .kv-report-stat span { color:#cbd5e1; font-size:10px; font-weight:700; }
+        #kvPaneReports .kv-report-stat strong { color:#fff; font-size:clamp(1.25rem,3vw,1.8rem); line-height:1.15; font-weight:900; font-variant-numeric:tabular-nums; }
+        #kvPaneReports .kv-report-stat small { color:#94a3b8; font-size:9px; }
+        #kvPaneReports .kv-rp-blue { border-top:2px solid #38bdf8; } #kvPaneReports .kv-rp-red { border-top:2px solid #f87171; }
+        #kvPaneReports .kv-rp-green { border-top:2px solid #34d399; } #kvPaneReports .kv-rp-slate { border-top:2px solid #94a3b8; }
+        #kvPaneReports .kv-report-track { height:8px; overflow:hidden; background:#0f172a; border-radius:99px; border:1px solid #334155; }
+        #kvPaneReports .kv-report-fill { height:100%; width:var(--bar-width); border-radius:99px; transform-origin:left; animation:kvReportGrow .85s cubic-bezier(.2,.8,.2,1) both; }
+        #kvPaneReports .kv-fill-delivered { background:linear-gradient(90deg,#0ea5e9,#38bdf8); }
+        #kvPaneReports .kv-fill-returned { background:linear-gradient(90deg,#dc2626,#fb7185); }
+        #kvPaneReports .kv-incentive-card { padding:1rem; border-radius:1rem; border:1px solid rgba(248,113,113,.35); background:linear-gradient(125deg,rgba(127,29,29,.48),rgba(15,23,42,.96) 68%); animation:kvReportRise .5s ease both; }
+        #kvPaneReports .kv-incentive-card small { color:#cbd5e1; font-size:10px; }
+        #kvPaneReports .kv-incentive-card .grid b { display:block; color:#fff; font-size:1rem; margin-top:.2rem; font-variant-numeric:tabular-nums; }
+        @keyframes kvReportRise { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+        @keyframes kvReportGrow { from { width:0; } to { width:var(--bar-width); } }
+        @media (prefers-reduced-motion: reduce) { #kvPaneReports *, #kvWTabs button { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
         body.light-mode #kvWTabs button { background: #e2e8f0; color: #334155; border-color: #cbd5e1; }
         body.light-mode #kvWTabs button.on { color: #fff; }
         #bcvWidget { display: none !important; }
@@ -2415,6 +2433,7 @@
             await loadWeeklyArchives();
             renderCierres();
             updateWeeklyCardFromHistory(cachedUserRecords);
+            if (window.kvRefreshReports) window.kvRefreshReports();
         }
 
         async function loadWeeklyArchives() {
@@ -2709,7 +2728,7 @@
                 });
                 cachedCierres = [cierre].concat(cachedCierres || []);
                 cachedWeeklyArchives = [archive].concat((cachedWeeklyArchives || []).filter(function (a) { return a.archiveId !== archiveId; }));
-                renderCierres(); renderWeeklyArchives(); updateWeeklyCardFromHistory(cachedUserRecords);
+                renderCierres(); renderWeeklyArchives(); updateWeeklyCardFromHistory(cachedUserRecords); if (window.kvRefreshReports) window.kvRefreshReports();
                 alert('¡Semana archivada correctamente! Se guardaron ' + snapshotRecords.length + ' jornadas con todos sus detalles. El historial operativo no se borró.');
             } catch (error) {
                 console.error('Error al archivar el cierre semanal:', error);
@@ -5054,7 +5073,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         var CARD = 'bg-slate-900/90 backdrop-blur-xl rounded-2xl p-4 border border-slate-800 shadow-xl space-y-3';
         var INP = 'w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600';
         var tb = document.createElement('div'); tb.id = 'kvWTabs';
-        tb.innerHTML = '<button type="button" data-w="op" class="on">Operativa</button><button type="button" data-w="calc">Calculadora</button><button type="button" data-w="sop">Soporte</button>';
+        tb.innerHTML = '<button type="button" data-w="op" class="on">Operativa</button><button type="button" data-w="calc">Calculadora</button><button type="button" data-w="sop">Soporte</button><button type="button" data-w="reports" class="kv-tab-reports"><i class="kv-i kv-i-chart"></i> Reportes</button>';
         if (wk) ws.insertBefore(tb, wk);
         var calc = document.createElement('div'); calc.id = 'kvPaneCalc'; calc.className = 'kv-hide-tab';
         calc.innerHTML = '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full"><div class="' + CARD + '"><div class="flex justify-between items-center"><h4 class="text-sm font-extrabold text-white">Calculadora USD ⇄ Bs.</h4><span class="text-[11px] text-slate-400">Tasa BCV: <b id="calcRate" class="text-white">--</b></span></div>' +
@@ -5067,13 +5086,130 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             '<textarea id="sopMsg" maxlength="500" rows="4" placeholder="Cuéntanos con detalle qué pasa o qué propones" class="' + INP + ' resize-none"></textarea><div class="text-[10px] text-slate-500 text-right"><span id="sopCnt">0</span>/500</div>' +
             '<div class="flex gap-2"><button type="button" id="sopSend" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 rounded-xl uppercase tracking-wider">Enviar</button><button type="button" id="sopHelp" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold px-4 rounded-xl border border-slate-700">Ayuda</button></div><p class="text-[11px] text-slate-500">Máximo 5 reportes al día. Aquí verás la respuesta del administrador.</p></div>' +
             '<div class="' + CARD + '"><h4 class="text-sm font-extrabold text-white">Mis reportes</h4><div id="sopList" class="space-y-2"></div></div></div>';
-        if (oc) { oc.parentNode.insertBefore(calc, oc.nextSibling); oc.parentNode.insertBefore(sop, calc.nextSibling); }
+        var reports = document.createElement('div'); reports.id = 'kvPaneReports'; reports.className = 'kv-hide-tab';
+        reports.innerHTML = '<div class="space-y-4 w-full kv-reports-enter">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="text-base sm:text-lg font-black text-white">Mi rendimiento</h3><p class="text-[10px] sm:text-xs text-slate-400 mt-1">Resultados calculados con tus jornadas y cierres guardados.</p></div><span class="text-[10px] text-slate-400 border border-slate-700 rounded-full px-3 py-1">Actualizado desde tus registros</span></div>' +
+            '<div id="kvReportsOverview" class="grid grid-cols-2 xl:grid-cols-4 gap-2"></div>' +
+            '<div class="' + CARD + '"><div class="flex items-center justify-between gap-2"><div><h4 class="text-sm font-extrabold text-white">Evolución de tu trabajo</h4><p class="text-[10px] text-slate-400">Cajas entregadas y devueltas por semana</p></div><i class="kv-i kv-i-chart"></i></div><div id="kvReportsChart" class="space-y-3"></div></div>' +
+            '<div class="' + CARD + '"><div class="flex items-center justify-between gap-2"><div><h4 class="text-sm font-extrabold text-white">Mis incentivos generados</h4><p class="text-[10px] text-slate-400">Resumen de tu semana más reciente</p></div><i class="kv-i kv-i-dollar"></i></div><div id="kvReportsIncentive"></div></div>' +
+            '<div class="' + CARD + '"><div class="flex flex-wrap items-center justify-between gap-2"><div><h4 class="text-sm font-extrabold text-white">Historial de reportes archivados</h4><p class="text-[10px] text-slate-400">Consulta tus cierres por año, mes y semana.</p></div><button type="button" id="kvReportsHistoryBtn" class="text-[10px] bg-red-600 hover:bg-red-500 text-white px-3 py-2 rounded-lg font-bold transition">Abrir historial completo</button></div><div id="kvReportsRecentArchives" class="space-y-2"></div></div>' +
+            '</div>';
+        if (oc) { oc.parentNode.insertBefore(calc, oc.nextSibling); oc.parentNode.insertBefore(sop, calc.nextSibling); oc.parentNode.insertBefore(reports, sop.nextSibling); }
         window.kvWTab = function (t) {
             op.forEach(function (e) { e.classList.toggle('kv-hide-tab', t !== 'op'); });
-            calc.classList.toggle('kv-hide-tab', t !== 'calc'); sop.classList.toggle('kv-hide-tab', t !== 'sop');
+            calc.classList.toggle('kv-hide-tab', t !== 'calc'); sop.classList.toggle('kv-hide-tab', t !== 'sop'); reports.classList.toggle('kv-hide-tab', t !== 'reports');
             Array.prototype.forEach.call(tb.children, function (b) { b.classList.toggle('on', b.getAttribute('data-w') === t); });
             if (on()) inc('t_' + t); if (t === 'sop') loadMine(); if (t === 'calc') calcRate();
+            if (t === 'reports') { renderReports(); if (typeof loadCierres === 'function') loadCierres().then(renderReports).catch(function () {}); }
         };
+        function reportWeekStart(value) {
+            if (!value) return '';
+            var p = String(value).slice(0, 10).split('-').map(Number);
+            if (p.length !== 3 || !p[0] || !p[1] || !p[2]) return '';
+            var d = new Date(p[0], p[1] - 1, p[2]);
+            d.setDate(d.getDate() - ((d.getDay() + 6) % 7));
+            return ymdLocal(d);
+        }
+        function reportRecordStats(records) {
+            var out = { delivered: 0, returned: 0, effectSum: 0, effectDays: 0, incentive: 0, days: 0 };
+            (records || []).forEach(function (r) {
+                var e = r.entradas || {};
+                // Se conserva literalmente la fórmula ya usada por generateWeeklyIncentive().
+                out.delivered += (Number(r.cargaNetaDia) || 0) + (Number(e.pep) || 0) + (Number(e.vac) || 0) + (Number(e.vta) || 0);
+                out.returned += Number(e.dev != null ? e.dev : r.devueltas) || 0;
+                if ((Number(r.cargaInicial) || 0) > 0) { out.effectSum += Number(r.efectividad) || 0; out.effectDays++; }
+                out.incentive += Number(r.incentivoDiarioUSD) || 0;
+                out.days++;
+            });
+            out.effect = out.effectDays ? out.effectSum / out.effectDays : 0;
+            return out;
+        }
+        function reportMoney(value) { return '$' + (Number(value) || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+        function reportDate(value) {
+            if (!value) return 'Sin fecha';
+            var p = String(value).slice(0, 10).split('-').map(Number);
+            return p.length === 3 && p[0] ? new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('es-VE', { day: '2-digit', month: 'short' }) : String(value);
+        }
+        function reportAnimateCounters(root) {
+            var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            root.querySelectorAll('[data-kv-count]').forEach(function (el) {
+                var target = Number(el.getAttribute('data-kv-count')) || 0;
+                var decimals = Number(el.getAttribute('data-kv-decimals')) || 0;
+                var prefix = el.getAttribute('data-kv-prefix') || '';
+                if (reduced) { el.textContent = prefix + target.toLocaleString('es-VE', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }); return; }
+                var start = performance.now(), duration = 650;
+                function frame(now) {
+                    var t = Math.min(1, (now - start) / duration), eased = 1 - Math.pow(1 - t, 3);
+                    el.textContent = prefix + (target * eased).toLocaleString('es-VE', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+                    if (t < 1) requestAnimationFrame(frame);
+                }
+                requestAnimationFrame(frame);
+            });
+        }
+        function renderReports() {
+            var overview = $('kvReportsOverview'), chart = $('kvReportsChart'), incentive = $('kvReportsIncentive'), recent = $('kvReportsRecentArchives');
+            if (!overview || !chart || !incentive || !recent) return;
+            var archives = (typeof cachedWeeklyArchives !== 'undefined' && Array.isArray(cachedWeeklyArchives)) ? cachedWeeklyArchives.slice() : [];
+            var records = (typeof cachedUserRecords !== 'undefined' && Array.isArray(cachedUserRecords)) ? cachedUserRecords.slice() : [];
+            var groups = {}, closedTickets = {}, closedWeeks = {};
+            archives.forEach(function (a) {
+                var c = a.cierre || a;
+                (a.recordTickets || c.recordTickets || []).forEach(function (t) { if (t != null) closedTickets[String(t)] = true; });
+                var key = a.weekStart || a.archiveId || reportWeekStart(a.hasta || a.desde);
+                if (!key) return;
+                closedWeeks[key] = true;
+                var rs = Array.isArray(a.records) ? a.records : [];
+                var calc = reportRecordStats(rs);
+                groups[key] = {
+                    key: key, desde: a.desde || c.desde || key, hasta: a.hasta || c.hasta || key,
+                    delivered: c.cajasEntregadas != null ? Number(c.cajasEntregadas) : (a.cajasEntregadas != null ? Number(a.cajasEntregadas) : calc.delivered),
+                    returned: c.cajasDevueltas != null ? Number(c.cajasDevueltas) : (a.cajasDevueltas != null ? Number(a.cajasDevueltas) : calc.returned),
+                    effect: Number(c.efectividadPromedio) || calc.effect, incentive: Number(c.totalAcumulado) || calc.incentive,
+                    bonus: Number(c.bonoEfectividad) || 0, payable: c.montoACobrar != null ? Number(c.montoACobrar) : calc.incentive,
+                    bs: c.montoBs != null ? Number(c.montoBs) : null, days: Number(a.registrosCount || c.registros || calc.days),
+                    ticket: c.ticket || '', archived: true
+                };
+            });
+            records.forEach(function (r) {
+                if (r.ticket != null && closedTickets[String(r.ticket)]) return;
+                var key = reportWeekStart(r.fecha); if (!key || closedWeeks[key]) return;
+                if (!groups[key]) groups[key] = { key: key, desde: key, hasta: key, delivered: 0, returned: 0, effect: 0, incentive: 0, bonus: 0, payable: 0, bs: null, days: 0, archived: false };
+                var g = groups[key], calc = reportRecordStats([r]);
+                g.delivered += calc.delivered; g.returned += calc.returned; g.incentive += calc.incentive; g.payable += calc.incentive; g.days += 1;
+                if (calc.effectDays) { g._effectSum = (g._effectSum || 0) + calc.effectSum; g._effectDays = (g._effectDays || 0) + calc.effectDays; g.effect = g._effectSum / g._effectDays; }
+                if (!g.hasta || r.fecha > g.hasta) g.hasta = r.fecha;
+                if (!g.desde || r.fecha < g.desde) g.desde = r.fecha;
+            });
+            var weeks = Object.keys(groups).sort().map(function (k) { return groups[k]; });
+            var latest = weeks.length ? weeks[weeks.length - 1] : null;
+            var sumDelivered = weeks.reduce(function (a, g) { return a + (Number(g.delivered) || 0); }, 0);
+            var sumReturned = weeks.reduce(function (a, g) { return a + (Number(g.returned) || 0); }, 0);
+            var sumIncentive = weeks.reduce(function (a, g) { return a + (Number(g.payable) || 0); }, 0);
+            var sumDays = weeks.reduce(function (a, g) { return a + (Number(g.days) || 0); }, 0);
+            var cards = [
+                ['Cajas bajadas', sumDelivered, 'kv-rp-blue', 0], ['Cajas devueltas', sumReturned, 'kv-rp-red', 0],
+                ['Jornadas registradas', sumDays, 'kv-rp-slate', 0], ['Incentivos generados', sumIncentive, 'kv-rp-green', 2, '$']
+            ];
+            overview.innerHTML = cards.map(function (x) { return '<div class="kv-report-stat ' + x[2] + '"><span>' + x[0] + '</span><strong data-kv-count="' + x[1] + '" data-kv-decimals="' + x[3] + '">0</strong><small>Acumulado registrado</small></div>'; }).join('');
+            if (!weeks.length) {
+                chart.innerHTML = '<p class="text-[11px] text-slate-400 text-center py-4">Todavía no hay jornadas ni cierres disponibles. Cuando registres tu trabajo, aquí aparecerá tu evolución.</p>';
+                incentive.innerHTML = '<p class="text-[11px] text-slate-400">Aún no hay incentivos generados para mostrar.</p>';
+                recent.innerHTML = '<p class="text-[11px] text-slate-400">Tus semanas archivadas aparecerán aquí.</p>';
+                reportAnimateCounters(overview); return;
+            }
+            var shown = weeks.slice(-8), maxBoxes = Math.max.apply(null, shown.map(function (g) { return Math.max(g.delivered, g.returned, 1); }));
+            chart.innerHTML = shown.slice().reverse().map(function (g) {
+                var dw = Math.max(2, Math.min(100, g.delivered / maxBoxes * 100)), rw = Math.max(2, Math.min(100, g.returned / maxBoxes * 100));
+                return '<div class="space-y-1.5"><div class="flex justify-between gap-2 text-[10px]"><b class="text-slate-200">Semana ' + reportDate(g.desde) + ' – ' + reportDate(g.hasta) + '</b><span class="text-slate-400">' + (g.archived ? 'Archivada' : 'En curso') + '</span></div><div class="grid grid-cols-[74px_1fr_42px] gap-2 items-center text-[10px]"><span class="text-slate-400">Bajadas</span><div class="kv-report-track"><div class="kv-report-fill kv-fill-delivered" style="--bar-width:' + dw + '%"></div></div><b class="text-slate-200 text-right">' + g.delivered + '</b></div><div class="grid grid-cols-[74px_1fr_42px] gap-2 items-center text-[10px]"><span class="text-slate-400">Devueltas</span><div class="kv-report-track"><div class="kv-report-fill kv-fill-returned" style="--bar-width:' + rw + '%"></div></div><b class="text-slate-200 text-right">' + g.returned + '</b></div></div>';
+            }).join('');
+            incentive.innerHTML = '<div class="kv-incentive-card"><div class="flex items-center justify-between gap-2"><div><span class="text-[10px] text-slate-300">Semana más reciente</span><div class="text-sm font-black text-white">' + reportDate(latest.desde) + ' – ' + reportDate(latest.hasta) + '</div></div><span class="text-[10px] border border-white/20 rounded-full px-2 py-1">' + (latest.archived ? 'Cierre archivado' : 'Semana en curso') + '</span></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4"><div><small>Cajas bajadas</small><b>' + latest.delivered + '</b></div><div><small>Cajas devueltas</small><b>' + latest.returned + '</b></div><div><small>Efectividad</small><b>' + (latest.effect ? Number(latest.effect).toFixed(1) + '%' : '—') + '</b></div><div><small>Jornadas</small><b>' + latest.days + '</b></div></div><div class="border-t border-white/15 mt-4 pt-3 flex flex-wrap items-end justify-between gap-2"><div><small>Incentivo acumulado</small><div class="text-xl font-black text-white">' + reportMoney(latest.incentive) + '</div>' + (latest.bonus ? '<small class="block mt-1">Bono: ' + reportMoney(latest.bonus) + '</small>' : '') + '</div><div class="text-right"><small>Total a cobrar</small><div class="text-lg font-extrabold text-white">' + reportMoney(latest.payable) + '</div>' + (latest.bs != null ? '<small>Bs. ' + Number(latest.bs).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '</small>' : '') + '</div></div></div>';
+            var archived = archives.slice().sort(function (a, b) { return String(b.weekStart || b.archiveId).localeCompare(String(a.weekStart || a.archiveId)); }).slice(0, 3);
+            recent.innerHTML = archived.length ? archived.map(function (a) { var c = a.cierre || a; return '<div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-800 bg-slate-950/70 px-3 py-2"><div><b class="text-xs text-white">' + reportDate(a.desde || c.desde) + ' – ' + reportDate(a.hasta || c.hasta) + '</b><div class="text-[10px] text-slate-400">' + (a.registrosCount || c.registros || 0) + ' jornadas · ' + reportMoney(c.montoACobrar || c.totalAcumulado || 0) + '</div></div><span class="text-[10px] text-emerald-300">Archivada</span></div>'; }).join('') : '<p class="text-[11px] text-slate-400">No hay cierres archivados todavía.</p>';
+            reportAnimateCounters(overview);
+        }
+        window.kvRefreshReports = renderReports;
+        if ($('kvReportsHistoryBtn')) $('kvReportsHistoryBtn').addEventListener('click', function () { if (typeof openWeeklyReportsModal === 'function') openWeeklyReportsModal(); });
+
         tb.addEventListener('click', function (e) { var b = e.target.closest('button[data-w]'); if (b) kvWTab(b.getAttribute('data-w')); });
         if ($('kvNav')) $('kvNav').addEventListener('click', function () { kvWTab('op'); }, true);
 
