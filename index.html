@@ -2373,6 +2373,7 @@
         var kvDrivePending = Object.create(null);
 
         function kvInitDriveBridge() {
+            if (kvDriveReady && kvDriveFrame) return Promise.resolve();
             if (kvDriveFrame && kvDriveReadyPromise) return kvDriveReadyPromise;
             if (!KV_DRIVE_BRIDGE_URL || KV_DRIVE_BRIDGE_URL.indexOf('https://script.google.com/') !== 0 || KV_DRIVE_BRIDGE_URL.indexOf('/exec') === -1) {
                 return Promise.reject(new Error('El servicio privado de fotografías todavía no está configurado.'));
@@ -2384,10 +2385,33 @@
             kvDriveFrame.style.cssText = 'position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;border:0;opacity:0;pointer-events:none;';
             document.body.appendChild(kvDriveFrame);
             kvDriveReadyPromise = new Promise(function (resolve, reject) {
-                var timer = setTimeout(function () { reject(new Error('No se pudo conectar con el servicio de fotografías.')); }, 30000);
-                kvDriveFrame.dataset.readyTimer = String(timer);
+                var settled = false;
+                var timer = setTimeout(function () {
+                    if (settled) return;
+                    settled = true;
+                    kvDriveReady = false;
+                    kvDriveReadyPromise = null;
+                    reject(new Error('El servicio privado de fotografías no respondió en 30 segundos. Comprueba que la implementación de Apps Script esté activa y permita el acceso a cualquier persona.'));
+                }, 30000);
+                kvDriveFrame.__kvReadyResolve = function () {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    kvDriveReady = true;
+                    resolve();
+                };
+                kvDriveFrame.__kvReadyReject = function (message) {
+                    if (settled) return;
+                    settled = true;
+                    clearTimeout(timer);
+                    kvDriveReady = false;
+                    kvDriveReadyPromise = null;
+                    reject(new Error(message));
+                };
+                kvDriveFrame.addEventListener('error', function () {
+                    kvDriveFrame.__kvReadyReject('El navegador no pudo cargar el servicio de fotografías de Google Apps Script.');
+                });
                 kvDriveFrame.src = KV_DRIVE_BRIDGE_URL;
-                kvDriveFrame.__kvReadyResolve = function () { clearTimeout(timer); kvDriveReady = true; resolve(); };
             });
             return kvDriveReadyPromise;
         }
@@ -2527,11 +2551,15 @@
             };
 
             let uploadedMovementDriveId = null;
+            let saveStage = 'preparando el registro';
             try {
                 const docRef = db.collection("historial_jornadas").doc(currentUser.email);
+                saveStage = 'generando el número de registro en Firebase';
                 newRecord.ticket = await kvNextTicket();
                 if (pendingMovementImage) {
+                    saveStage = 'conectando con Google Drive para guardar la fotografía';
                     const movement = await uploadMovementPhoto(newRecord);
+                    if (!movement || !movement.fileId) throw new Error('Google Drive no devolvió el identificador de la fotografía.');
                     uploadedMovementDriveId = movement.fileId;
                     newRecord.movimientoDriveId = movement.fileId;
                     newRecord.movimientoNombre = movement.name;
@@ -2540,6 +2568,7 @@
                     newRecord.movimientoHeight = movement.height;
                 }
                 let registros = [];
+                saveStage = 'guardando el movimiento en Firestore';
                 await db.runTransaction(async function (tx) {
                     const snap = await tx.get(docRef);
                     registros = snap.exists && Array.isArray(snap.data().registros) ? snap.data().registros.slice() : [];
@@ -2571,8 +2600,10 @@
                 calculateRealTime();
             } catch (error) {
                 if (uploadedMovementDriveId) { try { await kvDeleteDrivePhoto(uploadedMovementDriveId, currentUser.email); } catch (cleanupError) { console.warn('No se pudo limpiar la fotografía de Drive:', cleanupError); } }
-                console.error('Error al guardar el registro:', error);
-                alert("No se pudo guardar el registro. " + (error && error.code ? error.code : 'Verifica tu conexión y los permisos de Firebase.'));
+                console.error('Error al guardar el registro. Etapa: ' + saveStage, error);
+                var errorDetail = (error && (error.message || error.code)) ? (error.message || error.code) : String(error || 'Error desconocido');
+                var errorCode = error && error.code ? ' (' + error.code + ')' : '';
+                alert('No se pudo guardar el registro.\n\nEtapa: ' + saveStage + '\nDetalle: ' + errorDetail + errorCode + '\n\nTus datos del formulario siguen aquí. No vuelvas a cargar la fotografía si todavía aparece seleccionada.');
             }
         }
 
