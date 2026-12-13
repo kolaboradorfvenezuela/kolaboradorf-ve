@@ -2367,7 +2367,7 @@
         });
 
         // ===== Puente privado Google Drive / Apps Script =====
-        // URL de la implementación web de Apps Script.
+        // Comunicación con Apps Script mediante iframe y confirmación de conexión.
         var KV_DRIVE_BRIDGE_URL = 'https://script.google.com/macros/s/AKfycby7xKLPVqhdHakHJCwmtivCL4M0tsOOeSGElLC3cMDrkYmBS58QDrjiw83IAi-tdCbS/exec';
         var kvDriveFrame = null, kvDriveReady = false, kvDriveReadyPromise = null;
         var kvDrivePending = Object.create(null);
@@ -2378,12 +2378,14 @@
             if (!KV_DRIVE_BRIDGE_URL || KV_DRIVE_BRIDGE_URL.indexOf('https://script.google.com/') !== 0 || KV_DRIVE_BRIDGE_URL.indexOf('/exec') === -1) {
                 return Promise.reject(new Error('El servicio privado de fotografías todavía no está configurado.'));
             }
-            kvDriveFrame = document.createElement('iframe');
-            kvDriveFrame.id = 'kvDriveBridgeFrame';
-            kvDriveFrame.title = 'Servicio privado de fotografías';
-            kvDriveFrame.setAttribute('aria-hidden', 'true');
-            kvDriveFrame.style.cssText = 'position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;border:0;opacity:0;pointer-events:none;';
-            document.body.appendChild(kvDriveFrame);
+
+            var frame = document.createElement('iframe');
+            frame.id = 'kvDriveBridgeFrame';
+            frame.title = 'Servicio privado de fotografías';
+            frame.setAttribute('aria-hidden', 'true');
+            frame.style.cssText = 'position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;border:0;opacity:0;pointer-events:none;';
+            kvDriveFrame = frame;
+
             kvDriveReadyPromise = new Promise(function (resolve, reject) {
                 var settled = false;
                 var timer = setTimeout(function () {
@@ -2391,27 +2393,34 @@
                     settled = true;
                     kvDriveReady = false;
                     kvDriveReadyPromise = null;
-                    reject(new Error('El servicio privado de fotografías no respondió en 30 segundos. Comprueba que la implementación de Apps Script esté activa y permita el acceso a cualquier persona.'));
+                    if (frame.parentNode) frame.parentNode.removeChild(frame);
+                    if (kvDriveFrame === frame) kvDriveFrame = null;
+                    reject(new Error('Google Apps Script no confirmó la conexión con Kolaboradorf VE. No se guardó ninguna fotografía.'));
                 }, 30000);
-                kvDriveFrame.__kvReadyResolve = function () {
+
+                frame.__kvReadyResolve = function (eventOrigin) {
                     if (settled) return;
                     settled = true;
                     clearTimeout(timer);
                     kvDriveReady = true;
+                    try {
+                        frame.contentWindow.postMessage({ tipo: 'KOLABORADORF_PADRE_LISTO' }, '*');
+                    } catch (e) {}
                     resolve();
                 };
-                kvDriveFrame.__kvReadyReject = function (message) {
+                frame.addEventListener('error', function () {
                     if (settled) return;
                     settled = true;
                     clearTimeout(timer);
                     kvDriveReady = false;
                     kvDriveReadyPromise = null;
-                    reject(new Error(message));
-                };
-                kvDriveFrame.addEventListener('error', function () {
-                    kvDriveFrame.__kvReadyReject('El navegador no pudo cargar el servicio de fotografías de Google Apps Script.');
+                    if (frame.parentNode) frame.parentNode.removeChild(frame);
+                    if (kvDriveFrame === frame) kvDriveFrame = null;
+                    reject(new Error('El navegador no pudo cargar el servicio de fotografías de Google Apps Script.'));
                 });
-                kvDriveFrame.src = KV_DRIVE_BRIDGE_URL;
+
+                frame.src = KV_DRIVE_BRIDGE_URL;
+                document.body.appendChild(frame);
             });
             return kvDriveReadyPromise;
         }
@@ -2420,7 +2429,7 @@
             if (!kvDriveFrame || event.source !== kvDriveFrame.contentWindow) return;
             var data = event.data || {};
             if (data.tipo === 'KOLABORADORF_PUENTE_LISTO') {
-                if (kvDriveFrame.__kvReadyResolve) kvDriveFrame.__kvReadyResolve();
+                if (kvDriveFrame.__kvReadyResolve) kvDriveFrame.__kvReadyResolve(event.origin);
                 return;
             }
             if (data.tipo !== 'KOLABORADORF_RESPUESTA' || !data.id || !kvDrivePending[data.id]) return;
@@ -2439,7 +2448,10 @@
             var id = 'kv_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
             var payload = Object.assign({ tipo: 'KOLABORADORF_SOLICITUD', id: id, accion: accion, idToken: idToken }, extra || {});
             return new Promise(function (resolve, reject) {
-                var timer = setTimeout(function () { delete kvDrivePending[id]; reject(new Error('El servicio de fotografías tardó demasiado en responder.')); }, 60000);
+                var timer = setTimeout(function () {
+                    delete kvDrivePending[id];
+                    reject(new Error('Google Apps Script no respondió a la operación solicitada.'));
+                }, 60000);
                 kvDrivePending[id] = { resolve: resolve, reject: reject, timer: timer };
                 kvDriveFrame.contentWindow.postMessage(payload, '*');
             });
