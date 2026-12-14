@@ -543,6 +543,7 @@
             #kvNav button { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: 1; background: none; border: 0; color: #cbd5e1; font: 700 10px Inter, sans-serif; padding: 4px 0; cursor: pointer; }
             #kvNav button .kv-i { width: 22px; height: 22px; }
             body.kv-has-nav main { padding-bottom: 96px; }
+            body.kv-has-nav footer { margin-bottom: 96px; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
             body.kv-has-nav .kv-glass { bottom: 78px; }
         }
 
@@ -1170,24 +1171,9 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="bg-slate-950/80 border-t border-slate-900 py-4 text-center text-xs text-slate-400 backdrop-blur-md mt-auto">
-        <p>DFPfantasy CorVe, C.A Copyright ©<span id="kvCopyrightYear">2026</span> Kolaboradorf VE. Todos los derechos reservados.</p>
+    <footer id="kvCopyrightFooter" class="bg-slate-950/80 border-t border-slate-900 py-4 text-center text-xs text-slate-400 backdrop-blur-md mt-auto">
+        <p>DFPfantasy CorVe, C.A Copyright ©<span id="kvCopyrightYear"></span> Kolaboradorf VE. Todos los derechos reservados.</p>
     </footer>
-
-    <script>
-    // Año de copyright y fecha anual de actualización de Términos: se renuevan cada 1 de enero.
-    (function () {
-        function updateAnnualLegalDates() {
-            var year = new Date().getFullYear();
-            var copyrightYear = document.getElementById('kvCopyrightYear');
-            var termsDate = document.getElementById('kvTermsUpdateDate');
-            if (copyrightYear) copyrightYear.textContent = String(year);
-            if (termsDate) termsDate.textContent = year <= 2026 ? '7 de noviembre de 2026' : '1 de enero de ' + year;
-        }
-        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateAnnualLegalDates, { once: true });
-        else updateAnnualLegalDates();
-    })();
-    </script>
 
     <!-- MODAL DE POLÍTICAS Y TÉRMINOS -->
     <div id="termsModal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-50">
@@ -1195,7 +1181,7 @@
             <h3 class="text-base font-black text-white border-b border-slate-800 pb-3">Políticas de Privacidad, Términos y Condiciones Generales de Uso</h3>
             
             <div id="termsScrollContainer" onscroll="checkTermsScroll()" class="space-y-4 text-xs text-slate-300 leading-relaxed overflow-y-auto pr-2 max-h-[50vh] bg-slate-950 p-4 rounded-xl border border-slate-800 shadow-inner">
-                <p><strong>Última actualización:</strong> <span id="kvTermsUpdateDate">7 de noviembre de 2026</span><br>
+                <p><strong>Última actualización:</strong> <span id="kvTermsUpdatedDate">1 de enero de 2026</span><br>
                 <strong>Aplicación:</strong> KOLABORADORF VE<br>
                 <strong>Desarrollador / Titular:</strong> DFPfantasy CorVe (DFPFANTASY)<br>
                 <strong>Jurisdicción Base:</strong> República Bolivariana de Venezuela<br>
@@ -1937,7 +1923,7 @@
 
             try {
                 await emailjs.send('service_p63esgd', 'template_dl48xbt', templateParams);
-                alert("¡Código de verificación enviado con éxito a su correo!");
+                alert("El código de verificación fue enviado a tu correo. Revisa también las carpetas Promociones y Spam o Correo no deseado si no aparece en la bandeja principal.");
                 switchAuthMode('verify');
             } catch (error) {
                 alert("Error al enviar correo con EmailJS: " + (error.text || error.message || JSON.stringify(error)));
@@ -2035,7 +2021,7 @@
                 generatedVerificationCode = '';
                 verificationExpiresAt = 0;
                 verificationAttempts = 0;
-                alert("¡Cuenta verificada y enviada a aprobación del Administrador!");
+                alert("¡Registro completado correctamente! Tu solicitud quedó pendiente de revisión. Revisa tu correo y también la carpeta Spam: allí recibirás la notificación cuando el administrador apruebe o rechace tu solicitud. Mientras esté pendiente, comunícate con el administrador para avisarle que completaste el registro.");
                 document.getElementById('authView').classList.add('hidden');
                 document.getElementById('pendingView').classList.remove('hidden');
             } catch (error) {
@@ -2086,8 +2072,8 @@
             try {
                 if (window.kvFinalizeReferralReview) await window.kvFinalizeReferralReview(email, true);
                 else await db.collection("usuarios").doc(email).update({ approved: true });
-                alert("¡Acceso concedido exitosamente a " + email + "!");
-                window.kvOnApproval && kvOnApproval(email, true);
+                var mailSent = window.kvOnApproval ? await kvOnApproval(email, true) : false;
+                alert("¡Acceso concedido exitosamente!" + (mailSent ? " Se envió el correo de aprobación." : " La cuenta quedó aprobada, pero no se pudo confirmar el envío del correo. Revisa la configuración de EmailJS."));
                 loadPendingApprovals();
             } catch (e) { alert("Error al aprobar: " + (e.code || e.message)); }
         }
@@ -2095,10 +2081,10 @@
         async function rejectUser(email) {
             if (!(await kvConfirm("¿Deseas rechazar y eliminar esta solicitud?"))) return;
             try {
-                if (window.kvFinalizeReferralReview) await window.kvFinalizeReferralReview(email, false);
-                else await db.collection("usuarios").doc(email).delete();
-                alert("Solicitud rechazada. El enlace asociado quedó invalidado.");
-                window.kvOnApproval && kvOnApproval(email, false);
+                var rejectedUser = window.kvFinalizeReferralReview ? await window.kvFinalizeReferralReview(email, false) : (await db.collection("usuarios").doc(email).get()).data();
+                if (!window.kvFinalizeReferralReview) await db.collection("usuarios").doc(email).delete();
+                var rejectionMailSent = window.kvOnApproval ? await kvOnApproval(email, false, rejectedUser && rejectedUser.name) : false;
+                alert("Solicitud rechazada. El enlace asociado quedó invalidado." + (rejectionMailSent ? " Se envió el correo de notificación." : " No se pudo confirmar el envío del correo."));
                 loadPendingApprovals();
             } catch (e) { alert("Error al rechazar: " + (e.code || e.message)); }
         }
@@ -4310,21 +4296,32 @@
         $('bitBtn').addEventListener('click', function (e) { e.stopPropagation(); loadBit(); });
         $('bitDet').addEventListener('toggle', function () { if (this.open) loadBit(); });
 
-        // ---------- 8) Correo automático al aprobar o rechazar ----------
-        window.kvOnApproval = async function (email, ok) {
-            var name = email;
-            if (ok) { try { var d = await db.collection('usuarios').doc(email).get(); if (d.exists && d.data().name) name = d.data().name; } catch (e) {} }
+        // ---------- Correo automático al aprobar o rechazar ----------
+        // Utiliza el mismo servicio, plantilla y destinatario de EmailJS ya configurados.
+        window.kvOnApproval = async function (email, ok, knownName) {
+            var name = knownName || email;
+            if (!knownName && ok) {
+                try { var d = await db.collection('usuarios').doc(email).get(); if (d.exists && d.data().name) name = d.data().name; } catch (e) {}
+            }
             kvLog(ok ? 'Aprobación' : 'Rechazo', email);
+            var officialLoginUrl = 'https://kolaboradorfvenezuela.github.io/kolaboradorf-ve/';
+            var detail = ok
+                ? 'Hola ' + name + '.\n\nTu cuenta de Kolaboradorf VE fue APROBADA. Ya puedes ingresar con el correo y la contraseña que registraste.\n\nENLACE OFICIAL DE INICIO DE SESIÓN:\n' + officialLoginUrl + '\n\nSi tienes alguna dificultad, comunícate con el administrador.\n\nKolaboradorf VE'
+                : 'Hola ' + name + '.\n\nTe informamos que tu solicitud de acceso a Kolaboradorf VE NO FUE APROBADA.\n\nSi consideras que se trata de un error o necesitas más información, comunícate con el administrador.\n\nKolaboradorf VE';
             try {
                 await emailjs.send('service_p63esgd', 'template_dl48xbt', {
                     email: email, to_email: email, name: name, colaborador_nombre: name,
-                    cargo_colaborador: ok ? 'Cuenta aprobada' : 'Solicitud no aprobada', anos_servicio: 'N/A', fecha: today(),
+                    cargo_colaborador: ok ? 'Cuenta aprobada' : 'Solicitud no aprobada',
+                    anos_servicio: 'N/A', fecha: today(),
                     nro_ruta: ok ? 'APROBACIÓN DE CUENTA' : 'SOLICITUD NO APROBADA',
                     total_entregado: ok ? '¡TU CUENTA FUE APROBADA!' : 'TU SOLICITUD NO FUE APROBADA',
-                    productos_pendientes: ok ? 'Ya puedes iniciar sesión en Kolaboradorf VE con tu correo y tu contraseña.' : 'Tu solicitud de acceso no fue aprobada. Si crees que es un error, comunícate con el administrador.'
+                    productos_pendientes: detail
                 });
-                alert('¡Correo de aviso enviado con éxito a ' + email + '!');
-            } catch (e) { alert('No se pudo enviar el correo de aviso a ' + email + '.'); }
+                return true;
+            } catch (e) {
+                console.error('EmailJS approval/rejection notice failed:', e && (e.text || e.message || e));
+                return false;
+            }
         };
 
         // ---------- 7) Aviso para todos ----------
@@ -6613,79 +6610,25 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         } catch (e) { alert('No se pudo generar el enlace: ' + (e.code || e.message || 'Error')); }
         finally { if (btn) { btn.disabled = false; btn.textContent = 'Generar enlace nuevo'; } }
     };
-    // Genera una tarjeta PNG de bienvenida con el icono oficial de la aplicación.
-    async function kvBuildReferralWelcomeCard() {
-        var canvas = document.createElement('canvas');
-        canvas.width = 1200; canvas.height = 630;
-        var ctx = canvas.getContext('2d');
-        if (!ctx) throw new Error('Este navegador no permite preparar la tarjeta.');
-        var bg = ctx.createLinearGradient(0, 0, 1200, 630);
-        bg.addColorStop(0, '#07111f'); bg.addColorStop(1, '#17263b');
-        ctx.fillStyle = bg; ctx.fillRect(0, 0, 1200, 630);
-        ctx.fillStyle = '#dc2626'; ctx.fillRect(0, 0, 1200, 15);
-        ctx.globalAlpha = 0.12; ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(1080, 100, 250, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
-        ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.font = '900 68px Arial, sans-serif';
-        ctx.fillText('KOLABORADORF VE', 600, 115);
-        ctx.fillStyle = '#f87171'; ctx.fillRect(485, 145, 230, 7);
-        var logo = new Image(); logo.crossOrigin = 'anonymous';
-        try {
-            await new Promise(function (resolve, reject) {
-                logo.onload = resolve; logo.onerror = reject;
-                logo.src = new URL('icon-192.png', window.location.href).href;
-            });
-            ctx.save(); ctx.beginPath(); ctx.arc(600, 285, 78, 0, Math.PI * 2); ctx.clip();
-            ctx.drawImage(logo, 522, 207, 156, 156); ctx.restore();
-        } catch (logoError) {
-            // Si el icono no está disponible, se conserva la marca escrita sin inventar otro logotipo.
-            ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(600, 285, 72, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#ffffff'; ctx.font = '900 54px Arial, sans-serif'; ctx.fillText('K', 600, 304);
-        }
-        ctx.fillStyle = '#ffffff'; ctx.font = '800 43px Arial, sans-serif'; ctx.fillText('¡Te damos la bienvenida!', 600, 430);
-        ctx.fillStyle = '#cbd5e1'; ctx.font = '28px Arial, sans-serif'; ctx.fillText('Tu solicitud de ingreso está a un paso.', 600, 485);
-        ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 24px Arial, sans-serif'; ctx.fillText('Regístrate · Avisa al administrador · Espera la aprobación', 600, 550);
-        return await new Promise(function (resolve, reject) {
-            canvas.toBlob(function (blob) { if (blob) resolve(blob); else reject(new Error('No se pudo crear la imagen.')); }, 'image/png');
-        });
-    }
-
     window.shareReferralInvite = async function () {
         var input = document.getElementById('referralLinkValue'); if (!input || !input.value) return;
         var officialAppUrl = 'https://kolaboradorfvenezuela.github.io/kolaboradorf-ve/';
-        var msg = '¡Te invitamos a formar parte de Kolaboradorf VE!\n\n' +
-            'ENLACE DE REGISTRO PERSONAL (un solo registro; vence en un máximo de 48 horas):\n' + input.value + '\n\n' +
-            'Cuando completes el registro, avisa al administrador para que revise y apruebe tu solicitud. Tu cuenta quedará pendiente y no podrás ingresar hasta recibir la aprobación.\n\n' +
-            'ENLACE OFICIAL DE INICIO DE SESIÓN (úsalo cuando tu cuenta haya sido aprobada):\n' + officialAppUrl + '\n\n' +
-            'Después de tu aprobación y de tu primer ingreso, la aplicación te mostrará una guía sencilla para instalarla en tu dispositivo.\n\n¡Bienvenido a Kolaboradorf VE!';
-        var nativeFileShare = false, fallbackWindow = null;
-        try {
-            var probeFile = new File([new Blob(['x'], { type: 'image/png' })], 'prueba.png', { type: 'image/png' });
-            nativeFileShare = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [probeFile] }));
-        } catch (shareCheckError) {}
-        // Si el navegador no puede compartir archivos, abre una pestaña de reserva durante el clic del usuario.
-        if (!nativeFileShare) { try { fallbackWindow = window.open('about:blank', '_blank'); } catch (popupError) {} }
-        try {
-            var cardBlob = await kvBuildReferralWelcomeCard();
-            if (nativeFileShare) {
-                var cardFile = new File([cardBlob], 'bienvenida-kolaboradorf-ve.png', { type: 'image/png' });
-                await navigator.share({ title: 'Bienvenido a Kolaboradorf VE', text: msg, files: [cardFile] });
-                return;
-            }
-            // WhatsApp por enlace solo recibe texto; la tarjeta PNG se descarga para adjuntarla manualmente.
-            var waUrl = 'https://wa.me/?text=' + encodeURIComponent(msg);
-            var imageUrl = URL.createObjectURL(cardBlob);
-            var a = document.createElement('a'); a.href = imageUrl; a.download = 'bienvenida-kolaboradorf-ve.png';
-            document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(function () { URL.revokeObjectURL(imageUrl); }, 60000);
-            if (fallbackWindow && !fallbackWindow.closed) fallbackWindow.location.href = waUrl;
-            else {
-                try { await navigator.clipboard.writeText(msg); } catch (copyError) {}
-                window.location.href = waUrl;
-            }
-            alert('Preparamos la tarjeta de bienvenida y el mensaje. Si WhatsApp no adjunta la imagen automáticamente, comparte el archivo PNG que se descargó junto con el mensaje.');
-        } catch (e) {
-            if (fallbackWindow && !fallbackWindow.closed) fallbackWindow.close();
-            alert('No se pudo preparar la tarjeta de bienvenida: ' + (e.message || 'Error'));
+        var msg = '*🌟 INVITACIÓN A KOLABORADORF VE 🌟*\n\n' +
+            '¡Hola! Queremos invitarte a formar parte de nuestra comunidad de colaboradores.\n\n' +
+            '*REGISTRO PERSONAL*\n' + input.value + '\n\n' +
+            '*¿QUÉ DEBES HACER?*\n' +
+            '1. Completa tus datos y verifica tu correo electrónico.\n' +
+            '2. Al terminar, comunícate con el administrador para informarle que enviaste tu solicitud.\n' +
+            '3. Espera la revisión: tu cuenta permanecerá pendiente y no podrás ingresar hasta recibir la aprobación.\n\n' +
+            '*INICIO DE SESIÓN (después de la aprobación)*\n' + officialAppUrl + '\n\n' +
+            'Revisa tu bandeja de entrada y también la carpeta Spam o Correo no deseado para recibir los avisos.\n\n' +
+            '¡Gracias por tu interés! Será un gusto darte la bienvenida.\n\n' +
+            '*KOLABORADORF VE*\n_Innovación, colaboración y crecimiento._';
+        var waUrl = 'https://wa.me/?text=' + encodeURIComponent(msg);
+        var opened = window.open(waUrl, '_blank', 'noopener');
+        if (!opened) {
+            try { await navigator.clipboard.writeText(msg); alert('No se pudo abrir WhatsApp automáticamente. El mensaje quedó copiado; pégalo en el chat.'); }
+            catch (e) { alert('No se pudo abrir WhatsApp. Copia el enlace personal y compártelo manualmente.'); }
         }
     };
 
@@ -6840,6 +6783,15 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
     overlay.style.cssText = 'position:fixed;inset:0;z-index:10000;background:#030712;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;font-family:Inter,Arial,sans-serif;text-align:center';
     overlay.innerHTML = '<div style="max-width:430px"><div style="font-size:34px;margin-bottom:14px">🔒</div><h2 style="font-size:20px;font-weight:900;margin-bottom:10px">Verificando enlace de registro</h2><p id="kvReferralGateText" style="font-size:13px;line-height:1.6;color:#cbd5e1">Espera un momento mientras comprobamos que el enlace siga vigente.</p></div>';
     document.documentElement.appendChild(overlay);
+    // Fechas legales y copyright: se actualizan automáticamente según el año vigente.
+    (function kvUpdateAnnualLegalDates() {
+        var now = new Date(), year = now.getFullYear();
+        var copyright = document.getElementById('kvCopyrightYear');
+        var terms = document.getElementById('kvTermsUpdatedDate');
+        if (copyright) copyright.textContent = String(year);
+        if (terms) terms.textContent = '1 de enero de ' + year;
+    })();
+
     // Un enlace de invitación no debe reutilizar una sesión anterior del navegador.
     try { localStorage.removeItem('kolaboradorf_session'); } catch (e) {}
     try { firebase.auth().signOut().catch(function () {}); } catch (e) {}
