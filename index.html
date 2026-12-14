@@ -1908,6 +1908,7 @@
                 const profileRef = db.collection('usuarios').doc(userEmail);
                 const successorToken = window.createReferralToken();
                 const successorRef = db.collection('referidos').doc(successorToken);
+                const privateReferralRef = db.collection('referidosPrivados').doc(newUid);
                 try {
                     await db.runTransaction(async function (tx) {
                         const inviteSnap = await tx.get(inviteRef);
@@ -1928,10 +1929,15 @@
                             fechaIngreso: pendingVerificationData.fechaIngreso,
                             approved: false,
                             createdAt: new Date().toISOString(),
+                            referralToken: referralToken
+                        });
+                        tx.set(privateReferralRef, {
+                            referredUid: newUid,
+                            referredEmail: userEmail,
+                            referredName: pendingVerificationData.name,
+                            ownerUid: invite.ownerUid,
                             referralToken: referralToken,
-                            referidoPorUid: invite.ownerUid,
-                            referidoPorEmail: invite.ownerEmail,
-                            referidoPorNombre: invite.ownerName
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp()
                         });
                         tx.update(inviteRef, {
                             active: false,
@@ -1942,8 +1948,6 @@
                         });
                         tx.set(successorRef, {
                             ownerUid: invite.ownerUid,
-                            ownerEmail: invite.ownerEmail,
-                            ownerName: invite.ownerName,
                             createdAt: firebase.firestore.FieldValue.serverTimestamp(),
                             expiresAt: expiresAt,
                             active: true,
@@ -1980,6 +1984,7 @@
             container.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">Cargando solicitudes...</p>';
 
             try {
+                const referralMap = window.kvLoadReferralAttributions ? await window.kvLoadReferralAttributions() : {};
                 const snapshot = await db.collection("usuarios").where("approved", "==", false).get();
                 const pend = snapshot.docs.filter(d => !d.data().suspendido);
                 updatePendingBadge(pend.length);
@@ -1999,7 +2004,7 @@
                             <strong class="text-white text-sm font-extrabold">${escapeHTML(user.name || 'Sin Nombre')}</strong>
                             <p class="text-[11px] text-slate-400">${escapeHTML(userEmailId)} — <span class="text-red-400 uppercase font-bold">${escapeHTML(user.role || 'Ayudante')}</span></p>
                             <p class="text-[11px] text-slate-500">Ingreso: ${escapeHTML(user.fechaIngreso || '-')} · Rubro: ${escapeHTML(user.empresa || 'Sin registrar')} · Solicitó: ${escapeHTML(user.createdAt && user.createdAt.toDate ? user.createdAt.toDate().toLocaleDateString('es-VE') : (user.createdAt ? new Date(user.createdAt).toLocaleDateString('es-VE') : '-'))}</p>
-                            <p class="text-[11px] text-emerald-300"><strong>Referido por:</strong> ${escapeHTML(user.referidoPorNombre || 'No registrado')}${user.referidoPorEmail ? ' · ' + escapeHTML(user.referidoPorEmail) : ''}</p>
+                            <p class="text-[11px] text-emerald-300"><strong>Referido por:</strong> ${escapeHTML(referralMap[userEmailId] || 'No registrado')}</p>
                         </div>
                         <div class="flex gap-2 w-full sm:w-auto">
                             <button data-email="${escapeHTML(userEmailId)}" onclick="approveUser(this.dataset.email)" class="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition shadow">Dar Acceso</button>
@@ -3527,12 +3532,13 @@
             if (!currentUser || !currentUser.isAdmin) return;
             $('colabList').innerHTML = '<p class="text-xs text-slate-400 text-center py-4">Cargando colaboradores...</p>';
             try {
+                var referralMap = window.kvLoadReferralAttributions ? await window.kvLoadReferralAttributions() : {};
                 var a = await db.collection('usuarios').where('approved', '==', true).get();
                 var b = await db.collection('usuarios').where('suspendido', '==', true).get();
                 var map = {};
                 a.forEach(function (d) { map[d.id] = Object.assign({ id: d.id, suspendido: false }, d.data()); });
                 b.forEach(function (d) { map[d.id] = Object.assign({ id: d.id }, d.data(), { suspendido: true }); });
-                list = Object.keys(map).map(function (k) { return map[k]; }).sort(function (x, y) { return String(x.name || x.id).localeCompare(String(y.name || y.id), 'es'); });
+                list = Object.keys(map).map(function (k) { map[k].referidoPorPrivado = referralMap[k] || 'No registrado'; return map[k]; }).sort(function (x, y) { return String(x.name || x.id).localeCompare(String(y.name || y.id), 'es'); });
                 renderColabs();
             } catch (e) { $('colabList').innerHTML = '<p class="text-xs text-amber-400 text-center py-4">No se pudo cargar la lista de colaboradores.</p>'; }
         };
@@ -3552,7 +3558,7 @@
                     '<div class="min-w-0"><strong class="text-white">' + escapeHTML(u.name || 'Sin nombre') + '</strong>' + (u.suspendido ? ' <span class="text-[10px] font-bold text-red-400">Suspendido</span>' : '') +
                     '<p class="text-[11px] text-slate-400 break-all">' + em + ' · <span class="text-red-400 uppercase font-bold">' + escapeHTML(u.role || '') + '</span></p>' +
                     '<p class="text-[11px] text-slate-500">Rubro: ' + escapeHTML(u.empresa || 'Sin registrar') + ' · Ingreso: ' + escapeHTML(u.fechaIngreso || '-') + '</p>' +
-                    '<p class="text-[11px] text-emerald-300"><strong>Referido por:</strong> ' + escapeHTML(u.referidoPorNombre || 'No registrado') + (u.referidoPorEmail ? ' · ' + escapeHTML(u.referidoPorEmail) : '') + '</p></div>' +
+                    '<p class="text-[11px] text-emerald-300"><strong>Referido por:</strong> ' + escapeHTML(u.referidoPorPrivado || 'No registrado') + '</p></div>' +
                     '<div class="flex gap-2 flex-none"><button type="button" data-email="' + em + '" onclick="viewColab(this.dataset.email)" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700 font-semibold">Ver historial</button>' +
                     '<button type="button" data-email="' + em + '" onclick="toggleColab(this.dataset.email)" class="text-[10px] ' + (u.suspendido ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-red-600/20 hover:bg-red-600/40 text-red-300 border border-red-500/30') + ' px-3 py-1.5 rounded-lg font-semibold">' + (u.suspendido ? 'Reactivar' : 'Suspender') + '</button></div></div>';
             }).join('');
@@ -3579,7 +3585,7 @@
             try { var d = await db.collection('historial_jornadas').doc(email).get(); h = d.exists ? d.data() : {}; }
             catch (e) { $('colabBody').innerHTML = '<p class="text-amber-400">No se pudo cargar el historial.</p>'; return; }
             var recs = (h.registros || []).slice(0, 10), cie = (h.cierres || []).slice(0, 6);
-            var head = '<div class="bg-slate-950 p-3 rounded-xl border border-slate-800 break-all"><strong class="text-white">' + escapeHTML(u.name || email) + '</strong><br>' + escapeHTML(email) + '<br>Rubro: ' + escapeHTML(u.empresa || 'Sin registrar') + ' · ' + escapeHTML(u.role || '') + '<br><strong class="text-emerald-300">Referido por:</strong> ' + escapeHTML(u.referidoPorNombre || 'No registrado') + (u.referidoPorEmail ? ' · ' + escapeHTML(u.referidoPorEmail) : '') + '</div>';
+            var head = '<div class="bg-slate-950 p-3 rounded-xl border border-slate-800 break-all"><strong class="text-white">' + escapeHTML(u.name || email) + '</strong><br>' + escapeHTML(email) + '<br>Rubro: ' + escapeHTML(u.empresa || 'Sin registrar') + ' · ' + escapeHTML(u.role || '') + '<br><strong class="text-emerald-300">Referido por:</strong> ' + escapeHTML(u.referidoPorPrivado || 'No registrado') + '</div>';
             var c = cie.length ? cie.map(function (x) {
                 return '<div class="bg-slate-950 p-2 rounded-lg border border-slate-800 flex flex-wrap justify-between gap-1"><span>' + escapeHTML(x.desde) + ' al ' + escapeHTML(x.hasta) + '</span><span>Efectividad ' + escapeHTML(x.efectividadPromedio) + '%</span><strong class="text-emerald-400">$' + escapeHTML(Number(x.montoACobrar || 0).toFixed(2)) + '</strong>' + (x.montoBs ? '<span>Bs. ' + escapeHTML(fmtBs(x.montoBs)) + '</span>' : '') + '<span class="text-amber-300">Cobra: ' + escapeHTML(x.fechaCobro) + '</span></div>';
             }).join('') : '<p class="text-slate-500">Sin incentivos generados.</p>';
@@ -6441,7 +6447,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         var btn = document.querySelector('#referralProfileCard button[onclick="generateReferralInvite()"]');
         if (btn) { btn.disabled = true; btn.textContent = 'Generando...'; }
         try {
-            var uid = firebase.auth().currentUser.uid, email = String(currentUser.email).toLowerCase(), name = String(currentUser.name || 'Colaborador');
+            var uid = firebase.auth().currentUser.uid;
             var activeRef = db.collection('referidosActivos').doc(uid), token = referralRandomToken(), tokenRef = db.collection('referidos').doc(token);
             var existingActive = await activeRef.get();
             if (existingActive.exists) {
@@ -6453,7 +6459,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
                 var activeSnap = await tx.get(activeRef), oldTokenRef = null, oldTokenSnap = null;
                 if (activeSnap.exists && activeSnap.data().token) { oldTokenRef = db.collection('referidos').doc(activeSnap.data().token); oldTokenSnap = await tx.get(oldTokenRef); }
                 if (oldTokenSnap && oldTokenSnap.exists && oldTokenSnap.data().active === true && oldTokenSnap.data().used !== true) tx.update(oldTokenRef, { active: false });
-                tx.set(tokenRef, { ownerUid: uid, ownerEmail: email, ownerName: name, createdAt: firebase.firestore.FieldValue.serverTimestamp(), expiresAt: expiresAt, active: true, used: false });
+                tx.set(tokenRef, { ownerUid: uid, createdAt: firebase.firestore.FieldValue.serverTimestamp(), expiresAt: expiresAt, active: true, used: false });
                 tx.set(activeRef, { ownerUid: uid, token: token, previousToken: '', createdAt: firebase.firestore.FieldValue.serverTimestamp(), expiresAt: expiresAt });
             });
             await loadReferralInvite();
@@ -6467,6 +6473,48 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         if (navigator.share) { try { await navigator.share({ title: 'Invitación a Kolaboradorf VE', text: msg, url: input.value }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
         try { await navigator.clipboard.writeText(input.value); alert('Enlace copiado. Ya puedes pegarlo en WhatsApp.'); }
         catch (e) { window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank'); }
+    };
+
+    // Solo el administrador puede leer la atribución. Migra los datos antiguos fuera de los perfiles personales.
+    window.kvLoadReferralAttributions = async function () {
+        if (!currentUser || !currentUser.isAdmin) return {};
+        var usersSnap = await db.collection('usuarios').get();
+        var usersByUid = {}, legacy = [];
+        usersSnap.forEach(function (doc) {
+            var u = doc.data() || {};
+            if (u.authUid) usersByUid[u.authUid] = { name: u.name || doc.id, email: doc.id };
+            if (u.referidoPorUid) legacy.push({ id: doc.id, uid: u.authUid || '', data: u });
+        });
+        for (var start = 0; start < legacy.length; start += 200) {
+            var batch = db.batch(), part = legacy.slice(start, start + 200);
+            part.forEach(function (item) {
+                var privateRef = db.collection('referidosPrivados').doc(item.uid || ('legacy_' + item.id));
+                batch.set(privateRef, {
+                    referredUid: item.uid,
+                    referredEmail: item.id,
+                    referredName: item.data.name || '',
+                    ownerUid: item.data.referidoPorUid,
+                    ownerEmail: item.data.referidoPorEmail || '',
+                    ownerName: item.data.referidoPorNombre || '',
+                    referralToken: item.data.referralToken || '',
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+                batch.update(db.collection('usuarios').doc(item.id), {
+                    referidoPorUid: firebase.firestore.FieldValue.delete(),
+                    referidoPorEmail: firebase.firestore.FieldValue.delete(),
+                    referidoPorNombre: firebase.firestore.FieldValue.delete()
+                });
+            });
+            await batch.commit();
+        }
+        var privateSnap = await db.collection('referidosPrivados').get();
+        var result = {};
+        privateSnap.forEach(function (doc) {
+            var d = doc.data() || {}, owner = usersByUid[d.ownerUid];
+            var label = owner ? (owner.name + ' · ' + owner.email) : (d.ownerName ? d.ownerName + (d.ownerEmail ? ' · ' + d.ownerEmail : '') : (d.ownerEmail || 'Colaborador no disponible'));
+            if (d.referredEmail) result[d.referredEmail] = label;
+        });
+        return result;
     };
 })();
 </script>
