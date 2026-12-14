@@ -33,7 +33,6 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-storage-compat.js"></script>
     <!-- EmailJS SDK -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <!-- jsPDF y html2canvas -->
@@ -221,6 +220,7 @@
         .kv-i-trash { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14'/%3E%3C/svg%3E"); }
         .kv-i-warn { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m10.3 3.9-8.5 14.7A2 2 0 0 0 3.5 21.5h17a2 2 0 0 0 1.7-2.9L13.7 3.9a2 2 0 0 0-3.4 0z'/%3E%3Cpath d='M12 9v4M12 17h.01'/%3E%3C/svg%3E"); }
         .kv-i-gear { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3Cpath d='M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1'/%3E%3C/svg%3E"); }
+        .kv-i-user { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21v-1a8 8 0 0 1 16 0v1'/%3E%3C/svg%3E"); }
         .kv-i-users { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='8' r='4'/%3E%3Cpath d='M2 21v-1a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v1M17 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6'/%3E%3C/svg%3E"); }
         .kv-i-mega { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11v3a1 1 0 0 0 1 1h2l5 4V7L6 10H4a1 1 0 0 0-1 1zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12'/%3E%3C/svg%3E"); }
         .kv-i-send { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m22 2-7 20-4-9-9-4zM22 2 11 13'/%3E%3C/svg%3E"); }
@@ -627,8 +627,8 @@
         #kvWTabs { display: flex; gap: .4rem; flex-wrap: wrap; }
         #kvWTabs button { padding: .45rem 1rem; border-radius: .75rem; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; background: #1e293b; color: #cbd5e1; border: 1px solid #334155; cursor: pointer; }
         #kvWTabs button.on { background: var(--kv-acc, #dc2626); color: #fff; border-color: transparent; }
-        #kvWTabs button.kv-tab-reports { opacity: .84; font-size: 10px; padding-left: .8rem; padding-right: .8rem; }
-        #kvWTabs button.kv-tab-reports:not(.on) { background: transparent; border-color: #475569; }
+        #kvWTabs button.kv-tab-reports { opacity: 1; font-size: 11px; padding-left: 1rem; padding-right: 1rem; background: #1e293b; border-color: #334155; }
+        #kvWTabs button.kv-tab-reports:not(.on) { background: #1e293b; border-color: #334155; color: #cbd5e1; }
         #kvPaneReports .kv-report-stat { min-width: 0; border: 1px solid #334155; border-radius: 1rem; padding: .8rem; background: linear-gradient(145deg, rgba(30,41,59,.96), rgba(15,23,42,.96)); display:flex; flex-direction:column; gap:.3rem; animation: kvReportRise .45s ease both; }
         #kvPaneReports .kv-report-stat span { color:#cbd5e1; font-size:10px; font-weight:700; }
         #kvPaneReports .kv-report-stat strong { color:#fff; font-size:clamp(1.25rem,3vw,1.8rem); line-height:1.15; font-weight:900; font-variant-numeric:tabular-nums; }
@@ -646,6 +646,7 @@
         @keyframes kvReportGrow { from { width:0; } to { width:var(--bar-width); } }
         @media (prefers-reduced-motion: reduce) { #kvPaneReports *, #kvWTabs button { animation:none !important; transition:none !important; scroll-behavior:auto !important; } }
         body.light-mode #kvWTabs button { background: #e2e8f0; color: #334155; border-color: #cbd5e1; }
+        body.light-mode #kvWTabs button.kv-tab-reports:not(.on) { background: #e2e8f0; color: #334155; border-color: #cbd5e1; }
         body.light-mode #kvWTabs button.on { color: #fff; }
         #bcvWidget { display: none !important; }
         body.kv-collab #bcvWidget { display: block !important; }
@@ -690,7 +691,7 @@
                 </button>
                 <div id="authHeaderControls" class="hidden flex items-center gap-3 bg-slate-950/30 px-4 py-2 rounded-2xl border border-red-600/30 backdrop-blur-md">
                     <span id="userHeaderBadge" class="text-xs bg-red-600/30 text-red-200 px-3 py-1 rounded-xl font-semibold border border-red-500/30"></span>
-                    <button onclick="openSettings()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl transition font-semibold border border-slate-700 shadow flex items-center gap-1.5" aria-label="Perfil"><i class="kv-i kv-i-user"></i><span class="hidden sm:inline">Perfil</span></button>
+                    <button onclick="openSettings()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl transition font-semibold border border-slate-700 shadow flex items-center gap-1.5" aria-label="Perfil"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg><span class="hidden sm:inline">Perfil</span></button>
                     <button onclick="logoutApp()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl transition font-semibold border border-slate-700 shadow">Cerrar Sesión</button>
                 </div>
             </div>
@@ -874,20 +875,14 @@
             <!-- Panel Operativo -->
             <div id="workerSection" class="space-y-6">
                 <div id="weekSummary" class="bg-slate-900/90 backdrop-blur-xl rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-xl space-y-5">
-                    <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-5">
-                        <div class="min-w-0 flex-1 space-y-1">
-                            <h3 id="wkGreeting" class="text-lg sm:text-xl font-black text-white kv-greeting-animated">Hola</h3>
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="min-w-0 space-y-1">
+                            <h3 id="wkGreeting" class="text-xl sm:text-2xl font-black text-white kv-greeting-animated">Hola</h3>
+                            <p id="workerMetaDisplay" class="text-xs text-slate-300"></p>
                             <p id="wkDate" class="text-xs text-slate-400 capitalize"></p>
                         </div>
-                        <div class="flex flex-wrap items-center gap-3 sm:gap-4">
-                            <div class="w-11 h-11 rounded-2xl bg-red-600/10 border border-red-500/30 flex items-center justify-center text-red-300 font-black text-sm shadow-inner">DP</div>
-                            <div class="min-w-0 flex-1">
-                                <h3 id="workerNameDisplay" class="text-sm font-extrabold text-white tracking-wide">Cargando nombre...</h3>
-                                <p id="workerMetaDisplay" class="text-[11px] text-slate-400 mt-0.5 break-all">Cargando datos y antigüedad...</p>
-                                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1"><span class="flex items-center gap-1"><span class="text-[9px] text-slate-500 uppercase font-bold">Cargo</span><strong id="activeRoleBadge" class="text-[10px] text-red-400 uppercase font-black">Ayudante</strong></span><span class="flex items-center gap-1"><span class="text-[9px] text-slate-500 uppercase font-bold">Estado</span><strong id="workerStatusBadge" class="text-[10px] text-emerald-400 uppercase font-black">Activo</strong></span></div>
-                            </div>
-                            <button id="btnVacationToggle" onclick="toggleVacationMode()" class="bg-amber-600 hover:bg-amber-500 text-white text-[10px] sm:text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-lg shadow-amber-600/20 uppercase tracking-wider"><i class="kv-i kv-i-umbrella"></i> Estoy de vacaciones</button>
-                        </div>
+                        <button id="btnVacationToggle" onclick="toggleVacationMode()" class="self-start sm:self-center bg-amber-600 hover:bg-amber-500 text-white text-[10px] sm:text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-lg shadow-amber-600/20 uppercase tracking-wider"><i class="kv-i kv-i-umbrella"></i> Estoy de vacaciones</button>
+                        <div class="hidden" aria-hidden="true"><span id="workerNameDisplay"></span><span id="activeRoleBadge"></span><span id="workerStatusBadge"></span></div>
                     </div>
                     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
                         <div class="flex-1 space-y-3">
@@ -942,22 +937,6 @@
                             </div>
                             <p class="text-[10px] text-slate-500 leading-relaxed">Cada introducción de vacío cuenta como 1 caja y cada botella vendida como 1 caja: se restan de tus cajas pagadas (igual que los pepitos), pero cuentan como entregadas en tu efectividad. Si no se entregan, anótalas en Devueltas. No es obligatorio llenarlos.</p>
                         </div>
-
-                        <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 shadow-inner space-y-3">
-                            <div><h5 class="text-[11px] font-extrabold text-white uppercase tracking-wider flex items-center gap-2"><i class="kv-i kv-i-camera"></i> Documento de movimiento</h5><p class="text-[10px] text-slate-400 mt-1">Adjunta una fotografía como soporte de esta jornada. Se optimiza antes de guardarse y no ocupa espacio dentro de la tarjeta del registro.</p></div>
-                            <div class="grid grid-cols-2 gap-2">
-                                <button type="button" onclick="document.getElementById('movementCameraInput').click()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-[10px] font-bold px-3 py-2.5 rounded-lg"><i class="kv-i kv-i-camera"></i> Tomar foto</button>
-                                <button type="button" onclick="document.getElementById('movementFileInput').click()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white text-[10px] font-bold px-3 py-2.5 rounded-lg"><i class="kv-i kv-i-upload"></i> Subir archivo</button>
-                            </div>
-                            <input type="file" id="movementCameraInput" accept="image/*" capture="environment" class="hidden">
-                            <input type="file" id="movementFileInput" accept="image/*" class="hidden">
-                            <div id="movementPhotoPreview" class="hidden items-center gap-3 rounded-xl border border-emerald-700/40 bg-emerald-950/20 p-2">
-                                <img id="movementPhotoPreviewImg" alt="Vista previa del documento" class="w-16 h-20 object-cover rounded-lg border border-slate-700 bg-slate-900">
-                                <div class="min-w-0 flex-1"><p class="text-[10px] text-emerald-300 font-bold">Documento preparado</p><p id="movementPhotoPreviewInfo" class="text-[9px] text-slate-400 truncate"></p><p class="text-[9px] text-slate-500">Mejora automática de luz y contraste.</p></div>
-                                <button type="button" onclick="clearMovementPhoto()" class="text-red-300 hover:text-red-200 text-[10px] font-bold px-2 py-1" aria-label="Quitar fotografía">Quitar</button>
-                            </div>
-                        </div>
-
                         <button onclick="saveDailyRecord()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl transition text-xs shadow-lg shadow-emerald-600/30 uppercase tracking-wider mt-2 flex items-center justify-center gap-2"><i class="kv-i kv-i-save"></i> Guardar Registro</button>
 
                         <!-- SECCIÓN DE PUBLICIDAD: EL RECUADRO SE AJUSTA NATURALMENTE A LA IMAGEN -->
@@ -1013,7 +992,7 @@
                                 <h4 class="text-sm font-extrabold text-white flex items-center gap-2">Histórico Acumulado de Jornadas</h4>
                                 <div class="flex items-center gap-2 flex-wrap">
                                     <span class="text-[10px] text-red-400 font-bold" id="todayDateBadge">Visible permanentemente</span>
-                                    <button onclick="exportWeeklyReportPDF()" class="text-[10px] bg-red-600 hover:bg-red-500 text-white px-3 py-1 rounded-lg font-bold transition shadow flex items-center gap-1"><i class="kv-i kv-i-file"></i> Exportar Reporte PDF</button>
+                                    <button onclick="exportWeeklyReportPDF()" class="text-[10px] bg-red-600 hover:bg-red-500 text-white px-3 py-1.5 rounded-xl font-bold transition shadow flex items-center gap-1.5 border border-red-500/40"><i class="kv-i kv-i-file"></i> Exportar Reporte PDF</button>
                                     <button onclick="clearAllHistory()" class="text-[10px] bg-red-600/20 hover:bg-red-600/40 text-red-300 px-3 py-1 rounded-lg border border-red-500/30 font-semibold transition shadow"><i class="kv-i kv-i-trash"></i> Borrar Histórico</button>
                                 </div>
                             </div>
@@ -1085,16 +1064,17 @@
                     <!-- GESTIÓN DE PUBLICIDAD EXCLUSIVA ADMIN -->
                     <div data-sec="publicidad" class="bg-slate-900/90 backdrop-blur-xl rounded-2xl p-6 border border-slate-800 space-y-4 shadow-xl">
                         <h4 class="text-sm font-extrabold text-white border-b border-slate-800 pb-3 flex items-center gap-2"><i class="kv-i kv-i-mega"></i> Gestión de Publicidad Global</h4>
-                        <p class="text-xs text-slate-400 leading-relaxed">Carga hasta cinco imágenes. Se mostrarán en un carrusel automático que cambia cada cinco segundos. Para mantener el documento de Firestore liviano, cada imagen se optimiza antes de publicarse.</p>
+                        <p class="text-xs text-slate-400 leading-relaxed">Crea varias campañas de publicidad, cada una con sus propias fechas. Las campañas vigentes se alternan automáticamente cada cinco segundos. Puedes volver a publicar para agregar más campañas sin reemplazar las anteriores.</p>
                         
                         <div class="space-y-3 bg-slate-950 p-4 rounded-xl border border-slate-800 shadow-inner">
-                            <label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider">Seleccionar hasta 5 imágenes</label>
+                            <label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider">Seleccionar hasta 6 imágenes para esta programación</label>
                             <input type="file" id="adminAdImageFile" accept="image/*" multiple class="w-full text-xs text-slate-400 file:mr-2 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-red-600 file:text-white hover:file:bg-red-500 cursor-pointer">
                             
                             <div class="flex gap-2 pt-2">
                                 <button onclick="uploadAndSaveAdminAd()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 rounded-xl transition shadow"><i class="kv-i kv-i-send"></i> Publicar Publicidad</button>
-                                <button onclick="removeAdminAd()" class="bg-red-600/20 hover:bg-red-600/40 text-red-300 border border-red-500/30 text-xs font-bold px-4 py-2.5 rounded-xl transition shadow"><i class="kv-i kv-i-trash"></i> Eliminar</button>
+                                <button onclick="removeAdminAd()" class="bg-red-600/20 hover:bg-red-600/40 text-red-300 border border-red-500/30 text-xs font-bold px-4 py-2.5 rounded-xl transition shadow"><i class="kv-i kv-i-trash"></i> Eliminar todas</button>
                             </div>
+                            <div id="adminAdCampaignsList" class="space-y-2 pt-3"><p class="text-[10px] text-slate-500 text-center">Cargando programaciones...</p></div>
                         </div>
                     </div>
 
@@ -1257,7 +1237,7 @@
     <div id="settingsModal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-50">
         <div class="bg-slate-900 rounded-3xl max-w-lg w-full p-6 border border-slate-800 shadow-2xl flex flex-col max-h-[90vh] overflow-y-auto space-y-5">
             <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                <h3 class="text-base font-black text-white flex items-center gap-2"><i class="kv-i kv-i-user"></i> Mi perfil</h3>
+                <h3 class="text-base font-black text-white flex items-center gap-2"><svg class="w-4 h-4 text-red-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg> Mi perfil</h3>
                 <button onclick="closeSettings()" class="text-slate-400 hover:text-white text-xl leading-none px-2" aria-label="Cerrar">&times;</button>
             </div>
             <div class="space-y-3 bg-slate-950 p-4 rounded-2xl border border-slate-800 shadow-inner">
@@ -1428,20 +1408,18 @@
     })();
     </script>
 
-    <!-- SCRIPT PROFESIONAL INTEGRAL V7.7 -->
+    <!-- SCRIPT PROFESIONAL INTEGRAL V7.8 -->
     <script>
         const firebaseConfig = {
             apiKey: "AIzaSyBzMXFLJhTuPSPdKGsVqCqfQRhP_NiGYBA",
             authDomain: "kolaboradorf-ve.firebaseapp.com",
             projectId: "kolaboradorf-ve",
-            storageBucket: "kolaboradorf-ve.firebasestorage.app",
             messagingSenderId: "846070913325",
             appId: "1:846070913325:web:a26cdc0050ed5db0a6dba4"
         };
 
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
-        const storage = firebase.storage();
 
         (function(){ emailjs.init("FY9R7XtKtAcWovSVu"); })();
         firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
@@ -1473,8 +1451,6 @@
         let generatedVerificationCode = "";
         let verificationExpiresAt = 0;
         let verificationAttempts = 0;
-        let pendingMovementImage = null;
-        let pendingMovementPreviewUrl = null;
         let cachedUserRecords = [];
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -1620,7 +1596,13 @@
         }
 
         // CARGAR Y SINCRONIZAR PUBLICIDAD GLOBAL
-        var kvAdSlides = [], kvAdIndex = 0, kvAdTimer = null;
+        var kvAdSlides = [], kvAdIndex = 0, kvAdTimer = null, kvAdDateTimer = null;
+        function kvScheduleAdDateRefresh() {
+            if (kvAdDateTimer) clearTimeout(kvAdDateTimer);
+            var nextMidnight = new Date();
+            nextMidnight.setHours(24, 0, 2, 0);
+            kvAdDateTimer = setTimeout(function () { loadGlobalPublicidad(); }, Math.max(1000, nextMidnight.getTime() - Date.now()));
+        }
         function showGlobalAdSlide(index) {
             var img = document.getElementById('globalPublicidadImg');
             var counter = document.getElementById('globalPublicidadCounter');
@@ -1638,59 +1620,73 @@
         async function loadGlobalPublicidad() {
             const container = document.getElementById('globalPublicidadContainer');
             const imgElement = document.getElementById('globalPublicidadImg');
+            if (!container || !imgElement) return;
             try {
-                const doc = await db.collection("config").doc("publicidad").get();
-                const dd = doc.exists ? doc.data() : {};
-                const hoyP = new Date(), hoyS = hoyP.getFullYear() + '-' + String(hoyP.getMonth() + 1).padStart(2, '0') + '-' + String(hoyP.getDate()).padStart(2, '0');
-                var valid = doc.exists && (!dd.desde || hoyS >= dd.desde) && (!dd.hasta || hoyS <= dd.hasta);
-                var slides = Array.isArray(dd.images) ? dd.images.slice(0, 5).map(function (x) { return typeof x === 'string' ? x : x && x.imageUrl; }).filter(function (x) { return typeof x === 'string' && x.indexOf('data:image/') === 0; }) : [];
-                if (!slides.length && dd.imageUrl && dd.imageUrl.indexOf('data:image/') === 0) slides = [dd.imageUrl];
-                if (valid && slides.length) {
-                    kvAdSlides = slides; kvAdIndex = 0; container.classList.remove('hidden'); showGlobalAdSlide(0);
-                    if (kvAdTimer) clearInterval(kvAdTimer);
-                    kvAdTimer = slides.length > 1 ? setInterval(function () { showGlobalAdSlide(kvAdIndex + 1); }, 5000) : null;
+                var todayDate = new Date();
+                var todayKey = todayDate.getFullYear() + '-' + String(todayDate.getMonth() + 1).padStart(2, '0') + '-' + String(todayDate.getDate()).padStart(2, '0');
+                var slides = [];
+                var campaignsSnap = await db.collection('config').doc('publicidad').collection('anuncios').get();
+                campaignsSnap.forEach(function (doc) {
+                    var campaign = doc.data() || {};
+                    if (campaign.desde && todayKey < campaign.desde) return;
+                    if (campaign.hasta && todayKey > campaign.hasta) return;
+                    (Array.isArray(campaign.images) ? campaign.images : []).forEach(function (item) {
+                        var src = typeof item === 'string' ? item : item && item.imageUrl;
+                        if (typeof src === 'string' && src.indexOf('data:image/') === 0) slides.push(src);
+                    });
+                });
+                // Compatibilidad con la publicidad antigua, sin borrar ni modificar sus datos.
+                var legacySnap = await db.collection('config').doc('publicidad').get();
+                if (legacySnap.exists) {
+                    var legacy = legacySnap.data() || {};
+                    var legacyValid = (!legacy.desde || todayKey >= legacy.desde) && (!legacy.hasta || todayKey <= legacy.hasta);
+                    if (legacyValid) {
+                        var oldSlides = Array.isArray(legacy.images) ? legacy.images : [];
+                        oldSlides.forEach(function (item) {
+                            var src = typeof item === 'string' ? item : item && item.imageUrl;
+                            if (typeof src === 'string' && src.indexOf('data:image/') === 0) slides.push(src);
+                        });
+                        if (!oldSlides.length && typeof legacy.imageUrl === 'string' && legacy.imageUrl.indexOf('data:image/') === 0) slides.push(legacy.imageUrl);
+                    }
+                }
+                kvAdSlides = slides;
+                if (kvAdTimer) clearInterval(kvAdTimer);
+                kvAdTimer = null;
+                if (slides.length) {
+                    kvAdIndex = 0;
+                    container.classList.remove('hidden');
+                    showGlobalAdSlide(0);
+                    if (slides.length > 1) kvAdTimer = setInterval(function () { showGlobalAdSlide(kvAdIndex + 1); }, 5000);
                 } else {
-                    if (kvAdTimer) clearInterval(kvAdTimer); kvAdTimer = null; kvAdSlides = [];
-                    container.classList.add('hidden'); imgElement.src = '';
+                    container.classList.add('hidden');
+                    imgElement.removeAttribute('src');
+                    var counter = document.getElementById('globalPublicidadCounter'); if (counter) counter.textContent = '';
+                    var dots = document.getElementById('globalPublicidadDots'); if (dots) dots.innerHTML = '';
                 }
-            } catch (e) { container.classList.add('hidden'); }
-        }
-
-        async function uploadAndSaveAdminAd() {
-            const fileInput = document.getElementById('adminAdImageFile');
-            if (!fileInput.files || fileInput.files.length === 0) {
-                alert("Por favor, seleccione una imagen para la publicidad.");
-                return;
+                kvScheduleAdDateRefresh();
+            } catch (e) {
+                console.warn('No se pudo actualizar el carrusel publicitario:', e);
+                if (container) container.classList.add('hidden');
+                kvScheduleAdDateRefresh();
             }
-
-            const file = fileInput.files[0];
-            const reader = new FileReader();
-
-            reader.onload = async function(e) {
-                const base64String = e.target.result;
-                try {
-                    await db.collection("config").doc("publicidad").set({ imageUrl: base64String }, { merge: true });
-                    alert("¡Publicidad actualizada y publicada con éxito para todos los colaboradores!");
-                    window.kvLog && kvLog("Publicidad", "Publicó una imagen publicitaria");
-                    fileInput.value = '';
-                    loadGlobalPublicidad();
-                } catch (error) {
-                    alert("Error al guardar la publicidad en Firestore: " + error.message);
-                }
-            };
-            reader.readAsDataURL(file);
         }
 
         async function removeAdminAd() {
-            if (!(await kvConfirm("¿Deseas eliminar la publicidad actual? Dejará de mostrarse en toda la aplicación."))) return;
+            if (!(await kvConfirm("¿Deseas eliminar todas las programaciones publicitarias? Esta acción no borrará otros datos de la aplicación."))) return;
             try {
-                await db.collection("config").doc("publicidad").set({ imageUrl: "", images: [] }, { merge: true });
-                alert("Publicidad eliminada.");
-                window.kvLog && kvLog("Publicidad", "Eliminó la imagen publicitaria");
+                var ref = db.collection('config').doc('publicidad').collection('anuncios');
+                var snap = await ref.get();
+                for (var start = 0; start < snap.docs.length; start += 400) {
+                    var batch = db.batch();
+                    snap.docs.slice(start, start + 400).forEach(function (doc) { batch.delete(doc.ref); });
+                    await batch.commit();
+                }
+                await db.collection('config').doc('publicidad').set({ imageUrl: '', images: [], desde: '', hasta: '' }, { merge: true });
+                alert('Se eliminaron todas las programaciones publicitarias.');
+                window.kvLog && kvLog('Publicidad', 'Eliminó todas las programaciones publicitarias');
                 loadGlobalPublicidad();
-            } catch (error) {
-                alert("Error al eliminar: " + error.message);
-            }
+                if (window.kvLoadAdAdmin) kvLoadAdAdmin();
+            } catch (error) { alert('No se pudieron eliminar las publicidades: ' + (error.code || error.message)); }
         }
 
         async function saveEntregadorConfig() {
@@ -2245,17 +2241,6 @@
                 actions.innerHTML = '<button type="button" class="text-[10px] bg-emerald-700/80 hover:bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg font-bold">Enviar por WhatsApp</button><button type="button" class="text-[10px] bg-sky-700/80 hover:bg-sky-600 text-white px-2.5 py-1.5 rounded-lg font-bold">Enviar por correo</button>';
                 actions.children[0].addEventListener('click', function () { shareDailyReport(rec, 'whatsapp'); });
                 actions.children[1].addEventListener('click', function () { shareDailyReport(rec, 'email'); });
-                if (rec.movimientoPath || rec.movimientoDriveId) {
-                    var photoBtn = document.createElement('button'); photoBtn.type = 'button';
-                    photoBtn.className = 'text-[10px] bg-violet-700/80 hover:bg-violet-600 text-white px-2.5 py-1.5 rounded-lg font-bold';
-                    photoBtn.textContent = 'Ver movimiento';
-                    photoBtn.addEventListener('click', function () {
-                        var label = rec.movimientoNombre || 'Movimiento · ' + (rec.fecha || '');
-                        if (rec.movimientoDriveId) viewDriveMovementPhoto(rec.movimientoDriveId, label, currentUser.email);
-                        else viewMovementPhoto(rec.movimientoPath, label);
-                    });
-                    actions.appendChild(photoBtn);
-                }
                 card.appendChild(actions);
                 container.appendChild(card);
             });
@@ -2318,205 +2303,6 @@
                 label.innerText = "No Califica (< 97% - Requiere Atención)";
             }
         }
-
-        function clearMovementPhoto() {
-            pendingMovementImage = null;
-            if (pendingMovementPreviewUrl) { URL.revokeObjectURL(pendingMovementPreviewUrl); pendingMovementPreviewUrl = null; }
-            var preview = document.getElementById('movementPhotoPreview');
-            if (preview) { preview.classList.add('hidden'); preview.classList.remove('flex'); }
-            var img = document.getElementById('movementPhotoPreviewImg'); if (img) img.removeAttribute('src');
-            ['movementCameraInput', 'movementFileInput'].forEach(function (id) { var el = document.getElementById(id); if (el) el.value = ''; });
-        }
-
-        async function prepareMovementPhoto(file) {
-            if (!file) return;
-            if (!file.type || !/^image\/(jpeg|png|webp|heic|heif)$/i.test(file.type)) { alert('Selecciona una fotografía JPG, PNG, WEBP o HEIC compatible con tu navegador.'); return; }
-            if (file.size > 12 * 1024 * 1024) { alert('La fotografía original supera 12 MB. Selecciona una imagen más liviana.'); return; }
-            try {
-                var image = new Image(), objectUrl = URL.createObjectURL(file);
-                await new Promise(function (resolve, reject) { image.onload = resolve; image.onerror = reject; image.src = objectUrl; });
-                var scale = Math.min(1, 1800 / Math.max(image.naturalWidth || image.width, image.naturalHeight || image.height));
-                var w = Math.max(1, Math.round((image.naturalWidth || image.width) * scale)), h = Math.max(1, Math.round((image.naturalHeight || image.height) * scale));
-                var canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h;
-                var ctx = canvas.getContext('2d', { alpha: false });
-                ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
-                try { ctx.filter = 'contrast(1.16) brightness(1.04) saturate(.92)'; } catch (e) {}
-                ctx.drawImage(image, 0, 0, w, h); ctx.filter = 'none';
-                URL.revokeObjectURL(objectUrl);
-                var blob = await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/jpeg', .84); });
-                if (!blob) throw new Error('No se pudo preparar la fotografía.');
-                if (blob.size > 2 * 1024 * 1024) {
-                    blob = await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/jpeg', .68); });
-                }
-                if (!blob || blob.size > 2 * 1024 * 1024) throw new Error('La fotografía optimizada sigue siendo demasiado pesada.');
-                clearMovementPhoto();
-                pendingMovementImage = { blob: blob, name: (file.name || 'movimiento').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 80), width: w, height: h };
-                pendingMovementPreviewUrl = URL.createObjectURL(blob);
-                var preview = document.getElementById('movementPhotoPreview');
-                document.getElementById('movementPhotoPreviewImg').src = pendingMovementPreviewUrl;
-                document.getElementById('movementPhotoPreviewInfo').textContent = w + ' × ' + h + ' px · ' + Math.round(blob.size / 1024) + ' KB';
-                preview.classList.remove('hidden'); preview.classList.add('flex');
-            } catch (e) { alert('No se pudo preparar la imagen: ' + (e.message || e)); }
-        }
-
-        document.addEventListener('change', function (event) {
-            var t = event.target;
-            if (t && (t.id === 'movementCameraInput' || t.id === 'movementFileInput')) {
-                var f = t.files && t.files[0]; if (f) prepareMovementPhoto(f);
-            }
-        });
-
-        // ===== Puente privado Google Drive / Apps Script =====
-        // Comunicación con Apps Script mediante iframe y confirmación de conexión.
-        var KV_DRIVE_BRIDGE_URL = 'https://script.google.com/macros/s/AKfycby7xKLPVqhdHakHJCwmtivCL4M0tsOOeSGElLC3cMDrkYmBS58QDrjiw83IAi-tdCbS/exec';
-        var kvDriveFrame = null, kvDriveReady = false, kvDriveReadyPromise = null;
-        var kvDrivePending = Object.create(null);
-
-        function kvInitDriveBridge() {
-            if (kvDriveReady && kvDriveFrame) return Promise.resolve();
-            if (kvDriveFrame && kvDriveReadyPromise) return kvDriveReadyPromise;
-            if (!KV_DRIVE_BRIDGE_URL || KV_DRIVE_BRIDGE_URL.indexOf('https://script.google.com/') !== 0 || KV_DRIVE_BRIDGE_URL.indexOf('/exec') === -1) {
-                return Promise.reject(new Error('El servicio privado de fotografías todavía no está configurado.'));
-            }
-
-            var frame = document.createElement('iframe');
-            frame.id = 'kvDriveBridgeFrame';
-            frame.title = 'Servicio privado de fotografías';
-            frame.setAttribute('aria-hidden', 'true');
-            frame.style.cssText = 'position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;border:0;opacity:0;pointer-events:none;';
-            kvDriveFrame = frame;
-
-            kvDriveReadyPromise = new Promise(function (resolve, reject) {
-                var settled = false;
-                var timer = setTimeout(function () {
-                    if (settled) return;
-                    settled = true;
-                    kvDriveReady = false;
-                    kvDriveReadyPromise = null;
-                    if (frame.parentNode) frame.parentNode.removeChild(frame);
-                    if (kvDriveFrame === frame) kvDriveFrame = null;
-                    reject(new Error('Google Apps Script no confirmó la conexión con Kolaboradorf VE. No se guardó ninguna fotografía.'));
-                }, 30000);
-
-                frame.__kvReadyResolve = function (eventOrigin) {
-                    if (settled) return;
-                    settled = true;
-                    clearTimeout(timer);
-                    kvDriveReady = true;
-                    try {
-                        frame.contentWindow.postMessage({ tipo: 'KOLABORADORF_PADRE_LISTO' }, '*');
-                    } catch (e) {}
-                    resolve();
-                };
-                frame.addEventListener('error', function () {
-                    if (settled) return;
-                    settled = true;
-                    clearTimeout(timer);
-                    kvDriveReady = false;
-                    kvDriveReadyPromise = null;
-                    if (frame.parentNode) frame.parentNode.removeChild(frame);
-                    if (kvDriveFrame === frame) kvDriveFrame = null;
-                    reject(new Error('El navegador no pudo cargar el servicio de fotografías de Google Apps Script.'));
-                });
-
-                frame.src = KV_DRIVE_BRIDGE_URL;
-                document.body.appendChild(frame);
-            });
-            return kvDriveReadyPromise;
-        }
-
-        window.addEventListener('message', function (event) {
-            if (!kvDriveFrame || event.source !== kvDriveFrame.contentWindow) return;
-            var data = event.data || {};
-            if (data.tipo === 'KOLABORADORF_PUENTE_LISTO') {
-                if (kvDriveFrame.__kvReadyResolve) kvDriveFrame.__kvReadyResolve(event.origin);
-                return;
-            }
-            if (data.tipo !== 'KOLABORADORF_RESPUESTA' || !data.id || !kvDrivePending[data.id]) return;
-            var pending = kvDrivePending[data.id];
-            delete kvDrivePending[data.id];
-            clearTimeout(pending.timer);
-            if (data.estado === 'OK') pending.resolve(data.resultado);
-            else pending.reject(new Error(data.mensaje || 'No se pudo completar la operación de fotografías.'));
-        });
-
-        async function kvDriveRequest(accion, extra) {
-            await kvInitDriveBridge();
-            var authUser = firebase.auth().currentUser;
-            if (!authUser) throw new Error('Debes iniciar sesión para acceder a las fotografías.');
-            var idToken = await authUser.getIdToken();
-            var id = 'kv_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
-            var payload = Object.assign({ tipo: 'KOLABORADORF_SOLICITUD', id: id, accion: accion, idToken: idToken }, extra || {});
-            return new Promise(function (resolve, reject) {
-                var timer = setTimeout(function () {
-                    delete kvDrivePending[id];
-                    reject(new Error('Google Apps Script no respondió a la operación solicitada.'));
-                }, 60000);
-                kvDrivePending[id] = { resolve: resolve, reject: reject, timer: timer };
-                kvDriveFrame.contentWindow.postMessage(payload, '*');
-            });
-        }
-
-        function kvBlobToBase64(blob) {
-            return new Promise(function (resolve, reject) {
-                var reader = new FileReader();
-                reader.onload = function () { var value = String(reader.result || ''); resolve(value.substring(value.indexOf(',') + 1)); };
-                reader.onerror = function () { reject(new Error('No se pudo preparar la fotografía para guardarla.')); };
-                reader.readAsDataURL(blob);
-            });
-        }
-
-        async function kvSaveDriveMovement(record) {
-            if (!pendingMovementImage) return null;
-            var base64 = await kvBlobToBase64(pendingMovementImage.blob);
-            var result = await kvDriveRequest('guardarFotografia', {
-                base64: base64, mimeType: 'image/jpeg',
-                fileName: (record.ticket || 'movimiento') + '_' + (pendingMovementImage.name || 'foto') + '.jpg'
-            });
-            return { fileId: result.fileId, name: result.name, size: result.size, width: pendingMovementImage.width, height: pendingMovementImage.height };
-        }
-
-        async function kvDeleteDrivePhoto(fileId, ownerEmail) {
-            if (!fileId) return;
-            if (ownerEmail && currentUser && currentUser.isAdmin && String(ownerEmail).toLowerCase() !== String(currentUser.email).toLowerCase()) {
-                return kvDriveRequest('eliminarFotografiaAdmin', { propietarioEmail: ownerEmail, fileId: fileId });
-            }
-            return kvDriveRequest('eliminarFotografia', { fileId: fileId });
-        }
-
-        window.viewDriveMovementPhoto = async function (fileId, fileName, ownerEmail) {
-            if (!fileId || !currentUser || !firebase.auth().currentUser) return;
-            try {
-                var isAdminView = !!(ownerEmail && currentUser.isAdmin && String(ownerEmail).toLowerCase() !== String(currentUser.email).toLowerCase());
-                var result = isAdminView
-                    ? await kvDriveRequest('obtenerFotografiaAdmin', { propietarioEmail: ownerEmail, fileId: fileId })
-                    : await kvDriveRequest('obtenerFotografia', { fileId: fileId });
-                document.getElementById('movementPhotoModalImg').src = 'data:' + result.mimeType + ';base64,' + result.base64;
-                document.getElementById('movementPhotoModalName').textContent = fileName || result.name || 'Documento adjunto';
-                var modal = document.getElementById('movementPhotoModal'); modal.classList.remove('hidden'); modal.classList.add('flex');
-            } catch (e) { alert('No se pudo abrir la fotografía de Drive: ' + (e.message || e)); }
-        };
-
-        async function uploadMovementPhoto(record) {
-            return kvSaveDriveMovement(record);
-        }
-
-        window.viewMovementPhoto = async function (path, fileName) {
-            if (!path || !currentUser || !firebase.auth().currentUser) return;
-            var ownPrefix = 'users/' + firebase.auth().currentUser.uid + '/movimientos/';
-            if (!currentUser.isAdmin && path.indexOf(ownPrefix) !== 0) { alert('No tienes permiso para consultar este documento.'); return; }
-            try {
-                var url = await storage.ref(path).getDownloadURL();
-                document.getElementById('movementPhotoModalImg').src = url;
-                document.getElementById('movementPhotoModalName').textContent = fileName || 'Documento adjunto';
-                var modal = document.getElementById('movementPhotoModal'); modal.classList.remove('hidden'); modal.classList.add('flex');
-            } catch (e) { alert('No se pudo abrir la fotografía. Verifica tu conexión o los permisos de Storage.'); }
-        };
-        window.closeMovementPhoto = function () {
-            var modal = document.getElementById('movementPhotoModal'); if (modal) { modal.classList.add('hidden'); modal.classList.remove('flex'); }
-            var img = document.getElementById('movementPhotoModalImg'); if (img) img.removeAttribute('src');
-        };
-
         async function saveDailyRecord() {
             const rutaInput = document.getElementById('inputRuta').value.trim();
             const f1Input = document.getElementById('inputF1').value.trim();
@@ -2562,24 +2348,11 @@
                 timestamp: new Date().toISOString()
             };
 
-            let uploadedMovementDriveId = null;
             let saveStage = 'preparando el registro';
             try {
                 const docRef = db.collection("historial_jornadas").doc(currentUser.email);
                 saveStage = 'generando el número de registro en Firebase';
-                newRecord.ticket = await kvNextTicket();
-                if (pendingMovementImage) {
-                    saveStage = 'conectando con Google Drive para guardar la fotografía';
-                    const movement = await uploadMovementPhoto(newRecord);
-                    if (!movement || !movement.fileId) throw new Error('Google Drive no devolvió el identificador de la fotografía.');
-                    uploadedMovementDriveId = movement.fileId;
-                    newRecord.movimientoDriveId = movement.fileId;
-                    newRecord.movimientoNombre = movement.name;
-                    newRecord.movimientoSize = movement.size;
-                    newRecord.movimientoWidth = movement.width;
-                    newRecord.movimientoHeight = movement.height;
-                }
-                let registros = [];
+                newRecord.ticket = await kvNextTicket();                let registros = [];
                 saveStage = 'guardando el movimiento en Firestore';
                 await db.runTransaction(async function (tx) {
                     const snap = await tx.get(docRef);
@@ -2594,7 +2367,6 @@
                 renderScreenDashboardChart(cachedUserRecords);
                 updateWeeklyCardFromHistory(cachedUserRecords);
 
-                clearMovementPhoto();
                 document.getElementById('inputRuta').value = '';
                 document.getElementById('inputProductosPendientes').value = '';
                 document.getElementById('inputHoraEntrada').value = '';
@@ -2611,11 +2383,10 @@
                 toggleNoLoad();
                 calculateRealTime();
             } catch (error) {
-                if (uploadedMovementDriveId) { try { await kvDeleteDrivePhoto(uploadedMovementDriveId, currentUser.email); } catch (cleanupError) { console.warn('No se pudo limpiar la fotografía de Drive:', cleanupError); } }
                 console.error('Error al guardar el registro. Etapa: ' + saveStage, error);
                 var errorDetail = (error && (error.message || error.code)) ? (error.message || error.code) : String(error || 'Error desconocido');
                 var errorCode = error && error.code ? ' (' + error.code + ')' : '';
-                alert('No se pudo guardar el registro.\n\nEtapa: ' + saveStage + '\nDetalle: ' + errorDetail + errorCode + '\n\nTus datos del formulario siguen aquí. No vuelvas a cargar la fotografía si todavía aparece seleccionada.');
+                alert('No se pudo guardar el registro.\n\nEtapa: ' + saveStage + '\nDetalle: ' + errorDetail + errorCode + '\n\nTus datos del formulario siguen aquí.');
             }
         }
 
@@ -2630,15 +2401,6 @@
                     await authUser.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(authUser.email, deletePass));
                 } catch (reauthError) { alert('No se pudo verificar tu contraseña. No se eliminó ningún dato.'); return; }
                 try {
-                    try {
-                        var drivePhotos = await kvDriveRequest('listarFotografias', {});
-                        for (var driveIndex = 0; driveIndex < drivePhotos.length; driveIndex++) {
-                            await kvDeleteDrivePhoto(drivePhotos[driveIndex].fileId, currentUser.email);
-                        }
-                    } catch (driveErr) {
-                        console.warn('No se pudieron eliminar todas las fotografías de Drive:', driveErr);
-                        throw new Error('No se pudieron eliminar las fotografías privadas de Drive. La cuenta no se eliminó. ' + (driveErr.message || driveErr));
-                    }
                     var historyRef = db.collection('historial_jornadas').doc(currentUser.email);
                     var historySnap = await historyRef.get();
                     var archivesRef = historyRef.collection('archivos_semanales');
@@ -2652,15 +2414,7 @@
                         });
                         await batch.commit();
                         more = page.size === 400;
-                    }
-                    if (authUser) {
-                        try {
-                            var movementFolder = storage.ref('users/' + authUser.uid + '/movimientos');
-                            var listing = await movementFolder.listAll();
-                            await Promise.all(listing.items.map(function (item) { return item.delete().catch(function () {}); }));
-                        } catch (storageErr) { console.warn('No se pudieron eliminar todos los archivos de Storage:', storageErr); }
-                    }
-                    await historyRef.delete();
+                    }                    await historyRef.delete();
                     await db.collection('usuarios').doc(currentUser.email).delete();
                 } catch (e) {
                     console.error("Error al limpiar datos de la cuenta en Firestore:", e);
@@ -2818,7 +2572,6 @@
                             '<span>Devueltas: <b class="text-amber-300">' + escapeHTML(e.dev != null ? e.dev : 0) + '</b> · Incentivo: $' + escapeHTML(Number(r.incentivoDiarioUSD || 0).toFixed(2)) + '</span>' +
                             '<span class="col-span-2 sm:col-span-4">F1: ' + escapeHTML(e.f1 || 0) + ' · F2: ' + escapeHTML(e.f2 || 0) + ' · G1: ' + escapeHTML(e.g1 || 0) + ' · G2: ' + escapeHTML(e.g2 || 0) + ' · Dev.: ' + escapeHTML(e.dev || 0) + ' · Pep.: ' + escapeHTML(e.pep || 0) + ' · Vacíos: ' + escapeHTML(e.vac || 0) + ' · Botellas: ' + escapeHTML(e.vta || 0) + '</span>' +
                             (r.productosPendientes ? '<span class="col-span-2 sm:col-span-4 text-amber-300">Pendientes: ' + escapeHTML(r.productosPendientes) + '</span>' : '') +
-                            ((r.movimientoPath || r.movimientoDriveId) ? '<span class="col-span-2 sm:col-span-4"><button type="button" class="kvArchivePhoto text-[10px] bg-violet-700/80 hover:bg-violet-600 text-white px-2.5 py-1.5 rounded-lg font-bold" data-path="' + escapeHTML(r.movimientoPath || '') + '" data-drive="' + escapeHTML(r.movimientoDriveId || '') + '" data-name="' + escapeHTML(r.movimientoNombre || 'Movimiento · ' + (r.fecha || '')) + '">Ver documento de movimiento</button></span>' : '') +
                             '</div>';
                     }).join('');
                     const id = escapeHTML(a.archiveId || a.weekStart || '');
@@ -2843,13 +2596,6 @@
                 box.innerHTML = html;
                 box.querySelectorAll('.kvArchiveShare').forEach(function (btn) {
                     btn.addEventListener('click', function () { shareWeeklyArchive(btn.getAttribute('data-archive'), btn.getAttribute('data-channel')); });
-                });
-                box.querySelectorAll('.kvArchivePhoto').forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        var driveId = btn.getAttribute('data-drive');
-                        if (driveId) viewDriveMovementPhoto(driveId, btn.getAttribute('data-name'), currentUser.email);
-                        else viewMovementPhoto(btn.getAttribute('data-path'), btn.getAttribute('data-name'));
-                    });
                 });
             });
         }
@@ -2902,10 +2648,95 @@
             } catch (e) { alert('No se pudo enviar el correo: ' + (e.text || e.message || 'Error de EmailJS')); }
         }
 
+        function kvCreateWhatsAppCard(title, period, lines, fileName) {
+            var canvas = document.createElement('canvas');
+            canvas.width = 1080; canvas.height = 1350;
+            var ctx = canvas.getContext('2d');
+            var bg = ctx.createLinearGradient(0, 0, 1080, 1350);
+            bg.addColorStop(0, '#111827'); bg.addColorStop(1, '#450a0a');
+            ctx.fillStyle = bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#dc2626'; ctx.fillRect(0, 0, 1080, 18);
+            function rounded(x, y, w, h, r, color) {
+                ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+                ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+                ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+            }
+            rounded(70, 72, 132, 132, 30, '#dc2626');
+            ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+            ctx.beginPath(); ctx.moveTo(103, 158); ctx.lineTo(103, 118); ctx.lineTo(136, 151); ctx.lineTo(169, 118); ctx.lineTo(169, 158); ctx.stroke();
+            ctx.beginPath(); ctx.moveTo(116, 173); ctx.lineTo(156, 173); ctx.stroke();
+            ctx.textAlign = 'left'; ctx.fillStyle = '#ffffff'; ctx.font = '900 54px Arial'; ctx.fillText('Kolaboradorf VE', 235, 132);
+            ctx.fillStyle = '#fecaca'; ctx.font = '600 23px Arial'; ctx.fillText('REPORTE OFICIAL · JORNADAS E INCENTIVOS', 238, 174);
+            rounded(70, 260, 940, 170, 28, 'rgba(255,255,255,.09)');
+            ctx.fillStyle = '#fca5a5'; ctx.font = '800 25px Arial'; ctx.fillText(String(title || '').toUpperCase(), 112, 316);
+            ctx.fillStyle = '#ffffff'; ctx.font = '700 35px Arial';
+            var periodText = String(period || '');
+            if (periodText.length > 42) { ctx.font = '700 28px Arial'; }
+            ctx.fillText(periodText.slice(0, 68), 112, 378);
+            var y = 480;
+            (lines || []).slice(0, 10).forEach(function (line, i) {
+                rounded(70, y - 34, 940, 64, 16, i % 2 ? 'rgba(255,255,255,.045)' : 'rgba(255,255,255,.085)');
+                ctx.fillStyle = '#cbd5e1'; ctx.font = '600 25px Arial';
+                var parts = String(line).split(':');
+                var label = parts.shift() || ''; var value = parts.join(':').trim();
+                ctx.fillText((label + (value ? ':' : '')).slice(0, 34), 105, y + 5);
+                ctx.fillStyle = '#ffffff'; ctx.font = '800 27px Arial';
+                var val = value || '';
+                while (ctx.measureText(val).width > 500 && val.length > 4) val = val.slice(0, -1);
+                ctx.textAlign = 'right'; ctx.fillText(val, 955, y + 5); ctx.textAlign = 'left';
+                y += 70;
+            });
+            rounded(70, 1190, 940, 90, 22, 'rgba(220,38,38,.22)');
+            ctx.fillStyle = '#fecaca'; ctx.font = '700 22px Arial'; ctx.fillText('Documento generado desde Kolaboradorf VE', 108, 1245);
+            ctx.fillStyle = '#94a3b8'; ctx.font = '500 18px Arial'; ctx.fillText('DFPfantasy CorVe C.A. · Uso informativo', 108, 1278);
+            var data = canvas.toDataURL('image/png');
+            var binary = atob(data.split(',')[1]), bytes = new Uint8Array(binary.length);
+            for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+            return new File([bytes], fileName || 'Kolaboradorf-reporte.png', { type: 'image/png' });
+        }
+
+        function kvShareWhatsAppCard(title, period, lines, message, fileName) {
+            try {
+                var file = kvCreateWhatsAppCard(title, period, lines, fileName);
+                if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+                    navigator.share({ files: [file], title: title, text: message }).catch(function (err) {
+                        if (err && err.name === 'AbortError') return;
+                        kvDownloadAndOpenWhatsApp(file, message);
+                    });
+                    return;
+                }
+                kvDownloadAndOpenWhatsApp(file, message);
+            } catch (e) {
+                window.open('https://wa.me/?text=' + encodeURIComponent(message), '_blank', 'noopener');
+                alert('No se pudo preparar la tarjeta como imagen. Se abrirá WhatsApp con el mensaje escrito.');
+            }
+        }
+
+        function kvDownloadAndOpenWhatsApp(file, message) {
+            var url = URL.createObjectURL(file), a = document.createElement('a');
+            a.href = url; a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(url); }, 15000);
+            window.open('https://wa.me/?text=' + encodeURIComponent(message), '_blank', 'noopener');
+            alert('La tarjeta de Kolaboradorf VE se descargó como imagen. Adjunta esa imagen en el chat de WhatsApp que se abrió.');
+        }
+
         function shareDailyReport(record, channel) {
             const body = dailyReportText(record);
-            if (channel === 'whatsapp') window.open('https://wa.me/?text=' + encodeURIComponent(body), '_blank', 'noopener');
-            else sendReportEmail('Reporte diario · Ruta ' + (record.ruta || ''), body);
+            if (channel === 'whatsapp') {
+                var e = record.entradas || {};
+                var lines = [
+                    'Colaborador: ' + (record.colaboradorNombre || (currentUser && currentUser.name) || '-'),
+                    'Cargo: ' + (record.userRole || (currentUser && currentUser.role) || '-'),
+                    'Ruta: ' + (record.ruta || '-'),
+                    'Carga inicial: ' + (record.cargaInicial || 0),
+                    'Carga neta: ' + (record.cargaNetaDia || 0),
+                    'Cajas entregadas: ' + ((Number(record.cargaNetaDia) || 0) + (Number(e.pep) || 0) + (Number(e.vac) || 0) + (Number(e.vta) || 0)),
+                    'Efectividad: ' + (record.efectividad || 0) + '%',
+                    'Incentivo: $' + Number(record.incentivoDiarioUSD || 0).toFixed(2),
+                    'Ticket: ' + (record.ticket || '-')
+                ];
+                kvShareWhatsAppCard('Reporte diario', 'Fecha: ' + (record.fecha || '-'), lines, body, 'Kolaboradorf-reporte-diario.png');
+            } else sendReportEmail('Reporte diario · Ruta ' + (record.ruta || ''), body);
         }
 
         function shareWeeklyArchive(archiveId, channel) {
@@ -2919,8 +2750,21 @@
                 '\nBono: $' + Number(c.bonoEfectividad || 0).toFixed(2) + '\nTotal a cobrar: $' + Number(c.montoACobrar || 0).toFixed(2) +
                 '\nEquivalente Bs.: ' + (c.montoBs ? fmtBs(c.montoBs) : 'No disponible') + '\nTicket: ' + (c.ticket || '-');
             (a.records || []).forEach(function (r, i) { body += '\n\nJORNADA ' + (i + 1) + '\n' + dailyReportText(r); });
-            if (channel === 'whatsapp') window.open('https://wa.me/?text=' + encodeURIComponent(body), '_blank', 'noopener');
-            else sendReportEmail('Cierre semanal · ' + (c.desde || a.desde) + ' al ' + (c.hasta || a.hasta), body);
+            if (channel === 'whatsapp') {
+                var lines = [
+                    'Colaborador: ' + (a.colaboradorNombre || (currentUser && currentUser.name) || '-'),
+                    'Jornadas: ' + (a.registrosCount || (a.records || []).length),
+                    'Cajas entregadas: ' + (a.cajasEntregadas || 0),
+                    'Cajas devueltas: ' + (a.cajasDevueltas || 0),
+                    'Efectividad promedio: ' + (c.efectividadPromedio || 0) + '%',
+                    'Incentivo acumulado: $' + Number(c.totalAcumulado || 0).toFixed(2),
+                    'Bono: $' + Number(c.bonoEfectividad || 0).toFixed(2),
+                    'Total a cobrar: $' + Number(c.montoACobrar || 0).toFixed(2),
+                    'Equivalente Bs.: ' + (c.montoBs ? fmtBs(c.montoBs) : 'No disponible'),
+                    'Ticket: ' + (c.ticket || '-')
+                ];
+                kvShareWhatsAppCard('Cierre semanal', 'Desde: ' + (c.desde || a.desde || '-') + ' · Hasta: ' + (c.hasta || a.hasta || '-'), lines, body, 'Kolaboradorf-cierre-semanal.png');
+            } else sendReportEmail('Cierre semanal · ' + (c.desde || a.desde) + ' al ' + (c.hasta || a.hasta), body);
         }
 
         async function generateWeeklyIncentive() {
@@ -3635,17 +3479,9 @@
                 return '<div class="bg-slate-950 p-2 rounded-lg border border-slate-800 flex flex-wrap justify-between gap-1"><span>' + escapeHTML(x.desde) + ' al ' + escapeHTML(x.hasta) + '</span><span>Efectividad ' + escapeHTML(x.efectividadPromedio) + '%</span><strong class="text-emerald-400">$' + escapeHTML(Number(x.montoACobrar || 0).toFixed(2)) + '</strong>' + (x.montoBs ? '<span>Bs. ' + escapeHTML(fmtBs(x.montoBs)) + '</span>' : '') + '<span class="text-amber-300">Cobra: ' + escapeHTML(x.fechaCobro) + '</span></div>';
             }).join('') : '<p class="text-slate-500">Sin incentivos generados.</p>';
             var r = recs.length ? recs.map(function (x) {
-                return '<div class="bg-slate-950 p-2 rounded-lg border border-slate-800 flex flex-wrap justify-between gap-1"><span>' + escapeHTML(x.fecha) + '</span><span>Ruta ' + escapeHTML(x.ruta) + '</span><span>Neta ' + escapeHTML(x.cargaNetaDia) + '</span><span>' + escapeHTML(x.efectividad) + '%</span><strong class="text-emerald-400">$' + escapeHTML(x.incentivoDiarioUSD) + '</strong>' + (x.editadoAdmin ? '<span class="text-amber-300">corregido</span>' : '') + ((x.movimientoDriveId || x.movimientoPath) ? '<button type="button" class="kv-colab-photo text-[10px] bg-violet-700/80 hover:bg-violet-600 text-white px-2 py-0.5 rounded-lg font-bold" data-email="' + escapeHTML(email) + '" data-drive="' + escapeHTML(x.movimientoDriveId || '') + '" data-path="' + escapeHTML(x.movimientoPath || '') + '" data-name="' + escapeHTML(x.movimientoNombre || 'Movimiento · ' + (x.fecha || '')) + '">Ver foto</button>' : '') + ((window.kvCanAdminEdit && kvCanAdminEdit(h, x)) ? '<button type="button" class="kv-redit text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-2 py-0.5 rounded-lg font-semibold" data-e="' + escapeHTML(email) + '" data-f="' + escapeHTML(x.fecha) + '">Editar</button>' : '') + '</div>';
+                return '<div class="bg-slate-950 p-2 rounded-lg border border-slate-800 flex flex-wrap justify-between gap-1"><span>' + escapeHTML(x.fecha) + '</span><span>Ruta ' + escapeHTML(x.ruta) + '</span><span>Neta ' + escapeHTML(x.cargaNetaDia) + '</span><span>' + escapeHTML(x.efectividad) + '%</span><strong class="text-emerald-400">$' + escapeHTML(x.incentivoDiarioUSD) + '</strong>' + (x.editadoAdmin ? '<span class="text-amber-300">corregido</span>' : '') + ((window.kvCanAdminEdit && kvCanAdminEdit(h, x)) ? '<button type="button" class="kv-redit text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-2 py-0.5 rounded-lg font-semibold" data-e="' + escapeHTML(email) + '" data-f="' + escapeHTML(x.fecha) + '">Editar</button>' : '') + '</div>';
             }).join('') : '<p class="text-slate-500">Sin registros.</p>';
             $('colabBody').innerHTML = head + '<div><h4 class="text-[11px] font-extrabold text-red-400 uppercase tracking-wider mb-2">Incentivos generados</h4><div class="space-y-1">' + c + '</div></div><div><h4 class="text-[11px] font-extrabold text-red-400 uppercase tracking-wider mb-2">Últimos registros</h4><div class="space-y-1">' + r + '</div></div>';
-            $('colabBody').querySelectorAll('.kv-colab-photo').forEach(function (btn) {
-                btn.addEventListener('click', function () {
-                    var driveId = btn.getAttribute('data-drive'), path = btn.getAttribute('data-path');
-                    var label = btn.getAttribute('data-name'), owner = btn.getAttribute('data-email');
-                    if (driveId) viewDriveMovementPhoto(driveId, label, owner);
-                    else if (path) viewMovementPhoto(path, label);
-                });
-            });
         };
         window.closeColab = function () { $('colabModal').classList.add('hidden'); };
 
@@ -3857,9 +3693,9 @@
         window.kvRenderWeek = function () {
             if (!$('weekSummary') || typeof currentUser === 'undefined' || !currentUser) return;
             var now = new Date(), h = now.getHours();
-            var nm = String(currentUser.name || '').trim().split(/\s+/)[0] || '';
-            nm = nm.charAt(0).toUpperCase() + nm.slice(1).toLowerCase();
-            $('wkGreeting').textContent = (h < 12 ? 'Buenos días' : (h < 19 ? 'Buenas tardes' : 'Buenas noches')) + (nm ? ', ' + nm : '');
+            var greeting = h < 12 ? 'Buenos días' : (h < 19 ? 'Buenas tardes' : 'Buenas noches');
+            var fullName = (currentUser.name || 'Dermes Fernando Pérez').trim();
+            $('wkGreeting').textContent = greeting + ', ' + fullName;
             $('wkDate').textContent = now.toLocaleDateString('es-VE', { weekday: 'long', day: 'numeric', month: 'long' });
             var mon = mondayOf(now), today = ymd(now), all = recs(), html = '', done = 0, sumEf = 0, nEf = 0, inc = 0;
             var week = all.filter(function (r) { var d = pd(r.fecha); return d && d >= mon && d < new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 7); });
@@ -4990,7 +4826,6 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         }
         window.kvTrySaveOffline = async function () {
             if (await probe()) return false;
-            if (pendingMovementImage) { alert('El documento de movimiento está preparado, pero necesita conexión para subirse de forma segura. Conserva la fotografía y vuelve a guardar cuando tengas internet.'); return true; }
             var m = calculateRealTime(), fecha = $('inputFechaJornada').value || new Date().toISOString().split('T')[0], q = qGet();
             if (cachedUserRecords.some(function (r) { return r.fecha === fecha; }) || q.some(function (r) { return r.fecha === fecha; })) { alert('No se pudo guardar: ya tienes un registro (o uno pendiente de enviar) con la fecha ' + fecha + '.'); return true; }
             var g = function (id) { return parseInt($(id).value) || 0; };
@@ -5195,8 +5030,8 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             box.appendChild(im);
         }
         if (fi) {
-            var box2 = fi.parentNode, extra = document.createElement('div'); extra.className = 'grid grid-cols-2 gap-2';
-            extra.innerHTML = '<div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Mostrar desde</label><input type="date" id="adDesde" class="' + INP + '"></div><div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Hasta (opcional)</label><input type="date" id="adHasta" class="' + INP + '"></div>';
+            var box2 = fi.parentNode, extra = document.createElement('div'); extra.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+            extra.innerHTML = '<div class="sm:col-span-2"><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Nombre de la publicidad</label><input type="text" id="adNombre" maxlength="60" placeholder="Ej.: Promoción de temporada" class="' + INP + '"></div><div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Mostrar desde</label><input type="date" id="adDesde" required class="' + INP + '"></div><div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Mostrar hasta</label><input type="date" id="adHasta" required class="' + INP + '"></div>';
             box2.insertBefore(extra, box2.querySelector('.flex.gap-2') || null);
             $('adDesde').value = today();
             async function compressAdFile(file) {
@@ -5216,7 +5051,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
                 window.__adData = []; window.__adKB = 0;
                 var files = Array.prototype.slice.call(fi.files || []);
                 if (!files.length) { loadAd(); return; }
-                if (files.length > 5) { fi.value = ''; alert('Puedes seleccionar un máximo de cinco imágenes.'); return; }
+                if (files.length > 6) { fi.value = ''; alert('Puedes seleccionar un máximo de seis imágenes por programación. Para agregar más, crea otra programación.'); return; }
                 try {
                     window.__adData = await Promise.all(files.map(compressAdFile));
                     window.__adKB = window.__adData.reduce(function (a, x) { return a + x.kb; }, 0);
@@ -5228,29 +5063,62 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             window.uploadAndSaveAdminAd = async function () {
                 if (!Array.isArray(window.__adData) || !window.__adData.length) { alert('Selecciona al menos una imagen.'); return; }
                 var d = $('adDesde').value, h = $('adHasta').value;
-                if (h && d && h < d) { alert('La fecha final no puede ser anterior a la inicial.'); return; }
-                if (h && h < today()) { alert('La fecha final ya pasó: elige una desde hoy.'); return; }
+                var title = ($('adNombre').value || '').trim() || ('Publicidad ' + d);
+                if (!d || !h) { alert('Selecciona la fecha de inicio y la fecha de finalización.'); return; }
+                if (h < d) { alert('La fecha final no puede ser anterior a la inicial.'); return; }
+                if (h < today()) { alert('La fecha final ya pasó: elige una desde hoy.'); return; }
                 try {
-                    await db.collection('config').doc('publicidad').set({ images: window.__adData.slice(0, 5), imageUrl: '', desde: d || '', hasta: h || '', pesoKB: window.__adKB, ts: new Date().toISOString() });
-                    window.kvLog && kvLog('Publicidad', 'Publicó ' + window.__adData.length + ' imagen(es) (' + window.__adKB + ' KB)');
-                    alert('¡Carrusel publicitario publicado!');
-                    fi.value = ''; window.__adData = []; if (window.loadGlobalPublicidad) loadGlobalPublicidad(); loadAd();
-                } catch (e) { alert('Error al guardar la publicidad: ' + (e.code || e.message)); }
+                    await db.collection('config').doc('publicidad').collection('anuncios').add({
+                        nombre: title, images: window.__adData.slice(0, 6), desde: d, hasta: h,
+                        pesoKB: window.__adKB, ts: new Date().toISOString(), activo: true
+                    });
+                    window.kvLog && kvLog('Publicidad', 'Programó "' + title + '" del ' + d + ' al ' + h + ' (' + window.__adData.length + ' imágenes)');
+                    alert('¡Programación publicitaria guardada! Se mostrará automáticamente durante las fechas indicadas.');
+                    fi.value = ''; window.__adData = []; window.__adKB = 0; $('adNombre').value = '';
+                    $('adDesde').value = today(); $('adHasta').value = '';
+                    presShow(null); $('adBadge').textContent = ''; $('adPresInfo').textContent = '';
+                    if (window.loadGlobalPublicidad) await loadGlobalPublicidad();
+                    loadAd();
+                } catch (e) { alert('Error al guardar la programación: ' + (e.code || e.message)); }
             };
         }
-        function loadAd() {
+        async function loadAd() {
             if (!$('adPresBox')) return;
-            db.collection('config').doc('publicidad').get().then(function (d) {
-                var a = d.exists ? d.data() : null, t = today();
-                var imgs = a && Array.isArray(a.images) ? a.images.slice(0, 5).map(function (x) { return typeof x === 'string' ? x : x && x.imageUrl; }).filter(Boolean) : [];
-                if (!imgs.length && a && a.imageUrl) imgs = [a.imageUrl];
-                if (!a || !imgs.length) { presShow(null); $('adBadge').textContent = ''; $('adPresInfo').textContent = ''; return; }
-                var vig = (!a.desde || t >= a.desde) && (!a.hasta || t <= a.hasta);
-                presShow(imgs[0]);
-                $('adBadge').textContent = (vig ? 'Publicada y vigente' : 'Fuera de fecha (no se muestra)') + ' · ' + imgs.length + '/5'; $('adBadge').className = 'text-[11px] font-bold ' + (vig ? 'text-emerald-400' : 'text-amber-400');
-                $('adPresInfo').textContent = 'Carrusel de ' + imgs.length + ' imagen(es) · cambio cada 5 segundos' + (a.desde ? ' · desde ' + a.desde : '') + (a.hasta ? ' hasta ' + a.hasta : '');
-            }).catch(function () {});
+            var list = $('adminAdCampaignsList');
+            try {
+                var snap = await db.collection('config').doc('publicidad').collection('anuncios').get();
+                var campaigns = snap.docs.map(function (doc) { return Object.assign({ id: doc.id }, doc.data() || {}); });
+                campaigns.sort(function (a, b) { return String(b.ts || '').localeCompare(String(a.ts || '')); });
+                var t = today();
+                if (list) {
+                    list.innerHTML = campaigns.length ? '<h5 class="text-[10px] font-extrabold uppercase tracking-wider text-slate-300">Programaciones guardadas (' + campaigns.length + ')</h5>' + campaigns.map(function (a) {
+                        var active = (!a.desde || t >= a.desde) && (!a.hasta || t <= a.hasta);
+                        var state = active ? 'Vigente' : (a.desde && t < a.desde ? 'Programada' : 'Finalizada');
+                        var color = active ? 'text-emerald-300' : (state === 'Programada' ? 'text-sky-300' : 'text-slate-500');
+                        var count = Array.isArray(a.images) ? a.images.length : 0;
+                        return '<div class="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-950 p-3"><div class="min-w-0"><p class="text-[11px] font-bold text-white truncate">' + escapeHTML(a.nombre || 'Publicidad') + '</p><p class="text-[10px] text-slate-400">' + escapeHTML(a.desde || '-') + ' al ' + escapeHTML(a.hasta || '-') + ' · ' + count + ' imagen(es)</p><p class="text-[9px] font-bold ' + color + '">' + state + '</p></div><button type="button" data-delete-ad="' + escapeHTML(a.id) + '" class="shrink-0 rounded-lg border border-red-500/30 bg-red-600/10 px-3 py-2 text-[10px] font-bold text-red-300 hover:bg-red-600/25">Eliminar</button></div>';
+                    }).join('') : '<p class="text-[10px] text-slate-500 text-center py-3">Todavía no hay campañas programadas.</p>';
+                    list.onclick = async function (event) {
+                        var btn = event.target.closest('[data-delete-ad]'); if (!btn) return;
+                        var id = btn.getAttribute('data-delete-ad');
+                        if (!(await kvConfirm('¿Eliminar esta programación publicitaria?'))) return;
+                        try { await db.collection('config').doc('publicidad').collection('anuncios').doc(id).delete(); await loadAd(); await loadGlobalPublicidad(); }
+                        catch (err) { alert('No se pudo eliminar la programación: ' + (err.code || err.message)); }
+                    };
+                }
+                var activeCampaigns = campaigns.filter(function (a) { return (!a.desde || t >= a.desde) && (!a.hasta || t <= a.hasta); });
+                var firstImage = activeCampaigns.length && activeCampaigns[0].images && activeCampaigns[0].images[0];
+                var previewSrc = firstImage && (typeof firstImage === 'string' ? firstImage : firstImage.imageUrl);
+                if (previewSrc) presShow(previewSrc); else presShow(null);
+                $('adBadge').textContent = activeCampaigns.length + ' campaña(s) vigente(s) · ' + campaigns.length + ' total';
+                $('adBadge').className = 'text-[11px] font-bold ' + (activeCampaigns.length ? 'text-emerald-400' : 'text-amber-400');
+                $('adPresInfo').textContent = 'Las campañas vigentes se alternan automáticamente cada 5 segundos.';
+            } catch (e) {
+                if (list) list.innerHTML = '<p class="text-[10px] text-amber-300">No se pudieron cargar las programaciones. Revisa los permisos de Firestore.</p>';
+                $('adBadge').textContent = 'No disponible'; $('adPresInfo').textContent = '';
+            }
         }
+        window.kvLoadAdAdmin = loadAd;
 
         var as = window.admShow;
         window.admShow = function (n) { as(n); if (n === 'montos') loadMh(); if (n === 'publicidad') loadAd(); };
@@ -5724,29 +5592,13 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         window.kvPurgeAccount = async function (em) {
             var low = em.toLowerCase(), H = window.kvHash(em), FV = firebase.firestore.FieldValue;
             var userRef = db.collection('usuarios').doc(em), userSnap = await userRef.get(), userData = userSnap.exists ? userSnap.data() : {};
-            var authUid = userData.authUid || '';
-            try {
-                var adminDrivePhotos = await kvDriveRequest('listarFotografiasAdmin', { propietarioEmail: em });
-                for (var purgePhotoIndex = 0; purgePhotoIndex < adminDrivePhotos.length; purgePhotoIndex++) {
-                    await kvDeleteDrivePhoto(adminDrivePhotos[purgePhotoIndex].fileId, em);
-                }
-            } catch (drivePurgeErr) {
-                throw new Error('No se pudieron eliminar las fotografías privadas de Drive. No se completó el borrado de la cuenta. ' + (drivePurgeErr.message || drivePurgeErr));
-            }
             var historyRef = db.collection('historial_jornadas').doc(em), archiveRef = historyRef.collection('archivos_semanales'), keepPaging = true;
             while (keepPaging) {
                 var page = await archiveRef.limit(400).get();
                 if (page.empty) { keepPaging = false; break; }
                 var archiveBatch = db.batch(); page.docs.forEach(function (d) { archiveBatch.delete(d.ref); }); await archiveBatch.commit();
                 keepPaging = page.size === 400;
-            }
-            if (authUid) {
-                try {
-                    var folder = storage.ref('users/' + authUid + '/movimientos'), files = await folder.listAll();
-                    await Promise.all(files.items.map(function (f) { return f.delete().catch(function () {}); }));
-                } catch (storageErr) { console.warn('No se pudieron purgar todos los movimientos del colaborador:', storageErr); }
-            }
-            var s1 = await db.collection('soporte').where('email', '==', em).get(), p1 = []; s1.forEach(function (d) { p1.push(db.collection('soporte').doc(d.id).delete()); }); await Promise.all(p1);
+            }            var s1 = await db.collection('soporte').where('email', '==', em).get(), p1 = []; s1.forEach(function (d) { p1.push(db.collection('soporte').doc(d.id).delete()); }); await Promise.all(p1);
             var s2 = await db.collection('bitacora').orderBy('ts', 'desc').limit(500).get(), p2 = []; s2.forEach(function (d) { if (String((d.data() || {}).detalle || '').toLowerCase().indexOf(low) >= 0) p2.push(db.collection('bitacora').doc(d.id).delete()); }); await Promise.all(p2);
             var s3 = await db.collection('analitica').get(), p3 = []; s3.forEach(function (d) { if (((d.data() || {}).activos || []).indexOf(H) >= 0) p3.push(db.collection('analitica').doc(d.id).update({ activos: FV.arrayRemove(H) })); }); await Promise.all(p3);
             await historyRef.delete();
@@ -6349,15 +6201,6 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         var lo = window.logoutApp; window.logoutApp = async function () { if (unsubRev) { unsubRev(); unsubRev = null; } return lo.apply(this, arguments); };
     })();
     </script>
-
-
-    <div id="movementPhotoModal" class="fixed inset-0 bg-black/90 backdrop-blur-md hidden items-center justify-center p-3 sm:p-6" style="z-index:110" role="dialog" aria-modal="true" aria-label="Documento de movimiento">
-        <div class="w-full max-w-3xl max-h-[92vh] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
-            <div class="flex items-center justify-between gap-3 p-3 sm:p-4 border-b border-slate-800"><div class="min-w-0"><h3 class="text-sm font-black text-white">Documento de movimiento</h3><p id="movementPhotoModalName" class="text-[10px] text-slate-400 truncate"></p></div><button type="button" onclick="closeMovementPhoto()" class="bg-slate-800 hover:bg-red-700 text-white rounded-lg px-3 py-2 text-xs font-bold">Cerrar</button></div>
-            <div class="p-2 sm:p-4 overflow-auto flex items-center justify-center min-h-0"><img id="movementPhotoModalImg" alt="Documento adjunto al registro" class="max-w-full max-h-[75vh] object-contain rounded-lg"></div>
-        </div>
-    </div>
-
     <!-- HISTORIAL DE REPORTES: vista ampliada, conserva el tema visual actual -->
     <div id="weeklyReportsModal" class="fixed inset-0 bg-black/85 backdrop-blur-md hidden items-center justify-center p-3 sm:p-5" style="z-index:95" role="dialog" aria-modal="true" aria-labelledby="weeklyReportsTitle">
         <div class="w-full max-w-4xl max-h-[92vh] overflow-hidden bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl flex flex-col">
