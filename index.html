@@ -567,8 +567,8 @@
         .kv-av-urgent { background: rgba(220,38,38,.15); border: 1px solid rgba(239,68,68,.5); color: #fecaca; }
         body.light-mode .kv-av-info { color: #075985; } body.light-mode .kv-av-warn { color: #92400e; } body.light-mode .kv-av-urgent { color: #991b1b; }
         .kv-av button { margin-left: auto; background: none; border: 0; color: inherit; font-size: 18px; line-height: 1; cursor: pointer; padding: 0 4px; }
-        #kvMaint { position: fixed; inset: 0; z-index: 95; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 24px; background: rgba(3,7,18,.95); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); text-align: center; color: #e2e8f0; }
-        #kvMaint h2 { font-size: 22px; font-weight: 900; margin: 10px 0 6px; } #kvMaint p { font-size: 13px; max-width: 420px; color: #cbd5e1; }
+        #kvMaint { position: fixed; inset: 0; z-index: 95; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 24px; background: rgba(3,7,18,.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); text-align: center; color: #e2e8f0; pointer-events: none; }
+        #kvMaint .kvMaintMessage { font-size: 16px; line-height: 1.6; font-weight: 800; max-width: 420px; color: #e2e8f0; margin: 0; }
 
         /* Temas del logo (el logo original nunca se pierde: sin tema todo queda igual) */
         @keyframes kvIconSway { 0%, 100% { transform: rotate(-5deg) scale(1); } 50% { transform: rotate(5deg) scale(1.08); } }
@@ -4199,36 +4199,39 @@
         setInterval(renderAviso, 60000);
 
         // ---------- 13) Modo mantenimiento ----------
-        var DEF = 'Estamos actualizando la aplicación. Vuelve en unos minutos.';
-        addPane('sistema', '<div class="flex justify-between items-center border-b border-slate-800 pb-3"><h4 class="text-sm font-extrabold text-white">Modo mantenimiento</h4><span id="mtSt" class="text-[11px] font-bold text-emerald-400">Desactivado</span></div><p class="text-xs text-slate-400">Mientras está activo, los colaboradores no pueden entrar y quienes ya están dentro ven una pantalla de mantenimiento que se quita sola al desactivarlo. Tú, como administrador, sigues entrando normal.</p><input type="text" id="mtMsg" maxlength="140" class="' + INP + '" value="' + DEF + '"><button type="button" id="mtTog" class="w-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold py-3 rounded-xl uppercase tracking-wider">Activar mantenimiento</button>');
+        var MAINTENANCE_MESSAGE = 'Aplicación digital se encuentra temporalmente fuera de servicio.';
+        addPane('sistema', '<div class="flex justify-between items-center border-b border-slate-800 pb-3"><h4 class="text-sm font-extrabold text-white">Control general de la aplicación</h4><span id="mtSt" class="text-[11px] font-bold text-emerald-400">ACTIVA</span></div><p class="text-xs text-slate-400">Desactiva temporalmente el acceso de todos los colaboradores. Tu cuenta de administrador seguirá funcionando y podrás volver a activar la aplicación desde aquí.</p><button type="button" id="mtTog" class="w-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold py-3 rounded-xl uppercase tracking-wider">Desactivar aplicación</button>');
         var ov = document.createElement('div'); ov.id = 'kvMaint';
-        var tk = document.querySelector('.kv-truck-wrap'); ov.innerHTML = (tk ? '<div class="kv-truck-wrap" style="width:240px">' + tk.innerHTML + '</div>' : '') + '<h2>Mantenimiento en curso</h2><p id="kvMaintTx"></p><p style="font-size:11px;opacity:.7;margin-top:10px">Esta pantalla se cerrará sola cuando termine.</p>';
+        ov.innerHTML = '<p id="kvMaintTx" class="kvMaintMessage">' + MAINTENANCE_MESSAGE + '</p>';
         document.body.appendChild(ov);
-        var note = document.createElement('div'); note.id = 'kvMaintNote'; note.className = 'kv-av kv-av-warn'; note.style.marginBottom = '16px';
-        var au = $('authView'); if (au) au.insertBefore(note, au.firstChild);
         function inApp() { var m = $('mainAppView'), p = $('pendingView'); return (m && !m.classList.contains('hidden')) || (p && !p.classList.contains('hidden')); }
         function applyMaint() {
-            var on = !!(maint && maint.activo), admin = !!(currentUser && currentUser.isAdmin), msg = (maint && maint.mensaje) || DEF;
-            ov.style.display = (on && !admin && inApp()) ? 'flex' : 'none'; $('kvMaintTx').textContent = msg;
-            note.style.display = on ? 'flex' : 'none'; note.textContent = 'Mantenimiento en curso: ' + msg;
-            var st = $('mtSt'); if (st) { st.textContent = on ? 'ACTIVO' : 'Desactivado'; st.className = 'text-[11px] font-bold ' + (on ? 'text-amber-400' : 'text-emerald-400'); $('mtTog').textContent = on ? 'Desactivar mantenimiento' : 'Activar mantenimiento'; }
+            var on = !!(maint && maint.activo), admin = !!(currentUser && currentUser.isAdmin);
+            var loginMail = String(($('loginEmail') || {}).value || '').trim().toLowerCase();
+            var adminLoginScreen = !inApp() && loginMail === ADMIN_EMAIL;
+            ov.style.display = (on && !admin && !adminLoginScreen) ? 'flex' : 'none';
+            $('kvMaintTx').textContent = MAINTENANCE_MESSAGE;
+            var st = $('mtSt'); if (st) { st.textContent = on ? 'DESACTIVADA' : 'ACTIVA'; st.className = 'text-[11px] font-bold ' + (on ? 'text-amber-400' : 'text-emerald-400'); $('mtTog').textContent = on ? 'Activar aplicación' : 'Desactivar aplicación'; $('mtTog').className = 'w-full ' + (on ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-amber-600 hover:bg-amber-500') + ' text-white text-xs font-bold py-3 rounded-xl uppercase tracking-wider'; }
         }
         try { db.collection('config').doc('mantenimiento').onSnapshot(function (s) { maint = s.exists ? s.data() : null; applyMaint(); }, function () {}); } catch (e) {}
         setInterval(applyMaint, 3000);
+        var loginMailInput = $('loginEmail'); if (loginMailInput) loginMailInput.addEventListener('input', applyMaint);
         $('mtTog').addEventListener('click', async function () {
-            var on = !(maint && maint.activo), msg = $('mtMsg').value.trim() || DEF;
-            if (!(await kvConfirm(on ? '¿Activar el modo mantenimiento?\n\nLos colaboradores no podrán entrar hasta que lo desactives.' : '¿Desactivar el modo mantenimiento?'))) return;
+            var on = !(maint && maint.activo);
+            if (!(await kvConfirm(on ? '¿Desactivar toda la aplicación para los colaboradores?\n\nTu acceso de administrador seguirá disponible.' : '¿Volver a activar Kolaboradorf VE para todos los colaboradores?'))) return;
             try {
-                await db.collection('config').doc('mantenimiento').set({ activo: on, mensaje: msg, desde: new Date().toISOString(), por: currentUser.email });
-                kvLog('Mantenimiento', on ? 'Activó el modo mantenimiento' : 'Desactivó el modo mantenimiento');
-                alert(on ? 'Modo mantenimiento activado con éxito.' : 'Modo mantenimiento desactivado con éxito.');
-            } catch (e) { alert('Error al cambiar el modo mantenimiento: ' + (e.code || e.message)); }
+                await db.collection('config').doc('mantenimiento').set({ activo: on, desde: new Date().toISOString(), por: currentUser.email });
+                maint = { activo: on };
+                applyMaint();
+                kvLog('Mantenimiento', on ? 'Desactivó la aplicación para los colaboradores' : 'Reactivó la aplicación para los colaboradores');
+                alert(on ? 'Aplicación desactivada.' : 'Aplicación activada nuevamente.');
+            } catch (e) { alert('Error al cambiar el estado de la aplicación: ' + (e.code || e.message)); }
         });
         var hl = window.handleLogin;
         window.handleLogin = async function (ev) {
             try {
                 var mail = String(($('loginEmail') || {}).value || '').trim().toLowerCase();
-                if (maint && maint.activo && mail !== ADMIN_EMAIL) { if (ev && ev.preventDefault) ev.preventDefault(); alert(maint.mensaje || DEF); return; }
+                if (maint && maint.activo && mail !== ADMIN_EMAIL) { if (ev && ev.preventDefault) ev.preventDefault(); applyMaint(); return; }
             } catch (e) {}
             return hl.apply(this, arguments);
         };
