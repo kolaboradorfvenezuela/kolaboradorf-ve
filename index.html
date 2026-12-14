@@ -1141,6 +1141,10 @@
                                 <option value="all">Todos</option>
                             </select>
                         </div>
+                        <div class="bg-slate-950 rounded-xl border border-amber-900/40 p-3 space-y-2">
+                            <div class="flex items-center justify-between gap-2"><h5 class="text-[11px] font-extrabold text-amber-300 uppercase tracking-wider">Solicitudes de cambio de cargo y fecha</h5><button type="button" onclick="kvLoadProfileChangeRequests()" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded-lg border border-slate-700">Actualizar</button></div>
+                            <div id="profileChangeRequestsAdmin" class="space-y-2"><p class="text-xs text-slate-400">Abre el panel de colaboradores para consultar las solicitudes.</p></div>
+                        </div>
                         <div id="colabList" class="space-y-2 max-h-96 overflow-y-auto pr-1"><p class="text-xs text-slate-400 text-center py-4">Abre esta sección para cargar los colaboradores.</p></div>
                     </div>
                 </div>
@@ -1251,6 +1255,25 @@
                 </div>
                 <p class="text-[10px] text-slate-500">El cargo y la fecha de ingreso son datos controlados por el administrador para proteger tus incentivos y antigüedad. Puedes solicitar su corrección al administrador.</p>
                 <button onclick="saveProfile()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider"><i class="kv-i kv-i-save"></i> Guardar datos</button>
+                <div id="profileChangeRequest" class="space-y-3 border-t border-slate-800 pt-3">
+                    <h4 class="text-[11px] font-extrabold text-amber-300 uppercase tracking-wider">Solicitar actualización de cargo o ingreso</h4>
+                    <p class="text-[10px] text-slate-400">Puedes proponer un nuevo cargo, una nueva fecha de ingreso o ambos. El cambio solo se aplicará cuando el administrador lo revise y apruebe.</p>
+                    <div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Nuevo cargo solicitado</label><select id="requestRole" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white"><option value="">No deseo cambiar el cargo</option><option value="Entregador">Entregador (Chófer)</option><option value="Ayudante">Ayudante de descarga</option></select></div>
+                    <div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Nueva fecha de ingreso solicitada</label><input type="date" id="requestIngreso" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white"></div>
+                    <div><label class="block text-[10px] font-bold text-slate-300 uppercase mb-1">Motivo (opcional)</label><textarea id="requestReason" maxlength="500" rows="2" placeholder="Explica brevemente el cambio solicitado" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white"></textarea></div>
+                    <button type="button" id="sendProfileChangeRequest" class="w-full bg-amber-600 hover:bg-amber-500 text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider">Enviar solicitud al administrador</button>
+                    <div id="profileChangeRequestStatus" class="text-[10px] text-slate-400">Consultando tus solicitudes...</div>
+                </div>
+            </div>
+            <div id="referralProfileCard" class="space-y-3 bg-slate-950 p-4 rounded-2xl border border-emerald-900/50 shadow-inner">
+                <h4 class="text-[11px] font-extrabold text-emerald-300 uppercase tracking-wider">Invitar colaboradores</h4>
+                <p class="text-[11px] text-slate-400">Genera un enlace único para una sola persona. Vence en 48 horas y queda inutilizado después del registro. Al completarse el registro, se genera automáticamente un nuevo enlace para ti.</p>
+                <div id="referralLinkStatus" class="text-[11px] text-slate-400">Consultando tu enlace...</div>
+                <input id="referralLinkValue" readonly class="hidden w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-[11px] text-white" aria-label="Enlace de invitación">
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" onclick="generateReferralInvite()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-[11px]">Generar enlace nuevo</button>
+                    <button type="button" id="referralShareBtn" onclick="shareReferralInvite()" class="hidden bg-slate-800 hover:bg-slate-700 text-white font-bold py-2.5 rounded-xl text-[11px]">Compartir enlace</button>
+                </div>
             </div>
             <div class="space-y-3 bg-slate-950 p-4 rounded-2xl border border-slate-800 shadow-inner">
                 <h4 class="text-[11px] font-extrabold text-red-400 uppercase tracking-wider">Cambiar contraseña</h4>
@@ -1825,6 +1848,17 @@
             const name = document.getElementById('regName').value.trim();
             const selectedRole = document.getElementById('regCargo').value;
             const termsChecked = document.getElementById('regTerms').checked;
+            const referralToken = new URLSearchParams(window.location.search).get('ref');
+
+            if (!referralToken || !/^[a-f0-9]{64}$/i.test(referralToken)) { alert('Para registrarte necesitas un enlace de invitación válido de un colaborador de Kolaboradorf VE.'); return; }
+            try {
+                const inviteCheck = await db.collection('referidos').doc(referralToken).get();
+                if (!inviteCheck.exists) { alert('El enlace de invitación no existe o ya no está disponible. Solicita uno nuevo al colaborador que te invitó.'); return; }
+                const inviteData = inviteCheck.data() || {};
+                if (inviteData.active !== true || inviteData.used === true || !inviteData.expiresAt || inviteData.expiresAt.toDate() <= new Date()) {
+                    alert('Este enlace de invitación venció o ya fue utilizado. Solicita un enlace nuevo al colaborador que te invitó.'); return;
+                }
+            } catch (inviteError) { alert('No se pudo verificar el enlace de invitación. Comprueba tu conexión e inténtalo nuevamente.'); return; }
 
             if (!termsChecked) { alert("Debe leer y aceptar obligatoriamente las políticas y términos generales."); return; }
             if (pass !== passConfirm) { alert("Las contraseñas no coinciden."); return; }
@@ -1833,7 +1867,7 @@
             catch (e) { alert(e.message || 'No se pudo generar un código seguro.'); return; }
             verificationExpiresAt = Date.now() + 10 * 60 * 1000;
             verificationAttempts = 0;
-            pendingVerificationData = { email, pass, name, role: selectedRole, empresa: document.getElementById('regEmpresa').value, fechaIngreso: document.getElementById('regFechaIngreso').value };
+            pendingVerificationData = { email, pass, name, role: selectedRole, empresa: document.getElementById('regEmpresa').value, fechaIngreso: document.getElementById('regFechaIngreso').value, referralToken: referralToken };
 
             const templateParams = {
                 email: email,
@@ -1867,17 +1901,67 @@
 
             try {
                 const userEmail = pendingVerificationData.email.trim().toLowerCase();
-                await firebase.auth().createUserWithEmailAndPassword(userEmail, pendingVerificationData.pass);
-                await db.collection("usuarios").doc(userEmail).set({
-                    name: pendingVerificationData.name,
-                    email: userEmail,
-                    authUid: firebase.auth().currentUser.uid,
-                    role: pendingVerificationData.role,
-                    empresa: pendingVerificationData.empresa,
-                    fechaIngreso: pendingVerificationData.fechaIngreso,
-                    approved: false,
-                    createdAt: new Date().toISOString()
-                }, { merge: true });
+                const createdCredential = await firebase.auth().createUserWithEmailAndPassword(userEmail, pendingVerificationData.pass);
+                const newUid = createdCredential.user.uid;
+                const referralToken = pendingVerificationData.referralToken;
+                const inviteRef = db.collection('referidos').doc(referralToken);
+                const profileRef = db.collection('usuarios').doc(userEmail);
+                const successorToken = window.createReferralToken();
+                const successorRef = db.collection('referidos').doc(successorToken);
+                try {
+                    await db.runTransaction(async function (tx) {
+                        const inviteSnap = await tx.get(inviteRef);
+                        if (!inviteSnap.exists) throw new Error('El enlace de invitación ya no existe.');
+                        const invite = inviteSnap.data() || {};
+                        const ownerActiveRef = db.collection('referidosActivos').doc(invite.ownerUid);
+                        const ownerActiveSnap = await tx.get(ownerActiveRef);
+                        if (invite.active !== true || invite.used === true || !invite.expiresAt || invite.expiresAt.toDate() <= new Date() || !ownerActiveSnap.exists || ownerActiveSnap.data().token !== referralToken) {
+                            throw new Error('El enlace venció o ya fue utilizado. Solicita un enlace nuevo al colaborador que te invitó.');
+                        }
+                        const expiresAt = firebase.firestore.Timestamp.fromMillis(Date.now() + 48 * 60 * 60 * 1000);
+                        tx.set(profileRef, {
+                            name: pendingVerificationData.name,
+                            email: userEmail,
+                            authUid: newUid,
+                            role: pendingVerificationData.role,
+                            empresa: pendingVerificationData.empresa,
+                            fechaIngreso: pendingVerificationData.fechaIngreso,
+                            approved: false,
+                            createdAt: new Date().toISOString(),
+                            referralToken: referralToken,
+                            referidoPorUid: invite.ownerUid,
+                            referidoPorEmail: invite.ownerEmail,
+                            referidoPorNombre: invite.ownerName
+                        });
+                        tx.update(inviteRef, {
+                            active: false,
+                            used: true,
+                            usedByUid: newUid,
+                            usedByEmail: userEmail,
+                            usedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                        tx.set(successorRef, {
+                            ownerUid: invite.ownerUid,
+                            ownerEmail: invite.ownerEmail,
+                            ownerName: invite.ownerName,
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                            expiresAt: expiresAt,
+                            active: true,
+                            used: false,
+                            predecessorToken: referralToken
+                        });
+                        tx.set(ownerActiveRef, {
+                            ownerUid: invite.ownerUid,
+                            token: successorToken,
+                            previousToken: referralToken,
+                            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                            expiresAt: expiresAt
+                        });
+                    });
+                } catch (referralSaveError) {
+                    try { await createdCredential.user.delete(); } catch (cleanupError) {}
+                    throw referralSaveError;
+                }
 
                 pendingVerificationData = null;
                 generatedVerificationCode = '';
@@ -1914,7 +1998,8 @@
                         <div>
                             <strong class="text-white text-sm font-extrabold">${escapeHTML(user.name || 'Sin Nombre')}</strong>
                             <p class="text-[11px] text-slate-400">${escapeHTML(userEmailId)} — <span class="text-red-400 uppercase font-bold">${escapeHTML(user.role || 'Ayudante')}</span></p>
-                            <p class="text-[11px] text-slate-500">Ingreso: ${escapeHTML(user.fechaIngreso || '-')} · Rubro: ${escapeHTML(user.empresa || 'Sin registrar')} · Solicitó: ${escapeHTML(user.createdAt ? new Date(user.createdAt).toLocaleDateString('es-VE') : '-')}</p>
+                            <p class="text-[11px] text-slate-500">Ingreso: ${escapeHTML(user.fechaIngreso || '-')} · Rubro: ${escapeHTML(user.empresa || 'Sin registrar')} · Solicitó: ${escapeHTML(user.createdAt && user.createdAt.toDate ? user.createdAt.toDate().toLocaleDateString('es-VE') : (user.createdAt ? new Date(user.createdAt).toLocaleDateString('es-VE') : '-'))}</p>
+                            <p class="text-[11px] text-emerald-300"><strong>Referido por:</strong> ${escapeHTML(user.referidoPorNombre || 'No registrado')}${user.referidoPorEmail ? ' · ' + escapeHTML(user.referidoPorEmail) : ''}</p>
                         </div>
                         <div class="flex gap-2 w-full sm:w-auto">
                             <button data-email="${escapeHTML(userEmailId)}" onclick="approveUser(this.dataset.email)" class="flex-1 sm:flex-none bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition shadow">Dar Acceso</button>
@@ -3145,6 +3230,9 @@
             $('setIngresoDate').classList.toggle('opacity-50', !currentUser.isAdmin);
             ['pwCur', 'pwNew', 'pwNew2'].forEach(function (i) { $(i).value = ''; });
             $('settingsModal').classList.remove('hidden');
+            var referralCard = $('referralProfileCard');
+            if (referralCard) referralCard.classList.toggle('hidden', !!currentUser.isAdmin);
+            if (!currentUser.isAdmin) loadReferralInvite();
         };
         window.closeSettings = function () { $('settingsModal').classList.add('hidden'); };
 
@@ -3463,7 +3551,8 @@
                 return '<div class="bg-slate-950 p-3 rounded-xl border ' + (u.suspendido ? 'border-red-900/50' : 'border-slate-800') + ' text-xs flex flex-col sm:flex-row justify-between sm:items-center gap-2 shadow-inner">' +
                     '<div class="min-w-0"><strong class="text-white">' + escapeHTML(u.name || 'Sin nombre') + '</strong>' + (u.suspendido ? ' <span class="text-[10px] font-bold text-red-400">Suspendido</span>' : '') +
                     '<p class="text-[11px] text-slate-400 break-all">' + em + ' · <span class="text-red-400 uppercase font-bold">' + escapeHTML(u.role || '') + '</span></p>' +
-                    '<p class="text-[11px] text-slate-500">Rubro: ' + escapeHTML(u.empresa || 'Sin registrar') + ' · Ingreso: ' + escapeHTML(u.fechaIngreso || '-') + '</p></div>' +
+                    '<p class="text-[11px] text-slate-500">Rubro: ' + escapeHTML(u.empresa || 'Sin registrar') + ' · Ingreso: ' + escapeHTML(u.fechaIngreso || '-') + '</p>' +
+                    '<p class="text-[11px] text-emerald-300"><strong>Referido por:</strong> ' + escapeHTML(u.referidoPorNombre || 'No registrado') + (u.referidoPorEmail ? ' · ' + escapeHTML(u.referidoPorEmail) : '') + '</p></div>' +
                     '<div class="flex gap-2 flex-none"><button type="button" data-email="' + em + '" onclick="viewColab(this.dataset.email)" class="text-[10px] bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700 font-semibold">Ver historial</button>' +
                     '<button type="button" data-email="' + em + '" onclick="toggleColab(this.dataset.email)" class="text-[10px] ' + (u.suspendido ? 'bg-emerald-600 hover:bg-emerald-500 text-white' : 'bg-red-600/20 hover:bg-red-600/40 text-red-300 border border-red-500/30') + ' px-3 py-1.5 rounded-lg font-semibold">' + (u.suspendido ? 'Reactivar' : 'Suspender') + '</button></div></div>';
             }).join('');
@@ -3490,7 +3579,7 @@
             try { var d = await db.collection('historial_jornadas').doc(email).get(); h = d.exists ? d.data() : {}; }
             catch (e) { $('colabBody').innerHTML = '<p class="text-amber-400">No se pudo cargar el historial.</p>'; return; }
             var recs = (h.registros || []).slice(0, 10), cie = (h.cierres || []).slice(0, 6);
-            var head = '<div class="bg-slate-950 p-3 rounded-xl border border-slate-800 break-all"><strong class="text-white">' + escapeHTML(u.name || email) + '</strong><br>' + escapeHTML(email) + '<br>Rubro: ' + escapeHTML(u.empresa || 'Sin registrar') + ' · ' + escapeHTML(u.role || '') + '</div>';
+            var head = '<div class="bg-slate-950 p-3 rounded-xl border border-slate-800 break-all"><strong class="text-white">' + escapeHTML(u.name || email) + '</strong><br>' + escapeHTML(email) + '<br>Rubro: ' + escapeHTML(u.empresa || 'Sin registrar') + ' · ' + escapeHTML(u.role || '') + '<br><strong class="text-emerald-300">Referido por:</strong> ' + escapeHTML(u.referidoPorNombre || 'No registrado') + (u.referidoPorEmail ? ' · ' + escapeHTML(u.referidoPorEmail) : '') + '</div>';
             var c = cie.length ? cie.map(function (x) {
                 return '<div class="bg-slate-950 p-2 rounded-lg border border-slate-800 flex flex-wrap justify-between gap-1"><span>' + escapeHTML(x.desde) + ' al ' + escapeHTML(x.hasta) + '</span><span>Efectividad ' + escapeHTML(x.efectividadPromedio) + '%</span><strong class="text-emerald-400">$' + escapeHTML(Number(x.montoACobrar || 0).toFixed(2)) + '</strong>' + (x.montoBs ? '<span>Bs. ' + escapeHTML(fmtBs(x.montoBs)) + '</span>' : '') + '<span class="text-amber-300">Cobra: ' + escapeHTML(x.fechaCobro) + '</span></div>';
             }).join('') : '<p class="text-slate-500">Sin incentivos generados.</p>';
@@ -4215,7 +4304,7 @@
         setInterval(renderAviso, 60000);
 
         // ---------- 13) Modo mantenimiento ----------
-        var DEF = 'Estamos actualizando la aplicación. Vuelve en unos minutos.';
+        var DEF = 'Aplicación digital se encuentra temporalmente fuera de servicio.';
         addPane('sistema', '<div class="flex justify-between items-center border-b border-slate-800 pb-3"><h4 class="text-sm font-extrabold text-white">Modo mantenimiento</h4><span id="mtSt" class="text-[11px] font-bold text-emerald-400">Desactivado</span></div><p class="text-xs text-slate-400">Mientras está activo, los colaboradores no pueden entrar y quienes ya están dentro ven una pantalla de mantenimiento que se quita sola al desactivarlo. Tú, como administrador, sigues entrando normal.</p><input type="text" id="mtMsg" maxlength="140" class="' + INP + '" value="' + DEF + '"><button type="button" id="mtTog" class="w-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold py-3 rounded-xl uppercase tracking-wider">Activar mantenimiento</button>');
         var ov = document.createElement('div'); ov.id = 'kvMaint';
         var tk = document.querySelector('.kv-truck-wrap'); ov.innerHTML = (tk ? '<div class="kv-truck-wrap" style="width:240px">' + tk.innerHTML + '</div>' : '') + '<h2>Mantenimiento en curso</h2><p id="kvMaintTx"></p><p style="font-size:11px;opacity:.7;margin-top:10px">Esta pantalla se cerrará sola cuando termine.</p>';
@@ -4224,7 +4313,7 @@
         var au = $('authView'); if (au) au.insertBefore(note, au.firstChild);
         function inApp() { var m = $('mainAppView'), p = $('pendingView'); return (m && !m.classList.contains('hidden')) || (p && !p.classList.contains('hidden')); }
         function applyMaint() {
-            var on = !!(maint && maint.activo), admin = !!(currentUser && currentUser.isAdmin), msg = (maint && maint.mensaje) || DEF;
+            var on = !!(maint && maint.activo), admin = !!(currentUser && currentUser.isAdmin), msg = DEF;
             ov.style.display = (on && !admin && inApp()) ? 'flex' : 'none'; $('kvMaintTx').textContent = msg;
             note.style.display = on ? 'flex' : 'none'; note.textContent = 'Mantenimiento en curso: ' + msg;
             var st = $('mtSt'); if (st) { st.textContent = on ? 'ACTIVO' : 'Desactivado'; st.className = 'text-[11px] font-bold ' + (on ? 'text-amber-400' : 'text-emerald-400'); $('mtTog').textContent = on ? 'Desactivar mantenimiento' : 'Activar mantenimiento'; }
@@ -4232,7 +4321,7 @@
         try { db.collection('config').doc('mantenimiento').onSnapshot(function (s) { maint = s.exists ? s.data() : null; applyMaint(); }, function () {}); } catch (e) {}
         setInterval(applyMaint, 3000);
         $('mtTog').addEventListener('click', async function () {
-            var on = !(maint && maint.activo), msg = $('mtMsg').value.trim() || DEF;
+            var on = !(maint && maint.activo), msg = DEF;
             if (!(await kvConfirm(on ? '¿Activar el modo mantenimiento?\n\nLos colaboradores no podrán entrar hasta que lo desactives.' : '¿Desactivar el modo mantenimiento?'))) return;
             try {
                 await db.collection('config').doc('mantenimiento').set({ activo: on, mensaje: msg, desde: new Date().toISOString(), por: currentUser.email });
@@ -4905,16 +4994,37 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         function addPane(sec, html) { var d = document.createElement('div'); d.setAttribute('data-sec', sec); d.className = CARD; d.style.display = 'none'; d.innerHTML = html; grid.appendChild(d); return d; }
 
         // ---------- Acceso: registro y olvido de contraseña ----------
-        var acc = { registroActivo: true, olvidoActivo: true };
+        // Se inicia cerrado hasta leer la configuración real de Firebase; evita una ventana
+        // en la que el registro o la recuperación puedan ejecutarse antes de cargar los interruptores.
+        var acc = { registroActivo: false, olvidoActivo: false };
+        var accesoReady = false;
         function applyAcceso() {
             var reg = document.querySelector('#loginForm button[onclick="switchAuthMode(\'register\')"]'), forg = document.querySelector('#loginForm button[onclick="switchAuthMode(\'forgot\')"]');
-            if (reg) reg.style.display = acc.registroActivo ? '' : 'none';
-            if (forg) forg.style.display = acc.olvidoActivo ? '' : 'none';
+            if (reg) reg.style.display = accesoReady && acc.registroActivo ? '' : 'none';
+            if (forg) forg.style.display = accesoReady && acc.olvidoActivo ? '' : 'none';
             var lf = $('loginForm'), note = $('kvAccNote');
             if (lf && !note) { note = document.createElement('p'); note.id = 'kvAccNote'; note.className = 'text-[11px] text-amber-300 text-center'; lf.insertBefore(note, lf.lastElementChild); }
-            if (note) { var t = []; if (!acc.registroActivo) t.push('El registro de cuentas nuevas está cerrado por ahora.'); if (!acc.olvidoActivo) t.push('La recuperación de contraseña está desactivada: si la olvidaste, comunícate con el administrador.'); note.textContent = ''; note.style.display = 'none'; }
-            if (!acc.registroActivo && ($('registerForm') && !$('registerForm').classList.contains('hidden') || $('verifyCodeForm') && !$('verifyCodeForm').classList.contains('hidden'))) switchAuthMode('login');
-            if (!acc.olvidoActivo && $('forgotForm') && !$('forgotForm').classList.contains('hidden')) switchAuthMode('login');
+            if (note) {
+                var t = [];
+                if (!accesoReady) t.push('Verificando la configuración de acceso...');
+                else {
+                    if (!acc.registroActivo) t.push('El registro de cuentas nuevas está cerrado por ahora.');
+                    if (!acc.olvidoActivo) t.push('La recuperación de contraseña está desactivada: si la olvidaste, comunícate con el administrador.');
+                }
+                note.textContent = t.join(' ');
+                note.style.display = t.length ? '' : 'none';
+            }
+            if ((!accesoReady || !acc.registroActivo) && (($('registerForm') && !$('registerForm').classList.contains('hidden')) || ($('verifyCodeForm') && !$('verifyCodeForm').classList.contains('hidden')))) switchAuthMode('login');
+            if ((!accesoReady || !acc.olvidoActivo) && $('forgotForm') && !$('forgotForm').classList.contains('hidden')) switchAuthMode('login');
+        }
+        async function readAccesoActual() {
+            var snap = await db.collection('config').doc('acceso').get();
+            var d = snap.exists ? (snap.data() || {}) : {};
+            acc.registroActivo = d.registroActivo !== false;
+            acc.olvidoActivo = d.olvidoActivo !== false;
+            accesoReady = true;
+            applyAcceso(); updSw();
+            return d;
         }
         function updSw() {
             [['swReg', 'registroActivo', 'swRegSt'], ['swOlv', 'olvidoActivo', 'swOlvSt']].forEach(function (x) {
@@ -4922,11 +5032,24 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
                 var t = $(x[2]); if (t) { t.textContent = acc[x[1]] ? 'Activado' : 'DESACTIVADO'; t.className = 'text-[11px] font-bold ' + (acc[x[1]] ? 'text-emerald-400' : 'text-amber-400'); }
             });
         }
-        try { db.collection('config').doc('acceso').onSnapshot(function (s) { var d = s.exists ? s.data() : {}; acc.registroActivo = d.registroActivo !== false; acc.olvidoActivo = d.olvidoActivo !== false; applyAcceso(); updSw(); }, function () {}); } catch (e) {}
+        try {
+            db.collection('config').doc('acceso').onSnapshot(function (s) {
+                var d = s.exists ? (s.data() || {}) : {};
+                acc.registroActivo = d.registroActivo !== false;
+                acc.olvidoActivo = d.olvidoActivo !== false;
+                accesoReady = true;
+                applyAcceso(); updSw();
+            }, function () {
+                accesoReady = true; acc.registroActivo = false; acc.olvidoActivo = false;
+                applyAcceso(); updSw();
+            });
+        } catch (e) { accesoReady = true; acc.registroActivo = false; acc.olvidoActivo = false; }
         var sam = window.switchAuthMode;
         window.switchAuthMode = function (m) {
-            if (m === 'register' && !acc.registroActivo) { m = 'login'; }
-            else if (m === 'forgot' && !acc.olvidoActivo) { m = 'login'; }
+            if ((m === 'register' && (!accesoReady || !acc.registroActivo)) || (m === 'forgot' && (!accesoReady || !acc.olvidoActivo))) {
+                alert(!accesoReady ? 'No se pudo comprobar la configuración de acceso. Inténtalo nuevamente.' : (m === 'register' ? 'El registro de cuentas nuevas está desactivado.' : 'La recuperación de contraseña está desactivada. Comunícate con el administrador.'));
+                m = 'login';
+            }
             return sam(m);
         };
         async function cleanOrphan() {
@@ -4938,9 +5061,24 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             } catch (e) {}
         }
         var hr = window.handleRegister, hv = window.handleVerifyCode, hf = window.handleForgotRequest;
-        window.handleRegister = function (ev) { if (!acc.registroActivo) { if (ev && ev.preventDefault) ev.preventDefault(); return; } return hr.apply(this, arguments); };
-        window.handleVerifyCode = async function (ev) { if (!acc.registroActivo) { if (ev && ev.preventDefault) ev.preventDefault(); return; } await cleanOrphan(); return hv.apply(this, arguments); };
-        window.handleForgotRequest = function (ev) { if (!acc.olvidoActivo) { if (ev && ev.preventDefault) ev.preventDefault(); return; } return hf.apply(this, arguments); };
+        window.handleRegister = async function (ev) {
+            if (ev && ev.preventDefault) ev.preventDefault();
+            try { await readAccesoActual(); } catch (e) { accesoReady = false; acc.registroActivo = false; applyAcceso(); alert('No se pudo comprobar si el registro está habilitado. Inténtalo nuevamente.'); return; }
+            if (!acc.registroActivo) { alert('El registro de cuentas nuevas está desactivado por el administrador.'); return; }
+            return hr.apply(this, arguments);
+        };
+        window.handleVerifyCode = async function (ev) {
+            if (ev && ev.preventDefault) ev.preventDefault();
+            try { await readAccesoActual(); } catch (e) { accesoReady = false; acc.registroActivo = false; applyAcceso(); await cleanOrphan(); alert('No se pudo comprobar si el registro está habilitado. Inténtalo nuevamente.'); return; }
+            if (!acc.registroActivo) { await cleanOrphan(); alert('El registro fue desactivado por el administrador. No se puede completar la solicitud.'); return; }
+            await cleanOrphan(); return hv.apply(this, arguments);
+        };
+        window.handleForgotRequest = async function (ev) {
+            if (ev && ev.preventDefault) ev.preventDefault();
+            try { await readAccesoActual(); } catch (e) { accesoReady = false; acc.olvidoActivo = false; applyAcceso(); alert('No se pudo comprobar si la recuperación está habilitada. Inténtalo nuevamente.'); return; }
+            if (!acc.olvidoActivo) { alert('La recuperación de contraseña está desactivada por el administrador.'); return; }
+            return hf.apply(this, arguments);
+        };
         var sw = function (id, key, label, desc) { return '<div class="flex items-center justify-between gap-4 bg-slate-950 p-3 rounded-xl border border-slate-800"><div class="min-w-0"><div class="text-xs font-bold text-slate-200">' + label + ' <span id="' + id + 'St" class="text-[11px] font-bold"></span></div><p class="text-[11px] text-slate-400">' + desc + '</p></div><label class="kv-sw"><input type="checkbox" id="' + id + '" checked aria-label="' + label + '"><span></span></label></div>'; };
         addPane('sistema', '<div class="border-b border-slate-800 pb-3"><h4 class="text-sm font-extrabold text-white">Acceso a la aplicación</h4><p class="text-xs text-slate-400 mt-0.5">Para frenar los registros innecesarios. Al desactivar, la opción desaparece de la pantalla de acceso para todos.</p></div>' +
             sw('swReg', 'registroActivo', 'Registro de cuentas nuevas', 'Desactivado: nadie puede crear una cuenta nueva (tampoco se envían códigos de verificación).') +
@@ -5296,6 +5434,39 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             '<div class="' + CARD + '"><div class="flex flex-wrap items-center justify-between gap-2"><div><h4 class="text-sm font-extrabold text-white">Historial de reportes archivados</h4><p class="text-[10px] text-slate-400">Consulta tus cierres por año, mes y semana.</p></div><button type="button" id="kvReportsHistoryBtn" class="text-[10px] bg-red-600 hover:bg-red-500 text-white px-3 py-2 rounded-lg font-bold transition">Abrir historial completo</button></div><div id="kvReportsRecentArchives" class="space-y-2"></div></div>' +
             '</div>';
         if (oc) { oc.parentNode.insertBefore(calc, oc.nextSibling); oc.parentNode.insertBefore(sop, calc.nextSibling); oc.parentNode.insertBefore(reports, sop.nextSibling); }
+
+        // Reorganización solicitada: trasladar herramientas y reportes sin borrar sus datos ni lógica.
+        // 1) El simulador de cajas netas/ganancias pasa a Calculadora.
+        var sim = $('simPanel');
+        if (sim && calc) {
+            var simCard = document.createElement('div');
+            simCard.className = CARD + ' mt-4';
+            simCard.innerHTML = '<h4 class="text-sm font-extrabold text-white">Simulador de ganancias y cajas netas</h4>';
+            simCard.appendChild(sim);
+            calc.appendChild(simCard);
+        }
+
+        // 2) El gráfico de efectividad diaria frente a la meta del 97% pasa a Reportes.
+        var effCard = $('effChart') ? $('effChart').closest('.rounded-2xl') : null;
+        if (effCard && reports) reports.appendChild(effCard);
+
+        // 3) Solo el listado de incentivos generados pasa a Reportes.
+        // Se conserva en Operatividad el resumen semanal y el botón para generar el incentivo,
+        // así como las notificaciones existentes de cobro.
+        var cierreList = $('cierreResult');
+        if (cierreList && reports) {
+            var oldCierreCard = cierreList.parentElement;
+            var oldTitle = oldCierreCard ? Array.prototype.find.call(oldCierreCard.children, function (el) {
+                return el.tagName === 'H4' && /incentivos generados/i.test(el.textContent || '');
+            }) : null;
+            if (oldTitle) oldTitle.remove();
+            var incentiveReportCard = document.createElement('div');
+            incentiveReportCard.className = CARD;
+            incentiveReportCard.innerHTML = '<div><h4 class="text-sm font-extrabold text-white">Incentivos generados</h4><p class="text-[10px] text-slate-400">Aquí puedes consultar los incentivos semanales que has generado.</p></div>';
+            incentiveReportCard.appendChild(cierreList);
+            reports.appendChild(incentiveReportCard);
+        }
+
         window.kvWTab = function (t) {
             op.forEach(function (e) { e.classList.toggle('kv-hide-tab', t !== 'op'); });
             calc.classList.toggle('kv-hide-tab', t !== 'calc'); sop.classList.toggle('kv-hide-tab', t !== 'sop'); reports.classList.toggle('kv-hide-tab', t !== 'reports');
@@ -6239,5 +6410,140 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         </div>
     </div>
 
+
+<script>
+/* Sistema de invitaciones únicas: enlaces de 48 horas y un solo registro. */
+(function () {
+    function referralRandomToken() {
+        if (!window.crypto || !window.crypto.getRandomValues) throw new Error('Este navegador no permite generar un enlace seguro.');
+        var bytes = new Uint8Array(32); window.crypto.getRandomValues(bytes);
+        return Array.prototype.map.call(bytes, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+    }
+    window.createReferralToken = referralRandomToken;
+    function referralUrl(token) { return window.location.origin + window.location.pathname + '?ref=' + encodeURIComponent(token); }
+    window.loadReferralInvite = async function () {
+        var status = document.getElementById('referralLinkStatus'), input = document.getElementById('referralLinkValue'), share = document.getElementById('referralShareBtn');
+        if (!status || !input || !share || !currentUser || currentUser.isAdmin) return;
+        status.textContent = 'Consultando tu enlace...'; input.classList.add('hidden'); share.classList.add('hidden');
+        try {
+            var active = await db.collection('referidosActivos').doc(firebase.auth().currentUser.uid).get();
+            if (!active.exists) { status.textContent = 'Todavía no tienes un enlace activo. Pulsa «Generar enlace nuevo».'; return; }
+            var data = active.data() || {}, expires = data.expiresAt && data.expiresAt.toDate ? data.expiresAt.toDate() : new Date(0);
+            if (!data.token || expires <= new Date()) { status.textContent = 'Tu enlace anterior venció. Genera uno nuevo para continuar invitando.'; return; }
+            var tokenDoc = await db.collection('referidos').doc(data.token).get();
+            if (!tokenDoc.exists || tokenDoc.data().active !== true || tokenDoc.data().used === true) { status.textContent = 'No tienes un enlace activo. Genera uno nuevo para continuar invitando.'; return; }
+            input.value = referralUrl(data.token); input.classList.remove('hidden'); share.classList.remove('hidden');
+            status.textContent = 'Enlace activo hasta: ' + expires.toLocaleString('es-VE') + '. Solo permite un registro.';
+        } catch (e) { status.textContent = 'No se pudo consultar el enlace. Comprueba tu conexión.'; }
+    };
+    window.generateReferralInvite = async function () {
+        if (!currentUser || currentUser.isAdmin || !firebase.auth().currentUser) return;
+        var btn = document.querySelector('#referralProfileCard button[onclick="generateReferralInvite()"]');
+        if (btn) { btn.disabled = true; btn.textContent = 'Generando...'; }
+        try {
+            var uid = firebase.auth().currentUser.uid, email = String(currentUser.email).toLowerCase(), name = String(currentUser.name || 'Colaborador');
+            var activeRef = db.collection('referidosActivos').doc(uid), token = referralRandomToken(), tokenRef = db.collection('referidos').doc(token);
+            var existingActive = await activeRef.get();
+            if (existingActive.exists) {
+                var existingData = existingActive.data() || {}, existingExpiry = existingData.expiresAt && existingData.expiresAt.toDate ? existingData.expiresAt.toDate() : new Date(0);
+                if (existingData.token && existingExpiry > new Date() && !window.confirm('Ya tienes un enlace vigente. Si generas otro, el anterior dejará de funcionar. ¿Deseas continuar?')) return;
+            }
+            var expiresAt = firebase.firestore.Timestamp.fromMillis(Date.now() + 48 * 60 * 60 * 1000);
+            await db.runTransaction(async function (tx) {
+                var activeSnap = await tx.get(activeRef), oldTokenRef = null, oldTokenSnap = null;
+                if (activeSnap.exists && activeSnap.data().token) { oldTokenRef = db.collection('referidos').doc(activeSnap.data().token); oldTokenSnap = await tx.get(oldTokenRef); }
+                if (oldTokenSnap && oldTokenSnap.exists && oldTokenSnap.data().active === true && oldTokenSnap.data().used !== true) tx.update(oldTokenRef, { active: false });
+                tx.set(tokenRef, { ownerUid: uid, ownerEmail: email, ownerName: name, createdAt: firebase.firestore.FieldValue.serverTimestamp(), expiresAt: expiresAt, active: true, used: false });
+                tx.set(activeRef, { ownerUid: uid, token: token, previousToken: '', createdAt: firebase.firestore.FieldValue.serverTimestamp(), expiresAt: expiresAt });
+            });
+            await loadReferralInvite();
+            alert('Tu enlace único está listo. Puedes compartirlo; vence en 48 horas y solo sirve para un registro.');
+        } catch (e) { alert('No se pudo generar el enlace: ' + (e.code || e.message || 'Error')); }
+        finally { if (btn) { btn.disabled = false; btn.textContent = 'Generar enlace nuevo'; } }
+    };
+    window.shareReferralInvite = async function () {
+        var input = document.getElementById('referralLinkValue'); if (!input || !input.value) return;
+        var msg = 'Te invito a registrarte en Kolaboradorf VE mediante mi enlace personal: ' + input.value;
+        if (navigator.share) { try { await navigator.share({ title: 'Invitación a Kolaboradorf VE', text: msg, url: input.value }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+        try { await navigator.clipboard.writeText(input.value); alert('Enlace copiado. Ya puedes pegarlo en WhatsApp.'); }
+        catch (e) { window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank'); }
+    };
+})();
+</script>
+
+
+    <script>
+    /* Solicitudes seguras de cambio de cargo y fecha de ingreso: el colaborador solicita y el administrador autoriza. */
+    (function () {
+        var $ = function (id) { return document.getElementById(id); };
+        function esc(v) { return (window.escapeHTML ? escapeHTML(v == null ? '' : String(v)) : String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]); })); }
+        function dateText(v) { return v || 'No indicado'; }
+        window.kvLoadMyProfileChangeRequests = async function () {
+            var box = $('profileChangeRequestStatus'); if (!box || !currentUser || currentUser.isAdmin) return;
+            try {
+                var q = await db.collection('solicitudesCambiosPerfil').where('uid', '==', firebase.auth().currentUser.uid).limit(20).get();
+                if (q.empty) { box.textContent = 'Todavía no has enviado solicitudes.'; return; }
+                var rows = q.docs.map(function (d) { return d.data(); }).sort(function (a,b) { return (b.creadaEn && b.creadaEn.toMillis ? b.creadaEn.toMillis() : 0) - (a.creadaEn && a.creadaEn.toMillis ? a.creadaEn.toMillis() : 0); });
+                box.innerHTML = rows.map(function (r) { var st = r.estado === 'aprobada' ? 'Aprobada' : r.estado === 'rechazada' ? 'Rechazada' : 'Pendiente de revisión'; var col = r.estado === 'aprobada' ? 'text-emerald-300' : r.estado === 'rechazada' ? 'text-red-300' : 'text-amber-300'; return '<div class="rounded-lg border border-slate-800 bg-slate-900 p-2"><b class="' + col + '">' + st + '</b><p class="text-slate-300">Cargo: ' + esc(r.cargoSolicitado || 'Sin cambio') + ' · Ingreso: ' + esc(dateText(r.fechaIngresoSolicitada)) + '</p>' + (r.respuestaAdmin ? '<p class="text-slate-400">Respuesta: ' + esc(r.respuestaAdmin) + '</p>' : '') + '</div>'; }).join('');
+            } catch (e) { box.textContent = 'No se pudieron consultar tus solicitudes.'; }
+        };
+        window.kvSendProfileChangeRequest = async function () {
+            if (!currentUser || currentUser.isAdmin) return;
+            var role = $('requestRole').value, ing = $('requestIngreso').value, reason = $('requestReason').value.trim();
+            if (!role && !ing) { alert('Indica el nuevo cargo, la nueva fecha o ambos.'); return; }
+            if (role && ['Entregador','Ayudante'].indexOf(role) < 0) { alert('Selecciona un cargo válido.'); return; }
+            if (ing && (!/^\d{4}-\d{2}-\d{2}$/.test(ing) || ing > ymdLocal(new Date()) || ing < '1970-01-01')) { alert('La fecha solicitada no es válida.'); return; }
+            try {
+                var profile = await db.collection('usuarios').doc(currentUser.email).get();
+                if (!profile.exists || profile.data().approved !== true) { alert('Solo los colaboradores con cuenta aprobada pueden solicitar cambios.'); return; }
+                var data = profile.data();
+                var pending = await db.collection('solicitudesCambiosPerfil').where('uid','==',firebase.auth().currentUser.uid).where('estado','==','pendiente').limit(1).get();
+                if (!pending.empty) { alert('Ya tienes una solicitud pendiente. Espera la respuesta del administrador.'); return; }
+                await db.collection('solicitudesCambiosPerfil').add({ uid: firebase.auth().currentUser.uid, email: currentUser.email, nombre: data.name || currentUser.name || '', cargoActual: data.role || currentUser.role || '', fechaIngresoActual: data.fechaIngreso || currentUser.fechaIngreso || '', cargoSolicitado: role, fechaIngresoSolicitada: ing, motivo: reason, estado: 'pendiente', creadaEn: firebase.firestore.FieldValue.serverTimestamp() });
+                $('requestRole').value = ''; $('requestIngreso').value = ''; $('requestReason').value = '';
+                alert('Tu solicitud fue enviada al administrador. Tu perfil no cambiará hasta que sea aprobada.');
+                window.kvLoadMyProfileChangeRequests();
+                try { window.kvLog && kvLog('Solicitud de cambio de perfil', currentUser.name + ' (' + currentUser.email + ') solicitó cargo/fecha de ingreso.'); } catch (e) {}
+            } catch (e) { alert('No se pudo enviar la solicitud: ' + (e.code || e.message)); }
+        };
+        window.kvLoadProfileChangeRequests = async function () {
+            var box = $('profileChangeRequestsAdmin'); if (!box || !currentUser || !currentUser.isAdmin) return;
+            box.innerHTML = '<p class="text-xs text-slate-400">Cargando solicitudes...</p>';
+            try {
+                var q = await db.collection('solicitudesCambiosPerfil').where('estado','==','pendiente').limit(100).get();
+                if (q.empty) { box.innerHTML = '<p class="text-xs text-slate-400">No hay solicitudes pendientes.</p>'; return; }
+                var rows = q.docs.map(function (d) { return {id:d.id, data:d.data()}; });
+                box.innerHTML = rows.map(function (x) { var r=x.data; return '<div class="rounded-lg border border-slate-800 bg-slate-900 p-3 space-y-2"><div class="flex flex-wrap justify-between gap-2"><b class="text-white">' + esc(r.nombre || 'Colaborador') + '</b><span class="text-[10px] text-amber-300">Pendiente</span></div><p class="text-[10px] text-slate-400 break-all">' + esc(r.email) + '</p><div class="text-[11px] text-slate-300">Cargo actual: <b>' + esc(r.cargoActual || 'No registrado') + '</b> → solicitado: <b class="text-amber-200">' + esc(r.cargoSolicitado || 'Sin cambio') + '</b></div><div class="text-[11px] text-slate-300">Ingreso actual: <b>' + esc(r.fechaIngresoActual || 'No registrado') + '</b> → solicitado: <b class="text-amber-200">' + esc(r.fechaIngresoSolicitada || 'Sin cambio') + '</b></div>' + (r.motivo ? '<p class="text-[10px] text-slate-400">Motivo: ' + esc(r.motivo) + '</p>' : '') + '<div class="flex flex-wrap gap-2"><button type="button" data-email="' + esc(r.email) + '" onclick="viewColab(this.dataset.email)" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] px-3 py-1.5 rounded-lg border border-slate-700">Ver perfil e historial</button><button type="button" data-id="' + esc(x.id) + '" onclick="kvResolveProfileChange(this.dataset.id,true)" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] px-3 py-1.5 rounded-lg">Aprobar y actualizar perfil</button><button type="button" data-id="' + esc(x.id) + '" onclick="kvResolveProfileChange(this.dataset.id,false)" class="bg-red-600/20 hover:bg-red-600/40 text-red-300 text-[10px] px-3 py-1.5 rounded-lg border border-red-500/30">Rechazar</button></div></div>'; }).join('');
+            } catch (e) { box.innerHTML = '<p class="text-xs text-red-300">No se pudieron cargar las solicitudes. Verifica que las nuevas reglas estén publicadas.</p>'; }
+        };
+        window.kvResolveProfileChange = async function (id, approve) {
+            if (!currentUser || !currentUser.isAdmin) return;
+            var ref = db.collection('solicitudesCambiosPerfil').doc(id);
+            try {
+                var snap = await ref.get(); if (!snap.exists || snap.data().estado !== 'pendiente') { alert('Esta solicitud ya fue atendida o no está disponible.'); window.kvLoadProfileChangeRequests(); return; }
+                var r = snap.data();
+                if (approve && !(await kvConfirm('¿Aprobar el cambio solicitado por ' + (r.nombre || r.email) + '? Se actualizará su perfil con los datos solicitados.'))) return;
+                if (!approve && !(await kvConfirm('¿Rechazar la solicitud de ' + (r.nombre || r.email) + '?'))) return;
+                var batch = db.batch();
+                if (approve) {
+                    var changes = { actualizadoPorAdmin: currentUser.email, perfilActualizadoEn: firebase.firestore.FieldValue.serverTimestamp() };
+                    if (r.cargoSolicitado) changes.role = r.cargoSolicitado;
+                    if (r.fechaIngresoSolicitada) changes.fechaIngreso = r.fechaIngresoSolicitada;
+                    batch.update(db.collection('usuarios').doc(r.email), changes);
+                }
+                batch.update(ref, { estado: approve ? 'aprobada' : 'rechazada', atendidaPor: currentUser.email, atendidaEn: firebase.firestore.FieldValue.serverTimestamp(), respuestaAdmin: approve ? 'Solicitud aprobada y perfil actualizado.' : 'Solicitud rechazada.' });
+                await batch.commit();
+                try { window.kvLog && kvLog(approve ? 'Actualización de perfil' : 'Rechazo de solicitud', (r.nombre || r.email) + ' (' + r.email + '): ' + (approve ? 'cargo/fecha actualizados por solicitud.' : 'solicitud de cambio rechazada.')); } catch (logError) {}
+                alert(approve ? 'Solicitud aprobada. El perfil del colaborador fue actualizado.' : 'Solicitud rechazada. El perfil no fue modificado.');
+                window.kvLoadProfileChangeRequests(); if (window.loadColabs) window.loadColabs();
+            } catch (e) { alert('No se pudo procesar la solicitud: ' + (e.code || e.message)); }
+        };
+        document.addEventListener('DOMContentLoaded', function () {
+            var send = $('sendProfileChangeRequest'); if (send) send.addEventListener('click', window.kvSendProfileChangeRequest);
+            var baseOpen = window.openSettings; if (baseOpen) window.openSettings = async function () { await baseOpen(); var requestBox = $('profileChangeRequest'); if (requestBox) requestBox.classList.toggle('hidden', !!(currentUser && currentUser.isAdmin)); if (currentUser && !currentUser.isAdmin) window.kvLoadMyProfileChangeRequests(); };
+            var baseSwitch = window.switchAppTab; if (baseSwitch) window.switchAppTab = function (t) { baseSwitch(t); if (t === 'admin') window.kvLoadProfileChangeRequests(); };
+        });
+    })();
+    </script>
 </body>
 </html>
