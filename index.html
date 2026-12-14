@@ -567,8 +567,8 @@
         .kv-av-urgent { background: rgba(220,38,38,.15); border: 1px solid rgba(239,68,68,.5); color: #fecaca; }
         body.light-mode .kv-av-info { color: #075985; } body.light-mode .kv-av-warn { color: #92400e; } body.light-mode .kv-av-urgent { color: #991b1b; }
         .kv-av button { margin-left: auto; background: none; border: 0; color: inherit; font-size: 18px; line-height: 1; cursor: pointer; padding: 0 4px; }
-        #kvMaint { position: fixed; inset: 0; z-index: 99999; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 24px; background: rgba(3,7,18,.97); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); text-align: center; color: #e2e8f0; pointer-events: auto; }
-        #kvMaint .kvMaintMessage { font-size: 16px; line-height: 1.6; font-weight: 800; max-width: 420px; color: #e2e8f0; margin: 0; }
+        #kvMaint { position: fixed; inset: 0; z-index: 95; display: none; align-items: center; justify-content: center; flex-direction: column; padding: 24px; background: rgba(3,7,18,.95); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); text-align: center; color: #e2e8f0; }
+        #kvMaint h2 { font-size: 22px; font-weight: 900; margin: 10px 0 6px; } #kvMaint p { font-size: 13px; max-width: 420px; color: #cbd5e1; }
 
         /* Temas del logo (el logo original nunca se pierde: sin tema todo queda igual) */
         @keyframes kvIconSway { 0%, 100% { transform: rotate(-5deg) scale(1); } 50% { transform: rotate(5deg) scale(1.08); } }
@@ -2653,7 +2653,7 @@
             canvas.width = 1080; canvas.height = 1350;
             var ctx = canvas.getContext('2d');
             var bg = ctx.createLinearGradient(0, 0, 1080, 1350);
-            bg.addColorStop(0, '#111827'); bg.addColorStop(1, '#450a0a');
+            bg.addColorStop(0, '#111827'); bg.addColorStop(.55, '#1f2937'); bg.addColorStop(1, '#450a0a');
             ctx.fillStyle = bg; ctx.fillRect(0, 0, canvas.width, canvas.height);
             ctx.fillStyle = '#dc2626'; ctx.fillRect(0, 0, 1080, 18);
             function rounded(x, y, w, h, r, color) {
@@ -2661,38 +2661,46 @@
                 ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
                 ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); ctx.fillStyle = color; ctx.fill();
             }
-            // Reproduce el mismo logotipo tipográfico del encabezado de la aplicación.
-            // No se agrega un símbolo distinto: el logo oficial visible es el nombre Kolaboradorf VE.
-            ctx.textAlign = 'left';
-            ctx.font = '900 62px Arial';
+            function fitText(text, maxWidth, initialSize, minSize, weight) {
+                var size = initialSize;
+                do { ctx.font = weight + ' ' + size + 'px Arial'; size -= 1; }
+                while (ctx.measureText(String(text)).width > maxWidth && size >= minSize);
+                return ctx.font;
+            }
+            // Marca consistente con el favicon de la aplicación: K, no una M decorativa.
+            rounded(70, 66, 116, 116, 26, '#dc2626');
+            ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.font = '900 78px Arial';
+            ctx.fillText('K', 128, 150); ctx.textAlign = 'left';
+            ctx.fillStyle = '#ffffff'; ctx.font = '900 52px Arial'; ctx.fillText('Kolaboradorf VE', 220, 116);
+            ctx.fillStyle = '#fecaca'; ctx.font = '700 20px Arial'; ctx.fillText('DFPfantasy CorVe C.A.', 223, 153);
+            rounded(70, 225, 940, 178, 26, 'rgba(255,255,255,.09)');
+            ctx.fillStyle = '#fca5a5'; ctx.font = '800 25px Arial';
+            ctx.fillText(String(title || '').toUpperCase(), 112, 283);
             ctx.fillStyle = '#ffffff';
-            ctx.fillText('Kolaboradorf', 82, 142);
-            var brandWidth = ctx.measureText('Kolaboradorf').width;
-            ctx.fillStyle = '#fca5a5';
-            ctx.fillText('VE', 92 + brandWidth, 142);
-            ctx.fillStyle = '#fecaca'; ctx.font = '600 23px Arial'; ctx.fillText('REPORTE OFICIAL · JORNADAS E INCENTIVOS', 85, 190);
-            rounded(70, 260, 940, 170, 28, 'rgba(255,255,255,.09)');
-            ctx.fillStyle = '#fca5a5'; ctx.font = '800 25px Arial'; ctx.fillText(String(title || '').toUpperCase(), 112, 316);
-            ctx.fillStyle = '#ffffff'; ctx.font = '700 35px Arial';
             var periodText = String(period || '');
-            if (periodText.length > 42) { ctx.font = '700 28px Arial'; }
-            ctx.fillText(periodText.slice(0, 68), 112, 378);
-            var y = 480;
-            (lines || []).slice(0, 10).forEach(function (line, i) {
-                rounded(70, y - 34, 940, 64, 16, i % 2 ? 'rgba(255,255,255,.045)' : 'rgba(255,255,255,.085)');
-                ctx.fillStyle = '#cbd5e1'; ctx.font = '600 25px Arial';
-                var parts = String(line).split(':');
-                var label = parts.shift() || ''; var value = parts.join(':').trim();
-                ctx.fillText((label + (value ? ':' : '')).slice(0, 34), 105, y + 5);
-                ctx.fillStyle = '#ffffff'; ctx.font = '800 27px Arial';
-                var val = value || '';
-                while (ctx.measureText(val).width > 500 && val.length > 4) val = val.slice(0, -1);
-                ctx.textAlign = 'right'; ctx.fillText(val, 955, y + 5); ctx.textAlign = 'left';
-                y += 70;
+            fitText(periodText, 850, 36, 25, '700');
+            ctx.fillText(periodText.slice(0, 76), 112, 350);
+            var rows = (lines || []).slice(0, 10);
+            var startY = rows.length > 8 ? 452 : 470;
+            var rowGap = rows.length > 8 ? 72 : 78;
+            rows.forEach(function (line, i) {
+                var raw = String(line);
+                var parts = raw.split(':');
+                var label = (parts.shift() || '').trim();
+                var value = parts.join(':').trim();
+                var isTotal = /total a cobrar/i.test(label);
+                var y = startY + i * rowGap;
+                rounded(70, y - 38, 940, 62, 15, isTotal ? 'rgba(220,38,38,.82)' : (i % 2 ? 'rgba(255,255,255,.045)' : 'rgba(255,255,255,.09)'));
+                ctx.fillStyle = isTotal ? '#ffffff' : '#cbd5e1';
+                fitText(label, 440, isTotal ? 26 : 23, 17, isTotal ? '800' : '600');
+                ctx.fillText(label, 105, y + 3);
+                ctx.fillStyle = '#ffffff';
+                fitText(value, 470, isTotal ? 30 : 26, 17, '800');
+                ctx.textAlign = 'right'; ctx.fillText(value, 970, y + 3); ctx.textAlign = 'left';
             });
-            rounded(70, 1190, 940, 90, 22, 'rgba(220,38,38,.22)');
+            rounded(70, 1190, 940, 90, 22, 'rgba(255,255,255,.08)');
             ctx.fillStyle = '#fecaca'; ctx.font = '700 22px Arial'; ctx.fillText('Documento generado desde Kolaboradorf VE', 108, 1245);
-            ctx.fillStyle = '#94a3b8'; ctx.font = '500 18px Arial'; ctx.fillText('DFPfantasy CorVe C.A. · Uso informativo', 108, 1278);
+            ctx.fillStyle = '#cbd5e1'; ctx.font = '500 18px Arial'; ctx.fillText('DFPfantasy CorVe C.A. · Uso informativo', 108, 1278);
             var data = canvas.toDataURL('image/png');
             var binary = atob(data.split(',')[1]), bytes = new Uint8Array(binary.length);
             for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
@@ -2735,7 +2743,7 @@
                     'Carga inicial: ' + (record.cargaInicial || 0),
                     'Carga neta: ' + (record.cargaNetaDia || 0),
                     'Cajas entregadas: ' + ((Number(record.cargaNetaDia) || 0) + (Number(e.pep) || 0) + (Number(e.vac) || 0) + (Number(e.vta) || 0)),
-                    'Cajas devueltas: ' + (e.dev != null ? e.dev : (record.devueltas || 0)),
+                    'Cajas devueltas: ' + (Number(e.dev != null ? e.dev : record.devueltas) || 0),
                     'Efectividad: ' + (record.efectividad || 0) + '%',
                     'Incentivo: $' + Number(record.incentivoDiarioUSD || 0).toFixed(2),
                     'Ticket: ' + (record.ticket || '-')
@@ -2856,6 +2864,9 @@
                 cachedWeeklyArchives = [archive].concat((cachedWeeklyArchives || []).filter(function (a) { return a.archiveId !== archiveId; }));
                 renderCierres(); renderWeeklyArchives(); updateWeeklyCardFromHistory(cachedUserRecords); if (window.kvRefreshReports) window.kvRefreshReports();
                 alert('¡Semana archivada correctamente! Se guardaron ' + snapshotRecords.length + ' jornadas con todos sus detalles. El historial operativo no se borró.');
+                if (await kvConfirm('¿Deseas compartir ahora la imagen del cierre semanal del incentivo?')) {
+                    shareWeeklyArchive(archiveId, 'whatsapp');
+                }
             } catch (error) {
                 console.error('Error al archivar el cierre semanal:', error);
                 if (error && (error.message === 'ARCHIVE_ALREADY_EXISTS' || error.message === 'WEEK_ALREADY_CLOSED')) alert('No se guardó un duplicado: esa semana ya está archivada.');
@@ -4204,39 +4215,36 @@
         setInterval(renderAviso, 60000);
 
         // ---------- 13) Modo mantenimiento ----------
-        var MAINTENANCE_MESSAGE = 'Aplicación digital se encuentra temporalmente fuera de servicio.';
-        addPane('sistema', '<div class="flex justify-between items-center border-b border-slate-800 pb-3"><h4 class="text-sm font-extrabold text-white">Control general de la aplicación</h4><span id="mtSt" class="text-[11px] font-bold text-emerald-400">ACTIVA</span></div><p class="text-xs text-slate-400">Desactiva temporalmente el acceso de todos los colaboradores. Tu cuenta de administrador seguirá funcionando y podrás volver a activar la aplicación desde aquí.</p><button type="button" id="mtTog" class="w-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold py-3 rounded-xl uppercase tracking-wider">Desactivar aplicación</button>');
+        var DEF = 'Estamos actualizando la aplicación. Vuelve en unos minutos.';
+        addPane('sistema', '<div class="flex justify-between items-center border-b border-slate-800 pb-3"><h4 class="text-sm font-extrabold text-white">Modo mantenimiento</h4><span id="mtSt" class="text-[11px] font-bold text-emerald-400">Desactivado</span></div><p class="text-xs text-slate-400">Mientras está activo, los colaboradores no pueden entrar y quienes ya están dentro ven una pantalla de mantenimiento que se quita sola al desactivarlo. Tú, como administrador, sigues entrando normal.</p><input type="text" id="mtMsg" maxlength="140" class="' + INP + '" value="' + DEF + '"><button type="button" id="mtTog" class="w-full bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold py-3 rounded-xl uppercase tracking-wider">Activar mantenimiento</button>');
         var ov = document.createElement('div'); ov.id = 'kvMaint';
-        ov.innerHTML = '<p id="kvMaintTx" class="kvMaintMessage">' + MAINTENANCE_MESSAGE + '</p>';
+        var tk = document.querySelector('.kv-truck-wrap'); ov.innerHTML = (tk ? '<div class="kv-truck-wrap" style="width:240px">' + tk.innerHTML + '</div>' : '') + '<h2>Mantenimiento en curso</h2><p id="kvMaintTx"></p><p style="font-size:11px;opacity:.7;margin-top:10px">Esta pantalla se cerrará sola cuando termine.</p>';
         document.body.appendChild(ov);
+        var note = document.createElement('div'); note.id = 'kvMaintNote'; note.className = 'kv-av kv-av-warn'; note.style.marginBottom = '16px';
+        var au = $('authView'); if (au) au.insertBefore(note, au.firstChild);
         function inApp() { var m = $('mainAppView'), p = $('pendingView'); return (m && !m.classList.contains('hidden')) || (p && !p.classList.contains('hidden')); }
         function applyMaint() {
-            var on = !!(maint && maint.activo), admin = !!(currentUser && currentUser.isAdmin);
-            var loginMail = String(($('loginEmail') || {}).value || '').trim().toLowerCase();
-            var adminLoginScreen = !inApp() && loginMail === ADMIN_EMAIL;
-            ov.style.display = (on && !admin && !adminLoginScreen) ? 'flex' : 'none';
-            $('kvMaintTx').textContent = MAINTENANCE_MESSAGE;
-            var st = $('mtSt'); if (st) { st.textContent = on ? 'DESACTIVADA' : 'ACTIVA'; st.className = 'text-[11px] font-bold ' + (on ? 'text-amber-400' : 'text-emerald-400'); $('mtTog').textContent = on ? 'Activar aplicación' : 'Desactivar aplicación'; $('mtTog').className = 'w-full ' + (on ? 'bg-emerald-600 hover:bg-emerald-500' : 'bg-amber-600 hover:bg-amber-500') + ' text-white text-xs font-bold py-3 rounded-xl uppercase tracking-wider'; }
+            var on = !!(maint && maint.activo), admin = !!(currentUser && currentUser.isAdmin), msg = (maint && maint.mensaje) || DEF;
+            ov.style.display = (on && !admin && inApp()) ? 'flex' : 'none'; $('kvMaintTx').textContent = msg;
+            note.style.display = on ? 'flex' : 'none'; note.textContent = 'Mantenimiento en curso: ' + msg;
+            var st = $('mtSt'); if (st) { st.textContent = on ? 'ACTIVO' : 'Desactivado'; st.className = 'text-[11px] font-bold ' + (on ? 'text-amber-400' : 'text-emerald-400'); $('mtTog').textContent = on ? 'Desactivar mantenimiento' : 'Activar mantenimiento'; }
         }
         try { db.collection('config').doc('mantenimiento').onSnapshot(function (s) { maint = s.exists ? s.data() : null; applyMaint(); }, function () {}); } catch (e) {}
         setInterval(applyMaint, 3000);
-        var loginMailInput = $('loginEmail'); if (loginMailInput) loginMailInput.addEventListener('input', applyMaint);
         $('mtTog').addEventListener('click', async function () {
-            var on = !(maint && maint.activo);
-            if (!(await kvConfirm(on ? '¿Desactivar toda la aplicación para los colaboradores?\n\nTu acceso de administrador seguirá disponible.' : '¿Volver a activar Kolaboradorf VE para todos los colaboradores?'))) return;
+            var on = !(maint && maint.activo), msg = $('mtMsg').value.trim() || DEF;
+            if (!(await kvConfirm(on ? '¿Activar el modo mantenimiento?\n\nLos colaboradores no podrán entrar hasta que lo desactives.' : '¿Desactivar el modo mantenimiento?'))) return;
             try {
-                await db.collection('config').doc('mantenimiento').set({ activo: on, desde: new Date().toISOString(), por: currentUser.email });
-                maint = { activo: on };
-                applyMaint();
-                kvLog('Mantenimiento', on ? 'Desactivó la aplicación para los colaboradores' : 'Reactivó la aplicación para los colaboradores');
-                alert(on ? 'Aplicación desactivada.' : 'Aplicación activada nuevamente.');
-            } catch (e) { alert('Error al cambiar el estado de la aplicación: ' + (e.code || e.message)); }
+                await db.collection('config').doc('mantenimiento').set({ activo: on, mensaje: msg, desde: new Date().toISOString(), por: currentUser.email });
+                kvLog('Mantenimiento', on ? 'Activó el modo mantenimiento' : 'Desactivó el modo mantenimiento');
+                alert(on ? 'Modo mantenimiento activado con éxito.' : 'Modo mantenimiento desactivado con éxito.');
+            } catch (e) { alert('Error al cambiar el modo mantenimiento: ' + (e.code || e.message)); }
         });
         var hl = window.handleLogin;
         window.handleLogin = async function (ev) {
             try {
                 var mail = String(($('loginEmail') || {}).value || '').trim().toLowerCase();
-                if (maint && maint.activo && mail !== ADMIN_EMAIL) { if (ev && ev.preventDefault) ev.preventDefault(); applyMaint(); return; }
+                if (maint && maint.activo && mail !== ADMIN_EMAIL) { if (ev && ev.preventDefault) ev.preventDefault(); alert(maint.mensaje || DEF); return; }
             } catch (e) {}
             return hl.apply(this, arguments);
         };
