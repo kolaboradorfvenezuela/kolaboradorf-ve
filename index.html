@@ -847,11 +847,28 @@
             </form>
         </section>
 
+        <!-- Guía PWA: se muestra únicamente después de aprobar la cuenta y en el primer inicio de sesión. -->
+        <div id="kvInstallGuide" class="hidden fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm p-3 sm:p-6 flex items-center justify-center" role="dialog" aria-modal="true" aria-labelledby="kvInstallGuideTitle">
+            <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-slate-900 border border-slate-700 rounded-2xl p-5 sm:p-6 shadow-2xl">
+                <div class="flex items-center justify-between gap-3 mb-4">
+                    <h2 id="kvInstallGuideTitle" class="text-base font-black text-white">Instala Kolaboradorf VE en tu equipo</h2>
+                    <button type="button" onclick="kvCloseInstallGuide()" class="text-slate-300 hover:text-white text-xl" aria-label="Cerrar guía">×</button>
+                </div>
+                <p id="kvInstallGuideIntro" class="text-xs text-slate-300 mb-4">Te mostraremos los pasos adecuados para tu dispositivo.</p>
+                <ol id="kvInstallGuideSteps" class="list-decimal pl-5 space-y-3 text-xs text-slate-200 leading-relaxed"></ol>
+                <p id="kvInstallGuideNote" class="text-[11px] text-slate-400 mt-4"></p>
+                <a id="kvInstallGuideOpenLink" href="https://kolaboradorfvenezuela.github.io/kolaboradorf-ve/" target="_blank" rel="noopener" class="block text-center text-xs text-red-400 underline mt-4">Abrir enlace de inicio de sesión</a>
+                <button id="kvInstallNowBtn" type="button" onclick="kvInstallPwaNow()" class="hidden w-full mt-4 bg-red-600 hover:bg-red-500 text-white text-xs font-bold py-3 rounded-xl">Instalar aplicación ahora</button>
+                <button type="button" onclick="kvCloseInstallGuide()" class="w-full mt-3 bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold py-3 rounded-xl">Finalizar guía</button>
+            </div>
+        </div>
+
         <!-- 2. PANTALLA DE ESPERA -->
         <section id="pendingView" class="hidden max-w-md mx-auto bg-slate-900/90 backdrop-blur-xl rounded-3xl shadow-2xl p-10 text-center border border-slate-800 mt-12 shadow-red-950/20">
             <div class="w-16 h-16 bg-amber-500/10 rounded-2xl border border-amber-500/30 flex items-center justify-center mx-auto mb-4 text-3xl shadow-inner"><i class="kv-i kv-i-clock"></i></div>
             <h2 class="text-xl font-extrabold text-white mb-2 tracking-tight">Cuenta en Espera de Aprobación</h2>
-            <p class="text-xs text-slate-300 mb-8 leading-relaxed">Su correo ha sido verificado correctamente y su cuenta se encuentra pendiente de autorización por el Administrador.</p>
+            <p class="text-xs text-slate-300 mb-4 leading-relaxed">Su correo ha sido verificado correctamente y su cuenta se encuentra pendiente de autorización por el Administrador. Comuníquese con el administrador para informarle que ya envió su solicitud.</p>
+            <p class="text-xs text-slate-400 mb-5">Cuando su cuenta sea aprobada, podrá ingresar desde el <a id="pendingAppAccessLink" href="https://kolaboradorfvenezuela.github.io/kolaboradorf-ve/" class="text-red-400 underline font-bold">enlace de inicio de sesión</a>.</p>
             <button onclick="logoutApp()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-6 py-3 rounded-xl transition border border-slate-700 shadow-lg uppercase tracking-wider">Cerrar Sesión</button>
         </section>
 
@@ -1154,8 +1171,23 @@
 
     <!-- FOOTER -->
     <footer class="bg-slate-950/80 border-t border-slate-900 py-4 text-center text-xs text-slate-400 backdrop-blur-md mt-auto">
-        <p>DFPfantasy CorVe, C.A Copyright ©2026 Kolaboradorf VE. Todos los derechos reservados.</p>
+        <p>DFPfantasy CorVe, C.A Copyright ©<span id="kvCopyrightYear">2026</span> Kolaboradorf VE. Todos los derechos reservados.</p>
     </footer>
+
+    <script>
+    // Año de copyright y fecha anual de actualización de Términos: se renuevan cada 1 de enero.
+    (function () {
+        function updateAnnualLegalDates() {
+            var year = new Date().getFullYear();
+            var copyrightYear = document.getElementById('kvCopyrightYear');
+            var termsDate = document.getElementById('kvTermsUpdateDate');
+            if (copyrightYear) copyrightYear.textContent = String(year);
+            if (termsDate) termsDate.textContent = year <= 2026 ? '7 de noviembre de 2026' : '1 de enero de ' + year;
+        }
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', updateAnnualLegalDates, { once: true });
+        else updateAnnualLegalDates();
+    })();
+    </script>
 
     <!-- MODAL DE POLÍTICAS Y TÉRMINOS -->
     <div id="termsModal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-50">
@@ -1163,7 +1195,7 @@
             <h3 class="text-base font-black text-white border-b border-slate-800 pb-3">Políticas de Privacidad, Términos y Condiciones Generales de Uso</h3>
             
             <div id="termsScrollContainer" onscroll="checkTermsScroll()" class="space-y-4 text-xs text-slate-300 leading-relaxed overflow-y-auto pr-2 max-h-[50vh] bg-slate-950 p-4 rounded-xl border border-slate-800 shadow-inner">
-                <p><strong>Última actualización:</strong> 7 de noviembre de 2026<br>
+                <p><strong>Última actualización:</strong> <span id="kvTermsUpdateDate">7 de noviembre de 2026</span><br>
                 <strong>Aplicación:</strong> KOLABORADORF VE<br>
                 <strong>Desarrollador / Titular:</strong> DFPfantasy CorVe (DFPFANTASY)<br>
                 <strong>Jurisdicción Base:</strong> República Bolivariana de Venezuela<br>
@@ -1496,24 +1528,37 @@
                     try {
                         currentUser = JSON.parse(savedSession);
                         {
-                            const unsub = firebase.auth().onAuthStateChanged(u => {
+                            const unsub = firebase.auth().onAuthStateChanged(async u => {
                                 unsub();
                                 const okUser = u && u.email && u.email.toLowerCase() === String(currentUser.email).toLowerCase();
-                                if (okUser && (!currentUser.isAdmin || u.email.toLowerCase() === ADMIN_EMAIL)) {
+                                if (okUser && currentUser.isAdmin && u.email.toLowerCase() === ADMIN_EMAIL) {
                                     showLoginLegalNoticeModal();
-                                } else {
-                                    try { localStorage.removeItem('kolaboradorf_session'); } catch (storageErr) {}
-                                    currentUser = null;
-                                    document.getElementById('authView').classList.remove('hidden');
-                                    switchAuthMode('login');
+                                    return;
                                 }
+                                if (okUser && !currentUser.isAdmin) {
+                                    try {
+                                        const profileSnap = await db.collection('usuarios').doc(u.email.toLowerCase()).get();
+                                        const profile = profileSnap.exists ? (profileSnap.data() || {}) : {};
+                                        if (profileSnap.exists && profile.approved === true && profile.suspendido !== true) {
+                                            currentUser = { email: u.email.toLowerCase(), isAdmin: false, approved: true, name: profile.name || u.email, role: profile.role || 'Ayudante', fechaIngreso: profile.fechaIngreso || '2026-01-01' };
+                                            showLoginLegalNoticeModal();
+                                            return;
+                                        }
+                                    } catch (sessionCheckError) {}
+                                }
+                                try { localStorage.removeItem('kolaboradorf_session'); } catch (storageErr) {}
+                                try { await firebase.auth().signOut(); } catch (signOutError) {}
+                                currentUser = null;
+                                document.getElementById('authView').classList.remove('hidden');
+                                switchAuthMode('login');
                             });
                             return;
                         }
                     } catch (e) { try { localStorage.removeItem('kolaboradorf_session'); } catch (storageErr) {} }
                 }
                 document.getElementById('authView').classList.remove('hidden');
-                switchAuthMode('login');
+                const incomingReferral = new URLSearchParams(window.location.search).get('ref') || '';
+                switchAuthMode(/^[a-f0-9]{64}$/i.test(incomingReferral) ? 'register' : 'login');
             }, 5000);
         });
 
@@ -1848,17 +1893,25 @@
             const name = document.getElementById('regName').value.trim();
             const selectedRole = document.getElementById('regCargo').value;
             const termsChecked = document.getElementById('regTerms').checked;
-            const referralToken = new URLSearchParams(window.location.search).get('ref');
+            const referralToken = new URLSearchParams(window.location.search).get('ref') || '';
 
-            if (!referralToken || !/^[a-f0-9]{64}$/i.test(referralToken)) { alert('Para registrarte necesitas un enlace de invitación válido de un colaborador de Kolaboradorf VE.'); return; }
-            try {
-                const inviteCheck = await db.collection('referidos').doc(referralToken).get();
-                if (!inviteCheck.exists) { alert('El enlace de invitación no existe o ya no está disponible. Solicita uno nuevo al colaborador que te invitó.'); return; }
-                const inviteData = inviteCheck.data() || {};
-                if (inviteData.active !== true || inviteData.used === true || !inviteData.expiresAt || inviteData.expiresAt.toDate() <= new Date()) {
-                    alert('Este enlace de invitación venció o ya fue utilizado. Solicita un enlace nuevo al colaborador que te invitó.'); return;
-                }
-            } catch (inviteError) { alert('No se pudo verificar el enlace de invitación. Comprueba tu conexión e inténtalo nuevamente.'); return; }
+            if (referralToken) {
+                if (!/^[a-f0-9]{64}$/i.test(referralToken)) { alert('El enlace de invitación no es válido. Solicita uno nuevo al colaborador que te invitó.'); return; }
+                try {
+                    const inviteCheck = await db.collection('referidos').doc(referralToken).get();
+                    if (!inviteCheck.exists) { alert('El enlace de invitación no existe o ya no está disponible. Solicita uno nuevo al colaborador que te invitó.'); return; }
+                    const inviteData = inviteCheck.data() || {};
+                    if (inviteData.active !== true || inviteData.used === true || !inviteData.expiresAt || inviteData.expiresAt.toDate() <= new Date()) {
+                        alert('Este enlace de invitación venció o ya fue utilizado. Solicita un enlace nuevo al colaborador que te invitó.'); return;
+                    }
+                } catch (inviteError) { alert('No se pudo verificar el enlace de invitación. Comprueba tu conexión e inténtalo nuevamente.'); return; }
+            } else {
+                try {
+                    const accessSnap = await db.collection('config').doc('acceso').get();
+                    const accessData = accessSnap.exists ? (accessSnap.data() || {}) : {};
+                    if (accessData.registroActivo === false) { alert('El registro general está cerrado. Para solicitar ingreso necesitas un enlace de referido vigente.'); return; }
+                } catch (accessError) { alert('No se pudo comprobar si el registro está abierto. Inténtalo nuevamente.'); return; }
+            }
 
             if (!termsChecked) { alert("Debe leer y aceptar obligatoriamente las políticas y términos generales."); return; }
             if (pass !== passConfirm) { alert("Las contraseñas no coinciden."); return; }
@@ -1903,69 +1956,80 @@
                 const userEmail = pendingVerificationData.email.trim().toLowerCase();
                 const createdCredential = await firebase.auth().createUserWithEmailAndPassword(userEmail, pendingVerificationData.pass);
                 const newUid = createdCredential.user.uid;
-                const referralToken = pendingVerificationData.referralToken;
-                const inviteRef = db.collection('referidos').doc(referralToken);
+                const referralToken = pendingVerificationData.referralToken || '';
                 const profileRef = db.collection('usuarios').doc(userEmail);
-                const successorToken = window.createReferralToken();
-                const successorRef = db.collection('referidos').doc(successorToken);
-                const privateReferralRef = db.collection('referidosPrivados').doc(newUid);
+                const profileData = {
+                    name: pendingVerificationData.name,
+                    email: userEmail,
+                    authUid: newUid,
+                    role: pendingVerificationData.role,
+                    empresa: pendingVerificationData.empresa,
+                    fechaIngreso: pendingVerificationData.fechaIngreso,
+                    approved: false,
+                    createdAt: new Date().toISOString()
+                };
                 try {
-                    await db.runTransaction(async function (tx) {
-                        const inviteSnap = await tx.get(inviteRef);
-                        if (!inviteSnap.exists) throw new Error('El enlace de invitación ya no existe.');
-                        const invite = inviteSnap.data() || {};
-                        const ownerActiveRef = db.collection('referidosActivos').doc(invite.ownerUid);
-                        const ownerActiveSnap = await tx.get(ownerActiveRef);
-                        if (invite.active !== true || invite.used === true || !invite.expiresAt || invite.expiresAt.toDate() <= new Date() || !ownerActiveSnap.exists || ownerActiveSnap.data().token !== referralToken) {
-                            throw new Error('El enlace venció o ya fue utilizado. Solicita un enlace nuevo al colaborador que te invitó.');
-                        }
-                        const expiresAt = firebase.firestore.Timestamp.fromMillis(Date.now() + 48 * 60 * 60 * 1000);
-                        tx.set(profileRef, {
-                            name: pendingVerificationData.name,
-                            email: userEmail,
-                            authUid: newUid,
-                            role: pendingVerificationData.role,
-                            empresa: pendingVerificationData.empresa,
-                            fechaIngreso: pendingVerificationData.fechaIngreso,
-                            approved: false,
-                            createdAt: new Date().toISOString(),
-                            referralToken: referralToken
+                    if (referralToken) {
+                        const inviteRef = db.collection('referidos').doc(referralToken);
+                        const successorToken = window.createReferralToken();
+                        const successorRef = db.collection('referidos').doc(successorToken);
+                        const privateReferralRef = db.collection('referidosPrivados').doc(newUid);
+                        await db.runTransaction(async function (tx) {
+                            const inviteSnap = await tx.get(inviteRef);
+                            if (!inviteSnap.exists) throw new Error('El enlace de invitación ya no existe.');
+                            const invite = inviteSnap.data() || {};
+                            const ownerActiveRef = db.collection('referidosActivos').doc(invite.ownerUid);
+                            const ownerActiveSnap = await tx.get(ownerActiveRef);
+                            if (invite.active !== true || invite.used === true || !invite.expiresAt || invite.expiresAt.toDate() <= new Date() || !ownerActiveSnap.exists || ownerActiveSnap.data().token !== referralToken) {
+                                throw new Error('El enlace venció o ya fue utilizado. Solicita un enlace nuevo al colaborador que te invitó.');
+                            }
+                            const expiresAt = firebase.firestore.Timestamp.fromMillis(Date.now() + 48 * 60 * 60 * 1000);
+                            profileData.referralToken = referralToken;
+                            tx.set(profileRef, profileData);
+                            tx.set(privateReferralRef, {
+                                referredUid: newUid,
+                                referredEmail: userEmail,
+                                referredName: pendingVerificationData.name,
+                                ownerUid: invite.ownerUid,
+                                referralToken: referralToken,
+                                reviewStatus: 'pendiente',
+                                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                            });
+                            tx.update(inviteRef, {
+                                active: false,
+                                used: true,
+                                usedByUid: newUid,
+                                usedByEmail: userEmail,
+                                usedAt: firebase.firestore.FieldValue.serverTimestamp()
+                            });
+                            tx.set(successorRef, {
+                                ownerUid: invite.ownerUid,
+                                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                                expiresAt: expiresAt,
+                                active: true,
+                                used: false,
+                                predecessorToken: referralToken
+                            });
+                            tx.set(ownerActiveRef, {
+                                ownerUid: invite.ownerUid,
+                                token: successorToken,
+                                previousToken: referralToken,
+                                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                                expiresAt: expiresAt
+                            });
                         });
-                        tx.set(privateReferralRef, {
-                            referredUid: newUid,
-                            referredEmail: userEmail,
-                            referredName: pendingVerificationData.name,
-                            ownerUid: invite.ownerUid,
-                            referralToken: referralToken,
-                            createdAt: firebase.firestore.FieldValue.serverTimestamp()
-                        });
-                        tx.update(inviteRef, {
-                            active: false,
-                            used: true,
-                            usedByUid: newUid,
-                            usedByEmail: userEmail,
-                            usedAt: firebase.firestore.FieldValue.serverTimestamp()
-                        });
-                        tx.set(successorRef, {
-                            ownerUid: invite.ownerUid,
-                            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-                            expiresAt: expiresAt,
-                            active: true,
-                            used: false,
-                            predecessorToken: referralToken
-                        });
-                        tx.set(ownerActiveRef, {
-                            ownerUid: invite.ownerUid,
-                            token: successorToken,
-                            previousToken: referralToken,
-                            createdAt: firebase.firestore.FieldValue.serverTimestamp(),
-                            expiresAt: expiresAt
-                        });
-                    });
-                } catch (referralSaveError) {
+                    } else {
+                        const maintenanceSnap = await db.collection('config').doc('mantenimiento').get();
+                        if (maintenanceSnap.exists && maintenanceSnap.data().activo === true) throw new Error('La aplicación está temporalmente fuera de servicio.');
+                        const accessSnap = await db.collection('config').doc('acceso').get();
+                        if (accessSnap.exists && accessSnap.data().registroActivo === false) throw new Error('El registro general fue desactivado. Para continuar necesitas un enlace de referido vigente.');
+                        await profileRef.set(profileData);
+                    }
+                } catch (registrationSaveError) {
                     try { await createdCredential.user.delete(); } catch (cleanupError) {}
-                    throw referralSaveError;
+                    throw registrationSaveError;
                 }
+
 
                 pendingVerificationData = null;
                 generatedVerificationCode = '';
@@ -2020,21 +2084,23 @@
 
         async function approveUser(email) {
             try {
-                await db.collection("usuarios").doc(email).update({ approved: true });
+                if (window.kvFinalizeReferralReview) await window.kvFinalizeReferralReview(email, true);
+                else await db.collection("usuarios").doc(email).update({ approved: true });
                 alert("¡Acceso concedido exitosamente a " + email + "!");
                 window.kvOnApproval && kvOnApproval(email, true);
                 loadPendingApprovals();
-            } catch (e) { alert("Error al aprobar: " + e.message); }
+            } catch (e) { alert("Error al aprobar: " + (e.code || e.message)); }
         }
 
         async function rejectUser(email) {
             if (!(await kvConfirm("¿Deseas rechazar y eliminar esta solicitud?"))) return;
             try {
-                await db.collection("usuarios").doc(email).delete();
-                alert("Solicitud rechazada.");
+                if (window.kvFinalizeReferralReview) await window.kvFinalizeReferralReview(email, false);
+                else await db.collection("usuarios").doc(email).delete();
+                alert("Solicitud rechazada. El enlace asociado quedó invalidado.");
                 window.kvOnApproval && kvOnApproval(email, false);
                 loadPendingApprovals();
-            } catch (e) { alert("Error al rechazar: " + e.message); }
+            } catch (e) { alert("Error al rechazar: " + (e.code || e.message)); }
         }
 
         async function handleForgotRequest(event) {
@@ -4978,6 +5044,8 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             await la(a); kvRenderWeeks(); renderQ(); syncQ(false);
             var tryTour = function (n) {
                 var seen = false; try { seen = localStorage.getItem(tourKey()) === '1'; } catch (e) {}
+                var pwaGuide = $('kvInstallGuide');
+                if (pwaGuide && !pwaGuide.classList.contains('hidden')) { if (n < 20) setTimeout(function () { tryTour(n + 1); }, 3000); return; }
                 if (seen || tour.style.display === 'block' || (currentUser && currentUser.isAdmin)) return;
                 var m = $('mainAppView');
                 if (m && !m.classList.contains('hidden') && $('empresaModal').classList.contains('hidden')) kvStartTour();
@@ -5004,6 +5072,12 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         // en la que el registro o la recuperación puedan ejecutarse antes de cargar los interruptores.
         var acc = { registroActivo: false, olvidoActivo: false };
         var accesoReady = false;
+        // Un enlace con token sintácticamente válido puede abrir el formulario aunque el registro general esté cerrado.
+        // La vigencia real del token se comprueba aparte contra Firestore antes de mostrar la pantalla.
+        function referralUrlPresent() {
+            var incoming = new URLSearchParams(window.location.search).get('ref') || '';
+            return /^[a-f0-9]{64}$/i.test(incoming);
+        }
         function applyAcceso() {
             var reg = document.querySelector('#loginForm button[onclick="switchAuthMode(\'register\')"]'), forg = document.querySelector('#loginForm button[onclick="switchAuthMode(\'forgot\')"]');
             if (reg) reg.style.display = accesoReady && acc.registroActivo ? '' : 'none';
@@ -5020,7 +5094,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
                 note.textContent = t.join(' ');
                 note.style.display = t.length ? '' : 'none';
             }
-            if ((!accesoReady || !acc.registroActivo) && (($('registerForm') && !$('registerForm').classList.contains('hidden')) || ($('verifyCodeForm') && !$('verifyCodeForm').classList.contains('hidden')))) switchAuthMode('login');
+            if ((!accesoReady || !acc.registroActivo) && !referralUrlPresent() && (($('registerForm') && !$('registerForm').classList.contains('hidden')) || ($('verifyCodeForm') && !$('verifyCodeForm').classList.contains('hidden')))) switchAuthMode('login');
             if ((!accesoReady || !acc.olvidoActivo) && $('forgotForm') && !$('forgotForm').classList.contains('hidden')) switchAuthMode('login');
         }
         async function readAccesoActual() {
@@ -5052,7 +5126,8 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         } catch (e) { accesoReady = true; acc.registroActivo = false; acc.olvidoActivo = false; }
         var sam = window.switchAuthMode;
         window.switchAuthMode = function (m) {
-            if ((m === 'register' && (!accesoReady || !acc.registroActivo)) || (m === 'forgot' && (!accesoReady || !acc.olvidoActivo))) {
+            var hasReferralLink = referralUrlPresent();
+            if ((m === 'register' && !hasReferralLink && (!accesoReady || !acc.registroActivo)) || (m === 'forgot' && (!accesoReady || !acc.olvidoActivo))) {
                 alert(!accesoReady ? 'No se pudo comprobar la configuración de acceso. Inténtalo nuevamente.' : (m === 'register' ? 'El registro de cuentas nuevas está desactivado.' : 'La recuperación de contraseña está desactivada. Comunícate con el administrador.'));
                 m = 'login';
             }
@@ -5069,14 +5144,21 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         var hr = window.handleRegister, hv = window.handleVerifyCode, hf = window.handleForgotRequest;
         window.handleRegister = async function (ev) {
             if (ev && ev.preventDefault) ev.preventDefault();
-            try { await readAccesoActual(); } catch (e) { accesoReady = false; acc.registroActivo = false; applyAcceso(); alert('No se pudo comprobar si el registro está habilitado. Inténtalo nuevamente.'); return; }
-            if (!acc.registroActivo) { alert('El registro de cuentas nuevas está desactivado por el administrador.'); return; }
+            try {
+                await readAccesoActual();
+                if (await maintenanceIsActive()) { alert('Aplicación digital se encuentra temporalmente fuera de servicio.'); return; }
+            } catch (e) { accesoReady = false; acc.registroActivo = false; applyAcceso(); alert('No se pudo comprobar la configuración de acceso. Inténtalo nuevamente.'); return; }
+            if (!acc.registroActivo && !referralUrlPresent()) { alert('El registro general está desactivado. Para solicitar ingreso necesitas un enlace de referido vigente.'); return; }
             return hr.apply(this, arguments);
         };
         window.handleVerifyCode = async function (ev) {
             if (ev && ev.preventDefault) ev.preventDefault();
-            try { await readAccesoActual(); } catch (e) { accesoReady = false; acc.registroActivo = false; applyAcceso(); await cleanOrphan(); alert('No se pudo comprobar si el registro está habilitado. Inténtalo nuevamente.'); return; }
-            if (!acc.registroActivo) { await cleanOrphan(); alert('El registro fue desactivado por el administrador. No se puede completar la solicitud.'); return; }
+            try {
+                await readAccesoActual();
+                if (await maintenanceIsActive()) { await cleanOrphan(); alert('Aplicación digital se encuentra temporalmente fuera de servicio.'); return; }
+            } catch (e) { accesoReady = false; acc.registroActivo = false; applyAcceso(); await cleanOrphan(); alert('No se pudo comprobar la configuración de acceso. Inténtalo nuevamente.'); return; }
+            var hasReferral = !!(pendingVerificationData && pendingVerificationData.referralToken);
+            if (!acc.registroActivo && !hasReferral) { await cleanOrphan(); alert('El registro general fue desactivado. Para continuar necesitas un enlace de referido vigente.'); return; }
             await cleanOrphan(); return hv.apply(this, arguments);
         };
         window.handleForgotRequest = async function (ev) {
@@ -5132,7 +5214,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
                 if (!(await kvConfirm('¿Aprobar a ' + arr.length + ' persona' + (arr.length > 1 ? 's' : '') + '?\n\n' + arr.slice(0, 8).map(function (x) { return '• ' + x.name; }).join('\n') + (arr.length > 8 ? '\n• y ' + (arr.length - 8) + ' más' : '') + '\n\nSe les enviará un correo de aviso a cada una.'))) return;
                 var ok = 0;
                 for (var i = 0; i < arr.length; i++) {
-                    try { await db.collection('usuarios').doc(arr[i].id).update({ approved: true }); ok++; if (window.kvOnApproval) await kvOnApproval(arr[i].id, true); } catch (e) {}
+                    try { if (window.kvFinalizeReferralReview) await window.kvFinalizeReferralReview(arr[i].id, true); else await db.collection('usuarios').doc(arr[i].id).update({ approved: true }); ok++; if (window.kvOnApproval) await kvOnApproval(arr[i].id, true); } catch (e) {}
                 }
                 if (window.loadPendingApprovals) loadPendingApprovals();
                 alert('¡' + ok + ' cuenta' + (ok > 1 ? 's' : '') + ' aprobada' + (ok > 1 ? 's' : '') + ' con éxito!');
@@ -6418,6 +6500,70 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
 
 
 <script>
+/* Guía PWA adaptable al sistema operativo; se abre solo en el primer ingreso aprobado. */
+(function () {
+    var deferredInstallPrompt = null;
+    var appUrl = 'https://kolaboradorfvenezuela.github.io/kolaboradorf-ve/';
+    function platformKind() {
+        var ua = navigator.userAgent || '', platform = navigator.userAgentData && navigator.userAgentData.platform || navigator.platform || '';
+        if (/iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(platform) && navigator.maxTouchPoints > 1)) return 'ios';
+        if (/Android/i.test(ua)) return 'android';
+        if (/Windows/i.test(ua) || /Win/i.test(platform)) return 'windows';
+        if (/Mac/i.test(ua) || /Mac/i.test(platform)) return 'mac';
+        return 'other';
+    }
+    function addStep(list, text) { var li = document.createElement('li'); li.textContent = text; list.appendChild(li); }
+    window.kvBuildInstallGuide = function () {
+        var intro = document.getElementById('kvInstallGuideIntro'), list = document.getElementById('kvInstallGuideSteps'), note = document.getElementById('kvInstallGuideNote'), btn = document.getElementById('kvInstallNowBtn');
+        if (!intro || !list || !note) return;
+        list.innerHTML = ''; if (btn) btn.classList.add('hidden');
+        var kind = platformKind(), installed = window.matchMedia && window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+        if (installed) {
+            intro.textContent = '¡Perfecto! Kolaboradorf VE ya está abierta como aplicación instalada en este dispositivo.';
+            addStep(list, 'Puedes abrirla desde el icono de Kolaboradorf VE en la pantalla de inicio o en el menú de aplicaciones.');
+            note.textContent = 'No necesitas instalarla nuevamente. Esta instalación no cambia los permisos de tu cuenta.';
+            return;
+        }
+        if (kind === 'android') {
+            intro.textContent = 'Tu equipo parece utilizar Android. Para instalar la aplicación, sigue estos pasos desde Google Chrome:';
+            ['Abre Google Chrome en tu teléfono.','Entra al enlace de inicio de sesión de Kolaboradorf VE: ' + appUrl,'Toca los tres puntos ⋮ del menú de Chrome.','Elige «Instalar aplicación». Si esa opción no aparece, selecciona «Agregar a pantalla principal».','Confirma la instalación y espera a que aparezca el icono de Kolaboradorf VE.','Abre la aplicación desde ese icono. Tu cuenta ya debe estar aprobada para poder ingresar.'].forEach(function (x) { addStep(list, x); });
+            note.textContent = 'Si no aparece la opción, actualiza la página en Chrome y vuelve a revisar el menú. La instalación depende de que el navegador reconozca la configuración PWA del sitio.';
+            if (deferredInstallPrompt && btn) btn.classList.remove('hidden');
+        } else if (kind === 'ios') {
+            intro.textContent = 'Tu equipo parece ser un iPhone o iPad. Para instalar Kolaboradorf VE, utiliza Safari:';
+            ['Abre Safari en tu iPhone o iPad.','Entra al enlace de inicio de sesión de Kolaboradorf VE: ' + appUrl,'Toca el botón Compartir (el cuadrado con una flecha hacia arriba).','Desplázate y selecciona «Agregar a pantalla de inicio».','Confirma con «Agregar». El icono aparecerá en la pantalla de inicio.','Abre Kolaboradorf VE desde ese icono e inicia sesión con tu cuenta aprobada.'].forEach(function (x) { addStep(list, x); });
+            note.textContent = 'En iPhone y iPad, la instalación de una PWA se realiza desde Safari. Chrome para iOS no ofrece el mismo botón de instalación que Chrome en Android.';
+        } else if (kind === 'windows' || kind === 'mac') {
+            intro.textContent = 'Estás usando un equipo de escritorio. Puedes instalar Kolaboradorf VE desde un navegador compatible:';
+            ['Abre Google Chrome o Microsoft Edge.','Entra al enlace de inicio de sesión de Kolaboradorf VE: ' + appUrl,'En la barra de direcciones, busca el icono de instalación. Si no aparece, abre el menú del navegador.','Selecciona «Instalar Kolaboradorf VE» o «Instalar esta aplicación».','Confirma. La aplicación quedará disponible desde el escritorio o el menú de aplicaciones.'].forEach(function (x) { addStep(list, x); });
+            note.textContent = 'Si el navegador no ofrece la instalación, puedes seguir utilizando Kolaboradorf VE desde esta misma página.';
+            if (deferredInstallPrompt && btn) btn.classList.remove('hidden');
+        } else {
+            intro.textContent = 'Puedes instalar Kolaboradorf VE desde un navegador que admita aplicaciones web instalables.';
+            ['Abre el navegador de tu dispositivo.','Entra al enlace de inicio de sesión de Kolaboradorf VE: ' + appUrl,'Abre el menú del navegador y busca «Instalar aplicación» o «Agregar a pantalla de inicio».','Confirma la instalación si el navegador ofrece esa opción.'].forEach(function (x) { addStep(list, x); });
+            note.textContent = 'Los nombres de las opciones pueden variar según el equipo y el navegador. Si no aparece la instalación, puedes usar la aplicación desde el navegador.';
+        }
+    };
+    window.kvOpenInstallGuide = function () { window.kvBuildInstallGuide(); var modal = document.getElementById('kvInstallGuide'); if (modal) modal.classList.remove('hidden'); };
+    window.kvCloseInstallGuide = function () { var modal = document.getElementById('kvInstallGuide'); if (modal) modal.classList.add('hidden'); try { if (window.kvFirstRunGuidePending && currentUser && currentUser.email) localStorage.setItem('kv_pwa_guide_' + currentUser.email.toLowerCase(), '1'); } catch (e) {} window.kvFirstRunGuidePending = false; };
+    window.kvInstallPwaNow = async function () { if (!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); try { await deferredInstallPrompt.userChoice; } catch (e) {} deferredInstallPrompt = null; var btn = document.getElementById('kvInstallNowBtn'); if (btn) btn.classList.add('hidden'); window.kvBuildInstallGuide(); };
+    window.addEventListener('beforeinstallprompt', function (event) { event.preventDefault(); deferredInstallPrompt = event; var btn = document.getElementById('kvInstallNowBtn'); if (btn) btn.classList.remove('hidden'); });
+    window.addEventListener('appinstalled', function () { deferredInstallPrompt = null; var btn = document.getElementById('kvInstallNowBtn'); if (btn) btn.classList.add('hidden'); window.kvBuildInstallGuide(); });
+    window.kvFirstRunGuidePending = false;
+    window.kvShowFirstLoginPwaGuide = function () {
+        if (!currentUser || currentUser.isAdmin || !currentUser.email) return;
+        var key = 'kv_pwa_guide_' + currentUser.email.toLowerCase(), seen = false;
+        try { seen = localStorage.getItem(key) === '1'; } catch (e) {}
+        if (seen) return;
+        window.kvFirstRunGuidePending = true;
+        window.kvOpenInstallGuide();
+    };
+    var priorLaunch = window.launchAppSession;
+    if (typeof priorLaunch === 'function') window.launchAppSession = async function (isAdmin) { await priorLaunch(isAdmin); if (!isAdmin) setTimeout(window.kvShowFirstLoginPwaGuide, 700); };
+})();
+</script>
+
+<script>
 /* Sistema de invitaciones únicas: enlaces de 48 horas y un solo registro. */
 (function () {
     function referralRandomToken() {
@@ -6467,12 +6613,102 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         } catch (e) { alert('No se pudo generar el enlace: ' + (e.code || e.message || 'Error')); }
         finally { if (btn) { btn.disabled = false; btn.textContent = 'Generar enlace nuevo'; } }
     };
+    // Genera una tarjeta PNG de bienvenida con el icono oficial de la aplicación.
+    async function kvBuildReferralWelcomeCard() {
+        var canvas = document.createElement('canvas');
+        canvas.width = 1200; canvas.height = 630;
+        var ctx = canvas.getContext('2d');
+        if (!ctx) throw new Error('Este navegador no permite preparar la tarjeta.');
+        var bg = ctx.createLinearGradient(0, 0, 1200, 630);
+        bg.addColorStop(0, '#07111f'); bg.addColorStop(1, '#17263b');
+        ctx.fillStyle = bg; ctx.fillRect(0, 0, 1200, 630);
+        ctx.fillStyle = '#dc2626'; ctx.fillRect(0, 0, 1200, 15);
+        ctx.globalAlpha = 0.12; ctx.fillStyle = '#ffffff';
+        ctx.beginPath(); ctx.arc(1080, 100, 250, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+        ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.font = '900 68px Arial, sans-serif';
+        ctx.fillText('KOLABORADORF VE', 600, 115);
+        ctx.fillStyle = '#f87171'; ctx.fillRect(485, 145, 230, 7);
+        var logo = new Image(); logo.crossOrigin = 'anonymous';
+        try {
+            await new Promise(function (resolve, reject) {
+                logo.onload = resolve; logo.onerror = reject;
+                logo.src = new URL('icon-192.png', window.location.href).href;
+            });
+            ctx.save(); ctx.beginPath(); ctx.arc(600, 285, 78, 0, Math.PI * 2); ctx.clip();
+            ctx.drawImage(logo, 522, 207, 156, 156); ctx.restore();
+        } catch (logoError) {
+            // Si el icono no está disponible, se conserva la marca escrita sin inventar otro logotipo.
+            ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(600, 285, 72, 0, Math.PI * 2); ctx.fill();
+            ctx.fillStyle = '#ffffff'; ctx.font = '900 54px Arial, sans-serif'; ctx.fillText('K', 600, 304);
+        }
+        ctx.fillStyle = '#ffffff'; ctx.font = '800 43px Arial, sans-serif'; ctx.fillText('¡Te damos la bienvenida!', 600, 430);
+        ctx.fillStyle = '#cbd5e1'; ctx.font = '28px Arial, sans-serif'; ctx.fillText('Tu solicitud de ingreso está a un paso.', 600, 485);
+        ctx.fillStyle = '#fca5a5'; ctx.font = 'bold 24px Arial, sans-serif'; ctx.fillText('Regístrate · Avisa al administrador · Espera la aprobación', 600, 550);
+        return await new Promise(function (resolve, reject) {
+            canvas.toBlob(function (blob) { if (blob) resolve(blob); else reject(new Error('No se pudo crear la imagen.')); }, 'image/png');
+        });
+    }
+
     window.shareReferralInvite = async function () {
         var input = document.getElementById('referralLinkValue'); if (!input || !input.value) return;
-        var msg = 'Te invito a registrarte en Kolaboradorf VE mediante mi enlace personal: ' + input.value;
-        if (navigator.share) { try { await navigator.share({ title: 'Invitación a Kolaboradorf VE', text: msg, url: input.value }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
-        try { await navigator.clipboard.writeText(input.value); alert('Enlace copiado. Ya puedes pegarlo en WhatsApp.'); }
-        catch (e) { window.open('https://wa.me/?text=' + encodeURIComponent(msg), '_blank'); }
+        var officialAppUrl = 'https://kolaboradorfvenezuela.github.io/kolaboradorf-ve/';
+        var msg = '¡Te invitamos a formar parte de Kolaboradorf VE!\n\n' +
+            'ENLACE DE REGISTRO PERSONAL (un solo registro; vence en un máximo de 48 horas):\n' + input.value + '\n\n' +
+            'Cuando completes el registro, avisa al administrador para que revise y apruebe tu solicitud. Tu cuenta quedará pendiente y no podrás ingresar hasta recibir la aprobación.\n\n' +
+            'ENLACE OFICIAL DE INICIO DE SESIÓN (úsalo cuando tu cuenta haya sido aprobada):\n' + officialAppUrl + '\n\n' +
+            'Después de tu aprobación y de tu primer ingreso, la aplicación te mostrará una guía sencilla para instalarla en tu dispositivo.\n\n¡Bienvenido a Kolaboradorf VE!';
+        var nativeFileShare = false, fallbackWindow = null;
+        try {
+            var probeFile = new File([new Blob(['x'], { type: 'image/png' })], 'prueba.png', { type: 'image/png' });
+            nativeFileShare = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [probeFile] }));
+        } catch (shareCheckError) {}
+        // Si el navegador no puede compartir archivos, abre una pestaña de reserva durante el clic del usuario.
+        if (!nativeFileShare) { try { fallbackWindow = window.open('about:blank', '_blank'); } catch (popupError) {} }
+        try {
+            var cardBlob = await kvBuildReferralWelcomeCard();
+            if (nativeFileShare) {
+                var cardFile = new File([cardBlob], 'bienvenida-kolaboradorf-ve.png', { type: 'image/png' });
+                await navigator.share({ title: 'Bienvenido a Kolaboradorf VE', text: msg, files: [cardFile] });
+                return;
+            }
+            // WhatsApp por enlace solo recibe texto; la tarjeta PNG se descarga para adjuntarla manualmente.
+            var waUrl = 'https://wa.me/?text=' + encodeURIComponent(msg);
+            var imageUrl = URL.createObjectURL(cardBlob);
+            var a = document.createElement('a'); a.href = imageUrl; a.download = 'bienvenida-kolaboradorf-ve.png';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function () { URL.revokeObjectURL(imageUrl); }, 60000);
+            if (fallbackWindow && !fallbackWindow.closed) fallbackWindow.location.href = waUrl;
+            else {
+                try { await navigator.clipboard.writeText(msg); } catch (copyError) {}
+                window.location.href = waUrl;
+            }
+            alert('Preparamos la tarjeta de bienvenida y el mensaje. Si WhatsApp no adjunta la imagen automáticamente, comparte el archivo PNG que se descargó junto con el mensaje.');
+        } catch (e) {
+            if (fallbackWindow && !fallbackWindow.closed) fallbackWindow.close();
+            alert('No se pudo preparar la tarjeta de bienvenida: ' + (e.message || 'Error'));
+        }
+    };
+
+    // Cierra definitivamente el token asociado cuando el administrador resuelve la solicitud.
+    window.kvFinalizeReferralReview = async function (email, approved) {
+        if (!currentUser || !currentUser.isAdmin) throw new Error('Solo el administrador puede resolver solicitudes.');
+        var userRef = db.collection('usuarios').doc(email);
+        var userSnap = await userRef.get();
+        if (!userSnap.exists) throw new Error('La solicitud ya no existe.');
+        var userData = userSnap.data() || {}, batch = db.batch();
+        // El token queda inutilizable desde que se registra (used=true) y se elimina
+        // definitivamente cuando el administrador aprueba o rechaza la solicitud.
+        if (approved) batch.update(userRef, { approved: true, referralToken: firebase.firestore.FieldValue.delete() });
+        else batch.delete(userRef);
+        if (userData.referralToken) batch.delete(db.collection('referidos').doc(userData.referralToken));
+        if (userData.authUid) batch.set(db.collection('referidosPrivados').doc(userData.authUid), {
+            reviewStatus: approved ? 'aprobada' : 'rechazada',
+            reviewedAt: firebase.firestore.FieldValue.serverTimestamp(),
+            reviewedBy: currentUser.email,
+            referralTokenInvalidated: true
+        }, { merge: true });
+        await batch.commit();
+        return userData;
     };
 
     // Solo el administrador puede leer la atribución. Migra los datos antiguos fuera de los perfiles personales.
@@ -6593,5 +6829,52 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         });
     })();
     </script>
+
+<script>
+/* Protección de enlaces de referido: un token vencido, usado o revocado no abre ninguna pantalla de la app. */
+(function () {
+    var params = new URLSearchParams(window.location.search), token = params.get('ref');
+    if (!token) return;
+    var overlay = document.createElement('div');
+    overlay.id = 'kvReferralGate';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:10000;background:#030712;color:#fff;display:flex;align-items:center;justify-content:center;padding:24px;font-family:Inter,Arial,sans-serif;text-align:center';
+    overlay.innerHTML = '<div style="max-width:430px"><div style="font-size:34px;margin-bottom:14px">🔒</div><h2 style="font-size:20px;font-weight:900;margin-bottom:10px">Verificando enlace de registro</h2><p id="kvReferralGateText" style="font-size:13px;line-height:1.6;color:#cbd5e1">Espera un momento mientras comprobamos que el enlace siga vigente.</p></div>';
+    document.documentElement.appendChild(overlay);
+    // Un enlace de invitación no debe reutilizar una sesión anterior del navegador.
+    try { localStorage.removeItem('kolaboradorf_session'); } catch (e) {}
+    try { firebase.auth().signOut().catch(function () {}); } catch (e) {}
+    function deny(message) {
+        ['authView','mainAppView','pendingView','loginProgressView','logoutProgressView'].forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+        try { localStorage.removeItem('kolaboradorf_session'); } catch (e) {}
+        try { firebase.auth().signOut().catch(function () {}); } catch (e) {}
+        var box = overlay.querySelector('#kvReferralGateText');
+        if (box) box.textContent = message;
+        var title = overlay.querySelector('h2'); if (title) title.textContent = 'Enlace de registro no disponible';
+    }
+    document.addEventListener('DOMContentLoaded', async function () {
+        try {
+            if (!/^[a-f0-9]{64}$/i.test(token)) throw new Error('El enlace no es válido. Solicita uno nuevo al colaborador que te invitó.');
+            var maintenance = await db.collection('config').doc('mantenimiento').get();
+            if (maintenance.exists && maintenance.data().activo === true) throw new Error('Aplicación digital se encuentra temporalmente fuera de servicio.');
+            var snap = await db.collection('referidos').doc(token).get();
+            if (!snap.exists) throw new Error('Este enlace fue utilizado, venció o fue invalidado. Solicita uno nuevo al colaborador que te invitó.');
+            var d = snap.data() || {}, exp = d.expiresAt && d.expiresAt.toDate ? d.expiresAt.toDate() : new Date(0);
+            if (d.active !== true || d.used === true || exp <= new Date()) throw new Error('Este enlace fue utilizado, venció o fue invalidado. Solicita uno nuevo al colaborador que te invitó.');
+            try { await firebase.auth().signOut(); } catch (e) {}
+            try { localStorage.removeItem('kolaboradorf_session'); } catch (e) {}
+            ['mainAppView','pendingView','loginProgressView','logoutProgressView'].forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); });
+            var auth = document.getElementById('authView'); if (auth) auth.classList.remove('hidden');
+            if (typeof window.switchAuthMode === 'function') window.switchAuthMode('register');
+            overlay.remove();
+        } catch (e) {
+            var message = e && e.message ? e.message : '';
+            if (message.indexOf('temporalmente fuera de servicio') >= 0) deny('Aplicación digital se encuentra temporalmente fuera de servicio.');
+            else if (e && (e.code === 'permission-denied' || e.code === 'not-found') || /no existe|utilizado|venció|invalidado|no es válido/i.test(message)) deny('Este enlace fue utilizado, venció o fue invalidado. Solicita uno nuevo al colaborador que te invitó.');
+            else deny('No se pudo comprobar el enlace en este momento. No podrás continuar hasta verificarlo. Comprueba tu conexión e inténtalo nuevamente.');
+        }
+    });
+})();
+</script>
+
 </body>
 </html>
