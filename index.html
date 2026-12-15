@@ -7459,7 +7459,7 @@ window.kvRefreshOfficialProfile=function(){if(profileData&&Object.keys(profileDa
    menu.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){pinned=false;open();}});
    menu.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!pinned)timer=setTimeout(close,180);});
    menu.addEventListener('focusin',open);menu.addEventListener('focusout',function(e){if(!menu.contains(e.relatedTarget)&&!pinned)close();});
-   document.addEventListener('pointerdown',function(e){if(!menu.contains(e.target)&&!pinned)close();},true);
+   document.addEventListener('pointerdown',function(e){if(!menu.contains(e.target)){pinned=false;close();}},true);
    document.addEventListener('keydown',function(e){if(e.key==='Escape'){pinned=false;close();}});
    menu.addEventListener('click',function(e){if(e.target.closest('button[data-w],button[data-action]')){pinned=false;setTimeout(close,0);}});
    menu.classList.add('collapsed');if(toggle)toggle.setAttribute('aria-expanded','false');
