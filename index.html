@@ -794,6 +794,10 @@ body.light-mode .kv-profile-anniversary-message{color:#78350f!important}
 @media(max-width:420px){#kvWorkspace{gap:6px}#kvSideMenu{flex-basis:58px;width:58px;padding:7px}#kvSideMenu:not(.collapsed){flex-basis:176px;width:176px}#kvWorkspaceMain{min-width:0}}
 body.light-mode #kvSideMenu{background:rgba(248,250,252,.96);border-color:#cbd5e1;box-shadow:0 12px 28px rgba(15,23,42,.1)}body.light-mode #kvSideMenu .kv-side-head strong,body.light-mode #kvSideMenu .kv-side-links button{color:#334155}body.light-mode #kvSideMenu .kv-side-head button{color:#0f172a;background:#e2e8f0;border-color:#cbd5e1}body.light-mode #kvSideMenu .kv-side-links button.active{color:#991b1b;background:#fee2e2;border-color:#fecaca}
 </style>
+<style id="kvDashboardOverlayFinal">
+#kvSideMenu:not(.collapsed){position:fixed!important;top:84px!important;left:12px!important;width:270px!important;max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 100px)!important;z-index:1000!important;flex:0 0 270px!important;overflow-y:auto!important}
+@media(max-width:768px){#kvSideMenu:not(.collapsed){top:76px!important;left:10px!important;width:min(270px,calc(100vw - 20px))!important;max-height:calc(100dvh - 88px)!important;flex-basis:270px!important}}
+</style>
 </head>
 <body id="appBody" class="text-slate-100 min-h-screen flex flex-col selection:bg-red-600 selection:text-white transition-colors duration-300">
 
@@ -7352,9 +7356,10 @@ g.addColorStop(0,ann?'#78350f':'#7f1d1d');g.addColorStop(.52,ann?'#b45309':'#b91
 ctx.fillStyle='#fecaca';ctx.font='bold 25px Arial';ctx.fillText('KOLABORADORF VE · PERFIL DE COLABORADOR',65,75);
 ctx.fillStyle='#fff';ctx.font='bold 48px Arial';ctx.fillText($('kvProfileName').textContent,260,235);
 ctx.fillStyle='#fee2e2';ctx.font='28px Arial';ctx.fillText($('kvProfileRole').textContent,260,285);
-ctx.fillStyle='#fecaca';ctx.font='bold 19px Arial';ctx.fillText('INCENTIVOS ACUMULADOS',65,425);ctx.fillText('EFECTIVIDAD ACUMULADA',650,425);
-ctx.fillStyle='#fff';ctx.font='bold 44px Arial';ctx.fillText($('kvProfileIncentives').textContent,65,490);ctx.fillText($('kvProfileEffectiveness').textContent,650,490);
+ctx.fillStyle='#fecaca';ctx.font='bold 19px Arial';ctx.fillText('INCENTIVO DE LA SEMANA',65,425);ctx.fillText('EFECTIVIDAD DE LA SEMANA',430,425);ctx.fillText('CAJAS TOTALES BAJADAS',820,425);
+ctx.fillStyle='#fff';ctx.font='bold 40px Arial';ctx.fillText($('kvProfileIncentives').textContent,65,490);ctx.fillText($('kvProfileEffectiveness').textContent,430,490);ctx.fillText($('kvProfileBoxes').textContent,820,490);
 ctx.fillStyle=ann?'#fde68a':'#fecaca';ctx.font='bold 23px Arial';ctx.fillText($('kvProfileYears').textContent.toUpperCase()+' DE SERVICIO',65,575);
+ctx.font='bold 17px Arial';ctx.fillText($('kvProfileSince').textContent,65,620);
 var avatar=$('kvProfileAvatar').querySelector('img');if(avatar&&avatar.complete&&avatar.naturalWidth){ctx.save();ctx.beginPath();ctx.arc(155,235,85,0,Math.PI*2);ctx.clip();ctx.drawImage(avatar,70,150,170,170);ctx.restore();}
 var logo=new Image();logo.onload=function(){ctx.drawImage(logo,1030,38,105,105);finish();};logo.onerror=finish;function finish(){canvas.toBlob(async function(blob){if(!blob){alert('No se pudo preparar la tarjeta.');return;}var file=new File([blob],'tarjeta-kolaboradorf.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Mi tarjeta Kolaboradorf VE',text:'Mi tarjeta de colaborador'});}else if(navigator.share){await navigator.share({title:'Mi tarjeta Kolaboradorf VE',text:'Mi tarjeta de colaborador',url:location.href});}else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tarjeta-kolaboradorf.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);}}catch(e){if(e.name!=='AbortError')alert('No se pudo compartir desde este navegador.');}},'image/png');}logo.src='icon-512.png';
 }
