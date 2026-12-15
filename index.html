@@ -1028,11 +1028,11 @@ body.light-mode #kvProfileCard .kvp-photo-btn{border-color:#fff}
                     </div>
                     <div><div id="kvProfileName" class="kvp-name">Colaborador</div><div id="kvProfileEmail" class="kvp-sub">Correo no disponible</div><div id="kvProfileRole" class="kvp-sub">Cargo</div></div>
                     <div class="kvp-main-meta"><div class="kvp-label">Antigüedad en la empresa</div><div id="kvProfileYears" class="kvp-value">Por calcular</div><div id="kvProfileSince" class="kvp-sub">Fecha de ingreso</div></div>
-                    <div class="kvp-mini"><div><strong id="kvProfileMiniIncentive">$0.00</strong><small>Incentivo</small></div><div><strong id="kvProfileMiniEffect">—</strong><small>Efectividad</small></div></div>
+                    <div class="kvp-mini"><div><strong id="kvProfileMiniIncentive">$0.00</strong><small>Incentivo acumulado</small></div><div><strong id="kvProfileMiniEffect">—</strong><small>Efectividad acumulada</small></div></div>
                   </div>
                   <div class="kvp-stats">
-                    <div class="kvp-stat"><span class="kvp-label">Incentivo del día</span><strong id="kvProfileIncentive" class="kvp-value kvp-incentive">$0.00</strong></div>
-                    <div class="kvp-stat"><span class="kvp-label">Efectividad diaria</span><strong id="kvProfileEffect" class="kvp-value kvp-effectiveness">—</strong></div>
+                    <div class="kvp-stat"><span class="kvp-label">Incentivo acumulado</span><strong id="kvProfileIncentive" class="kvp-value kvp-incentive">$0.00</strong></div>
+                    <div class="kvp-stat"><span class="kvp-label">Efectividad acumulada</span><strong id="kvProfileEffect" class="kvp-value kvp-effectiveness">—</strong></div>
                     <div class="kvp-stat"><span class="kvp-label">Años de servicio</span><strong id="kvProfileService" class="kvp-value">—</strong></div>
                     <div class="kvp-stat"><span class="kvp-label">Estado de cuenta</span><strong id="kvProfileStatus" class="kvp-value">Activo</strong></div>
                   </div>
@@ -7283,8 +7283,8 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
    var name=currentUser.name||currentUser.nombre||'Colaborador';
    var email=currentUser.email||'';
    var service=serviceText();
-   var inc=$('statIncentivo')?$('statIncentivo').innerText:'$0.00';
-   var eff=$('statEfectividadSemanal')?$('statEfectividadSemanal').innerText:'—';
+   var inc=$('globalIncentivoSemanalBadge')?$('globalIncentivoSemanalBadge').innerText:($('statIncentivo')?$('statIncentivo').innerText:'$0.00');
+   var eff=$('globalEfectividadBadge')?$('globalEfectividadBadge').innerText:($('statEfectividadSemanal')?$('statEfectividadSemanal').innerText:'—');
    var img=currentUser.fotoPerfil||defaultAvatar;
    $('kvProfileAvatar').src=img;
    $('kvProfileName').textContent=name;
