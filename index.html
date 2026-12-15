@@ -1983,7 +1983,9 @@
                             if (invite.active !== true || invite.used === true || !invite.expiresAt || invite.expiresAt.toDate() <= new Date() || !ownerActiveSnap.exists || ownerActiveSnap.data().token !== referralToken) {
                                 throw new Error('El enlace venció o ya fue utilizado. Solicita un enlace nuevo al colaborador que te invitó.');
                             }
-                            const expiresAt = firebase.firestore.Timestamp.fromMillis(Date.now() + 48 * 60 * 60 * 1000);
+                            // Margen de seguridad frente a diferencias entre el reloj del dispositivo y el servidor.
+                            // Las reglas mantienen el límite absoluto de 48 horas; el enlace sucesor dura 47 horas.
+                            const expiresAt = firebase.firestore.Timestamp.fromMillis(Date.now() + 47 * 60 * 60 * 1000);
                             profileData.referralToken = referralToken;
                             tx.set(profileRef, profileData);
                             tx.set(privateReferralRef, {
@@ -2039,7 +2041,7 @@
                 document.getElementById('authView').classList.add('hidden');
                 document.getElementById('pendingView').classList.remove('hidden');
             } catch (error) {
-                alert(error.code === 'auth/email-already-in-use' ? "Este correo ya está registrado. Inicie sesión." : error.code === 'auth/weak-password' ? "La contraseña debe tener al menos 6 caracteres." : "Error al crear la cuenta: " + (error.code || error.message));
+                alert(error.code === 'auth/email-already-in-use' ? "Este correo ya está registrado. Inicie sesión." : error.code === 'auth/weak-password' ? "La contraseña debe tener al menos 6 caracteres." : "No se pudo completar el registro. " + (error.code ? error.code + " — " : "") + (error.message || "Inténtalo nuevamente."));
             }
         }
 
@@ -5096,13 +5098,6 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             }
             if ((!accesoReady || !acc.registroActivo) && !referralUrlPresent() && (($('registerForm') && !$('registerForm').classList.contains('hidden')) || ($('verifyCodeForm') && !$('verifyCodeForm').classList.contains('hidden')))) switchAuthMode('login');
             if ((!accesoReady || !acc.olvidoActivo) && $('forgotForm') && !$('forgotForm').classList.contains('hidden')) switchAuthMode('login');
-        }
-        // Consulta el modo mantenimiento desde Firestore antes de permitir registros
-        // o finalizar la verificación. Esta función debe existir en este bloque:
-        // el control de acceso la invoca al registrar y al confirmar el código.
-        async function maintenanceIsActive() {
-            var snap = await db.collection('config').doc('mantenimiento').get();
-            return snap.exists && (snap.data() || {}).activo === true;
         }
         async function readAccesoActual() {
             var snap = await db.collection('config').doc('acceso').get();
