@@ -1858,9 +1858,15 @@ body.light-mode #kvHomeRate span{color:#b91c1c}
 
             let savedTheme = null; try { savedTheme = localStorage.getItem('kolaboradorf_theme'); } catch (storageErr) {}
             if (savedTheme === 'light') {
-                document.getElementById('appBody').classList.add('light-mode');
-                document.getElementById('themeIcon').innerText = '🌙';
-                document.getElementById('themeText').innerText = 'Modo Oscuro';
+                const appBody = document.getElementById('appBody');
+                if (appBody) appBody.classList.add('light-mode');
+
+                // Los controles themeIcon/themeText ya no forman parte del HTML actual.
+                // Su ausencia nunca debe interrumpir el arranque ni bloquear el acceso.
+                const themeIcon = document.getElementById('themeIcon');
+                const themeText = document.getElementById('themeText');
+                if (themeIcon) themeIcon.innerText = '🌙';
+                if (themeText) themeText.innerText = 'Modo Oscuro';
             }
 
             const loadingView = document.getElementById('loadingSessionView');
@@ -1966,19 +1972,14 @@ body.light-mode #kvHomeRate span{color:#b91c1c}
             const body = document.getElementById('appBody');
             const icon = document.getElementById('themeIcon');
             const text = document.getElementById('themeText');
-            
+            if (!body) return;
+
             body.classList.toggle('light-mode');
             const isLight = body.classList.contains('light-mode');
-            
-            if (isLight) {
-                icon.innerText = '🌙';
-                text.innerText = 'Modo Oscuro';
-                localStorage.setItem('kolaboradorf_theme', 'light');
-            } else {
-                icon.innerText = '☀️';
-                text.innerText = 'Modo Claro';
-                localStorage.setItem('kolaboradorf_theme', 'dark');
-            }
+
+            if (icon) icon.innerText = isLight ? '🌙' : '☀️';
+            if (text) text.innerText = isLight ? 'Modo Oscuro' : 'Modo Claro';
+            try { localStorage.setItem('kolaboradorf_theme', isLight ? 'light' : 'dark'); } catch (storageErr) {}
         }
 
         function showLoginLegalNoticeModal() {
