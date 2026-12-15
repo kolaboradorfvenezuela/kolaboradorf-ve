@@ -1,5 +1,5 @@
 // Kolaboradorf VE: la app siempre intenta la red primero (así ves siempre la última versión)
-const CACHE = 'kolaboradorf-shell-v1';
+const CACHE = 'kolaboradorf-shell-v2';
 self.addEventListener('install', e => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', 'icon-192.png', 'icon-512.png'])).catch(() => {}));
