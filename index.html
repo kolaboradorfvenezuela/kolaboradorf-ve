@@ -759,6 +759,15 @@
             #operationalContainer > div:nth-child(2) { gap: 14px !important; }
         }
     </style>
+<style id="kvOfficialProfileStyles">
+.kv-profile-card{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;padding:19px;background:linear-gradient(118deg,#7f1d1d 0%,#b91c1c 45%,#450a0a 100%);border:1px solid #fca5a555;box-shadow:0 18px 42px #7f1d1d30;color:#fff}
+.kv-profile-card:before{content:"";position:absolute;z-index:-1;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-95px;top:-160px;box-shadow:0 0 0 24px #ffffff08,0 0 0 50px #ffffff06}
+.kv-profile-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.kv-profile-label{font-size:8px;font-weight:900;letter-spacing:.14em;color:#fecaca}.kv-profile-logo{width:42px;height:42px;object-fit:contain;padding:4px;border-radius:12px;background:linear-gradient(145deg,#fff,#fecaca);border:1px solid #fca5a5;box-shadow:0 4px 12px #7f1d1d88}
+.kv-profile-identity{display:flex;align-items:center;gap:13px;margin:17px 0}.kv-profile-avatar{width:65px;height:65px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:19px;border:2px solid #ffffffaa;background:#ffffff20;font-size:21px;font-weight:900}.kv-profile-avatar img{width:100%;height:100%;object-fit:cover}.kv-profile-person{min-width:0;display:flex;flex-direction:column;gap:4px}.kv-profile-name-line{display:flex;align-items:center;gap:5px;min-width:0}.kv-profile-name-line strong{font-size:18px;line-height:1.15;overflow-wrap:anywhere}.kv-profile-person>span{font-size:11px;color:#fee2e2}.kv-profile-person>small{font-size:9px;color:#fecaca;overflow-wrap:anywhere}.kv-profile-photo-btn{width:21px;height:21px;flex:none;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;background:#450a0a88;color:#fff;font-size:10px;cursor:pointer}.kv-profile-photo-btn input{display:none}
+.kv-profile-metrics{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;border-top:1px solid #ffffff35;padding-top:13px}.kv-profile-metrics>div{min-width:0}.kv-profile-metrics span{display:block;font-size:7px;font-weight:800;letter-spacing:.1em;color:#fecaca}.kv-profile-metrics strong{display:block;font-size:19px;font-weight:900;margin-top:4px;overflow-wrap:anywhere}.kv-profile-years{text-align:right}.kv-profile-years strong{font-size:16px}.kv-profile-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}.kv-profile-actions small{font-size:8px;color:#fecaca;text-align:right}.kv-profile-share{border:1px solid #ffffff55;background:#ffffff16;color:#fff;border-radius:10px;padding:7px 10px;font-size:10px;font-weight:800;cursor:pointer}.kv-profile-share:hover{background:#ffffff28}
+.kv-profile-card.kv-anniversary{background:linear-gradient(118deg,#78350f 0%,#b45309 45%,#7c2d12 100%);border-color:#fcd34d;box-shadow:0 18px 42px #b4530930}.kv-profile-card.kv-anniversary:before{border-color:#fde68a66;box-shadow:0 0 0 24px #fef3c722,0 0 0 50px #fef3c714}.kv-profile-ribbon{display:none;position:absolute;right:14px;top:59px;padding:5px 9px;border-radius:999px;background:linear-gradient(110deg,#fef3c7,#fbbf24);color:#78350f;font-size:8px;font-weight:900;letter-spacing:.04em}.kv-profile-card.kv-anniversary .kv-profile-ribbon{display:block}.kv-profile-anniversary-message{display:none!important;color:#fde68a!important;font-weight:800}.kv-profile-card.kv-anniversary .kv-profile-anniversary-message{display:block!important}.kv-profile-card.kv-anniversary .kv-profile-metrics span{color:#fde68a}
+@media(max-width:420px){.kv-profile-card{padding:15px}.kv-profile-avatar{width:55px;height:55px;border-radius:16px}.kv-profile-name-line strong{font-size:15px}.kv-profile-metrics{gap:6px}.kv-profile-metrics strong{font-size:15px}.kv-profile-metrics span{font-size:6px}.kv-profile-logo{width:36px;height:36px}.kv-profile-ribbon{top:52px;right:9px;font-size:7px}}
+</style>
 </head>
 <body id="appBody" class="text-slate-100 min-h-screen flex flex-col selection:bg-red-600 selection:text-white transition-colors duration-300">
 
@@ -1374,6 +1383,28 @@
                 <h3 class="text-base font-black text-white flex items-center gap-2"><svg class="w-4 h-4 text-red-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg> Mi perfil</h3>
                 <button onclick="closeSettings()" class="text-slate-400 hover:text-white text-xl leading-none px-2" aria-label="Cerrar">&times;</button>
             </div>
+            <article id="kvOfficialProfileCard" class="kv-profile-card" aria-label="Tarjeta de perfil del colaborador">
+                <div class="kv-profile-ribbon" id="kvProfileAnniversaryRibbon">✦ ANIVERSARIO DE SERVICIO ✦</div>
+                <div class="kv-profile-top">
+                    <span class="kv-profile-label">KOLABORADORF VE · PERFIL DE COLABORADOR</span>
+                    <img src="icon-512.png" alt="Logo oficial Kolaboradorf VE" class="kv-profile-logo">
+                </div>
+                <div class="kv-profile-identity">
+                    <div class="kv-profile-avatar" id="kvProfileAvatar"><span id="kvProfileInitials">KV</span></div>
+                    <div class="kv-profile-person">
+                        <div class="kv-profile-name-line"><strong id="kvProfileName">Colaborador</strong><label class="kv-profile-photo-btn" title="Cambiar fotografía" aria-label="Cambiar fotografía">✎<input id="kvProfilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp"></label></div>
+                        <span id="kvProfileRole">Colaborador</span>
+                        <small id="kvProfileEmail"></small>
+                        <small id="kvProfileAnniversaryMessage" class="kv-profile-anniversary-message"></small>
+                    </div>
+                </div>
+                <div class="kv-profile-metrics">
+                    <div><span>INCENTIVOS ACUMULADOS</span><strong id="kvProfileIncentives">—</strong></div>
+                    <div><span>EFECTIVIDAD ACUMULADA</span><strong id="kvProfileEffectiveness">—</strong></div>
+                    <div class="kv-profile-years"><strong id="kvProfileYears">—</strong><span>DE SERVICIO</span></div>
+                </div>
+                <div class="kv-profile-actions"><button type="button" id="kvProfileShare" class="kv-profile-share">↗ Compartir tarjeta</button><small id="kvProfileSince">Antigüedad según fecha registrada</small></div>
+            </article>
             <div class="space-y-3 bg-slate-950 p-4 rounded-2xl border border-slate-800 shadow-inner">
                 <h4 class="text-[11px] font-extrabold text-red-400 uppercase tracking-wider">Mis datos</h4>
                 <div><label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1">Nombre completo</label><input type="text" id="setName" maxlength="80" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600"></div>
@@ -7200,5 +7231,95 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
 })();
 </script>
 
+<script id="kvOfficialProfileLogic">
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id);};
+var card=$('kvOfficialProfileCard'),photoInput=$('kvProfilePhotoInput');
+if(!card||!photoInput)return;
+var profileData={},lastPhoto='';
+function validDate(value){if(!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(value||'')))return null;var p=value.split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]);return d.getFullYear()===p[0]&&d.getMonth()===p[1]-1&&d.getDate()===p[2]?d:null;}
+function initials(name){return String(name||'KV').trim().split(/\\s+/).slice(0,2).map(function(x){return x.charAt(0).toUpperCase();}).join('')||'KV';}
+function fmtMoney(n){return '
+</html>
++Number(n).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function metrics(){
+var archives=typeof cachedWeeklyArchives!=='undefined'&&Array.isArray(cachedWeeklyArchives)?cachedWeeklyArchives:[];
+var records=typeof cachedUserRecords!=='undefined'&&Array.isArray(cachedUserRecords)?cachedUserRecords:[];
+var tickets=new Set(),weeks=new Set(),total=0,effectSum=0,effectCount=0,has=false;
+archives.forEach(function(a){
+var c=a.cierre||a,key=a.weekStart||a.archiveId;
+if(key)weeks.add(key);
+(a.recordTickets||c.recordTickets||[]).forEach(function(t){if(t!=null)tickets.add(String(t));});
+var amount=c.totalAcumulado!=null?Number(c.totalAcumulado):Number(c.montoACobrar);
+if(Number.isFinite(amount)){total+=amount;has=true;}
+var rs=Array.isArray(a.records)?a.records:[];
+if(rs.length){rs.forEach(function(r){var load=Number(r.cargaInicial)||0;if(load>0){effectSum+=Number(r.efectividad)||0;effectCount++;}});}
+else{var e=Number(c.efectividadPromedio),count=Number(c.diasReparto||c.registros||a.registrosCount||0);if(Number.isFinite(e)&&count>0){effectSum+=e*count;effectCount+=count;}}
+});
+records.forEach(function(r){
+if(r.ticket!=null&&tickets.has(String(r.ticket)))return;
+var inc=Number(r.incentivoDiarioUSD);if(Number.isFinite(inc)){total+=inc;has=true;}
+if((Number(r.cargaInicial)||0)>0){effectSum+=Number(r.efectividad)||0;effectCount++;}
+});
+return {incentive:has?fmtMoney(total):'—',effect:effectCount?(effectSum/effectCount).toLocaleString('es-VE',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'—'};
+}
+function render(data){
+profileData=data||{};
+var u=window.currentUser||{},name=profileData.name||u.name||u.email||'Colaborador';
+$('kvProfileName').textContent=name;
+$('kvProfileInitials').textContent=initials(name);
+$('kvProfileRole').textContent=u.isAdmin?'Administrador':(u.role==='Entregador'?'Colaborador · Entregador':u.role==='Ayudante'?'Colaborador · Ayudante':'Colaborador');
+$('kvProfileEmail').textContent=u.email||'';
+var date=validDate(profileData.fechaIngreso||(u.isAdmin?u.fechaIngreso:'')),today=new Date(),years=0,anniversary=false;
+if(date){years=today.getFullYear()-date.getFullYear();var passed=today.getMonth()>date.getMonth()||(today.getMonth()===date.getMonth()&&today.getDate()>=date.getDate());if(!passed)years--;years=Math.max(0,years);anniversary=today.getMonth()===date.getMonth()&&today.getDate()===date.getDate()&&years>=1;}
+$('kvProfileYears').textContent=date?(years+' '+(years===1?'año':'años')):'—';
+$('kvProfileSince').textContent=date?'Desde '+date.toLocaleDateString('es-VE',{day:'2-digit',month:'long',year:'numeric'}):'Fecha de ingreso no registrada';
+card.classList.toggle('kv-anniversary',anniversary);
+$('kvProfileAnniversaryRibbon').textContent='✦ '+years+' '+(years===1?'AÑO':'AÑOS')+' DE SERVICIO ✦';
+$('kvProfileAnniversaryMessage').textContent=anniversary?'¡Hoy celebramos '+years+' '+(years===1?'año':'años')+' de servicio!':'';
+var m=u.isAdmin?{incentive:'—',effect:'—'}:metrics();
+$('kvProfileIncentives').textContent=m.incentive;
+$('kvProfileEffectiveness').textContent=m.effect;
+var photo=typeof profileData.fotoPerfil==='string'?profileData.fotoPerfil:'';
+lastPhoto=photo;
+var avatar=$('kvProfileAvatar');avatar.innerHTML='';
+if(photo){var img=document.createElement('img');img.src=photo;img.alt='Fotografía del colaborador';avatar.appendChild(img);}else{$('kvProfileInitials').textContent=initials(name);avatar.appendChild($('kvProfileInitials'));}
+}
+async function loadProfile(){
+var u=window.currentUser;if(!u)return;
+try{var ref=u.isAdmin?db.collection('config').doc('adminPerfil'):db.collection('usuarios').doc(String(u.email).toLowerCase());var snap=await ref.get();var data=snap.exists?snap.data()||{}:{};render(data);}
+catch(e){render({name:u.name,fechaIngreso:u.fechaIngreso});console.warn('No se pudo cargar el detalle del perfil:',e);}
+}
+var originalOpen=window.openSettings;
+if(typeof originalOpen==='function'){window.openSettings=async function(){var result=await originalOpen.apply(this,arguments);await loadProfile();return result;};}
+photoInput.addEventListener('change',async function(ev){
+var file=ev.target.files&&ev.target.files[0];if(!file)return;
+if(!/^image\\/(jpeg|png|webp)$/.test(file.type)){alert('Selecciona una imagen JPG, PNG o WEBP.');photoInput.value='';return;}
+try{
+var source=await new Promise(function(resolve,reject){var r=new FileReader();r.onload=function(){resolve(r.result);};r.onerror=reject;r.readAsDataURL(file);});
+var image=await new Promise(function(resolve,reject){var im=new Image();im.onload=function(){resolve(im);};im.onerror=reject;im.src=source;});
+var side=Math.min(420,Math.max(image.width,image.height)),scale=side/Math.max(image.width,image.height),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
+var data=canvas.toDataURL('image/jpeg',0.76);if(data.length>118000){data=canvas.toDataURL('image/jpeg',0.58);}if(data.length>120000)throw new Error('La imagen sigue siendo demasiado pesada. Prueba con otra fotografía.');
+var u=window.currentUser,ref=u.isAdmin?db.collection('config').doc('adminPerfil'):db.collection('usuarios').doc(String(u.email).toLowerCase());
+await ref.set({fotoPerfil:data},{merge:true});profileData.fotoPerfil=data;render(profileData);alert('Fotografía actualizada correctamente.');
+}catch(e){alert('No se pudo guardar la fotografía: '+(e.message||e.code||'Error'));}finally{photoInput.value='';}
+});
+function shareCard(){
+var u=window.currentUser||{},canvas=document.createElement('canvas');canvas.width=1200;canvas.height=675;var ctx=canvas.getContext('2d'),ann=card.classList.contains('kv-anniversary'),g=ctx.createLinearGradient(0,0,1200,675);
+g.addColorStop(0,ann?'#78350f':'#7f1d1d');g.addColorStop(.52,ann?'#b45309':'#b91c1c');g.addColorStop(1,ann?'#7c2d12':'#450a0a');ctx.fillStyle=g;ctx.fillRect(0,0,1200,675);
+ctx.fillStyle='#fecaca';ctx.font='bold 25px Arial';ctx.fillText('KOLABORADORF VE · PERFIL DE COLABORADOR',65,75);
+ctx.fillStyle='#fff';ctx.font='bold 48px Arial';ctx.fillText($('kvProfileName').textContent,260,235);
+ctx.fillStyle='#fee2e2';ctx.font='28px Arial';ctx.fillText($('kvProfileRole').textContent,260,285);
+ctx.fillStyle='#fecaca';ctx.font='bold 19px Arial';ctx.fillText('INCENTIVOS ACUMULADOS',65,425);ctx.fillText('EFECTIVIDAD ACUMULADA',650,425);
+ctx.fillStyle='#fff';ctx.font='bold 44px Arial';ctx.fillText($('kvProfileIncentives').textContent,65,490);ctx.fillText($('kvProfileEffectiveness').textContent,650,490);
+ctx.fillStyle=ann?'#fde68a':'#fecaca';ctx.font='bold 23px Arial';ctx.fillText($('kvProfileYears').textContent.toUpperCase()+' DE SERVICIO',65,575);
+var avatar=$('kvProfileAvatar').querySelector('img');if(avatar&&avatar.complete&&avatar.naturalWidth){ctx.save();ctx.beginPath();ctx.arc(155,235,85,0,Math.PI*2);ctx.clip();ctx.drawImage(avatar,70,150,170,170);ctx.restore();}
+var logo=new Image();logo.onload=function(){ctx.drawImage(logo,1030,38,105,105);finish();};logo.onerror=finish;function finish(){canvas.toBlob(async function(blob){if(!blob){alert('No se pudo preparar la tarjeta.');return;}var file=new File([blob],'tarjeta-kolaboradorf.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Mi tarjeta Kolaboradorf VE',text:'Mi tarjeta de colaborador'});}else if(navigator.share){await navigator.share({title:'Mi tarjeta Kolaboradorf VE',text:'Mi tarjeta de colaborador',url:location.href});}else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tarjeta-kolaboradorf.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);}}catch(e){if(e.name!=='AbortError')alert('No se pudo compartir desde este navegador.');}},'image/png');}logo.src='icon-512.png';
+}
+$('kvProfileShare').addEventListener('click',shareCard);
+window.kvRefreshOfficialProfile=loadProfile;
+})();
+</script>
 </body>
 </html>
