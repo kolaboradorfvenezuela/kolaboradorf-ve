@@ -1299,7 +1299,7 @@
             </div>
             <div id="referralProfileCard" class="space-y-3 bg-slate-950 p-4 rounded-2xl border border-emerald-900/50 shadow-inner">
                 <h4 class="text-[11px] font-extrabold text-emerald-300 uppercase tracking-wider">Invitar colaboradores</h4>
-                <p class="text-[11px] text-slate-400">Genera un enlace único para una sola persona. Vence en 48 horas y queda inutilizado después del registro. Al completarse el registro, se genera automáticamente un nuevo enlace para ti.</p>
+                <p class="text-[11px] text-slate-400">Genera un enlace único para una sola persona. Vence en un máximo de 48 horas y queda inutilizado después del registro. Al completarse el registro, se genera automáticamente un nuevo enlace para ti.</p>
                 <div id="referralLinkStatus" class="text-[11px] text-slate-400">Consultando tu enlace...</div>
                 <input id="referralLinkValue" readonly class="hidden w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-[11px] text-white" aria-label="Enlace de invitación">
                 <div class="grid grid-cols-2 gap-2">
@@ -1515,9 +1515,13 @@
 
             let savedTheme = null; try { savedTheme = localStorage.getItem('kolaboradorf_theme'); } catch (storageErr) {}
             if (savedTheme === 'light') {
-                document.getElementById('appBody').classList.add('light-mode');
-                document.getElementById('themeIcon').innerText = '🌙';
-                document.getElementById('themeText').innerText = 'Modo Oscuro';
+                const appBody = document.getElementById('appBody');
+                if (appBody) appBody.classList.add('light-mode');
+                // Los controles del tema pueden no estar presentes en todas las vistas.
+                const themeIcon = document.getElementById('themeIcon');
+                const themeText = document.getElementById('themeText');
+                if (themeIcon) themeIcon.innerText = '🌙';
+                if (themeText) themeText.innerText = 'Modo Oscuro';
             }
 
             setTimeout(() => {
@@ -1566,19 +1570,12 @@
             const body = document.getElementById('appBody');
             const icon = document.getElementById('themeIcon');
             const text = document.getElementById('themeText');
-            
+            if (!body) return;
             body.classList.toggle('light-mode');
             const isLight = body.classList.contains('light-mode');
-            
-            if (isLight) {
-                icon.innerText = '🌙';
-                text.innerText = 'Modo Oscuro';
-                localStorage.setItem('kolaboradorf_theme', 'light');
-            } else {
-                icon.innerText = '☀️';
-                text.innerText = 'Modo Claro';
-                localStorage.setItem('kolaboradorf_theme', 'dark');
-            }
+            if (icon) icon.innerText = isLight ? '🌙' : '☀️';
+            if (text) text.innerText = isLight ? 'Modo Oscuro' : 'Modo Claro';
+            try { localStorage.setItem('kolaboradorf_theme', isLight ? 'light' : 'dark'); } catch (storageErr) {}
         }
 
         function showLoginLegalNoticeModal() {
@@ -1983,7 +1980,7 @@
                             if (invite.active !== true || invite.used === true || !invite.expiresAt || invite.expiresAt.toDate() <= new Date() || !ownerActiveSnap.exists || ownerActiveSnap.data().token !== referralToken) {
                                 throw new Error('El enlace venció o ya fue utilizado. Solicita un enlace nuevo al colaborador que te invitó.');
                             }
-                            const expiresAt = firebase.firestore.Timestamp.fromMillis(Date.now() + 48 * 60 * 60 * 1000);
+                            const expiresAt = firebase.firestore.Timestamp.fromMillis(Date.now() + 47 * 60 * 60 * 1000);
                             profileData.referralToken = referralToken;
                             tx.set(profileRef, profileData);
                             tx.set(privateReferralRef, {
@@ -6600,7 +6597,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
                 var existingData = existingActive.data() || {}, existingExpiry = existingData.expiresAt && existingData.expiresAt.toDate ? existingData.expiresAt.toDate() : new Date(0);
                 if (existingData.token && existingExpiry > new Date() && !window.confirm('Ya tienes un enlace vigente. Si generas otro, el anterior dejará de funcionar. ¿Deseas continuar?')) return;
             }
-            var expiresAt = firebase.firestore.Timestamp.fromMillis(Date.now() + 48 * 60 * 60 * 1000);
+            var expiresAt = firebase.firestore.Timestamp.fromMillis(Date.now() + 47 * 60 * 60 * 1000);
             await db.runTransaction(async function (tx) {
                 var activeSnap = await tx.get(activeRef), oldTokenRef = null, oldTokenSnap = null;
                 if (activeSnap.exists && activeSnap.data().token) { oldTokenRef = db.collection('referidos').doc(activeSnap.data().token); oldTokenSnap = await tx.get(oldTokenRef); }
@@ -6609,7 +6606,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
                 tx.set(activeRef, { ownerUid: uid, token: token, previousToken: '', createdAt: firebase.firestore.FieldValue.serverTimestamp(), expiresAt: expiresAt });
             });
             await loadReferralInvite();
-            alert('Tu enlace único está listo. Puedes compartirlo; vence en 48 horas y solo sirve para un registro.');
+            alert('Tu enlace único está listo. Puedes compartirlo; vence en un máximo de 48 horas y solo sirve para un registro.');
         } catch (e) { alert('No se pudo generar el enlace: ' + (e.code || e.message || 'Error')); }
         finally { if (btn) { btn.disabled = false; btn.textContent = 'Generar enlace nuevo'; } }
     };
