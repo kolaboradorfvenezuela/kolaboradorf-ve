@@ -760,7 +760,16 @@
         }
     </style>
 <style id="kvOfficialProfileStyles">
-.kv-profile-card{--kv-card-text:#fff;--kv-card-muted:#fecaca;position:relative;overflow:hidden;isolation:isolate;border-radius:22px;padding:19px;background:linear-gradient(118deg,#7f1d1d 0%,#b91c1c 45%,#450a0a 100%);border:1px solid #fca5a555;box-shadow:0 18px 42px #7f1d1d30;color:var(--kv-card-text)}
+.kv-profile-card{--kv-card-text:#fff;--kv-card-muted:#fecaca;position:relative;overflow:hidden;isolation:isolate;border-radius:22px;padding:clamp(20px,2.8vw,30px);background:linear-gradient(118deg,#7f1d1d 0%,#b91c1c 45%,#450a0a 100%);border:1px solid #fca5a555;box-shadow:0 18px 42px #7f1d1d30;color:var(--kv-card-text);animation:kvProfileEnter .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes kvProfileEnter{from{opacity:0;transform:translateY(14px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes kvProfileGlow{0%,100%{text-shadow:0 0 0 transparent;transform:translateY(0)}50%{text-shadow:0 0 16px #fecaca55;transform:translateY(-1px)}}
+@keyframes kvProfileMetric{0%{opacity:.35;transform:translateY(8px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes kvProfileDate{0%{opacity:0;letter-spacing:.02em;transform:translateX(-8px)}100%{opacity:1;letter-spacing:.04em;transform:translateX(0)}}
+.kv-profile-name-line strong{animation:kvProfileGlow 3.8s ease-in-out infinite}
+.kv-profile-metrics strong{animation:kvProfileMetric .7s cubic-bezier(.2,.8,.2,1) both}
+.kv-profile-metrics>div:nth-child(2) strong{animation-delay:.08s}.kv-profile-metrics>div:nth-child(3) strong{animation-delay:.16s}.kv-profile-metrics>div:nth-child(4) strong{animation-delay:.24s}
+.kv-profile-actions small{font-size:clamp(11px,1.1vw,13px)!important;font-weight:800;letter-spacing:.04em;animation:kvProfileDate .75s ease both}
+@media(prefers-reduced-motion:reduce){.kv-profile-card,.kv-profile-name-line strong,.kv-profile-metrics strong,.kv-profile-actions small{animation:none!important;transition:none!important}}
 body.light-mode .kv-profile-card{--kv-card-text:#450a0a;--kv-card-muted:#7f1d1d;background:linear-gradient(118deg,#fee2e2 0%,#fecaca 45%,#fff1f2 100%);border-color:#fca5a5;box-shadow:0 14px 32px rgba(127,29,29,.12)}
 body.light-mode .kv-profile-label,body.light-mode .kv-profile-person>small,body.light-mode .kv-profile-actions small{color:var(--kv-card-muted)}
 body.light-mode .kv-profile-person>span{color:#7f1d1d}
@@ -776,23 +785,37 @@ body.light-mode .kv-profile-anniversary-message{color:#78350f!important}
 .kv-profile-actions{flex-wrap:wrap}
 @media(max-width:540px){.kv-profile-actions{justify-content:flex-start}.kv-profile-actions small{width:100%;text-align:left!important}.kv-profile-vacation,.kv-profile-share{flex:1;min-width:0}}
 .kv-profile-card:before{content:"";position:absolute;z-index:-1;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-95px;top:-160px;box-shadow:0 0 0 24px #ffffff08,0 0 0 50px #ffffff06}
-.kv-profile-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.kv-profile-label{font-size:8px;font-weight:900;letter-spacing:.14em;color:#fecaca}.kv-profile-logo{width:42px;height:42px;object-fit:contain;padding:4px;border-radius:12px;background:linear-gradient(145deg,#fff,#fecaca);border:1px solid #fca5a5;box-shadow:0 4px 12px #7f1d1d88}
-.kv-profile-identity{display:flex;align-items:center;gap:13px;margin:17px 0}.kv-profile-avatar{width:65px;height:65px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:19px;border:2px solid #ffffffaa;background:#ffffff20;font-size:21px;font-weight:900}.kv-profile-avatar img{width:100%;height:100%;object-fit:cover}.kv-profile-person{min-width:0;display:flex;flex-direction:column;gap:4px}.kv-profile-name-line{display:flex;align-items:center;gap:5px;min-width:0}.kv-profile-name-line strong{font-size:18px;line-height:1.15;overflow-wrap:anywhere}.kv-profile-person>span{font-size:11px;color:#fee2e2}.kv-profile-person>small{font-size:9px;color:#fecaca;overflow-wrap:anywhere}.kv-profile-photo-btn{width:21px;height:21px;flex:none;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;background:#450a0a88;color:#fff;font-size:10px;cursor:pointer}.kv-profile-photo-btn input{display:none}
-.kv-profile-metrics{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;border-top:1px solid #ffffff35;padding-top:13px}.kv-profile-metrics>div{min-width:0}.kv-profile-metrics span{display:block;font-size:7px;font-weight:800;letter-spacing:.1em;color:#fecaca}.kv-profile-metrics strong{display:block;font-size:19px;font-weight:900;margin-top:4px;overflow-wrap:anywhere}.kv-profile-years{text-align:right}.kv-profile-years strong{font-size:16px}.kv-profile-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}.kv-profile-actions small{font-size:8px;color:#fecaca;text-align:right}.kv-profile-share{border:1px solid #ffffff55;background:#ffffff16;color:#fff;border-radius:10px;padding:7px 10px;font-size:10px;font-weight:800;cursor:pointer}.kv-profile-share:hover{background:#ffffff28}
+.kv-profile-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.kv-profile-label{font-size:8px;font-weight:900;letter-spacing:.14em;color:#fecaca}.kv-profile-logo{width:54px;height:54px;object-fit:contain;padding:6px;border-radius:16px;background:linear-gradient(145deg,#fff,#fecaca);border:1px solid #fca5a5;box-shadow:0 5px 18px #450a0a66;filter:drop-shadow(0 2px 2px #450a0a55);transition:transform .35s ease,filter .35s ease}.kv-profile-logo:hover{transform:rotate(-4deg) scale(1.06);filter:drop-shadow(0 5px 7px #450a0a66)}
+.kv-profile-identity{display:flex;align-items:center;gap:18px;margin:22px 0}.kv-profile-avatar{width:82px;height:82px;border-radius:22px;box-shadow:0 8px 22px #450a0a44}.kv-profile-name-line strong{font-size:clamp(21px,2.3vw,28px)}.kv-profile-person>span{font-size:13px}.kv-profile-person>small{font-size:11px}.kv-profile-avatar{width:65px;height:65px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:19px;border:2px solid #ffffffaa;background:#ffffff20;font-size:21px;font-weight:900}.kv-profile-avatar img{width:100%;height:100%;object-fit:cover}.kv-profile-person{min-width:0;display:flex;flex-direction:column;gap:4px}.kv-profile-name-line{display:flex;align-items:center;gap:5px;min-width:0}.kv-profile-name-line strong{font-size:18px;line-height:1.15;overflow-wrap:anywhere}.kv-profile-person>span{font-size:11px;color:#fee2e2}.kv-profile-person>small{font-size:9px;color:#fecaca;overflow-wrap:anywhere}.kv-profile-photo-btn{width:21px;height:21px;flex:none;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;background:#450a0a88;color:#fff;font-size:10px;cursor:pointer}.kv-profile-photo-btn input{display:none}
+.kv-profile-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;border-top:1px solid #ffffff35;padding-top:18px;margin-top:4px}.kv-profile-metrics>div{min-width:0}.kv-profile-metrics span{display:block;font-size:clamp(8px,.85vw,10px);font-weight:850;letter-spacing:.1em;color:#fecaca;line-height:1.4}.kv-profile-metrics strong{display:block;font-size:clamp(21px,2vw,27px);font-weight:950;margin-top:7px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.kv-profile-years{text-align:left}.kv-profile-years strong{font-size:clamp(22px,2vw,27px)}.kv-profile-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px}.kv-profile-actions small{font-size:8px;color:#fecaca;text-align:right}.kv-profile-share{border:1px solid #ffffff55;background:#ffffff16;color:#fff;border-radius:10px;padding:7px 10px;font-size:10px;font-weight:800;cursor:pointer}.kv-profile-share:hover{background:#ffffff28}
 .kv-profile-card.kv-anniversary{background:linear-gradient(118deg,#78350f 0%,#b45309 45%,#7c2d12 100%);border-color:#fcd34d;box-shadow:0 18px 42px #b4530930}.kv-profile-card.kv-anniversary:before{border-color:#fde68a66;box-shadow:0 0 0 24px #fef3c722,0 0 0 50px #fef3c714}.kv-profile-ribbon{display:none;position:absolute;right:14px;top:59px;padding:5px 9px;border-radius:999px;background:linear-gradient(110deg,#fef3c7,#fbbf24);color:#78350f;font-size:8px;font-weight:900;letter-spacing:.04em}.kv-profile-card.kv-anniversary .kv-profile-ribbon{display:block}.kv-profile-anniversary-message{display:none!important;color:#fde68a!important;font-weight:800}.kv-profile-card.kv-anniversary .kv-profile-anniversary-message{display:block!important}.kv-profile-card.kv-anniversary .kv-profile-metrics span{color:#fde68a}
-@media(max-width:420px){.kv-profile-card{padding:15px}.kv-profile-avatar{width:55px;height:55px;border-radius:16px}.kv-profile-name-line strong{font-size:15px}.kv-profile-metrics{gap:6px}.kv-profile-metrics strong{font-size:15px}.kv-profile-metrics span{font-size:6px}.kv-profile-logo{width:36px;height:36px}.kv-profile-ribbon{top:52px;right:9px;font-size:7px}}
+@media(max-width:640px){.kv-profile-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.kv-profile-actions{align-items:flex-start}.kv-profile-actions small{width:100%;text-align:left!important;margin-top:5px}}@media(max-width:420px){.kv-profile-card{padding:15px}.kv-profile-avatar{width:62px;height:62px;border-radius:17px}.kv-profile-name-line strong{font-size:18px}.kv-profile-metrics{gap:10px}.kv-profile-metrics strong{font-size:20px}.kv-profile-metrics span{font-size:7px}.kv-profile-logo{width:44px;height:44px}.kv-profile-ribbon{top:52px;right:9px;font-size:7px}}
 </style>
 <style id="kvWorkspaceNavigationStyles">
 #kvWorkspace{display:flex;align-items:flex-start;gap:16px;width:100%;min-width:0}#kvWorkspaceMain{flex:1;min-width:0}#kvWorkspaceMain>#kvWTabs.kv-tabs-hidden{display:none!important}
-#kvSideMenu{position:sticky;top:12px;z-index:20;flex:0 0 226px;width:226px;max-height:calc(100vh - 24px);overflow-y:auto;background:rgba(15,23,42,.94);backdrop-filter:blur(16px);border:1px solid rgba(148,163,184,.18);border-radius:18px;padding:12px;box-shadow:0 14px 34px rgba(0,0,0,.22);transition:width .22s ease,flex-basis .22s ease,padding .22s ease}
+#kvSideMenu{position:relative;top:auto;z-index:20;flex:0 0 226px;width:226px;max-height:calc(100dvh - 24px);overflow-y:auto;background:rgba(15,23,42,.94);backdrop-filter:blur(16px);border:1px solid rgba(148,163,184,.18);border-radius:18px;padding:12px;box-shadow:0 14px 34px rgba(0,0,0,.22);transition:width .22s ease,flex-basis .22s ease,padding .22s ease}
+#kvSideMenu:not(.collapsed){position:fixed!important;top:84px;left:12px;z-index:1000;flex:0 0 270px;width:270px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 100px);overflow-y:auto;box-shadow:0 24px 70px rgba(0,0,0,.42);overscroll-behavior:contain}
+@media(max-width:768px){#kvSideMenu:not(.collapsed){top:76px;left:10px;width:min(270px,calc(100vw - 20px));max-height:calc(100dvh - 88px)}}
 #kvSideMenu .kv-side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 3px 12px;border-bottom:1px solid rgba(148,163,184,.16);margin-bottom:9px}#kvSideMenu .kv-side-head strong{font-size:9px;letter-spacing:.12em;color:#cbd5e1;white-space:nowrap}#kvSideMenu .kv-side-head button{width:32px;height:32px;border-radius:9px;background:rgba(148,163,184,.12);color:#fff;border:1px solid rgba(148,163,184,.2);font-size:17px;cursor:pointer;flex:none}
 #kvSideMenu .kv-side-links{display:flex;flex-direction:column;gap:7px}#kvSideMenu .kv-side-links button{display:flex;align-items:center;gap:11px;width:100%;min-height:49px;padding:11px 10px;border-radius:11px;border:1px solid transparent;background:transparent;color:#cbd5e1;text-align:left;font-size:11px;font-weight:750;cursor:pointer;transition:background .18s,border-color .18s,color .18s}#kvSideMenu .kv-side-links button:hover{background:rgba(255,255,255,.07);color:#fff}#kvSideMenu .kv-side-links button.active{background:linear-gradient(90deg,rgba(127,29,29,.55),rgba(69,10,10,.2));border-color:rgba(248,113,113,.24);color:#fff}
 #kvSideMenu .kv-side-icon{width:21px;height:21px;flex:none;display:grid;place-items:center}#kvSideMenu .kv-side-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 #kvSideMenu.collapsed{flex-basis:72px;width:72px;padding:10px}#kvSideMenu.collapsed .kv-side-head{justify-content:center;padding-left:0;padding-right:0}#kvSideMenu.collapsed .kv-side-head strong,#kvSideMenu.collapsed .kv-side-links button>span:last-child{display:none}#kvSideMenu.collapsed .kv-side-links button{justify-content:center;padding:10px 6px}
-#kvOfficialProfileCard{width:100%;max-width:980px;margin:0 auto 1rem}
+#kvOfficialProfileCard{width:100%;max-width:none;margin:0 0 1rem}
 @media(max-width:768px){#kvWorkspace{gap:8px}#kvSideMenu{flex-basis:62px;width:62px;padding:8px}#kvSideMenu .kv-side-head{justify-content:center;padding:0 0 8px}#kvSideMenu .kv-side-head strong{display:none}#kvSideMenu .kv-side-links button{justify-content:center;padding:10px 4px}#kvSideMenu .kv-side-links button>span:last-child{display:none}#kvSideMenu:not(.collapsed){flex-basis:190px;width:190px;padding:10px}#kvSideMenu:not(.collapsed) .kv-side-head{justify-content:space-between;padding:4px 3px 12px}#kvSideMenu:not(.collapsed) .kv-side-head strong{display:block}#kvSideMenu:not(.collapsed) .kv-side-links button{justify-content:flex-start;padding:9px 10px}#kvSideMenu:not(.collapsed) .kv-side-links button>span:last-child{display:inline}}
 @media(max-width:420px){#kvWorkspace{gap:6px}#kvSideMenu{flex-basis:58px;width:58px;padding:7px}#kvSideMenu:not(.collapsed){flex-basis:176px;width:176px}#kvWorkspaceMain{min-width:0}}
 body.light-mode #kvSideMenu{background:rgba(248,250,252,.96);border-color:#cbd5e1;box-shadow:0 12px 28px rgba(15,23,42,.1)}body.light-mode #kvSideMenu .kv-side-head strong,body.light-mode #kvSideMenu .kv-side-links button{color:#334155}body.light-mode #kvSideMenu .kv-side-head button{color:#0f172a;background:#e2e8f0;border-color:#cbd5e1}body.light-mode #kvSideMenu .kv-side-links button.active{color:#991b1b;background:#fee2e2;border-color:#fecaca}
+</style>
+<style id="kvDashboardOverlayFinal">
+#kvSideMenu:not(.collapsed){position:fixed!important;top:84px!important;left:12px!important;width:270px!important;max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 100px)!important;z-index:1000!important;flex:0 0 270px!important;overflow-y:auto!important}
+@media(max-width:768px){#kvSideMenu:not(.collapsed){top:76px!important;left:10px!important;width:min(270px,calc(100vw - 20px))!important;max-height:calc(100dvh - 88px)!important;flex-basis:270px!important}}
+</style>
+<style id="kvPhotoCropStyles">
+.kv-crop-modal{display:none;position:fixed;inset:0;z-index:2000;background:rgba(2,6,23,.78);backdrop-filter:blur(7px);align-items:center;justify-content:center;padding:18px}.kv-crop-modal.open{display:flex}
+.kv-crop-dialog{width:min(440px,100%);background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:20px;padding:18px;box-shadow:0 24px 80px #0009}
+.kv-crop-head{display:flex;align-items:center;justify-content:space-between;font-size:16px;font-weight:900}.kv-crop-head button{width:32px;height:32px;border-radius:9px;background:#1e293b;color:#fff;font-size:22px}
+.kv-crop-help{font-size:12px;color:#cbd5e1;margin:8px 0 14px}.kv-crop-viewport{position:relative;width:250px;height:250px;max-width:100%;margin:0 auto 16px;overflow:hidden;border-radius:20px;border:2px solid #f87171;background:#020617;touch-action:none;cursor:grab}.kv-crop-viewport:active{cursor:grabbing}.kv-crop-viewport img{position:absolute;max-width:none;max-height:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.kv-crop-zoom{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:800}.kv-crop-zoom input{flex:1;accent-color:#dc2626}.kv-crop-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}.kv-crop-actions button{border-radius:10px;padding:10px 13px;font-size:12px;font-weight:850;background:#334155;color:#fff}.kv-crop-actions button:last-child{background:#b91c1c}
+body.light-mode .kv-crop-dialog{background:#fff;color:#0f172a;border-color:#cbd5e1}body.light-mode .kv-crop-help{color:#475569}body.light-mode .kv-crop-head button{background:#e2e8f0;color:#0f172a}
 </style>
 <style id="kvDashboardOverlayFinal">
 #kvSideMenu:not(.collapsed){position:fixed!important;top:84px!important;left:12px!important;width:270px!important;max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 100px)!important;z-index:1000!important;flex:0 0 270px!important;overflow-y:auto!important}
@@ -1028,12 +1051,22 @@ body.light-mode #kvSideMenu{background:rgba(248,250,252,.96);border-color:#cbd5e
                     </div>
                 </div>
                 <div class="kv-profile-metrics">
-                    <div><span>INCENTIVOS ACUMULADOS</span><strong id="kvProfileIncentives">—</strong></div>
-                    <div><span>EFECTIVIDAD ACUMULADA</span><strong id="kvProfileEffectiveness">—</strong></div>
+                    <div><span>INCENTIVO DE LA SEMANA</span><strong id="kvProfileIncentives">—</strong></div>
+                    <div><span>EFECTIVIDAD DE LA SEMANA</span><strong id="kvProfileEffectiveness">—</strong></div>
+                    <div><span>CAJAS TOTALES BAJADAS</span><strong id="kvProfileBoxes">0</strong></div>
                     <div class="kv-profile-years"><strong id="kvProfileYears">—</strong><span>DE SERVICIO</span></div>
                 </div>
                 <div class="kv-profile-actions"><button type="button" id="btnVacationToggle" onclick="toggleVacationMode()" class="kv-profile-vacation"><i class="kv-i kv-i-umbrella"></i> Estoy de vacaciones</button><button type="button" id="kvProfileShare" class="kv-profile-share">↗ Compartir tarjeta</button><small id="kvProfileSince">Antigüedad según fecha registrada</small></div>
             </article>
+            <div id="kvPhotoCropModal" class="kv-crop-modal" aria-hidden="true">
+                <div class="kv-crop-dialog" role="dialog" aria-modal="true" aria-labelledby="kvCropTitle">
+                    <div class="kv-crop-head"><strong id="kvCropTitle">Ajustar fotografía</strong><button type="button" id="kvCropClose" aria-label="Cerrar">×</button></div>
+                    <p class="kv-crop-help">Arrastra la imagen para centrarla y ajusta el acercamiento.</p>
+                    <div id="kvCropViewport" class="kv-crop-viewport"><img id="kvCropImage" alt="Vista previa del recorte"></div>
+                    <label class="kv-crop-zoom">Acercamiento <input id="kvCropZoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+                    <div class="kv-crop-actions"><button type="button" id="kvCropCancel">Cancelar</button><button type="button" id="kvCropSave">Guardar fotografía</button></div>
+                </div>
+            </div>
 
                 <div id="weekSummary" class="bg-slate-900/90 backdrop-blur-xl rounded-2xl p-4 sm:p-5 border border-slate-800 shadow-xl space-y-3">
                     <div class="hidden" aria-hidden="true"><h3 id="wkGreeting">Hola</h3><p id="workerMetaDisplay"></p><p id="wkDate"></p><span id="workerNameDisplay"></span><span id="activeRoleBadge"></span><span id="workerStatusBadge"></span></div>
@@ -2671,6 +2704,7 @@ body.light-mode #kvSideMenu{background:rgba(248,250,252,.96);border-color:#cbd5e
                 renderAccumulatedHistory(cachedUserRecords);
                 renderScreenDashboardChart(cachedUserRecords);
                 updateWeeklyCardFromHistory(cachedUserRecords);
+                if (window.kvRefreshOfficialProfile) window.kvRefreshOfficialProfile();
 
                 document.getElementById('inputRuta').value = '';
                 document.getElementById('inputProductosPendientes').value = '';
@@ -3221,7 +3255,7 @@ body.light-mode #kvSideMenu{background:rgba(248,250,252,.96);border-color:#cbd5e
                 });
                 cachedCierres = [cierre].concat(cachedCierres || []);
                 cachedWeeklyArchives = [archive].concat((cachedWeeklyArchives || []).filter(function (a) { return a.archiveId !== archiveId; }));
-                renderCierres(); renderWeeklyArchives(); updateWeeklyCardFromHistory(cachedUserRecords); if (window.kvRefreshReports) window.kvRefreshReports();
+                renderCierres(); renderWeeklyArchives(); updateWeeklyCardFromHistory(cachedUserRecords); if (window.kvRefreshOfficialProfile) window.kvRefreshOfficialProfile(); if (window.kvRefreshReports) window.kvRefreshReports();
                 alert('¡Semana archivada correctamente! Se guardaron ' + snapshotRecords.length + ' jornadas con todos sus detalles. El historial operativo no se borró.');
                 if (await kvConfirm('¿Deseas compartir ahora la imagen del cierre semanal del incentivo?')) {
                     shareWeeklyArchive(archiveId, 'whatsapp');
@@ -5812,6 +5846,8 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             else if (action === 'help') { if (typeof window.kvOpenHelp === 'function') window.kvOpenHelp(); else if (typeof window.kvStartTour === 'function') window.kvStartTour(); collapseSideMenu(); }
         });
         collapseSideMenu();
+        document.addEventListener('pointerdown', function(event){if(!sideMenu.classList.contains('collapsed')&&!sideMenu.contains(event.target))collapseSideMenu();},true);
+        document.addEventListener('keydown',function(event){if(event.key==='Escape'&&!sideMenu.classList.contains('collapsed'))collapseSideMenu();});
 
         function reportWeekStart(value) {
             if (!value) return '';
@@ -7288,46 +7324,47 @@ var profileData={},lastPhoto='';
 function validDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(value||'')))return null;var p=value.split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]);return d.getFullYear()===p[0]&&d.getMonth()===p[1]-1&&d.getDate()===p[2]?d:null;}
 function initials(name){return String(name||'KV').trim().split(/\s+/).slice(0,2).map(function(x){return x.charAt(0).toUpperCase();}).join('')||'KV';}
 function fmtMoney(n){return String.fromCharCode(36)+Number(n).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});}
-function metrics(){
-var archives=typeof cachedWeeklyArchives!=='undefined'&&Array.isArray(cachedWeeklyArchives)?cachedWeeklyArchives:[];
-var records=typeof cachedUserRecords!=='undefined'&&Array.isArray(cachedUserRecords)?cachedUserRecords:[];
-var tickets=new Set(),weeks=new Set(),total=0,effectSum=0,effectCount=0,has=false;
-archives.forEach(function(a){
-var c=a.cierre||a,key=a.weekStart||a.archiveId;
-if(key)weeks.add(key);
-(a.recordTickets||c.recordTickets||[]).forEach(function(t){if(t!=null)tickets.add(String(t));});
-var amount=c.totalAcumulado!=null?Number(c.totalAcumulado):Number(c.montoACobrar);
-if(Number.isFinite(amount)){total+=amount;has=true;}
-var rs=Array.isArray(a.records)?a.records:[];
-if(rs.length){rs.forEach(function(r){var load=Number(r.cargaInicial)||0;if(load>0){effectSum+=Number(r.efectividad)||0;effectCount++;}});}
-else{var e=Number(c.efectividadPromedio),count=Number(c.diasReparto||c.registros||a.registrosCount||0);if(Number.isFinite(e)&&count>0){effectSum+=e*count;effectCount+=count;}}
-});
-records.forEach(function(r){
-if(r.ticket!=null&&tickets.has(String(r.ticket)))return;
-var inc=Number(r.incentivoDiarioUSD);if(Number.isFinite(inc)){total+=inc;has=true;}
-if((Number(r.cargaInicial)||0)>0){effectSum+=Number(r.efectividad)||0;effectCount++;}
-});
-return {incentive:has?fmtMoney(total):'—',effect:effectCount?(effectSum/effectCount).toLocaleString('es-VE',{minimumFractionDigits:1,maximumFractionDigits:1})+'%':'—'};
+function weekStart(value){
+var p=String(value||'').slice(0,10).split('-').map(Number);
+if(p.length!==3||!p[0]||!p[1]||!p[2])return '';
+var d=new Date(p[0],p[1]-1,p[2]);d.setDate(d.getDate()-((d.getDay()+6)%7));
+return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+function currentWeekMetrics(){
+var all=typeof cachedUserRecords!=='undefined'&&Array.isArray(cachedUserRecords)?cachedUserRecords:[];
+var openRecords=all;
+try{if(typeof recordsSinceLastClose==='function')openRecords=recordsSinceLastClose();}catch(e){}
+var today=new Date(),todayKey=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0')+'-'+String(today.getDate()).padStart(2,'0'),thisWeek=weekStart(todayKey);
+var rows=openRecords.filter(function(r){return r&&weekStart(r.fecha)===thisWeek;});
+var incentive=0,effectSum=0,effectDays=0,boxes=0;
+rows.forEach(function(r){var e=r.entradas||{};incentive+=Number(r.incentivoDiarioUSD)||0;if((Number(r.cargaInicial)||0)>0){effectSum+=Number(r.efectividad)||0;effectDays++;}boxes+=(Number(r.cargaNetaDia)||0)+(Number(e.pep)||0)+(Number(e.vac)||0)+(Number(e.vta)||0);});
+return {incentive:incentive,effect:effectDays?effectSum/effectDays:null,boxes:boxes,days:rows.length};
+}
+function animateValue(el,target,finalText,formatter){
+if(!el)return;var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!Number.isFinite(target)||reduce){el.textContent=finalText;return;}
+var start=performance.now(),duration=720;
+function frame(now){var t=Math.min(1,(now-start)/duration),eased=1-Math.pow(1-t,3);el.textContent=formatter(target*eased);if(t<1)requestAnimationFrame(frame);else el.textContent=finalText;}
+requestAnimationFrame(frame);
 }
 function render(data){
-profileData=data||{};
-var u=getUser()||{},name=profileData.name||u.name||u.email||'Colaborador';
-$('kvProfileName').textContent=name;
-$('kvProfileInitials').textContent=initials(name);
+profileData=data||{};var u=getUser()||{},name=profileData.name||u.name||u.email||'Colaborador';
+$('kvProfileName').textContent=name;$('kvProfileInitials').textContent=initials(name);
 $('kvProfileRole').textContent=u.isAdmin?'Administrador':(u.role==='Entregador'?'Colaborador · Entregador':u.role==='Ayudante'?'Colaborador · Ayudante':'Colaborador');
 $('kvProfileEmail').textContent=u.email||'';
 var date=validDate(profileData.fechaIngreso||(u.isAdmin?u.fechaIngreso:'')),today=new Date(),years=0,anniversary=false;
 if(date){years=today.getFullYear()-date.getFullYear();var passed=today.getMonth()>date.getMonth()||(today.getMonth()===date.getMonth()&&today.getDate()>=date.getDate());if(!passed)years--;years=Math.max(0,years);anniversary=today.getMonth()===date.getMonth()&&today.getDate()===date.getDate()&&years>=1;}
-$('kvProfileYears').textContent=date?(years+' '+(years===1?'año':'años')):'—';
-$('kvProfileSince').textContent=date?'Desde '+date.toLocaleDateString('es-VE',{day:'2-digit',month:'long',year:'numeric'}):'Fecha de ingreso no registrada';
-card.classList.toggle('kv-anniversary',anniversary);
-$('kvProfileAnniversaryRibbon').textContent='✦ '+years+' '+(years===1?'AÑO':'AÑOS')+' DE SERVICIO ✦';
+var yearsText=date?(years+' '+(years===1?'año':'años')):'—';
+animateValue($('kvProfileYears'),years,yearsText,function(v){return Math.floor(v)+' '+(Math.floor(v)===1?'año':'años');});
+$('kvProfileSince').textContent=date?'INGRESÓ EL '+date.toLocaleDateString('es-VE',{day:'2-digit',month:'long',year:'numeric'}):'FECHA DE INGRESO NO REGISTRADA';
+card.classList.toggle('kv-anniversary',anniversary);$('kvProfileAnniversaryRibbon').textContent='✦ '+years+' '+(years===1?'AÑO':'AÑOS')+' DE SERVICIO ✦';
 $('kvProfileAnniversaryMessage').textContent=anniversary?'¡Hoy celebramos '+years+' '+(years===1?'año':'años')+' de servicio!':'';
-var m=u.isAdmin?{incentive:'—',effect:'—'}:metrics();
-$('kvProfileIncentives').textContent=m.incentive;
-$('kvProfileEffectiveness').textContent=m.effect;
-var photo=typeof profileData.fotoPerfil==='string'?profileData.fotoPerfil:'';
-lastPhoto=photo;
+var m=u.isAdmin?{incentive:0,effect:null,boxes:0}:currentWeekMetrics();
+var incentiveText=fmtMoney(m.incentive),effectText=m.effect==null?'—':m.effect.toLocaleString('es-VE',{minimumFractionDigits:1,maximumFractionDigits:1})+'%',boxesText=Number(m.boxes||0).toLocaleString('es-VE');
+animateValue($('kvProfileIncentives'),m.incentive,incentiveText,function(v){return fmtMoney(v);});
+animateValue($('kvProfileEffectiveness'),m.effect,effectText,function(v){return v.toLocaleString('es-VE',{minimumFractionDigits:1,maximumFractionDigits:1})+'%';});
+animateValue($('kvProfileBoxes'),Number(m.boxes||0),boxesText,function(v){return Math.floor(v).toLocaleString('es-VE');});
+var photo=typeof profileData.fotoPerfil==='string'?profileData.fotoPerfil:'';lastPhoto=photo;
 var avatar=$('kvProfileAvatar');avatar.innerHTML='';
 if(photo){var img=document.createElement('img');img.src=photo;img.alt='Fotografía del colaborador';avatar.appendChild(img);}else{var initialNode=document.createElement('span');initialNode.id='kvProfileInitials';initialNode.textContent=initials(name);avatar.appendChild(initialNode);}
 }
@@ -7338,17 +7375,31 @@ catch(e){render({name:u.name,fechaIngreso:u.fechaIngreso});console.warn('No se p
 }
 var originalOpen=window.openSettings;
 if(typeof originalOpen==='function'){window.openSettings=async function(){var result=await originalOpen.apply(this,arguments);await loadProfile();return result;};}
+var cropImage=null,cropBase=1,cropZoom=1,cropX=0,cropY=0,cropW=250,cropH=250,dragState=null;
+var cropModal=$('kvPhotoCropModal'),cropViewport=$('kvCropViewport'),cropPreview=$('kvCropImage'),cropZoomInput=$('kvCropZoom');
+function clampCrop(){cropX=Math.min(0,Math.max(250-cropW,cropX));cropY=Math.min(0,Math.max(250-cropH,cropY));}
+function drawCropPreview(){if(!cropImage)return;cropW=cropImage.naturalWidth*cropBase*cropZoom;cropH=cropImage.naturalHeight*cropBase*cropZoom;clampCrop();cropPreview.style.width=cropW+'px';cropPreview.style.height=cropH+'px';cropPreview.style.left=cropX+'px';cropPreview.style.top=cropY+'px';}
+function closeCrop(){cropModal.classList.remove('open');cropModal.setAttribute('aria-hidden','true');photoInput.value='';cropImage=null;}
+function openCrop(source){var im=new Image();im.onload=function(){cropImage=im;cropZoom=1;cropZoomInput.value='1';cropBase=Math.max(250/im.naturalWidth,250/im.naturalHeight);cropW=im.naturalWidth*cropBase;cropH=im.naturalHeight*cropBase;cropX=(250-cropW)/2;cropY=(250-cropH)/2;cropPreview.src=source;drawCropPreview();cropModal.classList.add('open');cropModal.setAttribute('aria-hidden','false');};im.onerror=function(){alert('No se pudo abrir la fotografía.');photoInput.value='';};im.src=source;}
 photoInput.addEventListener('change',async function(ev){
 var file=ev.target.files&&ev.target.files[0];if(!file)return;
 if(!/^image\/(jpeg|png|webp)$/.test(file.type)){alert('Selecciona una imagen JPG, PNG o WEBP.');photoInput.value='';return;}
-try{
-var source=await new Promise(function(resolve,reject){var r=new FileReader();r.onload=function(){resolve(r.result);};r.onerror=reject;r.readAsDataURL(file);});
-var image=await new Promise(function(resolve,reject){var im=new Image();im.onload=function(){resolve(im);};im.onerror=reject;im.src=source;});
-var side=Math.min(420,Math.max(image.width,image.height)),scale=side/Math.max(image.width,image.height),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.width*scale));canvas.height=Math.max(1,Math.round(image.height*scale));canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height);
-var data=canvas.toDataURL('image/jpeg',0.76);if(data.length>118000){data=canvas.toDataURL('image/jpeg',0.58);}if(data.length>120000)throw new Error('La imagen sigue siendo demasiado pesada. Prueba con otra fotografía.');
+if(file.size>12*1024*1024){alert('La fotografía supera 12 MB. Selecciona una imagen más ligera.');photoInput.value='';return;}
+try{var source=await new Promise(function(resolve,reject){var r=new FileReader();r.onload=function(){resolve(r.result);};r.onerror=reject;r.readAsDataURL(file);});openCrop(source);}catch(e){alert('No se pudo leer la fotografía seleccionada.');photoInput.value='';}
+});
+cropZoomInput.addEventListener('input',function(){if(!cropImage)return;var centerX=cropX+cropW/2,centerY=cropY+cropH/2;cropZoom=Number(cropZoomInput.value)||1;cropW=cropImage.naturalWidth*cropBase*cropZoom;cropH=cropImage.naturalHeight*cropBase*cropZoom;cropX=centerX-cropW/2;cropY=centerY-cropH/2;drawCropPreview();});
+cropViewport.addEventListener('pointerdown',function(e){if(!cropImage)return;dragState={x:e.clientX,y:e.clientY,left:cropX,top:cropY};cropViewport.setPointerCapture(e.pointerId);});
+cropViewport.addEventListener('pointermove',function(e){if(!dragState)return;cropX=dragState.left+(e.clientX-dragState.x);cropY=dragState.top+(e.clientY-dragState.y);clampCrop();cropPreview.style.left=cropX+'px';cropPreview.style.top=cropY+'px';});
+cropViewport.addEventListener('pointerup',function(){dragState=null;});cropViewport.addEventListener('pointercancel',function(){dragState=null;});
+$('kvCropClose').addEventListener('click',closeCrop);$('kvCropCancel').addEventListener('click',closeCrop);cropModal.addEventListener('click',function(e){if(e.target===cropModal)closeCrop();});
+$('kvCropSave').addEventListener('click',async function(){
+if(!cropImage)return;var btn=$('kvCropSave');btn.disabled=true;btn.textContent='Guardando…';
+try{var canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;var ctx=canvas.getContext('2d'),factor=512/250;ctx.drawImage(cropImage,cropX*factor,cropY*factor,cropW*factor,cropH*factor);
+var data='';for(var quality of [.84,.76,.68,.60,.52]){data=canvas.toDataURL('image/jpeg',quality);if(data.length<=118000)break;}
+if(data.length>120000)throw new Error('No se pudo comprimir la imagen al tamaño permitido. Intenta con otra fotografía.');
 var u=getUser(),ref=u.isAdmin?db.collection('config').doc('adminPerfil'):db.collection('usuarios').doc(String(u.email).toLowerCase());
-await ref.set({fotoPerfil:data},{merge:true});profileData.fotoPerfil=data;render(profileData);alert('Fotografía actualizada correctamente.');
-}catch(e){alert('No se pudo guardar la fotografía: '+(e.message||e.code||'Error'));}finally{photoInput.value='';}
+await ref.set({fotoPerfil:data},{merge:true});profileData.fotoPerfil=data;render(profileData);closeCrop();alert('Fotografía recortada y actualizada correctamente.');
+}catch(e){alert('No se pudo guardar la fotografía: '+(e.message||e.code||'Error'));}finally{btn.disabled=false;btn.textContent='Guardar fotografía';}
 });
 function shareCard(){
 var u=getUser()||{},canvas=document.createElement('canvas');canvas.width=1200;canvas.height=675;var ctx=canvas.getContext('2d'),ann=card.classList.contains('kv-anniversary'),g=ctx.createLinearGradient(0,0,1200,675);
@@ -7364,7 +7415,7 @@ var avatar=$('kvProfileAvatar').querySelector('img');if(avatar&&avatar.complete&
 var logo=new Image();logo.onload=function(){ctx.drawImage(logo,1030,38,105,105);finish();};logo.onerror=finish;function finish(){canvas.toBlob(async function(blob){if(!blob){alert('No se pudo preparar la tarjeta.');return;}var file=new File([blob],'tarjeta-kolaboradorf.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Mi tarjeta Kolaboradorf VE',text:'Mi tarjeta de colaborador'});}else if(navigator.share){await navigator.share({title:'Mi tarjeta Kolaboradorf VE',text:'Mi tarjeta de colaborador',url:location.href});}else{var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='tarjeta-kolaboradorf.png';a.click();setTimeout(function(){URL.revokeObjectURL(a.href);},1000);}}catch(e){if(e.name!=='AbortError')alert('No se pudo compartir desde este navegador.');}},'image/png');}logo.src='icon-512.png';
 }
 $('kvProfileShare').addEventListener('click',shareCard);
-window.kvRefreshOfficialProfile=loadProfile;
+window.kvRefreshOfficialProfile=function(){if(profileData&&Object.keys(profileData).length){render(profileData);return Promise.resolve();}return loadProfile();};
 })();
 </script>
 </body>
