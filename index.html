@@ -6677,7 +6677,19 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             } catch (e) { $('kvLkErr').textContent = 'No se pudo verificar. Intenta de nuevo o entra con tu contraseña.'; }
         }
         // Respaldo obligatorio: entrar con las credenciales de siempre
-        async function useLogin() { hideLock(); try { await logoutApp(); } catch (e) { try { firebase.auth().signOut().then(function () { location.reload(); }); } catch (x) { location.reload(); } } }
+        async function useLogin() {
+            hideLock();
+            // El respaldo por contraseña no depende de la huella ni espera la animación de cierre.
+            try { await firebase.auth().signOut(); } catch (signOutError) {}
+            try { localStorage.removeItem('kolaboradorf_session'); } catch (storageError) {}
+            currentUser = null;
+            ['mainAppView', 'pendingView', 'loginProgressView', 'logoutProgressView'].forEach(function (id) {
+                var el = $(id); if (el) el.classList.add('hidden');
+            });
+            var authView = $('authView');
+            if (authView) authView.classList.remove('hidden');
+            if (typeof window.switchAuthMode === 'function') window.switchAuthMode('login');
+        }
         $('kvLkBio').addEventListener('click', unlock); $('kvLkPw').addEventListener('click', useLogin);
 
         // La huella solo puede bloquear una sesión que Firebase ya confirmó como activa.
