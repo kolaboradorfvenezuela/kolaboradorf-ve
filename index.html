@@ -5099,6 +5099,12 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             if ((!accesoReady || !acc.registroActivo) && !referralUrlPresent() && (($('registerForm') && !$('registerForm').classList.contains('hidden')) || ($('verifyCodeForm') && !$('verifyCodeForm').classList.contains('hidden')))) switchAuthMode('login');
             if ((!accesoReady || !acc.olvidoActivo) && $('forgotForm') && !$('forgotForm').classList.contains('hidden')) switchAuthMode('login');
         }
+        // Comprueba el interruptor general de mantenimiento antes de permitir registros.
+        // Esta función es utilizada por los controles de registro y verificación de código.
+        async function maintenanceIsActive() {
+            var snap = await db.collection('config').doc('mantenimiento').get();
+            return snap.exists && (snap.data() || {}).activo === true;
+        }
         async function readAccesoActual() {
             var snap = await db.collection('config').doc('acceso').get();
             var d = snap.exists ? (snap.data() || {}) : {};
