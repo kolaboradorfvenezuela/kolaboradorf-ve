@@ -7241,9 +7241,7 @@ if(!card||!photoInput)return;
 var profileData={},lastPhoto='';
 function validDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(value||'')))return null;var p=value.split('-').map(Number),d=new Date(p[0],p[1]-1,p[2]);return d.getFullYear()===p[0]&&d.getMonth()===p[1]-1&&d.getDate()===p[2]?d:null;}
 function initials(name){return String(name||'KV').trim().split(/\s+/).slice(0,2).map(function(x){return x.charAt(0).toUpperCase();}).join('')||'KV';}
-function fmtMoney(n){return '
-</html>
-+Number(n).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtMoney(n){return String.fromCharCode(36)+Number(n).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});}
 function metrics(){
 var archives=typeof cachedWeeklyArchives!=='undefined'&&Array.isArray(cachedWeeklyArchives)?cachedWeeklyArchives:[];
 var records=typeof cachedUserRecords!=='undefined'&&Array.isArray(cachedUserRecords)?cachedUserRecords:[];
