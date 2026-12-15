@@ -863,6 +863,72 @@ body.light-mode #kvProfilePage .kv-profile-page-shell{background:#fff;border-col
 @media(max-width:768px){#kvSideMenu:not(.collapsed){position:absolute!important;top:0!important;left:0!important;width:min(84vw,350px)!important;max-width:calc(100vw - 24px)!important;min-height:0!important;max-height:calc(100dvh - 125px)!important}}
 @media(prefers-reduced-motion:reduce){#kvProfilePage{animation:none!important}}
 </style>
+
+<style id="kvDashboardProfileRepair">
+:root{--kv-header-offset:88px}
+#kvHeaderSessionTimes{display:flex;align-items:center;gap:5px 12px;flex-wrap:wrap;min-width:0;color:#fee2e2;font-size:clamp(9px,.72vw,11px);font-weight:750;line-height:1.25}
+#kvHeaderSessionTimes span{white-space:nowrap;display:inline-flex;gap:4px;align-items:center}
+#kvHeaderSessionTimes b{font-variant-numeric:tabular-nums;color:#fff;font-weight:900}
+#kvHeaderNoticeSlot{display:none;flex:1 1 360px;min-width:0;max-width:none;margin:0 clamp(10px,1.8vw,28px);align-items:center;justify-content:center}
+#kvHeaderNoticeSlot #kvAviso{width:100%;max-width:100%;margin:0!important;display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 14px;border-radius:13px;font-size:clamp(10px,.8vw,12px);line-height:1.35;text-align:center;white-space:normal}
+#kvHeaderNoticeSlot #kvAviso button{display:none!important}
+@media(max-width:760px){
+ header>div{gap:8px!important}
+ #kvHeaderNoticeSlot{order:3;flex:1 0 100%;width:100%;margin:4px 0 0}
+ #authHeaderControls{width:100%;justify-content:center;flex-wrap:wrap;padding:7px 9px!important;gap:7px!important}
+ #kvHeaderSessionTimes{justify-content:center;width:100%;font-size:9px}
+}
+#kvWorkspace{align-items:start!important}
+#kvWorkspaceMain{min-width:0!important;width:100%}
+#kvSideMenu{position:sticky!important;top:calc(var(--kv-header-offset) + 8px)!important;align-self:start!important;max-height:calc(100dvh - var(--kv-header-offset) - 18px)!important;overflow-y:auto!important;overscroll-behavior:contain}
+#kvSideMenu:not(.collapsed){position:fixed!important;top:var(--kvDashTop,96px)!important;left:var(--kvDashLeft,12px)!important;bottom:auto!important;width:clamp(300px,27vw,390px)!important;max-width:min(88vw,390px)!important;height:auto!important;max-height:calc(100dvh - 104px)!important;min-height:min(510px,calc(100dvh - 104px))!important;z-index:1200!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;box-shadow:0 24px 70px rgba(0,0,0,.48)!important;transform:none!important}
+#kvDashboardUtility{display:grid!important;gap:10px!important;margin-top:auto!important;padding:18px 0 4px!important}
+#kvDashboardUtility .kv-dash-utility-card{border:1px solid rgba(148,163,184,.2);background:rgba(148,163,184,.08);border-radius:15px;padding:13px}
+#kvDashboardUtility .kv-dash-utility-label{font-size:9px;font-weight:900;letter-spacing:.12em;color:#94a3b8;text-transform:uppercase}
+#kvDashboardUtility .kv-dash-utility-value{font-size:clamp(19px,1.8vw,25px);font-weight:950;margin-top:5px;font-variant-numeric:tabular-nums}
+#kvDashboardUtility .kv-dash-utility-note{font-size:10px;color:#94a3b8;margin-top:4px}
+#kvDashboardUtility .kv-dash-utility-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:2px}
+#kvDashboardUtility .kv-dash-utility-links span{display:flex;justify-content:center;align-items:center;min-height:34px;padding:6px 4px;border:1px solid rgba(148,163,184,.16);border-radius:10px;background:rgba(148,163,184,.06);font-size:9px;font-weight:800;color:#94a3b8;text-align:center}
+#bcvWidget{display:none!important}
+#kvOfficialProfileCard{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important;overflow:hidden}
+#kvOfficialProfileCard .kv-profile-identity{display:grid!important;grid-template-columns:clamp(76px,10vw,112px) minmax(0,1fr)!important;align-items:center!important;gap:clamp(12px,2vw,24px)!important}
+#kvOfficialProfileCard .kv-profile-person{min-width:0!important;overflow-wrap:anywhere}
+#kvOfficialProfileCard .kv-profile-name-line strong{font-size:clamp(23px,3vw,38px)!important;line-height:1.08!important}
+#kvOfficialProfileCard .kv-profile-metrics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:clamp(7px,1.2vw,14px)!important}
+#kvOfficialProfileCard .kv-profile-metrics>div{min-width:0!important;overflow-wrap:anywhere}
+body.light-mode #kvOfficialProfileCard{background:linear-gradient(125deg,#f8fafc 0%,#e2e8f0 52%,#f1f5f9 100%)!important;color:#1e293b!important;border-color:#cbd5e1!important}
+body.light-mode #kvOfficialProfileCard .kv-profile-name-line strong,body.light-mode #kvOfficialProfileCard .kv-profile-metrics strong,body.light-mode #kvOfficialProfileCard .kv-profile-person>span,body.light-mode #kvOfficialProfileCard .kv-profile-person>small{color:#1e293b!important}
+body.light-mode #kvOfficialProfileCard .kv-profile-metrics>div{background:rgba(255,255,255,.62)!important;border-color:rgba(100,116,139,.2)!important}
+body.light-mode #kvOfficialProfileCard .kv-profile-metrics span,body.light-mode #kvOfficialProfileCard .kv-profile-actions small{color:#475569!important}
+@media(max-width:760px){
+ #kvOfficialProfileCard{padding:clamp(14px,4vw,20px)!important;border-radius:20px!important}
+ #kvOfficialProfileCard .kv-profile-identity{grid-template-columns:68px minmax(0,1fr)!important;gap:12px!important;margin:14px 0!important}
+ #kvOfficialProfileCard .kv-profile-avatar{width:68px!important;height:68px!important}
+ #kvOfficialProfileCard .kv-profile-name-line strong{font-size:clamp(19px,5.3vw,27px)!important}
+ #kvOfficialProfileCard .kv-profile-person>span{font-size:11px!important}
+ #kvOfficialProfileCard .kv-profile-person>small{font-size:10px!important;overflow-wrap:anywhere}
+ #kvOfficialProfileCard .kv-profile-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #kvOfficialProfileCard .kv-profile-metrics>div{padding:10px 8px!important}
+ #kvOfficialProfileCard .kv-profile-metrics>div>span{font-size:8px!important;line-height:1.25!important}
+ #kvOfficialProfileCard .kv-profile-metrics>div>strong{font-size:clamp(17px,4.8vw,23px)!important}
+}
+@media(max-width:380px){
+ #kvOfficialProfileCard .kv-profile-identity{grid-template-columns:58px minmax(0,1fr)!important}
+ #kvOfficialProfileCard .kv-profile-avatar{width:58px!important;height:58px!important}
+ #kvOfficialProfileCard .kv-profile-name-line strong{font-size:18px!important}
+ #kvOfficialProfileCard .kv-profile-metrics>div>span{font-size:7px!important}
+ #kvHeaderSessionTimes{font-size:8px}
+}
+#kvProfilePage{width:100%;min-width:0}
+#kvProfilePage.kv-profile-page-active{display:block!important}
+#kvProfilePage .kv-profile-page-shell{width:100%;max-width:none;min-height:calc(100vh - 150px);background:var(--kv-panel,#0f172a);border:1px solid rgba(148,163,184,.2);border-radius:22px;padding:clamp(18px,2.5vw,30px);box-shadow:0 18px 44px rgba(0,0,0,.16)}
+#kvProfilePage .kv-profile-page-form{position:static!important;inset:auto!important;transform:none!important}
+#settingsModal:not(.hidden){display:none!important;visibility:hidden!important;pointer-events:none!important}
+@media(max-width:768px){
+ #kvSideMenu:not(.collapsed){left:8px!important;width:min(88vw,360px)!important;max-width:calc(100vw - 16px)!important;min-height:0!important;max-height:calc(100dvh - 96px)!important}
+}
+@media(prefers-reduced-motion:reduce){#kvProfilePage{animation:none!important}}
+</style>
 </head>
 <body id="appBody" class="text-slate-100 min-h-screen flex flex-col selection:bg-red-600 selection:text-white transition-colors duration-300">
 
@@ -879,6 +945,7 @@ body.light-mode #kvProfilePage .kv-profile-page-shell{background:#fff;border-col
             <div class="flex items-center gap-3">
                 <div id="authHeaderControls" class="hidden flex items-center gap-3 bg-slate-950/30 px-4 py-2 rounded-2xl border border-red-600/30 backdrop-blur-md">
                     <span id="userHeaderBadge" class="text-xs bg-red-600/30 text-red-200 px-3 py-1 rounded-xl font-semibold border border-red-500/30"></span>
+                    <div id="kvHeaderSessionTimes" class="kv-header-session-times"><span>Hora <b id="kvProfileCurrentTime">--:--:--</b></span><span>Último ingreso <b id="kvProfileLastLogin">Consultando…</b></span></div>
                     <button onclick="logoutApp()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl transition font-semibold border border-slate-700 shadow">Cerrar Sesión</button>
                 </div>
             </div>
@@ -1089,7 +1156,7 @@ body.light-mode #kvProfilePage .kv-profile-page-shell{background:#fff;border-col
                     <div class="kv-profile-person">
                         <div class="kv-profile-name-line"><strong id="kvProfileName">Colaborador</strong></div>
                         <span id="kvProfileRole">Colaborador</span>
-                        <small id="kvProfileEmail"></small><input id="kvProfilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp" style="display:none"><div class="kv-profile-live-times"><span>🕒 <b id="kvProfileCurrentTime">--:--:--</b></span><span>Último ingreso: <b id="kvProfileLastLogin">Consultando…</b></span></div>
+                        <small id="kvProfileEmail"></small><input id="kvProfilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp" style="display:none">
                         <small id="kvProfileAnniversaryMessage" class="kv-profile-anniversary-message"></small>
                     </div>
                 </div>
@@ -4644,13 +4711,21 @@ body.light-mode #kvProfilePage .kv-profile-page-shell{background:#fff;border-col
         if (mv) mv.insertBefore(av, mv.firstChild);
         function renderAviso() {
             var a = aviso, t = today();
-            var ok = a && a.activo && a.texto && (!a.desde || t >= a.desde) && (!a.hasta || t <= a.hasta);
-            var seen = false; try { seen = a && localStorage.getItem('kv_aviso_visto') === String(a.id); } catch (e) {}
-            if (!ok || seen) { av.style.display = 'none'; return; }
-            av.className = 'kv-av kv-av-' + (a.tipo === 'urgent' || a.tipo === 'warn' ? a.tipo : 'info'); av.style.display = 'flex';
+            var ok = !!(a && a.activo && a.texto && (!a.desde || t >= a.desde) && (!a.hasta || t <= a.hasta));
+            var slot = $('kvHeaderNoticeSlot');
+            if (!ok) {
+                av.style.display = 'none';
+                if (slot && av.parentNode === slot) slot.style.display = 'none';
+                return;
+            }
+            av.className = 'kv-av kv-av-' + (a.tipo === 'urgent' || a.tipo === 'warn' ? a.tipo : 'info');
             $('kvAvisoTx').textContent = a.texto;
+            var closeButton = av.querySelector('button');
+            if (closeButton) closeButton.remove();
+            if (slot && av.parentNode !== slot) slot.appendChild(av);
+            av.style.display = 'flex';
+            if (slot) slot.style.display = 'flex';
         }
-        av.querySelector('button').addEventListener('click', function () { try { localStorage.setItem('kv_aviso_visto', String(aviso && aviso.id)); } catch (e) {} av.style.display = 'none'; });
         function startAv() { stopAv(); try { unsubAv = db.collection('config').doc('aviso').onSnapshot(function (s) { aviso = s.exists ? s.data() : null; renderAviso(); renderAvAdmin(); }, function () {}); } catch (e) {} }
         function stopAv() { if (unsubAv) { unsubAv(); unsubAv = null; } aviso = null; renderAviso(); }
         setInterval(renderAviso, 60000);
@@ -7463,58 +7538,166 @@ window.kvRefreshOfficialProfile=function(){if(profileData&&Object.keys(profileDa
 </script>
 <script id="kvDashboardProfileRuntime">
 (function(){
+'use strict';
 var $=function(id){return document.getElementById(id);};
 function moveAnnouncement(){
- var slot=$("kvHeaderNoticeSlot");if(!slot)return;
- var nodes=Array.prototype.slice.call(document.querySelectorAll("body *"));
- var match=nodes.filter(function(el){if(!el||el===slot||slot.contains(el)||el.children.length>4)return false;var t=(el.innerText||el.textContent||"").replace(/\s+/g," ").trim().toLowerCase();return t.indexOf("solo se reflejan los montos generados por incentivos")>=0;}).sort(function(a,b){return (a.innerText||a.textContent||"").length-(b.innerText||b.textContent||"").length;})[0];
- if(!match)return;var box=match;
- for(var i=0;i<5&&box.parentElement;i++){if(/rounded|border|shadow|alert|notice|banner/i.test(String(box.className||"")))break;box=box.parentElement;}
- if(box.closest("#kvHeaderNoticeSlot"))return;box.classList.add("kv-moved-header-notice");
- Array.prototype.forEach.call(box.querySelectorAll("button"),function(b){var t=(b.innerText||b.textContent||"").trim();if(t==="×"||t==="✕"||t==="x"||/cerrar|dismiss/i.test((b.getAttribute("aria-label")||"")+" "+(b.title||"")))b.style.display="none";});
- slot.appendChild(box);slot.style.display="flex";
+ var slot=$('kvHeaderNoticeSlot'),notice=$('kvAviso');
+ if(!slot||!notice)return;
+ if(notice.parentNode!==slot)slot.appendChild(notice);
+ var visible=notice.style.display!=='none'&&!!(($('kvAvisoTx')||{}).textContent||'').trim();
+ slot.style.display=visible?'flex':'none';
 }
 function setupProfile(){
- var menu=$("kvSideMenu"),main=$("kvWorkspaceMain"),modal=$("settingsModal");if(!menu||!main||!modal||$("kvProfilePage"))return false;
- var page=document.createElement("section");page.id="kvProfilePage";page.setAttribute("aria-label","Perfil del colaborador");
- page.innerHTML="<div class=\"kv-profile-page-shell\"><div class=\"kv-profile-page-heading\"><div><h2>Mi perfil</h2><p>Consulta y administra la información de tu cuenta.</p></div><button type=\"button\" class=\"kv-profile-page-back\" id=\"kvProfileBack\">Volver a Inicio</button></div><div class=\"kv-profile-page-photo\"><div id=\"kvProfilePageAvatar\" class=\"kv-profile-avatar\"></div><div><strong style=\"display:block;font-size:15px;font-weight:900\">Fotografía de perfil</strong><p style=\"font-size:11px;color:#94a3b8;margin:4px 0 10px\">Ajusta el encuadre antes de guardar tu fotografía.</p><label for=\"kvProfilePhotoInput\">Cambiar fotografía</label></div></div><div id=\"kvProfilePageForm\"></div></div>";
+ var menu=$('kvSideMenu'),main=$('kvWorkspaceMain'),modal=$('settingsModal');
+ if(!menu||!main||!modal)return false;
+ if($('kvProfilePage'))return true;
+ var page=document.createElement('section');
+ page.id='kvProfilePage';page.setAttribute('aria-label','Perfil del colaborador');
+ page.innerHTML='<div class="kv-profile-page-shell"><div class="kv-profile-page-heading"><div><h2>Mi perfil</h2><p>Consulta y administra la información de tu cuenta.</p></div><button type="button" class="kv-profile-page-back" id="kvProfileBack">Volver a Inicio</button></div><div class="kv-profile-page-photo"><div id="kvProfilePageAvatar" class="kv-profile-avatar"></div><div><strong style="display:block;font-size:15px;font-weight:900">Fotografía de perfil</strong><p style="font-size:11px;color:#94a3b8;margin:4px 0 10px">Ajusta el encuadre antes de guardar tu fotografía.</p><label for="kvProfilePhotoInput">Cambiar fotografía</label></div></div><div id="kvProfilePageForm"></div></div>';
  main.appendChild(page);
- var content=modal.firstElementChild,form=$("kvProfilePageForm");
- if(content&&form){content.classList.add("kv-profile-page-form");content.style.cssText="width:100%;max-width:none;max-height:none;height:auto;overflow:visible;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none";form.appendChild(content);}
- modal.classList.add("hidden");modal.style.display="none";
- var input=$("kvProfilePhotoInput");if(input){var label=page.querySelector("label[for=kvProfilePhotoInput]");label.appendChild(input);input.style.display="none";}
- function syncAvatar(){var src=$("kvProfileAvatar"),dst=$("kvProfilePageAvatar");if(src&&dst)dst.innerHTML=src.innerHTML;}
- function back(){page.classList.remove("kv-profile-page-active");if(typeof window.kvWTab==="function")window.kvWTab("op");menu.querySelectorAll("button[data-action=profile]").forEach(function(b){b.classList.remove("active");});window.scrollTo({top:0,behavior:"smooth"});}
- $("kvProfileBack").addEventListener("click",back);
- menu.addEventListener("click",function(e){var b=e.target.closest("button[data-action=profile]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();openProfile();},true);
- var oldTab=window.kvWTab;if(typeof oldTab==="function")window.kvWTab=function(t){page.classList.remove("kv-profile-page-active");menu.querySelectorAll("button[data-action=profile]").forEach(function(b){b.classList.remove("active");});return oldTab.apply(this,arguments);};
- var oldOpen=window.openSettings;if(typeof oldOpen==="function")window.openSettings=async function(){var result=await oldOpen.apply(this,arguments);modal.classList.add("hidden");modal.style.display="none";return result;};
- var oldClose=window.closeSettings;window.closeSettings=function(){modal.classList.add("hidden");modal.style.display="none";if(page.classList.contains("kv-profile-page-active"))back();else if(typeof oldClose==="function")oldClose.apply(this,arguments);};
- async function openProfile(){if(typeof window.openSettings==="function")await window.openSettings();modal.classList.add("hidden");modal.style.display="none";["kvOfficialProfileCard","weekSummary","vacationAlert","operationalContainer","kvPaneCalc","kvPaneSop","kvPaneReports"].forEach(function(id){var el=$(id);if(el)el.classList.add("kv-hide-tab");});var tabs=$("kvWTabs");if(tabs)tabs.classList.add("kv-tabs-hidden");page.classList.add("kv-profile-page-active");menu.querySelectorAll("button[data-w]").forEach(function(b){b.classList.remove("active");});var pb=menu.querySelector("button[data-action=profile]");if(pb)pb.classList.add("active");syncAvatar();if(typeof window.kvRefreshOfficialProfile==="function")await window.kvRefreshOfficialProfile();window.scrollTo({top:0,behavior:"smooth"});}
- window.kvShowProfile=openProfile;return true;
+ var content=modal.firstElementChild,form=$('kvProfilePageForm');
+ if(content&&form){
+  content.classList.add('kv-profile-page-form');
+  content.style.cssText='position:static!important;inset:auto!important;transform:none!important;width:100%;max-width:none;max-height:none;height:auto;overflow:visible;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;display:flex;flex-direction:column;gap:16px';
+  form.appendChild(content);
+ }
+ modal.classList.add('hidden');modal.style.display='none';modal.setAttribute('aria-hidden','true');
+ var input=$('kvProfilePhotoInput');
+ if(input){var label=page.querySelector('label[for="kvProfilePhotoInput"]');if(label)label.appendChild(input);input.style.display='none';}
+ function syncAvatar(){var src=$('kvProfileAvatar'),dst=$('kvProfilePageAvatar');if(src&&dst)dst.innerHTML=src.innerHTML;}
+ function hideWorkSections(){
+  ['kvOfficialProfileCard','weekSummary','vacationAlert','operationalContainer','kvPaneCalc','kvPaneSop','kvPaneReports'].forEach(function(id){var el=$(id);if(el)el.classList.add('kv-hide-tab');});
+  var tabs=$('kvWTabs');if(tabs)tabs.classList.add('kv-tabs-hidden');
+ }
+ function back(){
+  page.classList.remove('kv-profile-page-active');
+  if(typeof window.kvWTab==='function')window.kvWTab('op');
+  menu.querySelectorAll('button[data-action="profile"]').forEach(function(b){b.classList.remove('active');});
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ $('kvProfileBack').addEventListener('click',back);
+ // Keep the existing account loader/saver, but render its fields inside the real Profile page.
+ var baseOpen=window.openSettings;
+ menu.addEventListener('click',function(e){
+  var b=e.target.closest('button[data-action="profile"]');if(!b)return;
+  e.preventDefault();e.stopImmediatePropagation();openProfile();
+ },true);
+ var oldTab=window.kvWTab;
+ if(typeof oldTab==='function')window.kvWTab=function(t){
+  page.classList.remove('kv-profile-page-active');
+  menu.querySelectorAll('button[data-action="profile"]').forEach(function(b){b.classList.remove('active');});
+  return oldTab.apply(this,arguments);
+ };
+ var oldClose=window.closeSettings;
+ window.closeSettings=function(){
+  modal.classList.add('hidden');modal.style.display='none';
+  if(page.classList.contains('kv-profile-page-active'))back();
+  else if(typeof oldClose==='function')oldClose.apply(this,arguments);
+ };
+ async function openProfile(){
+  if(typeof baseOpen==='function')await baseOpen.apply(window,[]);
+  modal.classList.add('hidden');modal.style.display='none';modal.setAttribute('aria-hidden','true');
+  hideWorkSections();
+  page.classList.add('kv-profile-page-active');
+  menu.querySelectorAll('button[data-w]').forEach(function(b){b.classList.remove('active');});
+  var pb=menu.querySelector('button[data-action="profile"]');if(pb)pb.classList.add('active');
+  if(typeof window.kvRefreshOfficialProfile==='function')await window.kvRefreshOfficialProfile();
+  syncAvatar();
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ window.kvShowProfile=openProfile;
+ return true;
 }
 function setupDashboard(){
- var menu=$("kvSideMenu");if(!menu||menu.dataset.finalHover)return;menu.dataset.finalHover="1";
- var toggle=$("kvSideToggle"),timer=null,pinned=false;
- function rateRefresh(){if(typeof window.kvWTab==="function"){window.kvWTab("calc");window.kvWTab("op");}}
- function open(){clearTimeout(timer);menu.classList.remove("collapsed");if(toggle)toggle.setAttribute("aria-expanded","true");}
- function close(){clearTimeout(timer);if(!pinned){menu.classList.add("collapsed");if(toggle)toggle.setAttribute("aria-expanded","false");}}
- if(toggle)toggle.addEventListener("click",function(e){e.preventDefault();e.stopImmediatePropagation();pinned=!pinned;if(pinned)open();else close();},true);
- menu.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){pinned=false;open();}});menu.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"&&!pinned)timer=setTimeout(close,220);});
- menu.addEventListener("focusin",open);menu.addEventListener("focusout",function(e){if(!menu.contains(e.relatedTarget)&&!pinned)close();});
- document.addEventListener("pointerdown",function(e){if(!menu.contains(e.target)){pinned=false;close();}},true);document.addEventListener("keydown",function(e){if(e.key==="Escape"){pinned=false;close();}});
- var utility=document.createElement("div");utility.id="kvDashboardUtility";utility.innerHTML="<div class=\"kv-dash-utility-card\"><div class=\"kv-dash-utility-label\">Tasa BCV</div><div class=\"kv-dash-utility-value\" id=\"kvDashboardRate\">Consultando…</div><div class=\"kv-dash-utility-note\">Referencia para la calculadora USD ⇄ Bs.</div></div><div class=\"kv-dash-utility-card\"><div class=\"kv-dash-utility-label\">Hora de Venezuela</div><div class=\"kv-dash-utility-value\" id=\"kvDashboardClock\">--:--:--</div><div class=\"kv-dash-utility-note\" id=\"kvDashboardDate\">Actualizando fecha…</div></div>";menu.appendChild(utility);
- var source=$("calcRate"),dest=$("kvDashboardRate");function copyRate(){if(source&&dest){var t=(source.textContent||"").trim();if(t&&t!=="--")dest.textContent=t;}}
- if(source){new MutationObserver(copyRate).observe(source,{childList:true,subtree:true,characterData:true});copyRate();}
- function clock(){var now=new Date(),c=$("kvDashboardClock"),d=$("kvDashboardDate");if(c)c.textContent=new Intl.DateTimeFormat("es-VE",{timeZone:"America/Caracas",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(now);if(d)d.textContent=new Intl.DateTimeFormat("es-VE",{timeZone:"America/Caracas",weekday:"long",day:"2-digit",month:"long",year:"numeric"}).format(now);}
- clock();setInterval(clock,1000);setTimeout(rateRefresh,900);
+ var menu=$('kvSideMenu');if(!menu||menu.dataset.kvDashboardReady)return;
+ menu.dataset.kvDashboardReady='1';
+ var toggle=$('kvSideToggle'),timer=null,pinned=false;
+ function setExpanded(value){
+  clearTimeout(timer);
+  if(value){
+   var rect=menu.getBoundingClientRect();
+   menu.style.setProperty('--kvDashTop',Math.max(78,rect.top)+'px');
+   menu.style.setProperty('--kvDashLeft',Math.max(8,rect.left)+'px');
+   menu.classList.remove('collapsed');
+   if(toggle)toggle.setAttribute('aria-expanded','true');
+  }else if(!pinned){
+   menu.classList.add('collapsed');
+   if(toggle)toggle.setAttribute('aria-expanded','false');
+  }
+ }
+ if(toggle)toggle.addEventListener('click',function(e){
+  e.preventDefault();e.stopImmediatePropagation();
+  pinned=!pinned;setExpanded(pinned);
+ },true);
+ menu.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){pinned=false;setExpanded(true);}});
+ menu.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!pinned)timer=setTimeout(function(){setExpanded(false);},260);});
+ menu.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'&&e.target===toggle){pinned=!pinned;setExpanded(pinned);}});
+ menu.addEventListener('focusin',function(){setExpanded(true);});
+ menu.addEventListener('focusout',function(e){if(!menu.contains(e.relatedTarget)&&!pinned)setExpanded(false);});
+ document.addEventListener('pointerdown',function(e){if(!menu.contains(e.target)){pinned=false;setExpanded(false);}},true);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'){pinned=false;setExpanded(false);}});
+ // The collapsed menu remains sticky in the viewport while scrolling. Expanded mode overlays from that same anchor.
+ function reposition(){if(!menu.classList.contains('collapsed')){var r=menu.getBoundingClientRect();menu.style.setProperty('--kvDashTop',Math.max(78,Math.min(r.top,window.innerHeight-180))+'px');}}
+ window.addEventListener('scroll',reposition,{passive:true});window.addEventListener('resize',reposition);
+ var utility=$('kvDashboardUtility');
+ if(!utility){
+  utility=document.createElement('div');utility.id='kvDashboardUtility';
+  utility.innerHTML='<div class="kv-dash-utility-card"><div class="kv-dash-utility-label"><span aria-hidden="true">💱</span> Tasa oficial BCV</div><div class="kv-dash-utility-value" id="kvDashboardRate">Consultando…</div><div class="kv-dash-utility-note" id="kvDashboardRateUpdated">Dato oficial actualizado</div></div><div class="kv-dash-utility-card"><div class="kv-dash-utility-label"><span aria-hidden="true">🕒</span> Hora de Venezuela</div><div class="kv-dash-utility-value" id="kvDashboardClock">--:--:--</div><div class="kv-dash-utility-note" id="kvDashboardDate">Actualizando fecha…</div></div><div class="kv-dash-utility-links"><span>⌂ Inicio</span><span>▦ Operatividad</span><span>▤ Reportes</span></div>';
+  menu.appendChild(utility);
+ }
+ var source=$('bcvRate'),updated=$('bcvUpdated'),dest=$('kvDashboardRate'),destUpdated=$('kvDashboardRateUpdated');
+ function copyRate(){
+  if(source&&dest){
+   var value=(source.textContent||'').trim();
+   if(value&&value!=='--'&&value!=='--,--')dest.textContent='Bs. '+value;
+  }
+  if(updated&&destUpdated){var u=(updated.textContent||'').trim();if(u)destUpdated.textContent=u;}
+ }
+ if(source){copyRate();if(!menu.dataset.kvRateObserver){new MutationObserver(copyRate).observe(source,{childList:true,subtree:true,characterData:true});menu.dataset.kvRateObserver='1';}}
+ if(updated&&!menu.dataset.kvRateMetaObserver){new MutationObserver(copyRate).observe(updated,{childList:true,subtree:true,characterData:true});menu.dataset.kvRateMetaObserver='1';}
+ // Hide the old floating widget; its existing updater remains active and feeds the dashboard.
+ var floating=$('bcvWidget');if(floating)floating.style.display='none';
+ function clock(){
+  var now=new Date(),c=$('kvDashboardClock'),d=$('kvDashboardDate');
+  if(c)c.textContent=new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
+  if(d)d.textContent=new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now);
+ }
+ clock();if(!menu.dataset.kvClockStarted){setInterval(clock,1000);menu.dataset.kvClockStarted='1';}
 }
-function setupClock(){var current=$("kvProfileCurrentTime"),last=$("kvProfileLastLogin");if(!current)return;function update(){var now=new Date();current.textContent=new Intl.DateTimeFormat("es-VE",{timeZone:"America/Caracas",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(now);if(last&&last.textContent==="Consultando…"){var au=window.firebase&&firebase.auth&&firebase.auth().currentUser,stamp=au&&au.metadata&&au.metadata.lastSignInTime;last.textContent=stamp?new Intl.DateTimeFormat("es-VE",{timeZone:"America/Caracas",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:true}).format(new Date(stamp)):"No disponible";}}update();setInterval(update,1000);}
-function setupVacation(){var fn=window.toggleVacationMode;if(typeof fn!=="function"||fn.kvVacationPatched)return;var wrapped=function(){var result=fn.apply(this,arguments);var days=$("wkDays");if(days)days.classList.toggle("hidden",!!window.isVacation);return result;};wrapped.kvVacationPatched=true;window.toggleVacationMode=wrapped;var b=$("btnVacationToggle");if(b)b.addEventListener("click",function(){setTimeout(function(){var d=$("wkDays");if(d)d.classList.toggle("hidden",String(b.textContent||"").toLowerCase().indexOf("ya regresé")>=0);},0);});}
-function init(){moveAnnouncement();if(setupProfile()){setupDashboard();setupClock();setupVacation();}}
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
-var observer=new MutationObserver(function(){moveAnnouncement();if(!$("kvProfilePage"))init();});observer.observe(document.documentElement,{childList:true,subtree:true});
-setTimeout(init,800);setTimeout(init,1800);setTimeout(init,3200);
+function setupClock(){
+ var current=$('kvProfileCurrentTime'),last=$('kvProfileLastLogin');if(!current)return;
+ function update(){
+  var now=new Date();
+  current.textContent=new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
+  var au=window.firebase&&firebase.auth&&firebase.auth().currentUser,stamp=au&&au.metadata&&au.metadata.lastSignInTime;
+  if(last&&stamp)last.textContent=new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true}).format(new Date(stamp));
+  else if(last&&!stamp&&last.textContent==='Consultando…')last.textContent='No disponible';
+ }
+ update();if(!document.documentElement.dataset.kvHeaderClockStarted){setInterval(update,1000);document.documentElement.dataset.kvHeaderClockStarted='1';}
+}
+function setupVacation(){
+ var fn=window.toggleVacationMode;if(typeof fn!=='function'||fn.kvVacationPatched)return;
+ var wrapped=function(){
+  var result=fn.apply(this,arguments);
+  var days=$('wkDays'),button=$('btnVacationToggle');
+  var away=!!(button&&/ya regresé/i.test(button.textContent||''));
+  if(days)days.classList.toggle('hidden',away);
+  return result;
+ };
+ wrapped.kvVacationPatched=true;window.toggleVacationMode=wrapped;
+ var b=$('btnVacationToggle');if(b)b.addEventListener('click',function(){setTimeout(function(){var d=$('wkDays');if(d)d.classList.toggle('hidden',/ya regresé/i.test(b.textContent||''));},0);});
+}
+function init(){
+ moveAnnouncement();
+ setupProfile();
+ setupDashboard();
+ setupClock();
+ setupVacation();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+var observer=new MutationObserver(function(){moveAnnouncement();if(!$('kvProfilePage'))init();});
+observer.observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(init,500);setTimeout(init,1400);setTimeout(init,2800);
 })();
 </script>
 </body>
