@@ -7631,7 +7631,7 @@ function setupDashboard(){
  },true);
  menu.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){pinned=false;setExpanded(true);}});
  menu.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!pinned)timer=setTimeout(function(){setExpanded(false);},260);});
- menu.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'&&e.target===toggle){pinned=!pinned;setExpanded(pinned);}});
+ // En teléfonos el botón usa el evento click; no duplicamos la acción con pointerdown.
  menu.addEventListener('focusin',function(){setExpanded(true);});
  menu.addEventListener('focusout',function(e){if(!menu.contains(e.relatedTarget)&&!pinned)setExpanded(false);});
  document.addEventListener('pointerdown',function(e){if(!menu.contains(e.target)){pinned=false;setExpanded(false);}},true);
