@@ -7462,35 +7462,58 @@ window.kvRefreshOfficialProfile=function(){if(profileData&&Object.keys(profileDa
 </script>
 <script id="kvDashboardProfileRuntime">
 (function(){
- function moveAnnouncement(){
-  var slot=document.getElementById('kvHeaderNoticeSlot');if(!slot||slot.dataset.filled)return;
-  var nodes=Array.prototype.slice.call(document.querySelectorAll('body *'));
-  var match=nodes.filter(function(el){if(!el||el===slot||slot.contains(el)||el.children.length>3)return false;var t=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim().toLowerCase();return t.indexOf('solo se reflejan los montos generados por incentivos')>=0;}).sort(function(a,b){return (a.innerText||a.textContent||'').length-(b.innerText||b.textContent||'').length;})[0];
-  if(!match)return;var box=match;
-  for(var i=0;i<4&&box.parentElement;i++){if(/rounded|border|shadow|alert|notice|banner/i.test(String(box.className||'')))break;box=box.parentElement;}
-  if(box.closest('#kvHeaderNoticeSlot'))return;box.classList.add('kv-moved-header-notice');slot.appendChild(box);slot.style.display='block';slot.dataset.filled='1';
- }
- function init(){
-  var menu=document.getElementById('kvSideMenu');
-  if(menu&&!menu.dataset.refined){
-   menu.dataset.refined='1';var toggle=document.getElementById('kvSideToggle'),timer=null,pinned=false;
-   function open(){clearTimeout(timer);menu.classList.remove('collapsed');if(toggle)toggle.setAttribute('aria-expanded','true');}
-   function close(){clearTimeout(timer);if(!pinned){menu.classList.add('collapsed');if(toggle)toggle.setAttribute('aria-expanded','false');}}
-   if(toggle)toggle.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();pinned=!pinned;if(pinned)open();else close();},true);
-   menu.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){pinned=false;open();}});
-   menu.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!pinned)timer=setTimeout(close,180);});
-   menu.addEventListener('focusin',open);menu.addEventListener('focusout',function(e){if(!menu.contains(e.relatedTarget)&&!pinned)close();});
-   document.addEventListener('pointerdown',function(e){if(!menu.contains(e.target)){pinned=false;close();}},true);
-   document.addEventListener('keydown',function(e){if(e.key==='Escape'){pinned=false;close();}});
-   menu.addEventListener('click',function(e){if(e.target.closest('button[data-w],button[data-action]')){pinned=false;setTimeout(close,0);}});
-   menu.classList.add('collapsed');if(toggle)toggle.setAttribute('aria-expanded','false');
-  }
-  var modal=document.getElementById('settingsModal');if(modal&&!modal.dataset.fullscreenKey){modal.dataset.fullscreenKey='1';modal.addEventListener('click',function(e){if(e.target===modal&&typeof window.closeSettings==='function')window.closeSettings();});}
-  moveAnnouncement();
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
- var observer=new MutationObserver(moveAnnouncement);observer.observe(document.documentElement,{childList:true,subtree:true});
- setTimeout(init,700);setTimeout(init,1800);
+var $=function(id){return document.getElementById(id);};
+function moveAnnouncement(){
+ var slot=$("kvHeaderNoticeSlot");if(!slot)return;
+ var nodes=Array.prototype.slice.call(document.querySelectorAll("body *"));
+ var match=nodes.filter(function(el){if(!el||el===slot||slot.contains(el)||el.children.length>4)return false;var t=(el.innerText||el.textContent||"").replace(/\s+/g," ").trim().toLowerCase();return t.indexOf("solo se reflejan los montos generados por incentivos")>=0;}).sort(function(a,b){return (a.innerText||a.textContent||"").length-(b.innerText||b.textContent||"").length;})[0];
+ if(!match)return;var box=match;
+ for(var i=0;i<5&&box.parentElement;i++){if(/rounded|border|shadow|alert|notice|banner/i.test(String(box.className||"")))break;box=box.parentElement;}
+ if(box.closest("#kvHeaderNoticeSlot"))return;box.classList.add("kv-moved-header-notice");
+ Array.prototype.forEach.call(box.querySelectorAll("button"),function(b){var t=(b.innerText||b.textContent||"").trim();if(t==="×"||t==="✕"||t==="x"||/cerrar|dismiss/i.test((b.getAttribute("aria-label")||"")+" "+(b.title||"")))b.style.display="none";});
+ slot.appendChild(box);slot.style.display="flex";
+}
+function setupProfile(){
+ var menu=$("kvSideMenu"),main=$("kvWorkspaceMain"),modal=$("settingsModal");if(!menu||!main||!modal||$("kvProfilePage"))return false;
+ var page=document.createElement("section");page.id="kvProfilePage";page.setAttribute("aria-label","Perfil del colaborador");
+ page.innerHTML="<div class=\"kv-profile-page-shell\"><div class=\"kv-profile-page-heading\"><div><h2>Mi perfil</h2><p>Consulta y administra la información de tu cuenta.</p></div><button type=\"button\" class=\"kv-profile-page-back\" id=\"kvProfileBack\">Volver a Inicio</button></div><div class=\"kv-profile-page-photo\"><div id=\"kvProfilePageAvatar\" class=\"kv-profile-avatar\"></div><div><strong style=\"display:block;font-size:15px;font-weight:900\">Fotografía de perfil</strong><p style=\"font-size:11px;color:#94a3b8;margin:4px 0 10px\">Ajusta el encuadre antes de guardar tu fotografía.</p><label for=\"kvProfilePhotoInput\">Cambiar fotografía</label></div></div><div id=\"kvProfilePageForm\"></div></div>";
+ main.appendChild(page);
+ var content=modal.firstElementChild,form=$("kvProfilePageForm");
+ if(content&&form){content.classList.add("kv-profile-page-form");content.style.cssText="width:100%;max-width:none;max-height:none;height:auto;overflow:visible;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none";form.appendChild(content);}
+ modal.classList.add("hidden");modal.style.display="none";
+ var input=$("kvProfilePhotoInput");if(input){var label=page.querySelector("label[for=kvProfilePhotoInput]");label.appendChild(input);input.style.display="none";}
+ function syncAvatar(){var src=$("kvProfileAvatar"),dst=$("kvProfilePageAvatar");if(src&&dst)dst.innerHTML=src.innerHTML;}
+ function back(){page.classList.remove("kv-profile-page-active");if(typeof window.kvWTab==="function")window.kvWTab("op");menu.querySelectorAll("button[data-action=profile]").forEach(function(b){b.classList.remove("active");});window.scrollTo({top:0,behavior:"smooth"});}
+ $("kvProfileBack").addEventListener("click",back);
+ menu.addEventListener("click",function(e){var b=e.target.closest("button[data-action=profile]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();openProfile();},true);
+ var oldTab=window.kvWTab;if(typeof oldTab==="function")window.kvWTab=function(t){page.classList.remove("kv-profile-page-active");menu.querySelectorAll("button[data-action=profile]").forEach(function(b){b.classList.remove("active");});return oldTab.apply(this,arguments);};
+ var oldOpen=window.openSettings;if(typeof oldOpen==="function")window.openSettings=async function(){var result=await oldOpen.apply(this,arguments);modal.classList.add("hidden");modal.style.display="none";return result;};
+ var oldClose=window.closeSettings;window.closeSettings=function(){modal.classList.add("hidden");modal.style.display="none";if(page.classList.contains("kv-profile-page-active"))back();else if(typeof oldClose==="function")oldClose.apply(this,arguments);};
+ async function openProfile(){if(typeof window.openSettings==="function")await window.openSettings();modal.classList.add("hidden");modal.style.display="none";["kvOfficialProfileCard","weekSummary","vacationAlert","operationalContainer","kvPaneCalc","kvPaneSop","kvPaneReports"].forEach(function(id){var el=$(id);if(el)el.classList.add("kv-hide-tab");});var tabs=$("kvWTabs");if(tabs)tabs.classList.add("kv-tabs-hidden");page.classList.add("kv-profile-page-active");menu.querySelectorAll("button[data-w]").forEach(function(b){b.classList.remove("active");});var pb=menu.querySelector("button[data-action=profile]");if(pb)pb.classList.add("active");syncAvatar();if(typeof window.kvRefreshOfficialProfile==="function")await window.kvRefreshOfficialProfile();window.scrollTo({top:0,behavior:"smooth"});}
+ window.kvShowProfile=openProfile;return true;
+}
+function setupDashboard(){
+ var menu=$("kvSideMenu");if(!menu||menu.dataset.finalHover)return;menu.dataset.finalHover="1";
+ var toggle=$("kvSideToggle"),timer=null,pinned=false;
+ function rateRefresh(){if(typeof window.kvWTab==="function"){window.kvWTab("calc");window.kvWTab("op");}}
+ function open(){clearTimeout(timer);menu.classList.remove("collapsed");if(toggle)toggle.setAttribute("aria-expanded","true");}
+ function close(){clearTimeout(timer);if(!pinned){menu.classList.add("collapsed");if(toggle)toggle.setAttribute("aria-expanded","false");}}
+ if(toggle)toggle.addEventListener("click",function(e){e.preventDefault();e.stopImmediatePropagation();pinned=!pinned;if(pinned)open();else close();},true);
+ menu.addEventListener("pointerenter",function(e){if(e.pointerType==="mouse"){pinned=false;open();}});menu.addEventListener("pointerleave",function(e){if(e.pointerType==="mouse"&&!pinned)timer=setTimeout(close,220);});
+ menu.addEventListener("focusin",open);menu.addEventListener("focusout",function(e){if(!menu.contains(e.relatedTarget)&&!pinned)close();});
+ document.addEventListener("pointerdown",function(e){if(!menu.contains(e.target)){pinned=false;close();}},true);document.addEventListener("keydown",function(e){if(e.key==="Escape"){pinned=false;close();}});
+ var utility=document.createElement("div");utility.id="kvDashboardUtility";utility.innerHTML="<div class=\"kv-dash-utility-card\"><div class=\"kv-dash-utility-label\">Tasa BCV</div><div class=\"kv-dash-utility-value\" id=\"kvDashboardRate\">Consultando…</div><div class=\"kv-dash-utility-note\">Referencia para la calculadora USD ⇄ Bs.</div></div><div class=\"kv-dash-utility-card\"><div class=\"kv-dash-utility-label\">Hora de Venezuela</div><div class=\"kv-dash-utility-value\" id=\"kvDashboardClock\">--:--:--</div><div class=\"kv-dash-utility-note\" id=\"kvDashboardDate\">Actualizando fecha…</div></div>";menu.appendChild(utility);
+ var source=$("calcRate"),dest=$("kvDashboardRate");function copyRate(){if(source&&dest){var t=(source.textContent||"").trim();if(t&&t!=="--")dest.textContent=t;}}
+ if(source){new MutationObserver(copyRate).observe(source,{childList:true,subtree:true,characterData:true});copyRate();}
+ function clock(){var now=new Date(),c=$("kvDashboardClock"),d=$("kvDashboardDate");if(c)c.textContent=new Intl.DateTimeFormat("es-VE",{timeZone:"America/Caracas",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(now);if(d)d.textContent=new Intl.DateTimeFormat("es-VE",{timeZone:"America/Caracas",weekday:"long",day:"2-digit",month:"long",year:"numeric"}).format(now);}
+ clock();setInterval(clock,1000);setTimeout(rateRefresh,900);
+}
+function setupClock(){var current=$("kvProfileCurrentTime"),last=$("kvProfileLastLogin");if(!current)return;function update(){var now=new Date();current.textContent=new Intl.DateTimeFormat("es-VE",{timeZone:"America/Caracas",hour:"2-digit",minute:"2-digit",second:"2-digit",hour12:true}).format(now);if(last&&last.textContent==="Consultando…"){var au=window.firebase&&firebase.auth&&firebase.auth().currentUser,stamp=au&&au.metadata&&au.metadata.lastSignInTime;last.textContent=stamp?new Intl.DateTimeFormat("es-VE",{timeZone:"America/Caracas",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:true}).format(new Date(stamp)):"No disponible";}}update();setInterval(update,1000);}
+function setupVacation(){var fn=window.toggleVacationMode;if(typeof fn!=="function"||fn.kvVacationPatched)return;var wrapped=function(){var result=fn.apply(this,arguments);var days=$("wkDays");if(days)days.classList.toggle("hidden",!!window.isVacation);return result;};wrapped.kvVacationPatched=true;window.toggleVacationMode=wrapped;var b=$("btnVacationToggle");if(b)b.addEventListener("click",function(){setTimeout(function(){var d=$("wkDays");if(d)d.classList.toggle("hidden",String(b.textContent||"").toLowerCase().indexOf("ya regresé")>=0);},0);});}
+function init(){moveAnnouncement();if(setupProfile()){setupDashboard();setupClock();setupVacation();}}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+var observer=new MutationObserver(function(){moveAnnouncement();if(!$("kvProfilePage"))init();});observer.observe(document.documentElement,{childList:true,subtree:true});
+setTimeout(init,800);setTimeout(init,1800);setTimeout(init,3200);
 })();
 </script>
 </body>
