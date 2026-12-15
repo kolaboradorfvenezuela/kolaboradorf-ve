@@ -852,8 +852,8 @@ body.light-mode .kv-profile-card{background:linear-gradient(125deg,#fff1f2 0%,#f
                     <h1 class="text-2xl font-black tracking-tight text-white brand-heavy drop-shadow-md leading-none">Kolaboradorf <span class="text-red-300">VE</span></h1>
                     <p class="text-[10px] text-red-200 font-bold tracking-widest uppercase mt-1">DFPfantasy CorVe C.A ®</p>
                 </div>
-                <div id="kvHeaderNoticeSlot" aria-live="polite"></div>
-            </div>
+                </div>
+            <div id="kvHeaderNoticeSlot" aria-live="polite"></div>
             <div class="flex items-center gap-3">
                 <div id="authHeaderControls" class="hidden flex items-center gap-3 bg-slate-950/30 px-4 py-2 rounded-2xl border border-red-600/30 backdrop-blur-md">
                     <span id="userHeaderBadge" class="text-xs bg-red-600/30 text-red-200 px-3 py-1 rounded-xl font-semibold border border-red-500/30"></span>
@@ -1059,15 +1059,15 @@ body.light-mode .kv-profile-card{background:linear-gradient(125deg,#fff1f2 0%,#f
                 <article id="kvOfficialProfileCard" class="kv-profile-card" aria-label="Tarjeta de perfil del colaborador">
                 <div class="kv-profile-ribbon" id="kvProfileAnniversaryRibbon">✦ ANIVERSARIO DE SERVICIO ✦</div>
                 <div class="kv-profile-top">
-                    <span class="kv-profile-label">KOLABORADORF VE · PERFIL DE COLABORADOR</span>
+                    <span class="kv-profile-label" aria-hidden="true"></span>
                     <span class="kv-profile-logo-frame" aria-label="Identidad visual Kolaboradorf VE"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 56 17v30L32 61 8 47V17L32 3Z" fill="none" stroke="#fca5a5" stroke-width="1.8"/><path d="M32 10 50 20v24L32 54 14 44V20L32 10Z" fill="none" stroke="#b91c1c" stroke-opacity=".55" stroke-width="1.2"/></svg><img src="icon-512.png" alt="Logo oficial Kolaboradorf VE" class="kv-profile-logo"></span>
                 </div>
                 <div class="kv-profile-identity">
                     <div class="kv-profile-avatar" id="kvProfileAvatar"><span id="kvProfileInitials">KV</span></div>
                     <div class="kv-profile-person">
-                        <div class="kv-profile-name-line"><strong id="kvProfileName">Colaborador</strong><label class="kv-profile-photo-btn" title="Cambiar fotografía" aria-label="Cambiar fotografía">✎<input id="kvProfilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp"></label></div>
+                        <div class="kv-profile-name-line"><strong id="kvProfileName">Colaborador</strong></div>
                         <span id="kvProfileRole">Colaborador</span>
-                        <small id="kvProfileEmail"></small>
+                        <small id="kvProfileEmail"></small><div class="kv-profile-live-times"><span>🕒 <b id="kvProfileCurrentTime">--:--:--</b></span><span>Último ingreso: <b id="kvProfileLastLogin">Consultando…</b></span></div>
                         <small id="kvProfileAnniversaryMessage" class="kv-profile-anniversary-message"></small>
                     </div>
                 </div>
@@ -1084,7 +1084,7 @@ body.light-mode .kv-profile-card{background:linear-gradient(125deg,#fff1f2 0%,#f
                     <div class="kv-crop-head"><strong id="kvCropTitle">Ajustar fotografía</strong><button type="button" id="kvCropClose" aria-label="Cerrar">×</button></div>
                     <p class="kv-crop-help">Arrastra la imagen para centrarla y ajusta el acercamiento.</p>
                     <div id="kvCropViewport" class="kv-crop-viewport"><img id="kvCropImage" alt="Vista previa del recorte"></div>
-                    <label class="kv-crop-zoom">Acercamiento <input id="kvCropZoom" type="range" min="1" max="3" step="0.01" value="1"></label>
+                    <label class="kv-crop-zoom">Acercamiento <input id="kvCropZoom" type="range" min="0.45" max="3" step="0.01" value="1"></label>
                     <div class="kv-crop-actions"><button type="button" id="kvCropCancel">Cancelar</button><button type="button" id="kvCropSave">Guardar fotografía</button></div>
                 </div>
             </div>
@@ -7398,10 +7398,10 @@ var originalOpen=window.openSettings;
 if(typeof originalOpen==='function'){window.openSettings=async function(){var result=await originalOpen.apply(this,arguments);await loadProfile();return result;};}
 var cropImage=null,cropBase=1,cropZoom=1,cropX=0,cropY=0,cropW=250,cropH=250,dragState=null;
 var cropModal=$('kvPhotoCropModal'),cropViewport=$('kvCropViewport'),cropPreview=$('kvCropImage'),cropZoomInput=$('kvCropZoom');
-function clampCrop(){cropX=Math.min(0,Math.max(250-cropW,cropX));cropY=Math.min(0,Math.max(250-cropH,cropY));}
+function clampCrop(){cropX=cropW>=250?Math.min(0,Math.max(250-cropW,cropX)):Math.max(0,Math.min(250-cropW,cropX));cropY=cropH>=250?Math.min(0,Math.max(250-cropH,cropY)):Math.max(0,Math.min(250-cropH,cropY));}
 function drawCropPreview(){if(!cropImage)return;cropW=cropImage.naturalWidth*cropBase*cropZoom;cropH=cropImage.naturalHeight*cropBase*cropZoom;clampCrop();cropPreview.style.width=cropW+'px';cropPreview.style.height=cropH+'px';cropPreview.style.left=cropX+'px';cropPreview.style.top=cropY+'px';}
 function closeCrop(){cropModal.classList.remove('open');cropModal.setAttribute('aria-hidden','true');photoInput.value='';cropImage=null;}
-function openCrop(source){var im=new Image();im.onload=function(){cropImage=im;cropZoom=1;cropZoomInput.value='1';cropBase=Math.max(250/im.naturalWidth,250/im.naturalHeight);cropW=im.naturalWidth*cropBase;cropH=im.naturalHeight*cropBase;cropX=(250-cropW)/2;cropY=(250-cropH)/2;cropPreview.src=source;drawCropPreview();cropModal.classList.add('open');cropModal.setAttribute('aria-hidden','false');};im.onerror=function(){alert('No se pudo abrir la fotografía.');photoInput.value='';};im.src=source;}
+function openCrop(source){var im=new Image();im.onload=function(){cropImage=im;cropZoom=1;cropZoomInput.value='1';cropBase=Math.min(250/im.naturalWidth,250/im.naturalHeight);cropW=im.naturalWidth*cropBase;cropH=im.naturalHeight*cropBase;cropX=(250-cropW)/2;cropY=(250-cropH)/2;cropPreview.src=source;drawCropPreview();cropModal.classList.add('open');cropModal.setAttribute('aria-hidden','false');};im.onerror=function(){alert('No se pudo abrir la fotografía.');photoInput.value='';};im.src=source;}
 photoInput.addEventListener('change',async function(ev){
 var file=ev.target.files&&ev.target.files[0];if(!file)return;
 if(!/^image\/(jpeg|png|webp)$/.test(file.type)){alert('Selecciona una imagen JPG, PNG o WEBP.');photoInput.value='';return;}
@@ -7415,7 +7415,7 @@ cropViewport.addEventListener('pointerup',function(){dragState=null;});cropViewp
 $('kvCropClose').addEventListener('click',closeCrop);$('kvCropCancel').addEventListener('click',closeCrop);cropModal.addEventListener('click',function(e){if(e.target===cropModal)closeCrop();});
 $('kvCropSave').addEventListener('click',async function(){
 if(!cropImage)return;var btn=$('kvCropSave');btn.disabled=true;btn.textContent='Guardando…';
-try{var canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;var ctx=canvas.getContext('2d'),factor=512/250;ctx.drawImage(cropImage,cropX*factor,cropY*factor,cropW*factor,cropH*factor);
+try{var canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;var ctx=canvas.getContext('2d'),factor=512/250;ctx.fillStyle='#111827';ctx.fillRect(0,0,512,512);ctx.drawImage(cropImage,cropX*factor,cropY*factor,cropW*factor,cropH*factor);
 var data='';for(var quality of [.84,.76,.68,.60,.52]){data=canvas.toDataURL('image/jpeg',quality);if(data.length<=118000)break;}
 if(data.length>120000)throw new Error('No se pudo comprimir la imagen al tamaño permitido. Intenta con otra fotografía.');
 var u=getUser(),ref=u.isAdmin?db.collection('config').doc('adminPerfil'):db.collection('usuarios').doc(String(u.email).toLowerCase());
@@ -7425,7 +7425,7 @@ await ref.set({fotoPerfil:data},{merge:true});profileData.fotoPerfil=data;render
 function shareCard(){
 var u=getUser()||{},canvas=document.createElement('canvas');canvas.width=1200;canvas.height=675;var ctx=canvas.getContext('2d'),ann=card.classList.contains('kv-anniversary'),g=ctx.createLinearGradient(0,0,1200,675);
 g.addColorStop(0,ann?'#78350f':'#7f1d1d');g.addColorStop(.52,ann?'#b45309':'#b91c1c');g.addColorStop(1,ann?'#7c2d12':'#450a0a');ctx.fillStyle=g;ctx.fillRect(0,0,1200,675);
-ctx.fillStyle='#fecaca';ctx.font='bold 25px Arial';ctx.fillText('KOLABORADORF VE · PERFIL DE COLABORADOR',65,75);
+ctx.fillStyle='#fecaca';ctx.font='bold 25px Arial';ctx.fillText('KOLABORADORF VE',65,75);
 ctx.fillStyle='#fff';ctx.font='bold 48px Arial';ctx.fillText($('kvProfileName').textContent,260,235);
 ctx.fillStyle='#fee2e2';ctx.font='28px Arial';ctx.fillText($('kvProfileRole').textContent,260,285);
 ctx.fillStyle='#fecaca';ctx.font='bold 19px Arial';ctx.fillText('INCENTIVO DE LA SEMANA',65,425);ctx.fillText('EFECTIVIDAD DE LA SEMANA',430,425);ctx.fillText('CAJAS TOTALES BAJADAS',820,425);
