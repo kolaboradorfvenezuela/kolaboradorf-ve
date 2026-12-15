@@ -1805,7 +1805,21 @@ body.light-mode #kvHomeRate span{color:#b91c1c}
         if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
 
-        (function(){ emailjs.init("FY9R7XtKtAcWovSVu"); })();
+        // EmailJS se usa para registro y recuperación, pero nunca debe bloquear el acceso normal.
+        (function(){
+            try {
+                if (window.emailjs && typeof window.emailjs.init === 'function') {
+                    window.emailjs.init("FY9R7XtKtAcWovSVu");
+                    window.__kvEmailJsReady = true;
+                } else {
+                    window.__kvEmailJsReady = false;
+                    console.warn('[Kolaboradorf VE] EmailJS no está disponible; el acceso por contraseña continúa habilitado.');
+                }
+            } catch (emailInitError) {
+                window.__kvEmailJsReady = false;
+                console.warn('[Kolaboradorf VE] No se pudo inicializar EmailJS; el acceso por contraseña continúa habilitado.', emailInitError);
+            }
+        })();
         firebase.auth().setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
 
         // Limpia texto antes de insertarlo como HTML (bloquea XSS)
@@ -6666,9 +6680,25 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         async function useLogin() { hideLock(); try { await logoutApp(); } catch (e) { try { firebase.auth().signOut().then(function () { location.reload(); }); } catch (x) { location.reload(); } } }
         $('kvLkBio').addEventListener('click', unlock); $('kvLkPw').addEventListener('click', useLogin);
 
-        // Al abrir o recargar la app con sesión activa y huella/rostro vinculado en este equipo
-        var em = last(); if (em && linkedFor(em)) showLock(em);
-        try { firebase.auth().onAuthStateChanged(function (u) { if (!u) { hideLock(); return; } if (locked && String(u.email || '').toLowerCase() !== lockEmail) hideLock(); }); } catch (e) {}
+        // La huella solo puede bloquear una sesión que Firebase ya confirmó como activa.
+        // Nunca debe cubrir el formulario de correo/contraseña cuando no hay sesión autenticada.
+        try {
+            firebase.auth().onAuthStateChanged(function (u) {
+                if (!u) {
+                    hideLock();
+                    return;
+                }
+                var authenticatedEmail = String(u.email || '').toLowerCase();
+                var savedBioEmail = last();
+                if (savedBioEmail && savedBioEmail === authenticatedEmail && linkedFor(authenticatedEmail)) {
+                    if (!locked) showLock(authenticatedEmail);
+                    return;
+                }
+                if (locked && authenticatedEmail !== lockEmail) hideLock();
+            });
+        } catch (bioAuthError) {
+            hideLock();
+        }
 
         // Bloqueo por inactividad: con huella vinculada, en vez de cerrar la sesión se bloquea la pantalla
         var idleAt = 0, kt = window.kvToast;
