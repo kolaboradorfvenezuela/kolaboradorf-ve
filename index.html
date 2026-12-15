@@ -544,6 +544,7 @@
             #kvNav button .kv-i { width: 22px; height: 22px; }
             body.kv-has-nav main { padding-bottom: 96px; }
             body.kv-has-nav .kv-glass { bottom: 78px; }
+            body.kv-has-nav footer { margin-bottom: calc(76px + env(safe-area-inset-bottom)) !important; padding-bottom: 14px !important; }
         }
 
         /* Días de la semana: activación al guardar */
@@ -739,6 +740,18 @@
             }
             #operationalContainer > div:nth-child(2) > div:first-child {
                 padding: 10px !important;
+            }
+            #operationalContainer > div:nth-child(2) {
+                grid-auto-flow: row dense !important;
+                grid-auto-rows: min-content !important;
+                align-content: start !important;
+                align-items: start !important;
+                row-gap: 10px !important;
+                column-gap: 12px !important;
+            }
+            #operationalContainer > div:nth-child(2) > * {
+                height: fit-content !important;
+                align-self: start !important;
             }
         }
         @media (min-width: 1600px) {
@@ -5692,6 +5705,12 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         // 2) El gráfico de efectividad diaria frente a la meta del 97% pasa a Reportes.
         var effCard = $('effChart') ? $('effChart').closest('.rounded-2xl') : null;
         if (effCard && reports) reports.appendChild(effCard);
+
+        // 2.1) El historial gráfico de semanas también pertenece a Reportes.
+        // Se mueve la tarjeta ya creada, conservando su gráfico, datos y eventos.
+        var weeklyHistoryChart = $('wkHistChart');
+        var weeklyHistoryCard = weeklyHistoryChart ? weeklyHistoryChart.closest('.rounded-2xl') : null;
+        if (weeklyHistoryCard && reports) reports.appendChild(weeklyHistoryCard);
 
         // 3) Solo el listado de incentivos generados pasa a Reportes.
         // Se conserva en Operatividad el resumen semanal y el botón para generar el incentivo,
