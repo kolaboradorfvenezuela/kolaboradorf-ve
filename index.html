@@ -760,7 +760,21 @@
         }
     </style>
 <style id="kvOfficialProfileStyles">
-.kv-profile-card{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;padding:19px;background:linear-gradient(118deg,#7f1d1d 0%,#b91c1c 45%,#450a0a 100%);border:1px solid #fca5a555;box-shadow:0 18px 42px #7f1d1d30;color:#fff}
+.kv-profile-card{--kv-card-text:#fff;--kv-card-muted:#fecaca;position:relative;overflow:hidden;isolation:isolate;border-radius:22px;padding:19px;background:linear-gradient(118deg,#7f1d1d 0%,#b91c1c 45%,#450a0a 100%);border:1px solid #fca5a555;box-shadow:0 18px 42px #7f1d1d30;color:var(--kv-card-text)}
+body.light-mode .kv-profile-card{--kv-card-text:#450a0a;--kv-card-muted:#7f1d1d;background:linear-gradient(118deg,#fee2e2 0%,#fecaca 45%,#fff1f2 100%);border-color:#fca5a5;box-shadow:0 14px 32px rgba(127,29,29,.12)}
+body.light-mode .kv-profile-label,body.light-mode .kv-profile-person>small,body.light-mode .kv-profile-actions small{color:var(--kv-card-muted)}
+body.light-mode .kv-profile-person>span{color:#7f1d1d}
+body.light-mode .kv-profile-avatar{background:#ffffffaa;border-color:#b91c1c;color:#7f1d1d}
+body.light-mode .kv-profile-photo-btn{background:#fff;color:#7f1d1d;border-color:#fca5a5}
+body.light-mode .kv-profile-logo{background:#fff;border-color:#fca5a5}
+body.light-mode .kv-profile-metrics{border-color:#b91c1c44}
+body.light-mode .kv-profile-metrics span{color:#7f1d1d}
+body.light-mode .kv-profile-share,body.light-mode .kv-profile-vacation{background:#ffffffa8;color:#7f1d1d;border-color:#b91c1c55}
+body.light-mode .kv-profile-anniversary-message{color:#78350f!important}
+.kv-profile-vacation{border:1px solid #ffffff55;background:#ffffff16;color:var(--kv-card-text);border-radius:10px;padding:7px 10px;font-size:10px;font-weight:850;cursor:pointer;white-space:nowrap}
+.kv-profile-vacation:hover{background:#ffffff28}
+.kv-profile-actions{flex-wrap:wrap}
+@media(max-width:540px){.kv-profile-actions{justify-content:flex-start}.kv-profile-actions small{width:100%;text-align:left!important}.kv-profile-vacation,.kv-profile-share{flex:1;min-width:0}}
 .kv-profile-card:before{content:"";position:absolute;z-index:-1;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-95px;top:-160px;box-shadow:0 0 0 24px #ffffff08,0 0 0 50px #ffffff06}
 .kv-profile-top{display:flex;align-items:center;justify-content:space-between;gap:10px}.kv-profile-label{font-size:8px;font-weight:900;letter-spacing:.14em;color:#fecaca}.kv-profile-logo{width:42px;height:42px;object-fit:contain;padding:4px;border-radius:12px;background:linear-gradient(145deg,#fff,#fecaca);border:1px solid #fca5a5;box-shadow:0 4px 12px #7f1d1d88}
 .kv-profile-identity{display:flex;align-items:center;gap:13px;margin:17px 0}.kv-profile-avatar{width:65px;height:65px;flex:none;display:grid;place-items:center;overflow:hidden;border-radius:19px;border:2px solid #ffffffaa;background:#ffffff20;font-size:21px;font-weight:900}.kv-profile-avatar img{width:100%;height:100%;object-fit:cover}.kv-profile-person{min-width:0;display:flex;flex-direction:column;gap:4px}.kv-profile-name-line{display:flex;align-items:center;gap:5px;min-width:0}.kv-profile-name-line strong{font-size:18px;line-height:1.15;overflow-wrap:anywhere}.kv-profile-person>span{font-size:11px;color:#fee2e2}.kv-profile-person>small{font-size:9px;color:#fecaca;overflow-wrap:anywhere}.kv-profile-photo-btn{width:21px;height:21px;flex:none;display:grid;place-items:center;border:1px solid #ffffff55;border-radius:50%;background:#450a0a88;color:#fff;font-size:10px;cursor:pointer}.kv-profile-photo-btn input{display:none}
@@ -772,12 +786,12 @@
 #kvWorkspace{display:flex;align-items:flex-start;gap:16px;width:100%;min-width:0}#kvWorkspaceMain{flex:1;min-width:0}#kvWorkspaceMain>#kvWTabs.kv-tabs-hidden{display:none!important}
 #kvSideMenu{position:sticky;top:12px;z-index:20;flex:0 0 226px;width:226px;max-height:calc(100vh - 24px);overflow-y:auto;background:rgba(15,23,42,.94);backdrop-filter:blur(16px);border:1px solid rgba(148,163,184,.18);border-radius:18px;padding:12px;box-shadow:0 14px 34px rgba(0,0,0,.22);transition:width .22s ease,flex-basis .22s ease,padding .22s ease}
 #kvSideMenu .kv-side-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 3px 12px;border-bottom:1px solid rgba(148,163,184,.16);margin-bottom:9px}#kvSideMenu .kv-side-head strong{font-size:9px;letter-spacing:.12em;color:#cbd5e1;white-space:nowrap}#kvSideMenu .kv-side-head button{width:32px;height:32px;border-radius:9px;background:rgba(148,163,184,.12);color:#fff;border:1px solid rgba(148,163,184,.2);font-size:17px;cursor:pointer;flex:none}
-#kvSideMenu .kv-side-links{display:flex;flex-direction:column;gap:5px}#kvSideMenu .kv-side-links button{display:flex;align-items:center;gap:11px;width:100%;min-height:43px;padding:9px 10px;border-radius:11px;border:1px solid transparent;background:transparent;color:#cbd5e1;text-align:left;font-size:11px;font-weight:750;cursor:pointer;transition:background .18s,border-color .18s,color .18s}#kvSideMenu .kv-side-links button:hover{background:rgba(255,255,255,.07);color:#fff}#kvSideMenu .kv-side-links button.active{background:linear-gradient(90deg,rgba(127,29,29,.55),rgba(69,10,10,.2));border-color:rgba(248,113,113,.24);color:#fff}
+#kvSideMenu .kv-side-links{display:flex;flex-direction:column;gap:7px}#kvSideMenu .kv-side-links button{display:flex;align-items:center;gap:11px;width:100%;min-height:49px;padding:11px 10px;border-radius:11px;border:1px solid transparent;background:transparent;color:#cbd5e1;text-align:left;font-size:11px;font-weight:750;cursor:pointer;transition:background .18s,border-color .18s,color .18s}#kvSideMenu .kv-side-links button:hover{background:rgba(255,255,255,.07);color:#fff}#kvSideMenu .kv-side-links button.active{background:linear-gradient(90deg,rgba(127,29,29,.55),rgba(69,10,10,.2));border-color:rgba(248,113,113,.24);color:#fff}
 #kvSideMenu .kv-side-icon{width:21px;height:21px;flex:none;display:grid;place-items:center}#kvSideMenu .kv-side-icon svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#kvSideMenu.collapsed{flex-basis:64px;width:64px;padding:9px}#kvSideMenu.collapsed .kv-side-head{justify-content:center;padding-left:0;padding-right:0}#kvSideMenu.collapsed .kv-side-head strong,#kvSideMenu.collapsed .kv-side-links button>span:last-child{display:none}#kvSideMenu.collapsed .kv-side-links button{justify-content:center;padding:10px 6px}
+#kvSideMenu.collapsed{flex-basis:72px;width:72px;padding:10px}#kvSideMenu.collapsed .kv-side-head{justify-content:center;padding-left:0;padding-right:0}#kvSideMenu.collapsed .kv-side-head strong,#kvSideMenu.collapsed .kv-side-links button>span:last-child{display:none}#kvSideMenu.collapsed .kv-side-links button{justify-content:center;padding:10px 6px}
 #kvOfficialProfileCard{width:100%;max-width:980px;margin:0 auto 1rem}
-@media(max-width:768px){#kvWorkspace{gap:8px}#kvSideMenu{flex-basis:58px;width:58px;padding:8px}#kvSideMenu .kv-side-head{justify-content:center;padding:0 0 8px}#kvSideMenu .kv-side-head strong{display:none}#kvSideMenu .kv-side-links button{justify-content:center;padding:10px 4px}#kvSideMenu .kv-side-links button>span:last-child{display:none}#kvSideMenu:not(.collapsed){flex-basis:190px;width:190px;padding:10px}#kvSideMenu:not(.collapsed) .kv-side-head{justify-content:space-between;padding:4px 3px 12px}#kvSideMenu:not(.collapsed) .kv-side-head strong{display:block}#kvSideMenu:not(.collapsed) .kv-side-links button{justify-content:flex-start;padding:9px 10px}#kvSideMenu:not(.collapsed) .kv-side-links button>span:last-child{display:inline}}
-@media(max-width:420px){#kvWorkspace{gap:6px}#kvSideMenu{flex-basis:52px;width:52px;padding:6px}#kvSideMenu:not(.collapsed){flex-basis:176px;width:176px}#kvWorkspaceMain{min-width:0}}
+@media(max-width:768px){#kvWorkspace{gap:8px}#kvSideMenu{flex-basis:62px;width:62px;padding:8px}#kvSideMenu .kv-side-head{justify-content:center;padding:0 0 8px}#kvSideMenu .kv-side-head strong{display:none}#kvSideMenu .kv-side-links button{justify-content:center;padding:10px 4px}#kvSideMenu .kv-side-links button>span:last-child{display:none}#kvSideMenu:not(.collapsed){flex-basis:190px;width:190px;padding:10px}#kvSideMenu:not(.collapsed) .kv-side-head{justify-content:space-between;padding:4px 3px 12px}#kvSideMenu:not(.collapsed) .kv-side-head strong{display:block}#kvSideMenu:not(.collapsed) .kv-side-links button{justify-content:flex-start;padding:9px 10px}#kvSideMenu:not(.collapsed) .kv-side-links button>span:last-child{display:inline}}
+@media(max-width:420px){#kvWorkspace{gap:6px}#kvSideMenu{flex-basis:58px;width:58px;padding:7px}#kvSideMenu:not(.collapsed){flex-basis:176px;width:176px}#kvWorkspaceMain{min-width:0}}
 body.light-mode #kvSideMenu{background:rgba(248,250,252,.96);border-color:#cbd5e1;box-shadow:0 12px 28px rgba(15,23,42,.1)}body.light-mode #kvSideMenu .kv-side-head strong,body.light-mode #kvSideMenu .kv-side-links button{color:#334155}body.light-mode #kvSideMenu .kv-side-head button{color:#0f172a;background:#e2e8f0;border-color:#cbd5e1}body.light-mode #kvSideMenu .kv-side-links button.active{color:#991b1b;background:#fee2e2;border-color:#fecaca}
 </style>
 </head>
@@ -793,12 +807,8 @@ body.light-mode #kvSideMenu{background:rgba(248,250,252,.96);border-color:#cbd5e
                 </div>
             </div>
             <div class="flex items-center gap-3">
-                <button onclick="toggleThemeMode()" id="themeToggleBtn" class="bg-slate-950/40 hover:bg-slate-950/60 text-white text-xs px-3 py-1.5 rounded-xl transition border border-red-600/30 font-semibold shadow flex items-center gap-1.5" title="Cambiar Modo Claro / Oscuro">
-                    <span id="themeIcon"><i class="kv-i kv-i-sun"></i></span> <span id="themeText" class="hidden sm:inline">Modo Claro</span>
-                </button>
                 <div id="authHeaderControls" class="hidden flex items-center gap-3 bg-slate-950/30 px-4 py-2 rounded-2xl border border-red-600/30 backdrop-blur-md">
                     <span id="userHeaderBadge" class="text-xs bg-red-600/30 text-red-200 px-3 py-1 rounded-xl font-semibold border border-red-500/30"></span>
-                    <button onclick="openSettings()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl transition font-semibold border border-slate-700 shadow flex items-center gap-1.5" aria-label="Perfil"><svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg><span class="hidden sm:inline">Perfil</span></button>
                     <button onclick="logoutApp()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-xl transition font-semibold border border-slate-700 shadow">Cerrar Sesión</button>
                 </div>
             </div>
@@ -1018,25 +1028,14 @@ body.light-mode #kvSideMenu{background:rgba(248,250,252,.96);border-color:#cbd5e
                     <div><span>EFECTIVIDAD ACUMULADA</span><strong id="kvProfileEffectiveness">—</strong></div>
                     <div class="kv-profile-years"><strong id="kvProfileYears">—</strong><span>DE SERVICIO</span></div>
                 </div>
-                <div class="kv-profile-actions"><button type="button" id="kvProfileShare" class="kv-profile-share">↗ Compartir tarjeta</button><small id="kvProfileSince">Antigüedad según fecha registrada</small></div>
+                <div class="kv-profile-actions"><button type="button" id="btnVacationToggle" onclick="toggleVacationMode()" class="kv-profile-vacation"><i class="kv-i kv-i-umbrella"></i> Estoy de vacaciones</button><button type="button" id="kvProfileShare" class="kv-profile-share">↗ Compartir tarjeta</button><small id="kvProfileSince">Antigüedad según fecha registrada</small></div>
             </article>
 
-                <div id="weekSummary" class="bg-slate-900/90 backdrop-blur-xl rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-xl space-y-5">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="min-w-0 space-y-1">
-                            <h3 id="wkGreeting" class="text-xl sm:text-2xl font-black text-white kv-greeting-animated">Hola</h3>
-                            <p id="workerMetaDisplay" class="text-xs text-slate-300"></p>
-                            <p id="wkDate" class="text-xs text-slate-400 capitalize"></p>
-                        </div>
-                        <button id="btnVacationToggle" onclick="toggleVacationMode()" class="self-start sm:self-center bg-amber-600 hover:bg-amber-500 text-white text-[10px] sm:text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-lg shadow-amber-600/20 uppercase tracking-wider"><i class="kv-i kv-i-umbrella"></i> Estoy de vacaciones</button>
-                        <div class="hidden" aria-hidden="true"><span id="workerNameDisplay"></span><span id="activeRoleBadge"></span><span id="workerStatusBadge"></span></div>
-                    </div>
-                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-                        <div class="flex-1 space-y-3">
-                            <div id="wkDays" class="flex gap-2 sm:gap-3"></div>
-                            <p id="wkTx" class="text-xs text-slate-300"></p>
-                        </div>
-                        <div class="flex items-center gap-4"><div id="wkGauge"></div><div class="text-xs text-slate-300 space-y-1"><div class="font-extrabold text-white uppercase tracking-wider text-[11px]">Efectividad de la semana</div><div id="wkEfTx"></div><div class="text-slate-400">Meta: 97%</div></div></div>
+                <div id="weekSummary" class="bg-slate-900/90 backdrop-blur-xl rounded-2xl p-4 sm:p-5 border border-slate-800 shadow-xl space-y-3">
+                    <div class="hidden" aria-hidden="true"><h3 id="wkGreeting">Hola</h3><p id="workerMetaDisplay"></p><p id="wkDate"></p><span id="workerNameDisplay"></span><span id="activeRoleBadge"></span><span id="workerStatusBadge"></span></div>
+                    <div id="kvWeekOverview" class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                        <div class="flex-1 min-w-0 space-y-3"><div id="wkDays" class="flex flex-wrap gap-2 sm:gap-3"></div><p id="wkTx" class="text-xs text-slate-300"></p></div>
+                        <div class="flex items-center gap-4 shrink-0"><div id="wkGauge"></div><div class="text-xs text-slate-300 space-y-1"><div class="font-extrabold text-white uppercase tracking-wider text-[11px]">Efectividad de la semana</div><div id="wkEfTx"></div><div class="text-slate-400">Meta: 97%</div></div></div>
                     </div>
                 </div>
 
@@ -5798,6 +5797,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         workspaceMain.appendChild(calc); workspaceMain.appendChild(sop); workspaceMain.appendChild(reports);
         ws.insertBefore(workspace, ws.firstChild); tb.classList.add('kv-tabs-hidden');
         function collapseSideMenu() { sideMenu.classList.add('collapsed'); $('kvSideToggle').setAttribute('aria-expanded', 'false'); }
+        collapseSideMenu();
         $('kvSideToggle').addEventListener('click', function () { sideMenu.classList.toggle('collapsed'); $('kvSideToggle').setAttribute('aria-expanded', sideMenu.classList.contains('collapsed') ? 'false' : 'true'); });
         sideMenu.addEventListener('click', function (event) {
             var button = event.target.closest('button'); if (!button) return;
@@ -5807,7 +5807,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             else if (action === 'theme') { if (typeof window.toggleThemeMode === 'function') window.toggleThemeMode(); collapseSideMenu(); }
             else if (action === 'help') { if (typeof window.kvOpenHelp === 'function') window.kvOpenHelp(); else if (typeof window.kvStartTour === 'function') window.kvStartTour(); collapseSideMenu(); }
         });
-        if (window.innerWidth <= 768) collapseSideMenu();
+        collapseSideMenu();
 
         function reportWeekStart(value) {
             if (!value) return '';
