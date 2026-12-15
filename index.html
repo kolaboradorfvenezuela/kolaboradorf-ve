@@ -772,7 +772,7 @@ body.light-mode .kv-profile-metrics span{color:#7f1d1d}
 body.light-mode .kv-profile-share,body.light-mode .kv-profile-vacation{background:#ffffffa8;color:#7f1d1d;border-color:#b91c1c55}
 body.light-mode .kv-profile-anniversary-message{color:#78350f!important}
 .kv-profile-vacation{border:1px solid #ffffff55;background:#ffffff16;color:var(--kv-card-text);border-radius:10px;padding:7px 10px;font-size:10px;font-weight:850;cursor:pointer;white-space:nowrap}
-.kv-profile-vacation:hover{background:#ffffff28}
+.kv-profile-vacation:hover{background:#ffffff28}.kv-profile-vacation-active{background:#047857;color:#fff;border-color:#34d399}.kv-profile-vacation-active:hover{background:#059669}body.light-mode .kv-profile-vacation-active{background:#047857;color:#fff;border-color:#34d399}
 .kv-profile-actions{flex-wrap:wrap}
 @media(max-width:540px){.kv-profile-actions{justify-content:flex-start}.kv-profile-actions small{width:100%;text-align:left!important}.kv-profile-vacation,.kv-profile-share{flex:1;min-width:0}}
 .kv-profile-card:before{content:"";position:absolute;z-index:-1;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-95px;top:-160px;box-shadow:0 0 0 24px #ffffff08,0 0 0 50px #ffffff06}
@@ -2373,13 +2373,13 @@ body.light-mode #kvSideMenu{background:rgba(248,250,252,.96);border-color:#cbd5e
 
             if (isVacation) {
                 btn.innerText = "🌴 Ya regresé";
-                btn.className = "bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition shadow-lg shadow-emerald-600/20 uppercase tracking-wider";
+                btn.className = "kv-profile-vacation kv-profile-vacation-active";
                 alertBox.classList.remove('hidden');
                 container.style.opacity = "0.4";
                 container.style.pointerEvents = "none";
             } else {
                 btn.innerText = "🌴 Estoy de vacaciones";
-                btn.className = "bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-5 py-2.5 rounded-xl transition shadow-lg shadow-amber-600/20 uppercase tracking-wider";
+                btn.className = "kv-profile-vacation";
                 alertBox.classList.add('hidden');
                 container.style.opacity = "1";
                 container.style.pointerEvents = "auto";
