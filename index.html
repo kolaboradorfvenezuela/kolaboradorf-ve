@@ -929,6 +929,38 @@ body.light-mode #kvOfficialProfileCard .kv-profile-metrics span,body.light-mode 
 }
 @media(prefers-reduced-motion:reduce){#kvProfilePage{animation:none!important}}
 </style>
+
+<style id="kvUrgentProfileDashboardFix">
+#settingsModal.kv-integrated-profile{display:none!important}
+#settingsModal.kv-integrated-profile:not(.hidden){display:block!important;visibility:visible!important;pointer-events:auto!important}
+#settingsModal.kv-integrated-profile .kv-profile-edit-photo{display:flex;align-items:center;gap:16px;padding:15px;border:1px solid rgba(148,163,184,.2);border-radius:16px;background:rgba(148,163,184,.07)}
+#settingsModal.kv-integrated-profile .kv-profile-edit-avatar{width:76px;height:76px;flex:none;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#7f1d1d;color:white;font-size:22px;font-weight:900}
+#settingsModal.kv-integrated-profile .kv-profile-edit-avatar img{width:100%;height:100%;object-fit:cover}
+#settingsModal.kv-integrated-profile .kv-profile-edit-photo strong{font-size:14px;font-weight:900}
+#settingsModal.kv-integrated-profile .kv-profile-edit-photo p{font-size:11px;color:#94a3b8;margin:4px 0 9px}
+#settingsModal.kv-integrated-profile .kv-profile-edit-photo label{display:inline-flex;padding:8px 12px;border-radius:10px;background:#b91c1c;color:#fff;font-size:11px;font-weight:850;cursor:pointer}
+body.light-mode #settingsModal.kv-integrated-profile .kv-profile-edit-photo{background:#f8fafc;border-color:#cbd5e1}
+body.light-mode #settingsModal.kv-integrated-profile .kv-profile-edit-photo p{color:#64748b}
+#kvSideMenu{scrollbar-width:none!important;-ms-overflow-style:none!important}
+#kvSideMenu::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}
+#kvSideMenu .kv-side-head strong{display:none!important}
+#kvSideMenu:not(.collapsed) #kvSideToggle{display:none!important}
+#kvSideMenu.collapsed #kvSideToggle{display:grid!important}
+#kvSideMenu:not(.collapsed){position:fixed!important;top:96px!important;left:12px!important;bottom:auto!important;width:clamp(250px,23vw,320px)!important;max-width:calc(100vw - 24px)!important;max-height:calc(100dvh - 112px)!important;min-height:0!important;overflow-y:auto!important;z-index:1500!important;background:rgba(10,18,34,.97)!important}
+#kvDashboardUtility{display:none!important}
+#kvSideMenu:not(.collapsed) #kvDashboardUtility{display:block!important;margin-top:12px!important;padding:12px 0 2px!important}
+#kvSideMenu:not(.collapsed) #kvDashboardUtility .kv-dash-utility-card{padding:10px 12px!important;border-radius:12px!important}
+#kvSideMenu:not(.collapsed) #kvDashboardUtility .kv-dash-utility-label{font-size:8px!important;letter-spacing:.1em!important}
+#kvSideMenu:not(.collapsed) #kvDashboardUtility .kv-dash-utility-value{font-size:18px!important;margin-top:3px!important}
+#kvSideMenu:not(.collapsed) #kvDashboardUtility .kv-dash-utility-note{font-size:9px!important;margin-top:2px!important}
+#bcvWidget,body.kv-collab #bcvWidget{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#kvHomeRate{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;width:max-content;max-width:100%;margin:0 0 12px auto;padding:7px 11px;border:1px solid rgba(220,38,38,.22);border-radius:12px;background:rgba(127,29,29,.12);color:inherit;font-size:10px;box-shadow:0 5px 16px rgba(0,0,0,.06)}
+#kvHomeRate span{font-size:8px;font-weight:950;letter-spacing:.12em;color:#f87171}
+#kvHomeRate strong{font-size:12px;font-weight:950;font-variant-numeric:tabular-nums}
+body.light-mode #kvHomeRate{background:#fff7f7;border-color:#fecaca;color:#7f1d1d}
+body.light-mode #kvHomeRate span{color:#b91c1c}
+@media(max-width:768px){#kvHomeRate{margin:0 0 10px auto;padding:6px 9px}#kvHomeRate strong{font-size:11px}}
+</style>
 </head>
 <body id="appBody" class="text-slate-100 min-h-screen flex flex-col selection:bg-red-600 selection:text-white transition-colors duration-300">
 
@@ -7549,120 +7581,74 @@ function moveAnnouncement(){
 }
 function setupProfile(){
  var menu=$('kvSideMenu'),main=$('kvWorkspaceMain'),modal=$('settingsModal');
- if(!menu||!main||!modal)return false;
- if($('kvProfilePage'))return true;
- var page=document.createElement('section');
- page.id='kvProfilePage';page.setAttribute('aria-label','Perfil del colaborador');
- page.innerHTML='<div class="kv-profile-page-shell"><div class="kv-profile-page-heading"><div><h2>Mi perfil</h2><p>Consulta y administra la información de tu cuenta.</p></div><button type="button" class="kv-profile-page-back" id="kvProfileBack">Volver a Inicio</button></div><div class="kv-profile-page-photo"><div id="kvProfilePageAvatar" class="kv-profile-avatar"></div><div><strong style="display:block;font-size:15px;font-weight:900">Fotografía de perfil</strong><p style="font-size:11px;color:#94a3b8;margin:4px 0 10px">Ajusta el encuadre antes de guardar tu fotografía.</p><label for="kvProfilePhotoInput">Cambiar fotografía</label></div></div><div id="kvProfilePageForm"></div></div>';
- main.appendChild(page);
- var content=modal.firstElementChild,form=$('kvProfilePageForm');
- if(content&&form){
-  content.classList.add('kv-profile-page-form');
-  content.style.cssText='position:static!important;inset:auto!important;transform:none!important;width:100%;max-width:none;max-height:none;height:auto;overflow:visible;margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;display:flex;flex-direction:column;gap:16px';
-  form.appendChild(content);
+ if(!menu||!main||!modal||modal.dataset.kvIntegratedProfile)return false;
+ modal.dataset.kvIntegratedProfile='1';
+ main.appendChild(modal);
+ modal.classList.remove('fixed','inset-0','bg-black/80','backdrop-blur-md','items-center','justify-center','p-4','z-50');
+ modal.classList.add('kv-integrated-profile');
+ modal.style.cssText='display:none!important;position:relative!important;inset:auto!important;width:100%!important;min-height:calc(100vh - 150px)!important;height:auto!important;max-height:none!important;overflow:visible!important;padding:0!important;margin:0!important;background:transparent!important;backdrop-filter:none!important;z-index:auto!important;align-items:stretch!important;justify-content:flex-start!important';
+ var inner=modal.firstElementChild;
+ if(inner){
+  inner.style.cssText='width:100%!important;max-width:none!important;max-height:none!important;height:auto!important;overflow:visible!important;margin:0!important;padding:clamp(18px,2.5vw,30px)!important;border:1px solid rgba(148,163,184,.2)!important;border-radius:22px!important;background:var(--kv-panel,#0f172a)!important;box-shadow:0 18px 44px rgba(0,0,0,.14)!important;display:flex!important;flex-direction:column!important;gap:18px!important';
+  var heading=inner.querySelector('h3');if(heading){heading.textContent='Mi perfil';heading.style.fontSize='clamp(22px,2.2vw,30px)';}
+  var photo=$('kvProfilePhotoInput'),avatar=$('kvProfileAvatar');
+  if(photo){
+   var row=document.createElement('div');row.className='kv-profile-edit-photo';
+   var preview=document.createElement('div');preview.className='kv-profile-edit-avatar';preview.id='kvProfileEditAvatar';if(avatar)preview.innerHTML=avatar.innerHTML;
+   var info=document.createElement('div');info.innerHTML='<strong>Fotografía de perfil</strong><p>Si no deseas colocar una foto, se mostrarán tus iniciales automáticamente.</p>';
+   var label=document.createElement('label');label.htmlFor='kvProfilePhotoInput';label.textContent='Cambiar fotografía';info.appendChild(label);row.appendChild(preview);row.appendChild(info);
+   var target=inner.querySelector('.space-y-3');if(target)inner.insertBefore(row,target);else inner.insertBefore(row,inner.firstChild);
+   label.appendChild(photo);photo.style.display='none';
+  }
  }
- modal.classList.add('hidden');modal.style.display='none';modal.setAttribute('aria-hidden','true');
- var input=$('kvProfilePhotoInput');
- if(input){var label=page.querySelector('label[for="kvProfilePhotoInput"]');if(label)label.appendChild(input);input.style.display='none';}
- function syncAvatar(){var src=$('kvProfileAvatar'),dst=$('kvProfilePageAvatar');if(src&&dst)dst.innerHTML=src.innerHTML;}
- function hideWorkSections(){
-  ['kvOfficialProfileCard','weekSummary','vacationAlert','operationalContainer','kvPaneCalc','kvPaneSop','kvPaneReports'].forEach(function(id){var el=$(id);if(el)el.classList.add('kv-hide-tab');});
-  var tabs=$('kvWTabs');if(tabs)tabs.classList.add('kv-tabs-hidden');
- }
- function back(){
-  page.classList.remove('kv-profile-page-active');
-  if(typeof window.kvWTab==='function')window.kvWTab('op');
-  menu.querySelectorAll('button[data-action="profile"]').forEach(function(b){b.classList.remove('active');});
+ var baseOpen=window.openSettings,baseClose=window.closeSettings;
+ window.openSettings=async function(){
+  if(typeof baseOpen==='function')await baseOpen.apply(this,arguments);
+  modal.classList.remove('hidden');modal.style.setProperty('display','block','important');modal.setAttribute('aria-hidden','false');
+  menu.querySelectorAll('button[data-action="profile"]').forEach(function(x){x.classList.add('active');});
+  menu.classList.add('collapsed');
+  var edit=$('kvProfileEditAvatar'),card=$('kvProfileAvatar');if(edit&&card)edit.innerHTML=card.innerHTML;
   window.scrollTo({top:0,behavior:'smooth'});
- }
- $('kvProfileBack').addEventListener('click',back);
- // Keep the existing account loader/saver, but render its fields inside the real Profile page.
- var baseOpen=window.openSettings;
- menu.addEventListener('click',function(e){
-  var b=e.target.closest('button[data-action="profile"]');if(!b)return;
-  e.preventDefault();e.stopImmediatePropagation();openProfile();
- },true);
- var oldTab=window.kvWTab;
- if(typeof oldTab==='function')window.kvWTab=function(t){
-  page.classList.remove('kv-profile-page-active');
-  menu.querySelectorAll('button[data-action="profile"]').forEach(function(b){b.classList.remove('active');});
-  return oldTab.apply(this,arguments);
  };
- var oldClose=window.closeSettings;
  window.closeSettings=function(){
-  modal.classList.add('hidden');modal.style.display='none';
-  if(page.classList.contains('kv-profile-page-active'))back();
-  else if(typeof oldClose==='function')oldClose.apply(this,arguments);
+  modal.classList.add('hidden');modal.style.setProperty('display','none','important');modal.setAttribute('aria-hidden','true');
+  menu.querySelectorAll('button[data-action="profile"]').forEach(function(x){x.classList.remove('active');});
+  if(typeof baseClose==='function'&&baseClose!==window.closeSettings){try{baseClose.apply(this,arguments);}catch(e){}}
  };
- async function openProfile(){
-  if(typeof baseOpen==='function')await baseOpen.apply(window,[]);
-  modal.classList.add('hidden');modal.style.display='none';modal.setAttribute('aria-hidden','true');
-  hideWorkSections();
-  page.classList.add('kv-profile-page-active');
-  menu.querySelectorAll('button[data-w]').forEach(function(b){b.classList.remove('active');});
-  var pb=menu.querySelector('button[data-action="profile"]');if(pb)pb.classList.add('active');
-  if(typeof window.kvRefreshOfficialProfile==='function')await window.kvRefreshOfficialProfile();
-  syncAvatar();
-  window.scrollTo({top:0,behavior:'smooth'});
- }
- window.kvShowProfile=openProfile;
  return true;
 }
 function setupDashboard(){
- var menu=$('kvSideMenu');if(!menu||menu.dataset.kvDashboardReady)return;
- menu.dataset.kvDashboardReady='1';
- var toggle=$('kvSideToggle'),timer=null,pinned=false;
- function setExpanded(value){
-  clearTimeout(timer);
-  if(value){
-   var rect=menu.getBoundingClientRect();
-   menu.style.setProperty('--kvDashTop',Math.max(78,rect.top)+'px');
-   menu.style.setProperty('--kvDashLeft',Math.max(8,rect.left)+'px');
-   menu.classList.remove('collapsed');
-   if(toggle)toggle.setAttribute('aria-expanded','true');
-  }else if(!pinned){
-   menu.classList.add('collapsed');
-   if(toggle)toggle.setAttribute('aria-expanded','false');
-  }
+ var menu=$('kvSideMenu');if(!menu||menu.dataset.kvDashboardRepair)return;
+ menu.dataset.kvDashboardRepair='1';
+ var toggle=$('kvSideToggle'),timer=null,pinned=false,head=menu.querySelector('.kv-side-head');
+ if(head){var title=head.querySelector('strong');if(title)title.remove();}
+ function expanded(on){
+  clearTimeout(timer);menu.classList.toggle('collapsed',!on);
+  if(toggle){toggle.style.display=on?'none':'grid';toggle.setAttribute('aria-expanded',on?'true':'false');toggle.setAttribute('aria-label',on?'Dashboard desplegado':'Abrir dashboard');}
  }
- if(toggle)toggle.addEventListener('click',function(e){
-  e.preventDefault();e.stopImmediatePropagation();
-  pinned=!pinned;setExpanded(pinned);
- },true);
- menu.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){pinned=false;setExpanded(true);}});
- menu.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!pinned)timer=setTimeout(function(){setExpanded(false);},260);});
- // En teléfonos el botón usa el evento click; no duplicamos la acción con pointerdown.
- menu.addEventListener('focusin',function(){setExpanded(true);});
- menu.addEventListener('focusout',function(e){if(!menu.contains(e.relatedTarget)&&!pinned)setExpanded(false);});
- document.addEventListener('pointerdown',function(e){if(!menu.contains(e.target)){pinned=false;setExpanded(false);}},true);
- document.addEventListener('keydown',function(e){if(e.key==='Escape'){pinned=false;setExpanded(false);}});
- // The collapsed menu remains sticky in the viewport while scrolling. Expanded mode overlays from that same anchor.
- function reposition(){if(!menu.classList.contains('collapsed')){var r=menu.getBoundingClientRect();menu.style.setProperty('--kvDashTop',Math.max(78,Math.min(r.top,window.innerHeight-180))+'px');}}
- window.addEventListener('scroll',reposition,{passive:true});window.addEventListener('resize',reposition);
+ if(toggle)toggle.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();pinned=!pinned;expanded(pinned);},true);
+ menu.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'){pinned=false;expanded(true);}});
+ menu.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!pinned)timer=setTimeout(function(){expanded(false);},220);});
+ menu.addEventListener('focusin',function(){expanded(true);});
+ menu.addEventListener('focusout',function(e){if(!menu.contains(e.relatedTarget)&&!pinned)expanded(false);});
+ document.addEventListener('pointerdown',function(e){if(!menu.contains(e.target)){pinned=false;expanded(false);}},true);
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'){pinned=false;expanded(false);}});
+ menu.style.position='sticky';menu.style.top='96px';menu.style.alignSelf='start';
  var utility=$('kvDashboardUtility');
- if(!utility){
-  utility=document.createElement('div');utility.id='kvDashboardUtility';
-  utility.innerHTML='<div class="kv-dash-utility-card"><div class="kv-dash-utility-label"><span aria-hidden="true">💱</span> Tasa oficial BCV</div><div class="kv-dash-utility-value" id="kvDashboardRate">Consultando…</div><div class="kv-dash-utility-note" id="kvDashboardRateUpdated">Dato oficial actualizado</div></div><div class="kv-dash-utility-card"><div class="kv-dash-utility-label"><span aria-hidden="true">🕒</span> Hora de Venezuela</div><div class="kv-dash-utility-value" id="kvDashboardClock">--:--:--</div><div class="kv-dash-utility-note" id="kvDashboardDate">Actualizando fecha…</div></div><div class="kv-dash-utility-links"><span>⌂ Inicio</span><span>▦ Operatividad</span><span>▤ Reportes</span></div>';
-  menu.appendChild(utility);
- }
+ if(!utility){utility=document.createElement('div');utility.id='kvDashboardUtility';utility.innerHTML='<div class="kv-dash-utility-card"><div class="kv-dash-utility-label"><span aria-hidden="true">💱</span> Tasa oficial BCV</div><div class="kv-dash-utility-value" id="kvDashboardRate">Consultando…</div><div class="kv-dash-utility-note" id="kvDashboardRateUpdated">Actualización automática</div></div>';menu.appendChild(utility);}
  var source=$('bcvRate'),updated=$('bcvUpdated'),dest=$('kvDashboardRate'),destUpdated=$('kvDashboardRateUpdated');
  function copyRate(){
-  if(source&&dest){
-   var value=(source.textContent||'').trim();
-   if(value&&value!=='--'&&value!=='--,--')dest.textContent='Bs. '+value;
-  }
+  if(source&&dest){var v=(source.textContent||'').trim();if(v&&v!=='--'&&v!=='--,--')dest.textContent='Bs. '+v;}
   if(updated&&destUpdated){var u=(updated.textContent||'').trim();if(u)destUpdated.textContent=u;}
  }
  if(source){copyRate();if(!menu.dataset.kvRateObserver){new MutationObserver(copyRate).observe(source,{childList:true,subtree:true,characterData:true});menu.dataset.kvRateObserver='1';}}
  if(updated&&!menu.dataset.kvRateMetaObserver){new MutationObserver(copyRate).observe(updated,{childList:true,subtree:true,characterData:true});menu.dataset.kvRateMetaObserver='1';}
- // Hide the old floating widget; its existing updater remains active and feeds the dashboard.
- var floating=$('bcvWidget');if(floating)floating.style.display='none';
- function clock(){
-  var now=new Date(),c=$('kvDashboardClock'),d=$('kvDashboardDate');
-  if(c)c.textContent=new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true}).format(now);
-  if(d)d.textContent=new Intl.DateTimeFormat('es-VE',{timeZone:'America/Caracas',weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(now);
- }
- clock();if(!menu.dataset.kvClockStarted){setInterval(clock,1000);menu.dataset.kvClockStarted='1';}
+ var home=$('workerSection'),mini=$('kvHomeRate');
+ if(home&&!mini){mini=document.createElement('div');mini.id='kvHomeRate';mini.innerHTML='<span>BCV</span><strong id="kvHomeRateValue">Consultando…</strong>';var card=$('kvOfficialProfileCard');if(card&&card.parentNode===home)home.insertBefore(mini,card);else home.insertBefore(mini,home.firstChild);}
+ function copyHome(){var h=$('kvHomeRateValue');if(h&&source){var v=(source.textContent||'').trim();if(v&&v!=='--'&&v!=='--,--')h.textContent='Bs. '+v;}}
+ if(source){copyHome();if(!menu.dataset.kvHomeRateObserver){new MutationObserver(copyHome).observe(source,{childList:true,subtree:true,characterData:true});menu.dataset.kvHomeRateObserver='1';}}
+ var floating=$('bcvWidget');if(floating){floating.style.setProperty('display','none','important');floating.setAttribute('aria-hidden','true');}
+ expanded(false);
 }
 function setupClock(){
  var current=$('kvProfileCurrentTime'),last=$('kvProfileLastLogin');if(!current)return;
