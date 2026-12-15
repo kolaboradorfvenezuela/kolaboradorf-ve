@@ -960,6 +960,14 @@ body.light-mode #settingsModal.kv-integrated-profile .kv-profile-edit-photo p{co
 body.light-mode #kvHomeRate{background:#fff7f7;border-color:#fecaca;color:#7f1d1d}
 body.light-mode #kvHomeRate span{color:#b91c1c}
 @media(max-width:768px){#kvHomeRate{margin:0 0 10px auto;padding:6px 9px}#kvHomeRate strong{font-size:11px}}
+/* Tasa BCV integrada de forma compacta: solo aparece al desplegar el dashboard. */
+#kvSideMenu.collapsed #kvDashboardUtility{display:none!important}
+#kvSideMenu:not(.collapsed) #kvDashboardUtility{display:block!important;margin-top:12px!important;padding:10px 0 0!important;border-top:1px solid rgba(148,163,184,.16)}
+#kvSideMenu:not(.collapsed) #kvDashboardUtility .kv-dash-utility-card{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 10px;padding:9px 11px!important;border-radius:12px!important}
+#kvSideMenu:not(.collapsed) #kvDashboardUtility .kv-dash-utility-label{display:flex;align-items:center;gap:7px;font-size:8px!important;letter-spacing:.1em!important}
+#kvSideMenu:not(.collapsed) #kvDashboardUtility .kv-dash-currency-icon{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:7px;background:rgba(220,38,38,.18);border:1px solid rgba(248,113,113,.25);color:#fca5a5;font-size:9px;font-weight:950;letter-spacing:0}
+#kvSideMenu:not(.collapsed) #kvDashboardUtility .kv-dash-utility-value{grid-column:2;grid-row:1/3;font-size:16px!important;margin:0!important;white-space:nowrap}
+#kvSideMenu:not(.collapsed) #kvDashboardUtility .kv-dash-utility-note{grid-column:1;font-size:8px!important;margin:0!important}
 </style>
 </head>
 <body id="appBody" class="text-slate-100 min-h-screen flex flex-col selection:bg-red-600 selection:text-white transition-colors duration-300">
@@ -1841,46 +1849,103 @@ body.light-mode #kvHomeRate span{color:#b91c1c}
                 document.getElementById('themeText').innerText = 'Modo Oscuro';
             }
 
-            setTimeout(() => {
-                document.getElementById('loadingSessionView').classList.add('hidden');
-                
-                let savedSession = null; try { savedSession = localStorage.getItem('kolaboradorf_session'); } catch (storageErr) {}
-                if (savedSession) {
-                    try {
-                        currentUser = JSON.parse(savedSession);
-                        {
-                            const unsub = firebase.auth().onAuthStateChanged(async u => {
-                                unsub();
-                                const okUser = u && u.email && u.email.toLowerCase() === String(currentUser.email).toLowerCase();
-                                if (okUser && currentUser.isAdmin && u.email.toLowerCase() === ADMIN_EMAIL) {
-                                    showLoginLegalNoticeModal();
-                                    return;
-                                }
-                                if (okUser && !currentUser.isAdmin) {
-                                    try {
-                                        const profileSnap = await db.collection('usuarios').doc(u.email.toLowerCase()).get();
-                                        const profile = profileSnap.exists ? (profileSnap.data() || {}) : {};
-                                        if (profileSnap.exists && profile.approved === true && profile.suspendido !== true) {
-                                            currentUser = { email: u.email.toLowerCase(), isAdmin: false, approved: true, name: profile.name || u.email, role: profile.role || 'Ayudante', fechaIngreso: profile.fechaIngreso || '2026-01-01' };
-                                            showLoginLegalNoticeModal();
-                                            return;
-                                        }
-                                    } catch (sessionCheckError) {}
-                                }
-                                try { localStorage.removeItem('kolaboradorf_session'); } catch (storageErr) {}
-                                try { await firebase.auth().signOut(); } catch (signOutError) {}
-                                currentUser = null;
-                                document.getElementById('authView').classList.remove('hidden');
-                                switchAuthMode('login');
-                            });
-                            return;
-                        }
-                    } catch (e) { try { localStorage.removeItem('kolaboradorf_session'); } catch (storageErr) {} }
-                }
+            const loadingView = document.getElementById('loadingSessionView');
+            function showLoginScreen() {
+                if (loadingView) loadingView.classList.add('hidden');
+                ['loginProgressView', 'pendingView', 'mainAppView', 'logoutProgressView'].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.classList.add('hidden');
+                });
+                document.getElementById('loginLegalNoticeModal').classList.add('hidden');
                 document.getElementById('authView').classList.remove('hidden');
                 const incomingReferral = new URLSearchParams(window.location.search).get('ref') || '';
                 switchAuthMode(/^[a-f0-9]{64}$/i.test(incomingReferral) ? 'register' : 'login');
-            }, 5000);
+            }
+
+            let savedSession = null;
+            try { savedSession = localStorage.getItem('kolaboradorf_session'); } catch (storageErr) {}
+            if (!savedSession) {
+                showLoginScreen();
+                return;
+            }
+
+            try {
+                currentUser = JSON.parse(savedSession);
+                if (!currentUser || !currentUser.email) throw new Error('Sesión local no válida');
+            } catch (sessionParseError) {
+                try { localStorage.removeItem('kolaboradorf_session'); } catch (storageErr) {}
+                currentUser = null;
+                showLoginScreen();
+                return;
+            }
+
+            let restoreFinished = false;
+            let unsubscribeRestore = null;
+            function finishRestore() {
+                if (restoreFinished) return false;
+                restoreFinished = true;
+                clearTimeout(restoreTimeout);
+                if (typeof unsubscribeRestore === 'function') {
+                    try { unsubscribeRestore(); } catch (unsubscribeError) {}
+                }
+                return true;
+            }
+            const restoreTimeout = setTimeout(() => {
+                if (!finishRestore()) return;
+                try { localStorage.removeItem('kolaboradorf_session'); } catch (storageErr) {}
+                currentUser = null;
+                showLoginScreen();
+            }, 6500);
+
+            try {
+                unsubscribeRestore = firebase.auth().onAuthStateChanged(async u => {
+                    if (restoreFinished) return;
+                    const emailMatches = !!(u && u.email && u.email.toLowerCase() === String(currentUser.email).toLowerCase());
+                    if (emailMatches && currentUser.isAdmin && u.email.toLowerCase() === ADMIN_EMAIL) {
+                        if (!finishRestore()) return;
+                        if (loadingView) loadingView.classList.add('hidden');
+                        showLoginLegalNoticeModal();
+                        return;
+                    }
+                    if (emailMatches && !currentUser.isAdmin) {
+                        try {
+                            let timeoutId;
+                            const profileSnap = await Promise.race([
+                                db.collection('usuarios').doc(u.email.toLowerCase()).get(),
+                                new Promise((resolve, reject) => {
+                                    timeoutId = setTimeout(() => reject(new Error('Tiempo de espera agotado al validar el perfil')), 4500);
+                                })
+                            ]).finally(() => clearTimeout(timeoutId));
+                            if (restoreFinished) return;
+                            const profile = profileSnap.exists ? (profileSnap.data() || {}) : {};
+                            if (profileSnap.exists && profile.approved === true && profile.suspendido !== true) {
+                                currentUser = {
+                                    email: u.email.toLowerCase(), isAdmin: false, approved: true,
+                                    name: profile.name || u.email, role: profile.role || 'Ayudante',
+                                    fechaIngreso: profile.fechaIngreso || '2026-01-01'
+                                };
+                                if (!finishRestore()) return;
+                                if (loadingView) loadingView.classList.add('hidden');
+                                showLoginLegalNoticeModal();
+                                return;
+                            }
+                        } catch (sessionCheckError) {
+                            if (restoreFinished) return;
+                        }
+                    }
+                    if (!finishRestore()) return;
+                    try { localStorage.removeItem('kolaboradorf_session'); } catch (storageErr) {}
+                    currentUser = null;
+                    try { await firebase.auth().signOut(); } catch (signOutError) {}
+                    showLoginScreen();
+                });
+            } catch (restoreError) {
+                if (finishRestore()) {
+                    try { localStorage.removeItem('kolaboradorf_session'); } catch (storageErr) {}
+                    currentUser = null;
+                    showLoginScreen();
+                }
+            }
         });
 
         function toggleThemeMode() {
@@ -7635,7 +7700,7 @@ function setupDashboard(){
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){pinned=false;expanded(false);}});
  menu.style.position='sticky';menu.style.top='96px';menu.style.alignSelf='start';
  var utility=$('kvDashboardUtility');
- if(!utility){utility=document.createElement('div');utility.id='kvDashboardUtility';utility.innerHTML='<div class="kv-dash-utility-card"><div class="kv-dash-utility-label"><span aria-hidden="true">💱</span> Tasa oficial BCV</div><div class="kv-dash-utility-value" id="kvDashboardRate">Consultando…</div><div class="kv-dash-utility-note" id="kvDashboardRateUpdated">Actualización automática</div></div>';menu.appendChild(utility);}
+ if(!utility){utility=document.createElement('div');utility.id='kvDashboardUtility';utility.innerHTML='<div class="kv-dash-utility-card"><div class="kv-dash-utility-label"><span class="kv-dash-currency-icon" aria-hidden="true">Bs</span><span>Tasa BCV</span></div><div class="kv-dash-utility-value" id="kvDashboardRate">Consultando…</div><div class="kv-dash-utility-note" id="kvDashboardRateUpdated">Actualización automática</div></div>';menu.appendChild(utility);}
  var source=$('bcvRate'),updated=$('bcvUpdated'),dest=$('kvDashboardRate'),destUpdated=$('kvDashboardRateUpdated');
  function copyRate(){
   if(source&&dest){var v=(source.textContent||'').trim();if(v&&v!=='--'&&v!=='--,--')dest.textContent='Bs. '+v;}
