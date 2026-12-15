@@ -1380,7 +1380,7 @@
     <div id="settingsModal" class="fixed inset-0 bg-black/80 backdrop-blur-md hidden flex items-center justify-center p-4 z-50">
         <div class="bg-slate-900 rounded-3xl max-w-lg w-full p-6 border border-slate-800 shadow-2xl flex flex-col max-h-[90vh] overflow-y-auto space-y-5">
             <div class="flex justify-between items-center border-b border-slate-800 pb-3">
-                <h3 class="text-base font-black text-white flex items-center gap-2"><svg class="w-4 h-4 text-red-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg> Mi perfil</h3>
+                <h3 class="text-base font-black text-white flex items-center gap-2"><svg class="w-4 h-4 text-red-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.5 20a7.5 7.5 0 0 1 15 0"></path></svg> Información de la cuenta</h3>
                 <button onclick="closeSettings()" class="text-slate-400 hover:text-white text-xl leading-none px-2" aria-label="Cerrar">&times;</button>
             </div>
             <article id="kvOfficialProfileCard" class="kv-profile-card" aria-label="Tarjeta de perfil del colaborador">
@@ -7285,7 +7285,7 @@ $('kvProfileEffectiveness').textContent=m.effect;
 var photo=typeof profileData.fotoPerfil==='string'?profileData.fotoPerfil:'';
 lastPhoto=photo;
 var avatar=$('kvProfileAvatar');avatar.innerHTML='';
-if(photo){var img=document.createElement('img');img.src=photo;img.alt='Fotografía del colaborador';avatar.appendChild(img);}else{$('kvProfileInitials').textContent=initials(name);avatar.appendChild($('kvProfileInitials'));}
+if(photo){var img=document.createElement('img');img.src=photo;img.alt='Fotografía del colaborador';avatar.appendChild(img);}else{var initialNode=document.createElement('span');initialNode.id='kvProfileInitials';initialNode.textContent=initials(name);avatar.appendChild(initialNode);}
 }
 async function loadProfile(){
 var u=getUser();if(!u)return;
