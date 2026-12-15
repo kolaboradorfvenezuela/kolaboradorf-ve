@@ -758,7 +758,47 @@
             #operationalContainer { grid-template-columns: minmax(330px, 380px) minmax(0, 1fr) !important; gap: 16px !important; }
             #operationalContainer > div:nth-child(2) { gap: 14px !important; }
         }
-    </style>
+    
+/* ===== Tarjeta de perfil adaptable Kolaboradorf VE ===== */
+#kvProfileCard{--kv-card-accent:#dc2626;position:relative;isolation:isolate;overflow:hidden;border:1px solid rgba(248,113,113,.32);border-radius:26px;padding:clamp(16px,2.4vw,28px);color:#fff;background:radial-gradient(circle at 88% 12%,rgba(220,38,38,.28),transparent 34%),linear-gradient(128deg,#111827 0%,#0b1220 55%,#1f2937 100%);box-shadow:0 22px 55px rgba(0,0,0,.28);transition:padding .35s ease,border-radius .35s ease,box-shadow .35s ease}
+#kvProfileCard:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.34;background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.08) 48%,transparent 72%);pointer-events:none}
+#kvProfileCard .kvp-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
+#kvProfileCard .kvp-brand{font-size:clamp(10px,1vw,12px);font-weight:900;letter-spacing:.18em;text-transform:uppercase;color:#fecaca}
+#kvProfileCard .kvp-chip{width:38px;height:29px;border:1px solid rgba(255,255,255,.38);border-radius:8px;background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.04));position:relative}
+#kvProfileCard .kvp-chip:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid rgba(255,255,255,.28)}
+#kvProfileCard .kvp-main{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(170px,.65fr);align-items:center;gap:clamp(14px,2vw,26px)}
+#kvProfileCard .kvp-avatar{width:clamp(68px,7vw,94px);height:clamp(68px,7vw,94px);border-radius:24px;object-fit:cover;border:2px solid rgba(255,255,255,.62);background:#1f2937;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+#kvProfileCard .kvp-avatar-wrap{position:relative;flex:none}
+#kvProfileCard .kvp-photo-btn{position:absolute;right:-7px;bottom:-7px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#dc2626;border:2px solid #111827;color:#fff;font-size:15px;cursor:pointer}
+#kvProfileCard .kvp-name{font-size:clamp(18px,2.2vw,27px);font-weight:900;line-height:1.15;overflow-wrap:anywhere}
+#kvProfileCard .kvp-sub{font-size:clamp(10px,.95vw,12px);color:#cbd5e1;margin-top:6px;overflow-wrap:anywhere}
+#kvProfileCard .kvp-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
+#kvProfileCard .kvp-stat{min-width:0;padding:12px 14px;border:1px solid rgba(255,255,255,.12);border-radius:15px;background:rgba(255,255,255,.055);backdrop-filter:blur(8px)}
+#kvProfileCard .kvp-label{display:block;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#cbd5e1}
+#kvProfileCard .kvp-value{display:block;font-size:clamp(15px,1.7vw,21px);font-weight:900;margin-top:5px;overflow-wrap:anywhere}
+#kvProfileCard .kvp-incentive{color:#86efac}
+#kvProfileCard .kvp-effectiveness{color:#93c5fd}
+#kvProfileCard .kvp-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;color:#94a3b8;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+#kvProfileCard.kvp-collapsed{padding:10px 16px;border-radius:18px}
+#kvProfileCard.kvp-collapsed .kvp-top,#kvProfileCard.kvp-collapsed .kvp-stats,#kvProfileCard.kvp-collapsed .kvp-footer{display:none}
+#kvProfileCard.kvp-collapsed .kvp-main{grid-template-columns:42px minmax(0,1fr) auto;gap:11px}
+#kvProfileCard.kvp-collapsed .kvp-avatar{width:42px;height:42px;border-radius:50%}
+#kvProfileCard.kvp-collapsed .kvp-photo-btn{display:none}
+#kvProfileCard.kvp-collapsed .kvp-name{font-size:13px}
+#kvProfileCard.kvp-collapsed .kvp-sub{display:none}
+#kvProfileCard.kvp-collapsed .kvp-mini{display:flex}
+#kvProfileCard .kvp-mini{display:none;align-items:center;gap:12px;text-align:right}
+#kvProfileCard .kvp-mini strong{display:block;font-size:12px}
+#kvProfileCard .kvp-mini small{display:block;font-size:9px;color:#cbd5e1;margin-top:2px}
+body.light-mode #kvProfileCard{background:radial-gradient(circle at 88% 12%,rgba(220,38,38,.13),transparent 34%),linear-gradient(128deg,#fff 0%,#f1f5f9 65%,#fee2e2 100%);color:#0f172a;border-color:rgba(185,28,28,.24);box-shadow:0 18px 45px rgba(15,23,42,.12)}
+body.light-mode #kvProfileCard .kvp-sub,body.light-mode #kvProfileCard .kvp-label,body.light-mode #kvProfileCard .kvp-mini small{color:#475569}
+body.light-mode #kvProfileCard .kvp-stat{background:rgba(255,255,255,.72);border-color:rgba(15,23,42,.09)}
+body.light-mode #kvProfileCard .kvp-photo-btn{border-color:#fff}
+@media(min-width:1500px){#kvProfileCard{max-width:100%}#kvProfileCard .kvp-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){#kvProfileCard .kvp-main{grid-template-columns:auto minmax(0,1fr)}#kvProfileCard .kvp-main > .kvp-main-meta{grid-column:1/-1}#kvProfileCard .kvp-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){#kvProfileCard{padding:14px;border-radius:20px}#kvProfileCard .kvp-avatar{width:62px;height:62px;border-radius:18px}#kvProfileCard .kvp-stats{gap:7px}#kvProfileCard .kvp-stat{padding:10px}#kvProfileCard.kvp-collapsed .kvp-main{grid-template-columns:36px minmax(0,1fr)}#kvProfileCard.kvp-collapsed .kvp-mini{grid-column:2;justify-content:flex-start;text-align:left;margin-top:5px}#kvProfileCard.kvp-collapsed .kvp-main{row-gap:5px}}
+
+</style>
 </head>
 <body id="appBody" class="text-slate-100 min-h-screen flex flex-col selection:bg-red-600 selection:text-white transition-colors duration-300">
 
@@ -977,6 +1017,29 @@
 
             <!-- Panel Operativo -->
             <div id="workerSection" class="space-y-6">
+                
+                <section id="kvProfileCard" aria-label="Tarjeta de perfil del colaborador">
+                  <div class="kvp-top"><span class="kvp-brand">KOLABORADORF VE · PERFIL DIGITAL</span><span class="kvp-chip" aria-hidden="true"></span></div>
+                  <div class="kvp-main">
+                    <div class="kvp-avatar-wrap">
+                      <img id="kvProfileAvatar" class="kvp-avatar" alt="Fotografía de perfil" src="" />
+                      <label class="kvp-photo-btn" for="kvProfilePhotoInput" title="Cargar fotografía" aria-label="Cargar fotografía">＋</label>
+                      <input id="kvProfilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+                    </div>
+                    <div><div id="kvProfileName" class="kvp-name">Colaborador</div><div id="kvProfileEmail" class="kvp-sub">Correo no disponible</div><div id="kvProfileRole" class="kvp-sub">Cargo</div></div>
+                    <div class="kvp-main-meta"><div class="kvp-label">Antigüedad en la empresa</div><div id="kvProfileYears" class="kvp-value">Por calcular</div><div id="kvProfileSince" class="kvp-sub">Fecha de ingreso</div></div>
+                    <div class="kvp-mini"><div><strong id="kvProfileMiniIncentive">$0.00</strong><small>Incentivo</small></div><div><strong id="kvProfileMiniEffect">—</strong><small>Efectividad</small></div></div>
+                  </div>
+                  <div class="kvp-stats">
+                    <div class="kvp-stat"><span class="kvp-label">Incentivo del día</span><strong id="kvProfileIncentive" class="kvp-value kvp-incentive">$0.00</strong></div>
+                    <div class="kvp-stat"><span class="kvp-label">Efectividad diaria</span><strong id="kvProfileEffect" class="kvp-value kvp-effectiveness">—</strong></div>
+                    <div class="kvp-stat"><span class="kvp-label">Años de servicio</span><strong id="kvProfileService" class="kvp-value">—</strong></div>
+                    <div class="kvp-stat"><span class="kvp-label">Estado de cuenta</span><strong id="kvProfileStatus" class="kvp-value">Activo</strong></div>
+                  </div>
+                  <div class="kvp-footer"><span>Perfil personal · Kolaboradorf VE</span><span>Identidad digital del colaborador</span></div>
+                  <p id="kvProfilePhotoStatus" class="text-[10px] text-slate-300 mt-2" role="status"></p>
+                </section>
+
                 <div id="weekSummary" class="bg-slate-900/90 backdrop-blur-xl rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-xl space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="min-w-0 space-y-1">
@@ -7197,6 +7260,91 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         oldShow(name);
         if (name === 'informes') loadReports();
     };
+})();
+</script>
+
+
+<script>
+/* Tarjeta de perfil: fotografía optimizada y datos conectados al perfil autenticado. */
+(function(){
+ 'use strict';
+ var $=function(id){return document.getElementById(id);};
+ var defaultAvatar='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#1f2937"/><circle cx="60" cy="43" r="22" fill="#94a3b8"/><path d="M20 112c3-25 18-38 40-38s37 13 40 38" fill="#64748b"/></svg>');
+ function serviceText(){
+   var raw=currentUser&&currentUser.fechaIngreso;
+   if(!raw){return {years:'No registrada',since:'Fecha de ingreso pendiente'};}
+   var d=new Date(raw+'T00:00:00'); if(isNaN(d.getTime())) return {years:'No disponible',since:'Fecha de ingreso no válida'};
+   var now=new Date(), y=now.getFullYear()-d.getFullYear(), m=now.getMonth()-d.getMonth();
+   if(now.getDate()<d.getDate())m--; if(m<0){y--;m+=12;} if(y<0)return {years:'Por iniciar',since:'Ingreso: '+d.toLocaleDateString('es-VE')};
+   return {years:y+' '+(y===1?'año':'años')+' · '+m+' '+(m===1?'mes':'meses'),since:'Ingreso: '+d.toLocaleDateString('es-VE')};
+ }
+ function update(){
+   if(!currentUser)return;
+   var name=currentUser.name||currentUser.nombre||'Colaborador';
+   var email=currentUser.email||'';
+   var service=serviceText();
+   var inc=$('statIncentivo')?$('statIncentivo').innerText:'$0.00';
+   var eff=$('statEfectividadSemanal')?$('statEfectividadSemanal').innerText:'—';
+   var img=currentUser.fotoPerfil||defaultAvatar;
+   $('kvProfileAvatar').src=img;
+   $('kvProfileName').textContent=name;
+   $('kvProfileEmail').textContent=email;
+   $('kvProfileRole').textContent=(currentUser.role||'Colaborador')+(currentUser.empresa?' · '+currentUser.empresa:'');
+   $('kvProfileYears').textContent=service.years;
+   $('kvProfileSince').textContent=service.since;
+   $('kvProfileService').textContent=service.years;
+   $('kvProfileIncentive').textContent=inc;
+   $('kvProfileMiniIncentive').textContent=inc;
+   $('kvProfileEffect').textContent=eff;
+   $('kvProfileMiniEffect').textContent=eff;
+   $('kvProfileStatus').textContent=currentUser.suspendido?'Suspendido':(currentUser.approved===false?'Pendiente':'Activo');
+ }
+ function compress(file){
+   return new Promise(function(resolve,reject){
+     if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type))return reject(new Error('Selecciona una imagen JPG, PNG o WEBP.'));
+     var reader=new FileReader();
+     reader.onerror=function(){reject(new Error('No se pudo leer la fotografía.'));};
+     reader.onload=function(){
+       var im=new Image(); im.onerror=function(){reject(new Error('La imagen no es válida.'));};
+       im.onload=function(){
+         var side=360,scale=Math.min(1,side/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*scale)),h=Math.max(1,Math.round(im.height*scale));
+         var c=document.createElement('canvas');c.width=w;c.height=h;var ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(im,0,0,w,h);
+         var q=.78,data=c.toDataURL('image/jpeg',q);
+         while(data.length>115000&&q>.42){q-=.08;data=c.toDataURL('image/jpeg',q);}
+         if(data.length>115000)return reject(new Error('La foto sigue siendo demasiado pesada. Prueba con otra imagen.'));
+         resolve(data);
+       };im.src=reader.result;
+     };reader.readAsDataURL(file);
+   });
+ }
+ async function upload(file){
+   var status=$('kvProfilePhotoStatus'),input=$('kvProfilePhotoInput');
+   try{
+     if(!currentUser||!currentUser.email)throw new Error('Inicia sesión para actualizar tu fotografía.');
+     status.textContent='Optimizando fotografía...';
+     var data=await compress(file);
+     status.textContent='Guardando fotografía...';
+     await db.collection('usuarios').doc(String(currentUser.email).toLowerCase()).update({fotoPerfil:data});
+     currentUser.fotoPerfil=data;
+     update();
+     status.textContent='Fotografía actualizada correctamente.';
+   }catch(e){
+     status.textContent=(e&&e.code==='permission-denied')?'Firebase todavía no permite guardar la foto de perfil. Deben actualizarse las reglas de Firestore para el campo fotoPerfil.':(e.message||'No se pudo guardar la fotografía.');
+   }finally{if(input)input.value='';}
+ }
+ document.addEventListener('DOMContentLoaded',function(){
+   var input=$('kvProfilePhotoInput');if(input)input.addEventListener('change',function(){if(this.files&&this.files[0])upload(this.files[0]);});
+   var card=$('kvProfileCard'),busy=false;
+   function shrink(){if(!card||busy)return;busy=true;requestAnimationFrame(function(){card.classList.toggle('kvp-collapsed',window.scrollY>95);busy=false;});}
+   window.addEventListener('scroll',shrink,{passive:true});shrink();
+   var oldLaunch=window.launchAppSession;
+   if(typeof oldLaunch==='function')window.launchAppSession=async function(){var result=await oldLaunch.apply(this,arguments);update();return result;};
+   var oldCalc=window.calculateRealTime;
+   if(typeof oldCalc==='function')window.calculateRealTime=function(){var result=oldCalc.apply(this,arguments);update();return result;};
+   var oldAnti=window.calculateAntiquity;
+   if(typeof oldAnti==='function')window.calculateAntiquity=function(){var result=oldAnti.apply(this,arguments);update();return result;};
+   setTimeout(update,900);
+ });
 })();
 </script>
 
