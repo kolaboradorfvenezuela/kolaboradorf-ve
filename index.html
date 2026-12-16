@@ -5592,7 +5592,8 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
 
         // 2) El gráfico de efectividad diaria frente a la meta del 97% pasa a Reportes.
         var effCard = $('effChart') ? $('effChart').closest('.rounded-2xl') : null;
-        if (effCard && reports) reports.appendChild(effCard);
+        var reportStack = reports.querySelector('.kv-reports-enter');
+        if (effCard && reportStack) reportStack.appendChild(effCard);
 
         // 3) Solo el listado de incentivos generados pasa a Reportes.
         // Se conserva en Operatividad el resumen semanal y el botón para generar el incentivo,
@@ -5608,7 +5609,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             incentiveReportCard.className = CARD;
             incentiveReportCard.innerHTML = '<div><h4 class="text-sm font-extrabold text-white">Incentivos generados</h4><p class="text-[10px] text-slate-400">Aquí puedes consultar los incentivos semanales que has generado.</p></div>';
             incentiveReportCard.appendChild(cierreList);
-            reports.appendChild(incentiveReportCard);
+            if (reportStack) reportStack.appendChild(incentiveReportCard);
         }
 
         window.kvWTab = function (t) {
