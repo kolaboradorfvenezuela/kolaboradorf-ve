@@ -5598,7 +5598,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         var reportStack = reports.querySelector('.kv-reports-enter');
         // El gráfico original de dólares y efectividad semanal se traslada completo a Reportes.
         // Se conserva su SVG, sus datos, el toque sobre las barras y el texto de detalle.
-        var weeklyPerformanceCard = $('kvWeeklyPerformanceCard');
+        var weeklyPerformanceCard = window.kvWeeklyPerformanceCard || $('kvWeeklyPerformanceCard');
         var reportsOverview = $('kvReportsOverview');
         if (weeklyPerformanceCard && reportStack) {
             if (reportsOverview && reportsOverview.parentNode === reportStack) {
