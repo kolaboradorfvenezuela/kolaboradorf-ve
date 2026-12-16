@@ -643,6 +643,7 @@
         #kvPaneReports .kv-incentive-card small { color:#cbd5e1; font-size:10px; }
         #kvPaneReports .kv-incentive-card .grid b { display:block; color:#fff; font-size:1rem; margin-top:.2rem; font-variant-numeric:tabular-nums; }
         #kvPaneReports .kv-report-history-card { padding: clamp(1rem, 2.5vw, 1.4rem); }
+        #kvPaneReports .kv-weekly-performance-card { padding: clamp(1rem, 2.5vw, 1.5rem); animation: kvReportRise .55s ease both; }
         #kvReportsWeeklyHistory details { padding: .9rem; margin-bottom: .65rem; }
         #kvReportsWeeklyHistory summary { line-height: 1.5; }
         #kvReportsWeeklyHistory details > div { min-width: 0; }
@@ -4889,7 +4890,9 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             var card = document.createElement('div');
             card.className = 'bg-slate-900/90 backdrop-blur-xl rounded-2xl p-6 border border-slate-800 space-y-3 shadow-xl';
             card.innerHTML = '<div class="flex flex-col sm:flex-row justify-between sm:items-center gap-2 border-b border-slate-800 pb-3"><h4 class="text-sm font-extrabold text-white">Mi historial de semanas</h4><span id="wkHistMonth" class="text-[11px] font-bold text-emerald-400"></span></div><div id="wkHistChart"></div><p id="wkHistCaption" class="text-[11px] text-slate-400 text-center min-h-[16px]">Toca una barra para ver el detalle de esa semana.</p>';
-            ec.parentNode.insertBefore(card, ec.nextSibling);
+            card.id = 'kvWeeklyPerformanceCard';
+            card.classList.add('kv-weekly-performance-card');
+            window.kvWeeklyPerformanceCard = card;
         }
         window.kvRenderWeeks = function () {
             var box = $('wkHistChart'); if (!box) return;
@@ -5593,6 +5596,17 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         // 2) El gráfico de efectividad diaria frente a la meta del 97% pasa a Reportes.
         var effCard = $('effChart') ? $('effChart').closest('.rounded-2xl') : null;
         var reportStack = reports.querySelector('.kv-reports-enter');
+        // El gráfico original de dólares y efectividad semanal se traslada completo a Reportes.
+        // Se conserva su SVG, sus datos, el toque sobre las barras y el texto de detalle.
+        var weeklyPerformanceCard = $('kvWeeklyPerformanceCard');
+        var reportsOverview = $('kvReportsOverview');
+        if (weeklyPerformanceCard && reportStack) {
+            if (reportsOverview && reportsOverview.parentNode === reportStack) {
+                reportStack.insertBefore(weeklyPerformanceCard, reportsOverview.nextSibling);
+            } else {
+                reportStack.appendChild(weeklyPerformanceCard);
+            }
+        }
         if (effCard && reportStack) reportStack.appendChild(effCard);
 
         // 3) Solo el listado de incentivos generados pasa a Reportes.
