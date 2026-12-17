@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" href="icon-192.png">
     
     <!-- FAVICON CORPORATIVO -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23dc2626'/><text x='50%' y='58%' font-size='65' font-weight='900' fill='%23ffffff' font-family='Inter, sans-serif' text-anchor='middle' dominant-baseline='middle'>K</text></svg>">
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
 
     <!-- JSON-LD -->
     <script type="application/ld+json">
@@ -6211,7 +6211,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             '<p id="kvLkErr" style="font-size:11px;color:#f87171;min-height:16px;margin-top:8px;max-width:320px"></p><button type="button" id="kvLkPw" style="background:none;border:0;color:#94a3b8;font-size:12px;text-decoration:underline;cursor:pointer;margin-top:6px">Usar contraseña / iniciar sesión normal</button>';
         document.body.appendChild(lk);
         var locked = false, lockEmail = '';
-        function themeIcon() { var id = document.body.dataset.kvTheme; return (id && window.kvThemes && kvThemes[id]) ? '<svg viewBox="0 0 40 40" width="88" height="88">' + kvThemeIcon(kvThemes[id]) + '</svg>' : '<img src="icon-192.png" width="88" height="88" style="border-radius:20px" alt="">'; }
+        function themeIcon() { var id = document.body.dataset.kvTheme; return (id && window.kvThemes && kvThemes[id]) ? '<svg viewBox="0 0 40 40" width="88" height="88">' + kvThemeIcon(kvThemes[id]) + '</svg>' : '<img src="icon.svg" width="88" height="88" style="border-radius:20px" alt="">'; }
         function showLock(email) {
             lockEmail = String(email).toLowerCase(); locked = true; lk.style.display = 'flex';
             $('kvLkIco').innerHTML = themeIcon(); $('kvLkUser').textContent = lockEmail; $('kvLkErr').textContent = '';
@@ -6702,7 +6702,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         try {
             await new Promise(function (resolve, reject) {
                 logo.onload = resolve; logo.onerror = reject;
-                logo.src = new URL('icon-192.png', window.location.href).href;
+                logo.src = new URL('icon.svg', window.location.href).href;
             });
             ctx.save(); ctx.beginPath(); ctx.arc(600, 285, 78, 0, Math.PI * 2); ctx.clip();
             ctx.drawImage(logo, 522, 207, 156, 156); ctx.restore();
