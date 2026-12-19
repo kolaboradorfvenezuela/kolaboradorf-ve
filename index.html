@@ -33,6 +33,7 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-messaging-compat.js"></script>
     <!-- EmailJS SDK -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
     <!-- jsPDF y html2canvas -->
@@ -1368,14 +1369,19 @@
                 <div id="mailStep1" class="space-y-3">
                     <input type="email" id="mailNew" autocomplete="email" placeholder="Nuevo correo electrónico" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600">
                     <input type="password" id="mailPass" autocomplete="current-password" placeholder="Tu contraseña actual" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600">
-                    <button onclick="sendMailCode()" class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider"><i class="kv-i kv-i-mail"></i> Enviar código al nuevo correo</button>
+                    <button onclick="sendMailCode()" class="w-full bg-red-600 hover:bg-red-500 text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider"><i class="kv-i kv-i-mail"></i> Enviar enlace de verificación</button>
                 </div>
                 <div id="mailStep2" class="hidden space-y-3">
-                    <p class="text-[11px] text-slate-400">Escribe el código de 6 dígitos enviado a <strong id="mailSentTo" class="text-white break-all"></strong>. Vence en 10 minutos.</p>
-                    <input type="text" id="mailCode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="Ej. 482910" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-lg text-white text-center tracking-widest font-mono focus:outline-none focus:border-red-600">
-                    <button onclick="confirmMailChange()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider">Verificar y cambiar correo</button>
+                    <p class="text-[11px] text-slate-400">Firebase envió un enlace a <strong id="mailSentTo" class="text-white break-all"></strong>. Ábrelo para confirmar el correo y luego vuelve aquí.</p>
+                    <button onclick="confirmMailChange()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider">Confirmé el enlace, continuar</button>
                     <div class="text-center"><button type="button" onclick="cancelMailChange()" class="text-xs text-slate-400 hover:underline">Cancelar</button></div>
                 </div>
+            </div>
+            <div id="pushNotificationsCard" class="space-y-3 bg-slate-950 p-4 rounded-2xl border border-slate-800 shadow-inner">
+                <h4 class="text-[11px] font-extrabold text-red-400 uppercase tracking-wider">Notificaciones</h4>
+                <p class="text-[10px] text-slate-400">Activa las notificaciones push en este navegador. Puedes revocarlas desde sus ajustes.</p>
+                <button type="button" onclick="enablePushNotifications()" class="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-bold py-2.5 rounded-xl text-xs uppercase tracking-wider"><i class="kv-i kv-i-bell"></i> Activar notificaciones</button>
+                <p id="pushNotificationStatus" class="text-[10px] text-slate-400" aria-live="polite"></p>
             </div>
             <div id="profileDangerZone" class="space-y-3 bg-red-950/20 p-4 rounded-2xl border border-red-900/40 shadow-inner">
                 <h4 class="text-[11px] font-extrabold text-red-300 uppercase tracking-wider">Zona de seguridad</h4>
@@ -1580,6 +1586,15 @@
                                 unsub();
                                 const okUser = u && u.email && u.email.toLowerCase() === String(currentUser.email).toLowerCase();
                                 if (okUser && currentUser.isAdmin && u.email.toLowerCase() === ADMIN_EMAIL) {
+                                    if (u.emailVerified !== true) {
+                                        try { localStorage.removeItem('kolaboradorf_session'); } catch (storageErr) {}
+                                        try { await firebase.auth().signOut(); } catch (signOutError) {}
+                                        currentUser = null;
+                                        document.getElementById('authView').classList.remove('hidden');
+                                        switchAuthMode('login');
+                                        alert('La cuenta administradora debe verificar su correo en Firebase Authentication antes de acceder.');
+                                        return;
+                                    }
                                     showLoginLegalNoticeModal();
                                     return;
                                 }
@@ -1836,7 +1851,13 @@
             
             if (email === ADMIN_EMAIL) {
                 try {
-                    await firebase.auth().signInWithEmailAndPassword(email, pass);
+                    const adminCredential = await firebase.auth().signInWithEmailAndPassword(email, pass);
+                    if (adminCredential.user.emailVerified !== true) {
+                        try { await adminCredential.user.sendEmailVerification(); } catch (verificationError) {}
+                        await firebase.auth().signOut();
+                        alert("El administrador debe verificar el correo mediante el enlace enviado por Firebase Authentication antes de iniciar sesión.");
+                        return;
+                    }
                 } catch (error) {
                     alert("No se pudo iniciar sesión como Administrador.\nCódigo de error: " + (error.code || error.message));
                     return;
@@ -3431,24 +3452,33 @@
     </script>
 
     <script>
-    /* Cambio de correo con verificación por código (EmailJS). No modifica funciones existentes */
+    /* Cambio de correo verificado por Firebase Authentication */
     (function () {
         var $ = function (id) { return document.getElementById(id); };
-        var pend = null;
+        var PENDING_KEY = 'kv_pending_verified_email_change';
         function validMail(m) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m); }
-        function reset() {
-            pend = null;
-            $('mailStep1').classList.remove('hidden'); $('mailStep2').classList.add('hidden');
-            ['mailNew', 'mailPass', 'mailCode'].forEach(function (i) { $(i).value = ''; });
+        function readPending() {
+            try { return JSON.parse(localStorage.getItem(PENDING_KEY) || 'null'); } catch (e) { return null; }
         }
-        window.cancelMailChange = reset;
+        function reset(clearSaved) {
+            if (clearSaved) { try { localStorage.removeItem(PENDING_KEY); } catch (e) {} }
+            $('mailStep1').classList.remove('hidden'); $('mailStep2').classList.add('hidden');
+            $('mailNew').value = ''; $('mailPass').value = '';
+        }
+        window.cancelMailChange = function () { reset(false); };
 
         var baseOpen = window.openSettings;
         window.openSettings = async function () {
-            await baseOpen(); reset();
+            await baseOpen(); reset(false);
             var adm = !!(currentUser && currentUser.isAdmin);
             $('mailAdminNote').classList.toggle('hidden', !adm); $('mailStep1').classList.toggle('hidden', adm);
+            var saved = readPending();
+            if (!adm && saved && saved.email && saved.oldEmail === String(currentUser.email).toLowerCase()) {
+                pend = saved; $('mailSentTo').textContent = saved.email;
+                $('mailStep1').classList.add('hidden'); $('mailStep2').classList.remove('hidden');
+            }
         };
+        var pend = null;
 
         window.sendMailCode = async function () {
             if (!currentUser || currentUser.isAdmin) { alert('El correo del administrador no se puede cambiar desde aquí.'); return; }
@@ -3459,78 +3489,64 @@
             try {
                 var u = firebase.auth().currentUser; if (!u) throw { code: 'auth/requires-recent-login' };
                 await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, pass));
-                var code = createSecureVerificationCode();
-                await emailjs.send('service_p63esgd', 'template_dl48xbt', {
-                    email: nuevo, to_email: nuevo, name: currentUser.name, colaborador_nombre: currentUser.name,
-                    cargo_colaborador: 'Cambio de correo', anos_servicio: 'N/A', fecha: new Date().toISOString().split('T')[0],
-                    nro_ruta: 'CAMBIO DE CORREO', total_entregado: 'CÓDIGO DE VERIFICACIÓN: ' + code,
-                    productos_pendientes: 'Ingrese este código de 6 dígitos para confirmar su nuevo correo.'
-                });
-                pend = { email: nuevo, code: code, exp: Date.now() + 10 * 60 * 1000, tries: 0, pass: pass };
+                var actionCodeSettings = { url: window.location.origin + window.location.pathname + '?emailChangeComplete=1', handleCodeInApp: false };
+                await u.verifyBeforeUpdateEmail(nuevo, actionCodeSettings);
+                pend = { email: nuevo, oldEmail: String(currentUser.email).toLowerCase(), requestedAt: Date.now() };
+                try { localStorage.setItem(PENDING_KEY, JSON.stringify(pend)); } catch (storageError) {}
                 $('mailSentTo').textContent = nuevo;
                 $('mailStep1').classList.add('hidden'); $('mailStep2').classList.remove('hidden');
-                alert('¡Código de verificación enviado con éxito a su nuevo correo!');
+                alert('Firebase envió un enlace de verificación. Ábrelo y vuelve a esta pantalla para completar la migración.');
             } catch (e) {
                 var c = e.code || '';
-                alert(/wrong-password|invalid-credential|invalid-login/.test(c) ? 'La contraseña actual es incorrecta.' : 'Error al enviar el código: ' + (c || e.text || e.message));
+                alert(/wrong-password|invalid-credential|invalid-login/.test(c) ? 'La contraseña actual es incorrecta.' : 'Firebase no pudo enviar el enlace: ' + (c || e.message));
             }
         };
 
         window.confirmMailChange = async function () {
-            if (!pend) { alert('Primero solicite el código de verificación.'); return; }
-            if (Date.now() > pend.exp) { reset(); alert('El código venció. Solicite uno nuevo.'); return; }
-            if ($('mailCode').value.trim() !== pend.code) {
-                pend.tries++;
-                if (pend.tries >= 5) { reset(); alert('Demasiados intentos incorrectos. Solicite un código nuevo.'); } else alert('Código incorrecto.');
-                return;
-            }
-            var old = currentUser.email, nuevo = pend.email, pass = pend.pass, u = firebase.auth().currentUser;
-            var oldUser = db.collection('usuarios').doc(old), oldHist = db.collection('historial_jornadas').doc(old);
-            var authChanged = false;
+            pend = pend || readPending();
+            if (!pend || !pend.email || !pend.oldEmail) { alert('Primero solicita el enlace de verificación de Firebase.'); return; }
+            var u = firebase.auth().currentUser;
+            if (!u) { alert('Vuelve a iniciar sesión y abre Configuración para continuar.'); return; }
             try {
-                await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email, pass));
-                var ud = await oldUser.get(), hd = await oldHist.get();
-                if (!ud.exists) throw { code: 'perfil-no-encontrado' };
-                await oldUser.update({ cambioEmail: nuevo });
-                try { await u.updateEmail(nuevo); authChanged = true; }
-                catch (e) { await oldUser.update({ cambioEmail: firebase.firestore.FieldValue.delete() }).catch(function () {}); throw e; }
+                await u.reload();
+                var nuevo = String(pend.email).toLowerCase();
+                if (String(u.email || '').toLowerCase() !== nuevo || u.emailVerified !== true) {
+                    alert('Completa primero el enlace de Firebase enviado a ' + nuevo + ', luego vuelve y pulsa este botón.');
+                    return;
+                }
                 await u.getIdToken(true);
+                var old = String(pend.oldEmail).toLowerCase();
+                var oldUser = db.collection('usuarios').doc(old), oldHist = db.collection('historial_jornadas').doc(old);
+                var ud = await oldUser.get(), hd = await oldHist.get();
+                if (!ud.exists || ud.data().authUid !== u.uid || ud.data().approved !== true) throw new Error('No se pudo validar el perfil anterior para migrarlo.');
                 var data = ud.data(); delete data.cambioEmail; data.email = nuevo; data.migradoDe = old; data.authUid = u.uid;
                 await db.collection('usuarios').doc(nuevo).set(data);
                 if (hd.exists) await db.collection('historial_jornadas').doc(nuevo).set(hd.data());
-                // Migrar también los archivos semanales independientes antes de retirar el correo anterior.
-                try {
-                    var oldArchivesRef = oldHist.collection('archivos_semanales');
-                    var keepPaging = true;
-                    while (keepPaging) {
-                        var archivePage = await oldArchivesRef.limit(400).get();
-                        if (archivePage.empty) { keepPaging = false; break; }
-                        var copyBatch = db.batch();
-                        archivePage.docs.forEach(function (ad) {
-                            var archiveData = ad.data(); archiveData.email = nuevo;
-                            copyBatch.set(db.collection('historial_jornadas').doc(nuevo).collection('archivos_semanales').doc(ad.id), archiveData);
-                        });
-                        await copyBatch.commit();
-                        var deleteBatch = db.batch();
-                        archivePage.docs.forEach(function (ad) { deleteBatch.delete(ad.ref); });
-                        await deleteBatch.commit();
-                        keepPaging = archivePage.size === 400;
-                    }
-                } catch (archiveMigrationError) {
-                    throw new Error('El correo cambió, pero no se pudieron migrar los archivos semanales: ' + archiveMigrationError.message);
+                var oldArchivesRef = oldHist.collection('archivos_semanales'), keepPaging = true;
+                while (keepPaging) {
+                    var archivePage = await oldArchivesRef.limit(400).get();
+                    if (archivePage.empty) { keepPaging = false; break; }
+                    var copyBatch = db.batch();
+                    archivePage.docs.forEach(function (ad) {
+                        var archiveData = ad.data(); archiveData.email = nuevo;
+                        copyBatch.set(db.collection('historial_jornadas').doc(nuevo).collection('archivos_semanales').doc(ad.id), archiveData);
+                    });
+                    await copyBatch.commit();
+                    var deleteBatch = db.batch();
+                    archivePage.docs.forEach(function (ad) { deleteBatch.delete(ad.ref); });
+                    await deleteBatch.commit();
+                    keepPaging = archivePage.size === 400;
                 }
                 await oldHist.delete().catch(function () {});
-                await oldUser.delete().catch(function () {});
+                await oldUser.delete();
                 currentUser.email = nuevo;
-                try { localStorage.setItem('kolaboradorf_session', JSON.stringify(currentUser)); } catch (e2) {}
-                calculateAntiquity(); $('setEmail').textContent = nuevo; reset();
-                alert('¡Correo actualizado con éxito! Desde ahora inicie sesión con ' + nuevo + '.');
+                try { localStorage.setItem('kolaboradorf_session', JSON.stringify(currentUser)); } catch (e) {}
+                if (window.kvLog) window.kvLog('Cuenta', 'Cambió su correo electrónico mediante verificación de Firebase');
+                reset(true);
+                alert('Correo verificado y datos migrados correctamente. Vuelve a iniciar sesión con el nuevo correo.');
+                await firebase.auth().signOut(); currentUser = null; location.reload();
             } catch (e) {
-                var c = e.code || '';
-                if (c === 'auth/operation-not-allowed') alert('Error: Firebase bloquea el cambio de correo. En la consola de Firebase, Authentication > Configuración > Acciones del usuario, desactive "Protección de enumeración de correo electrónico" y vuelva a intentarlo.');
-                else if (c === 'auth/email-already-in-use') { reset(); alert('Error: ese correo ya está registrado en el sistema.'); }
-                else if (authChanged) alert('Error: su correo cambió pero no se copiaron todos los datos (' + (c || e.message) + '). Contacte al administrador antes de cerrar sesión.');
-                else alert('Error al cambiar el correo: ' + (c || e.message));
+                alert('La verificación de correo ya se completó, pero no se pudo terminar la migración: ' + (e.code || e.message) + '. Conserva la sesión y contacta al administrador antes de repetir el proceso.');
             }
         };
     })();
@@ -3750,12 +3766,42 @@
         ['regPass', 'pwNew'].forEach(attach);
 
         if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
-            window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('sw.js').catch(function () {});
+                // Ámbito específico para evitar que el worker FCM reemplace el worker offline.
+                navigator.serviceWorker.register('firebase-messaging-sw.js', { scope: './firebase-messaging/' })
+                    .then(function (registration) { window.__kvMessagingSwRegistration = registration; })
+                    .catch(function (error) { console.warn('No se pudo registrar el worker FCM:', error); });
+            });
         }
     })();
     </script>
 
     <script>
+        window.enablePushNotifications = async function () {
+            var status = $('pushNotificationStatus');
+            function show(message) { if (status) status.textContent = message; }
+            try {
+                if (!currentUser || !firebase.auth().currentUser) throw new Error('Inicia sesión para activar notificaciones.');
+                if (!('Notification' in window) || !('serviceWorker' in navigator) || !firebase.messaging || !(await firebase.messaging.isSupported())) {
+                    throw new Error('Este navegador no admite Firebase Cloud Messaging.');
+                }
+                var permission = await Notification.requestPermission();
+                if (permission !== 'granted') throw new Error('No se concedió permiso para notificaciones.');
+                var registration = window.__kvMessagingSwRegistration || await navigator.serviceWorker.register('firebase-messaging-sw.js', { scope: './firebase-messaging/' });
+                var messaging = firebase.messaging();
+                var token = await messaging.getToken({ serviceWorkerRegistration: registration });
+                if (!token) throw new Error('Firebase no devolvió un token FCM.');
+                var profileRef = window.kvUserRef ? window.kvUserRef() : db.collection('usuarios').doc(String(currentUser.email).toLowerCase());
+                if (!profileRef) throw new Error('No se encontró el perfil de Firestore.');
+                await profileRef.set({
+                    fcmTokens: firebase.firestore.FieldValue.arrayUnion(token),
+                    fcmTokenUpdatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+                show('Notificaciones activadas en este navegador.');
+            } catch (error) { show(error.message || error.code || 'No se pudieron activar las notificaciones.'); }
+        };
+
     /* Cobrado, recordatorio del viernes y resumen en el PDF (no modifica funciones existentes) */
     (function () {
         var $ = function (id) { return document.getElementById(id); };
