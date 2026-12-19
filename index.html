@@ -5202,6 +5202,13 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             if ((!accesoReady || !acc.registroActivo) && !referralUrlPresent() && (($('registerForm') && !$('registerForm').classList.contains('hidden')) || ($('verifyCodeForm') && !$('verifyCodeForm').classList.contains('hidden')))) switchAuthMode('login');
             if ((!accesoReady || !acc.olvidoActivo) && $('forgotForm') && !$('forgotForm').classList.contains('hidden')) switchAuthMode('login');
         }
+        // Comprueba el interruptor global de mantenimiento en Firestore.
+        async function maintenanceIsActive() {
+            var snap = await db.collection('config').doc('mantenimiento').get();
+            var data = snap.exists ? (snap.data() || {}) : {};
+            return data.activo === true;
+        }
+
         async function readAccesoActual() {
             var snap = await db.collection('config').doc('acceso').get();
             var d = snap.exists ? (snap.data() || {}) : {};
