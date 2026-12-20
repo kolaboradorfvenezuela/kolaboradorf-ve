@@ -36,9 +36,33 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-messaging-compat.js"></script>
     <!-- EmailJS SDK -->
     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <!-- jsPDF y html2canvas -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- jsPDF y html2canvas se cargan solo cuando se solicita generar un PDF -->
+    <script>
+    window.kvLoadPdfLibraries = function () {
+        if (window.jspdf && typeof window.html2canvas === 'function') return Promise.resolve();
+        if (window.__kvPdfLibrariesPromise) return window.__kvPdfLibrariesPromise;
+        function loadScript(src) {
+            return new Promise(function (resolve, reject) {
+                var script = document.createElement('script');
+                script.src = src;
+                script.async = true;
+                script.onload = resolve;
+                script.onerror = function () { script.remove(); reject(new Error('No se pudo cargar una dependencia para generar el PDF.')); };
+                document.head.appendChild(script);
+            });
+        }
+        window.__kvPdfLibrariesPromise = loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')
+            .then(function () { return loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'); })
+            .then(function () {
+                if (!window.jspdf || typeof window.html2canvas !== 'function') throw new Error('Las herramientas PDF no están disponibles.');
+            })
+            .catch(function (error) {
+                window.__kvPdfLibrariesPromise = null;
+                throw error;
+            });
+        return window.__kvPdfLibrariesPromise;
+    };
+    </script>
 
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
@@ -3190,6 +3214,7 @@
             document.body.appendChild(reportDiv);
 
             try {
+                await window.kvLoadPdfLibraries();
                 const canvas = await html2canvas(reportDiv, { scale: 2, useCORS: true });
                 const imgData = canvas.toDataURL('image/png');
                 
@@ -4205,6 +4230,7 @@
             if (resumen) htmls.push(page(total, resumen));
             var holders = [];
             try {
+                await window.kvLoadPdfLibraries();
                 var pdf = new window.jspdf.jsPDF('p', 'mm', 'a4');
                 for (i = 0; i < htmls.length; i++) {
                     var d = document.createElement('div'); d.style.cssText = 'position:absolute;left:-9999px;top:0;'; d.innerHTML = htmls[i]; document.body.appendChild(d); holders.push(d);
