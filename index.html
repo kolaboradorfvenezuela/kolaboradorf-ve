@@ -7163,8 +7163,18 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             await originalLogin.apply(this, arguments);
             try {
                 var authUser = firebase.auth().currentUser;
-                if (currentUser && !currentUser.isAdmin && currentUser.approved === true && navigator.onLine !== false) {
-                    kvSaveOfflineGrant(authUser, currentUser);
+                if (currentUser && !currentUser.isAdmin && currentUser.approved === true && navigator.onLine !== false && authUser && authUser.email) {
+                    var liveProfileSnap = await db.collection('usuarios').doc(String(authUser.email).toLowerCase()).get({ source: 'server' });
+                    var liveProfile = liveProfileSnap.exists ? (liveProfileSnap.data() || {}) : {};
+                    if (liveProfileSnap.exists && liveProfile.approved === true && liveProfile.suspendido !== true && (!liveProfile.authUid || liveProfile.authUid === authUser.uid)) {
+                        kvSaveOfflineGrant(authUser, {
+                            isAdmin: false,
+                            approved: liveProfile.approved === true,
+                            role: liveProfile.role || currentUser.role,
+                            name: liveProfile.name || currentUser.name,
+                            fechaIngreso: liveProfile.fechaIngreso || currentUser.fechaIngreso
+                        });
+                    }
                 }
             } catch (e) {}
         };
