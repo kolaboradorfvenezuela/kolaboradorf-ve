@@ -1604,10 +1604,18 @@
                                         const profile = profileSnap.exists ? (profileSnap.data() || {}) : {};
                                         if (profileSnap.exists && profile.approved === true && profile.suspendido !== true) {
                                             currentUser = { email: u.email.toLowerCase(), isAdmin: false, approved: true, name: profile.name || u.email, role: profile.role || 'Ayudante', fechaIngreso: profile.fechaIngreso || '2026-01-01' };
+                                            kvSaveOfflineGrant(u, currentUser);
                                             showLoginLegalNoticeModal();
                                             return;
                                         }
-                                    } catch (sessionCheckError) {}
+                                    } catch (sessionCheckError) {
+                                        // Sin conexión: solo se restaura una sesión estándar previamente aprobada,
+                                        // validada online y dentro de su ventana máxima de 24 horas.
+                                        if (navigator.onLine === false && !currentUser.isAdmin && kvOfflineGrantValid(u)) {
+                                            showLoginLegalNoticeModal();
+                                            return;
+                                        }
+                                    }
                                 }
                                 try { localStorage.removeItem('kolaboradorf_session'); } catch (storageErr) {}
                                 try { await firebase.auth().signOut(); } catch (signOutError) {}
@@ -5107,11 +5115,15 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             $('noLoadCheck').checked = false; toggleNoLoad(); calculateRealTime();
         }
         window.kvTrySaveOffline = async function () {
+            if (navigator.onLine === false && (!currentUser || currentUser.isAdmin || !window.kvOfflineGrantValid || !window.kvOfflineGrantValid(firebase.auth().currentUser))) {
+                alert('No se puede guardar sin conexión: necesitas una sesión de colaborador aprobada y validada online durante las últimas 24 horas.');
+                return true;
+            }
             if (await probe()) return false;
             var m = calculateRealTime(), fecha = $('inputFechaJornada').value || new Date().toISOString().split('T')[0], q = qGet();
             if (cachedUserRecords.some(function (r) { return r.fecha === fecha; }) || q.some(function (r) { return r.fecha === fecha; })) { alert('No se pudo guardar: ya tienes un registro (o uno pendiente de enviar) con la fecha ' + fecha + '.'); return true; }
             var g = function (id) { return parseInt($(id).value) || 0; };
-            q.push({ ruta: $('inputRuta').value.trim() || 'Sin Ruta', fecha: fecha, productosPendientes: $('inputProductosPendientes').value.trim(), userRole: currentUser.role, cargaInicial: m.cargaInicial, cargaNetaDia: m.cargaNetaDia, incentivoDiarioUSD: m.incentivoDiarioUSD.toFixed(2), efectividad: m.efectividad.toFixed(1), isQualified: m.efectividad >= 97, vacios: g('inputVac'), ventaBotella: g('inputVta'), colaboradorNombre: currentUser.name, entradas: { f1: g('inputF1'), f2: g('inputF2'), g1: g('inputG1'), g2: g('inputG2'), dev: g('inputDev'), pep: g('inputPep'), vac: g('inputVac'), vta: g('inputVta') }, timestamp: new Date().toISOString() });
+            q.push({ ownerUid: firebase.auth().currentUser && firebase.auth().currentUser.uid || '', ownerEmail: String(currentUser.email).toLowerCase(), ruta: $('inputRuta').value.trim() || 'Sin Ruta', fecha: fecha, productosPendientes: $('inputProductosPendientes').value.trim(), userRole: currentUser.role, cargaInicial: m.cargaInicial, cargaNetaDia: m.cargaNetaDia, incentivoDiarioUSD: m.incentivoDiarioUSD.toFixed(2), efectividad: m.efectividad.toFixed(1), isQualified: m.efectividad >= 97, vacios: g('inputVac'), ventaBotella: g('inputVta'), colaboradorNombre: currentUser.name, entradas: { f1: g('inputF1'), f2: g('inputF2'), g1: g('inputG1'), g2: g('inputG2'), dev: g('inputDev'), pep: g('inputPep'), vac: g('inputVac'), vta: g('inputVta') }, timestamp: new Date().toISOString() });
             qSet(q); resetForm();
             alert('Sin conexión: tu registro quedó guardado en este teléfono y se enviará solo cuando vuelva la señal.');
             return true;
@@ -5121,10 +5133,40 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             if (syncing || !currentUser || !currentUser.email) return;
             var q = qGet(); if (!q.length) return;
             if (!(await probe())) { if (manual) alert('Todavía no hay conexión. Se enviará solo cuando vuelva la señal.'); return; }
+            var authUser = firebase.auth().currentUser;
+            if (!authUser || !authUser.email || currentUser.isAdmin || String(authUser.email).toLowerCase() !== String(currentUser.email).toLowerCase() || authUser.emailVerified !== true) {
+                if (manual) alert('No se pueden sincronizar jornadas: vuelve a iniciar sesión con la cuenta colaboradora correspondiente.');
+                return;
+            }
+            try {
+                var verifiedProfileSnap = await db.collection('usuarios').doc(String(authUser.email).toLowerCase()).get({ source: 'server' });
+                var verifiedProfile = verifiedProfileSnap.exists ? (verifiedProfileSnap.data() || {}) : {};
+                if (!verifiedProfileSnap.exists || verifiedProfile.approved !== true || verifiedProfile.suspendido === true) {
+                    if (manual) alert('Tu cuenta ya no está aprobada o está suspendida. Las jornadas pendientes permanecen guardadas en este dispositivo y no se enviarán.');
+                    return;
+                }
+                if (verifiedProfile.authUid && verifiedProfile.authUid !== authUser.uid) {
+                    if (manual) alert('La sesión no coincide con el perfil registrado. Las jornadas pendientes se conservaron sin enviar.');
+                    return;
+                }
+            } catch (validationError) {
+                if (manual) alert('No se pudo verificar tu cuenta en Firebase. Las jornadas pendientes se conservaron sin enviar.');
+                return;
+            }
             syncing = true; var ok = 0, dups = [];
             try {
                 while (q.length) {
-                    var rec = q[0], ref = db.collection('historial_jornadas').doc(currentUser.email), regs = [], duplicated = false;
+                    var rec = q[0], ref = db.collection('historial_jornadas').doc(String(currentUser.email).toLowerCase()), regs = [], duplicated = false;
+                    if (rec.ownerEmail && String(rec.ownerEmail).toLowerCase() !== String(authUser.email).toLowerCase()) {
+                        if (manual) alert('Se detectó una jornada pendiente asociada a otra cuenta. No se envió y permanece guardada.');
+                        break;
+                    }
+                    if (rec.ownerUid && rec.ownerUid !== authUser.uid) {
+                        if (manual) alert('La jornada pendiente pertenece a otra sesión. No se envió y permanece guardada.');
+                        break;
+                    }
+                    rec.ownerUid = authUser.uid;
+                    rec.ownerEmail = String(authUser.email).toLowerCase();
                     rec.ticket = rec.ticket || await kvNextTicket();
                     await db.runTransaction(async function (tx) {
                         var doc = await tx.get(ref);
@@ -6996,6 +7038,143 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             else deny('No se pudo comprobar el enlace en este momento. No podrás continuar hasta verificarlo. Comprueba tu conexión e inténtalo nuevamente.');
         }
     });
+})();
+</script>
+
+
+<script>
+(function () {
+    'use strict';
+    var GRANT_KEY = 'kolaboradorf_offline_grant_v1';
+    var GRANT_MS = 24 * 60 * 60 * 1000;
+
+    window.kvSaveOfflineGrant = function (authUser, profile) {
+        try {
+            if (!authUser || !authUser.uid || !authUser.email || !profile || profile.isAdmin || profile.approved !== true || authUser.emailVerified !== true) return false;
+            var now = Date.now();
+            localStorage.setItem(GRANT_KEY, JSON.stringify({
+                uid: String(authUser.uid),
+                email: String(authUser.email).toLowerCase(),
+                validatedAt: now,
+                expiresAt: now + GRANT_MS,
+                role: String(profile.role || 'Ayudante'),
+                name: String(profile.name || authUser.email),
+                fechaIngreso: String(profile.fechaIngreso || '2026-01-01')
+            }));
+            return true;
+        } catch (e) { return false; }
+    };
+
+    window.kvOfflineGrantValid = function (authUser) {
+        try {
+            if (!authUser || !authUser.uid || !authUser.email || !currentUser || currentUser.isAdmin) return false;
+            var grant = JSON.parse(localStorage.getItem(GRANT_KEY) || 'null');
+            var now = Date.now();
+            return !!grant &&
+                grant.uid === String(authUser.uid) &&
+                grant.email === String(authUser.email).toLowerCase() &&
+                grant.email === String(currentUser.email).toLowerCase() &&
+                Number(grant.validatedAt) > 0 &&
+                Number(grant.expiresAt) > now &&
+                Number(grant.expiresAt) - Number(grant.validatedAt) <= GRANT_MS + 60000 &&
+                currentUser.approved === true;
+        } catch (e) { return false; }
+    };
+
+    function showOfflineNotice(parent, id, message, classes, styles) {
+        if (!parent) return;
+        var box = document.getElementById(id);
+        if (!box) {
+            box = document.createElement('div');
+            box.id = id;
+            box.setAttribute('role', 'status');
+            box.className = classes;
+            box.style.cssText = styles;
+            parent.insertBefore(box, parent.firstChild);
+        }
+        box.textContent = message;
+    }
+
+    function showCollaboratorStatus() {
+        if (!currentUser || currentUser.isAdmin) return;
+        var section = document.getElementById('workerSection');
+        if (navigator.onLine === false) {
+            showOfflineNotice(section, 'kvOfflineStatus',
+                'SIN CONEXIÓN · Puedes registrar jornadas durante el período autorizado de 24 horas. Los registros quedarán guardados en este dispositivo y se enviarán al recuperar internet, después de validar nuevamente tu cuenta.',
+                'mx-4 my-3 rounded-xl border px-4 py-3 text-xs font-bold',
+                'background:rgba(14,165,233,.12);border-color:rgba(14,165,233,.5);color:#bae6fd');
+        } else {
+            var box = document.getElementById('kvOfflineStatus');
+            if (box) box.textContent = 'Conexión restablecida · Se comprobará tu cuenta antes de sincronizar los registros pendientes.';
+        }
+    }
+
+    function showAdminOfflineShell() {
+        var main = document.getElementById('mainAppView');
+        ['workerSection', 'adminSection', 'adminNavTabs', 'roleSimulatorContainer'].forEach(function (id) {
+            var el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+        });
+        if (main) {
+            main.classList.remove('hidden');
+            showOfflineNotice(main, 'kvAdminOfflineNotice',
+                'ADMINISTRACIÓN SIN CONEXIÓN · La aplicación está abierta, pero el panel y todas las operaciones administrativas requieren internet. Reconecta el dispositivo para continuar.',
+                'mx-auto my-8 max-w-2xl rounded-2xl border p-6 text-center text-sm',
+                'border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.1);color:#fef3c7');
+        }
+        var badge = document.getElementById('userHeaderBadge');
+        if (badge) badge.textContent = 'ADMINISTRADOR · SIN CONEXIÓN';
+        var controls = document.getElementById('authHeaderControls');
+        if (controls) controls.classList.remove('hidden');
+    }
+
+    var originalLogin = window.handleLogin;
+    if (typeof originalLogin === 'function') {
+        window.handleLogin = async function () {
+            await originalLogin.apply(this, arguments);
+            try {
+                var authUser = firebase.auth().currentUser;
+                if (currentUser && !currentUser.isAdmin && currentUser.approved === true && navigator.onLine !== false) {
+                    kvSaveOfflineGrant(authUser, currentUser);
+                }
+            } catch (e) {}
+        };
+    }
+
+    var originalLaunch = window.launchAppSession;
+    if (typeof originalLaunch === 'function') {
+        window.launchAppSession = async function (isAdmin) {
+            if (isAdmin && navigator.onLine === false) {
+                showAdminOfflineShell();
+                return;
+            }
+            await originalLaunch.apply(this, arguments);
+            if (!isAdmin) showCollaboratorStatus();
+        };
+    }
+
+    var originalLogout = window.logoutApp;
+    if (typeof originalLogout === 'function') {
+        window.logoutApp = async function () {
+            try { localStorage.removeItem(GRANT_KEY); } catch (e) {}
+            ['kvAdminOfflineNotice', 'kvOfflineStatus'].forEach(function (id) {
+                var el = document.getElementById(id);
+                if (el) el.remove();
+            });
+            return originalLogout.apply(this, arguments);
+        };
+    }
+
+    addEventListener('offline', function () {
+        if (currentUser && currentUser.isAdmin) showAdminOfflineShell();
+        else showCollaboratorStatus();
+    });
+    addEventListener('online', function () {
+        if (currentUser && currentUser.isAdmin) location.reload();
+        else showCollaboratorStatus();
+    });
+
+    if (currentUser && currentUser.isAdmin && navigator.onLine === false) showAdminOfflineShell();
 })();
 </script>
 
