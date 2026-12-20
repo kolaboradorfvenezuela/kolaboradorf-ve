@@ -3777,7 +3777,7 @@
 
         if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
             window.addEventListener('load', function () {
-                navigator.serviceWorker.register('sw.js').catch(function () {});
+                navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
                 // Ámbito específico para evitar que el worker FCM reemplace el worker offline.
                 navigator.serviceWorker.register('firebase-messaging-sw.js', { scope: './firebase-messaging/' })
                     .then(function (registration) { window.__kvMessagingSwRegistration = registration; })
