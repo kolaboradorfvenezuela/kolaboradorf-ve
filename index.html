@@ -1730,6 +1730,8 @@
                         if (data['ent_' + t] !== undefined) document.getElementById('ent_' + t).value = data['ent_' + t];
                         if (data['ayu_' + t] !== undefined) document.getElementById('ayu_' + t).value = data['ayu_' + t];
                     });
+                    // Respaldo local de la última tabla de incentivos descargada desde Firebase.
+                    try { localStorage.setItem('kolaboradorf_offline_incentives_v1', JSON.stringify(data)); } catch (cacheError) {}
                 }
             } catch (e) {}
         }
@@ -7130,6 +7132,29 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         if (badge) badge.textContent = 'ADMINISTRADOR · SIN CONEXIÓN';
         var controls = document.getElementById('authHeaderControls');
         if (controls) controls.classList.remove('hidden');
+    }
+
+    // Si el dispositivo está offline, reutiliza únicamente la última tabla de incentivos descargada.
+    var originalIncentiveLoader = window.loadIncentiveConfig;
+    if (typeof originalIncentiveLoader === 'function') {
+        window.loadIncentiveConfig = async function () {
+            await originalIncentiveLoader.apply(this, arguments);
+            if (navigator.onLine === false) {
+                try {
+                    var savedConfig = JSON.parse(localStorage.getItem('kolaboradorf_offline_incentives_v1') || 'null');
+                    if (savedConfig) {
+                        ['300','400','500','600','700','800','900','1000','1100','1200'].forEach(function (tier) {
+                            var ent = document.getElementById('ent_' + tier);
+                            var ayu = document.getElementById('ayu_' + tier);
+                            if (ent && savedConfig['ent_' + tier] !== undefined) ent.value = savedConfig['ent_' + tier];
+                            if (ayu && savedConfig['ayu_' + tier] !== undefined) ayu.value = savedConfig['ayu_' + tier];
+                        });
+                        var bonus = document.getElementById('efe_monto');
+                        if (bonus && savedConfig.efe_monto !== undefined) bonus.value = savedConfig.efe_monto;
+                    }
+                } catch (e) {}
+            }
+        };
     }
 
     var originalLogin = window.handleLogin;
