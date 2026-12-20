@@ -5120,6 +5120,10 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
                 return true;
             }
             if (await probe()) return false;
+            if (!window.kvOfflineGrantValid || !window.kvOfflineGrantValid(firebase.auth().currentUser)) {
+                alert('No se puede guardar sin conexión: la autorización offline de 24 horas venció o no está vinculada a esta sesión. Conéctate e inicia sesión nuevamente.');
+                return true;
+            }
             var m = calculateRealTime(), fecha = $('inputFechaJornada').value || new Date().toISOString().split('T')[0], q = qGet();
             if (cachedUserRecords.some(function (r) { return r.fecha === fecha; }) || q.some(function (r) { return r.fecha === fecha; })) { alert('No se pudo guardar: ya tienes un registro (o uno pendiente de enviar) con la fecha ' + fecha + '.'); return true; }
             var g = function (id) { return parseInt($(id).value) || 0; };
