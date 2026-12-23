@@ -7587,11 +7587,11 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
   var dd=String(d.getDate()).padStart(2,'0'),mo=String(d.getMonth()+1).padStart(2,'0');
   return dd+'/'+mo+'/'+yy+' '+hh+':'+mm;
  }
- function ensureGlass(){
-  var box=document.getElementById('kvActivityStrip');if(box)return box;
+ function ensureGlass(auth){
+  var box=document.getElementById('kvActivityStrip');if(box)box.remove();
   box=document.createElement('aside');box.id='kvActivityStrip';box.setAttribute('aria-label','Información de actividad y clima');
   box.innerHTML='<div class="kv-glass-head"><span class="kv-glass-label">Actividad de cuenta</span><span id="kvDayNight" class="text-amber-200 text-xs font-bold">☀ Día</span></div><div class="kv-glass-meta"><span>Última vez en la aplicación</span><b id="kvLastOpen" class="text-slate-100">--</b></div><div class="kv-glass-meta"><span>Fecha y hora actual</span><b id="kvNow" class="kv-glass-time">--</b></div><div class="kv-glass-meta"><span id="kvWeather">Clima local sin consultar</span><button type="button" id="kvWeatherBtn">Consultar clima</button></div>';
-  document.body.appendChild(box);
+  var badge=document.getElementById('userHeaderBadge');if(badge&&badge.parentNode===auth)badge.insertAdjacentElement('afterend',box);else auth.appendChild(box);box.dataset.kvGlassVersion='3';
   $('kvWeatherBtn').addEventListener('click',function(){
    var out=$('kvWeather');if(!navigator.geolocation){out.textContent='Ubicación no disponible';return;}out.textContent='Solicitando permiso…';
    navigator.geolocation.getCurrentPosition(function(pos){var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(pos.coords.latitude)+'&longitude='+encodeURIComponent(pos.coords.longitude)+'&current=temperature_2m&timezone=auto';fetch(url).then(function(r){if(!r.ok)throw new Error();return r.json()}).then(function(d){out.textContent=d.current?'Clima local · '+Math.round(d.current.temperature_2m)+' °C':'Clima no disponible'}).catch(function(){out.textContent='No se pudo consultar el clima'});},function(){out.textContent='Permiso de ubicación no concedido'},{timeout:9000,maximumAge:3600000});
@@ -7599,12 +7599,12 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
   return box;
  }
  function sync(){
-  var auth=document.getElementById('authHeaderControls'),user=window.currentUser;
+  var auth=document.getElementById('authHeaderControls'),user=(typeof currentUser!=='undefined'?currentUser:null);
   var logged=!!(auth&&!auth.classList.contains('hidden')&&user);
   document.body.classList.toggle('kv-authenticated',logged);
   var box=document.getElementById('kvActivityStrip');
   if(!logged){if(box)box.remove();return;}
-  if(!box)box=ensureGlass();
+  if(!box||box.dataset.kvGlassVersion!=='3')box=ensureGlass(auth);
   box.classList.add('kv-auth-visible');
   var key='kv_last_open_'+(user.email||user.uid||'account');
   if(box.dataset.sessionKey!==key){
