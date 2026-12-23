@@ -2746,9 +2746,10 @@
         // Excluye jornadas ya archivadas, aunque sigan visibles en el historial operativo.
         function recordsSinceLastClose() {
             const closedTickets = new Set();
-            (cachedCierres || []).forEach(function (c) { (c.recordTickets || []).forEach(function (t) { if (t != null) closedTickets.add(String(t)); }); });
-            (cachedWeeklyArchives || []).forEach(function (a) { (a.recordTickets || []).forEach(function (t) { if (t != null) closedTickets.add(String(t)); }); });
-            const last = cachedCierres.length ? cachedCierres[0].generadoEn : null;
+            (cachedCierres || []).filter(function (c) { return !c.reabierto; }).forEach(function (c) { (c.recordTickets || []).forEach(function (t) { if (t != null) closedTickets.add(String(t)); }); });
+            (cachedWeeklyArchives || []).filter(function (a) { return !a.reabierto; }).forEach(function (a) { (a.recordTickets || []).forEach(function (t) { if (t != null) closedTickets.add(String(t)); }); });
+            const activeClosures = (cachedCierres || []).filter(function (c) { return !c.reabierto; });
+            const last = activeClosures.length ? activeClosures[0].generadoEn : null;
             return (cachedUserRecords || []).filter(function (r) {
                 if (r.ticket != null && closedTickets.has(String(r.ticket))) return false;
                 return !last || !r.timestamp || r.timestamp > last;
@@ -2797,6 +2798,7 @@
                     </div>
                     ${c.montoBs ? `<div class="text-[11px] text-slate-300">Equivale a <strong class="text-emerald-300">Bs. ${escapeHTML(fmtBs(c.montoBs))}</strong> <span class="text-slate-500">(tasa BCV ${escapeHTML(fmtBs(c.tasaBCV))})</span></div>` : ''}
                     <div class="text-[11px] text-amber-300"><i class="kv-i kv-i-clock"></i> Cobras el <strong>${escapeHTML(fmtLongDate(c.fechaCobro))}</strong></div>
+                    <div class="text-[11px] text-sky-300"><i class="kv-i kv-i-clock"></i> Incentivo generado: <strong>${escapeHTML(c.generadoEn ? new Date(c.generadoEn).toLocaleString('es-VE', { dateStyle: 'medium', timeStyle: 'short' }) : 'Fecha no disponible en cierre antiguo')}</strong></div>
                 </div>`).join('');
         }
 
@@ -2844,7 +2846,8 @@
                         '<span>Incentivo: <b>$' + escapeHTML(Number(c.totalAcumulado || 0).toFixed(2)) + '</b></span>' +
                         '<span>Bono: <b>$' + escapeHTML(Number(c.bonoEfectividad || 0).toFixed(2)) + '</b></span>' +
                         '<span>Total Bs.: <b>' + (c.montoBs ? 'Bs. ' + escapeHTML(fmtBs(c.montoBs)) : 'No disponible') + '</b></span>' +
-                        '<span>Ticket: <b>#' + escapeHTML(c.ticket || '-') + '</b></span></div>' +
+                        '<span>Ticket: <b>#' + escapeHTML(c.ticket || '-') + '</b></span>' +
+                        '<span class="col-span-2 sm:col-span-4 text-sky-300">Incentivo generado: <b>' + escapeHTML(c.generadoEn ? new Date(c.generadoEn).toLocaleString('es-VE', { dateStyle: 'medium', timeStyle: 'short' }) : 'Fecha no disponible en cierre antiguo') + '</b></span></div>' +
                         '<div class="flex flex-wrap gap-2 pt-2"><button type="button" data-archive="' + id + '" data-channel="whatsapp" class="kvArchiveShare text-[10px] bg-emerald-700 hover:bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg font-bold">Enviar por WhatsApp</button><button type="button" data-archive="' + id + '" data-channel="email" class="kvArchiveShare text-[10px] bg-sky-700 hover:bg-sky-600 text-white px-2.5 py-1.5 rounded-lg font-bold">Enviar por correo</button></div>' +
                         '<div class="pt-2"><p class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">Detalle de jornadas archivadas (' + (a.records || []).length + ')</p>' + (rows || '<p class="text-[10px] text-amber-300 py-2">Este cierre es anterior a la función de archivo detallado. Solo se conserva el resumen original.</p>') + '</div>' +
                         '</details>';
@@ -3067,7 +3070,7 @@
                 return;
             }
             const archiveId = weekStart;
-            if ((cachedCierres || []).some(function (c) { return lunesDe(c.hasta) === weekStart; }) || (cachedWeeklyArchives || []).some(function (a) { return String(a.archiveId || a.weekStart) === archiveId; })) {
+            if ((cachedCierres || []).some(function (c) { return !c.reabierto && (c.weekStart === weekStart || (c.hasta && lunesDe(c.hasta) === weekStart)); }) || (cachedWeeklyArchives || []).some(function (a) { return !a.reabierto && String(a.archiveId || a.weekStart) === archiveId; })) {
                 alert('Esta semana ya tiene un cierre generado. No se creará un duplicado.'); return;
             }
 
@@ -3114,7 +3117,7 @@
                     if (archiveSnap.exists) throw new Error('ARCHIVE_ALREADY_EXISTS');
                     const data = parentSnap.exists ? parentSnap.data() : {};
                     const previos = Array.isArray(data.cierres) ? data.cierres : [];
-                    if (previos.some(function (c) { return c.weekStart === weekStart || (c.hasta && lunesDe(c.hasta) === weekStart); })) throw new Error('WEEK_ALREADY_CLOSED');
+                    if (previos.some(function (c) { return !c.reabierto && (c.weekStart === weekStart || (c.hasta && lunesDe(c.hasta) === weekStart)); })) throw new Error('WEEK_ALREADY_CLOSED');
                     tx.set(archiveRef, archive);
                     previos.unshift(cierre);
                     tx.set(parentRef, { cierres: previos }, { merge: true });
@@ -3604,7 +3607,7 @@
             var f = pd($('histFrom').value), to = pd($('histTo').value);
             return (!f || t >= f.getTime()) && (!to || t <= to.getTime());
         }
-        function isClosed(r) { return cachedCierres && cachedCierres.length && r.timestamp && r.timestamp <= cachedCierres[0].generadoEn; }
+        function isClosed(r) { var active = (cachedCierres || []).filter(function (c) { return !c.reabierto; }); return active.length && r.timestamp && r.timestamp <= active[0].generadoEn; }
         function rerender() { renderAccumulatedHistory(cachedUserRecords); renderScreenDashboardChart(cachedUserRecords); updateWeeklyCardFromHistory(cachedUserRecords); }
         function save(arr) { return db.collection('historial_jornadas').doc(currentUser.email).set({ registros: arr }, { merge: true }); }
 
@@ -7240,6 +7243,45 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
     });
 
     if (currentUser && currentUser.isAdmin && navigator.onLine === false) showAdminOfflineShell();
+})();
+</script>
+
+<script>
+/* Reapertura administrativa de semanas cerradas: solo el administrador */
+(function () {
+ function byId(id){return document.getElementById(id);}
+ function panel(){
+  var host=byId('adminSection'); if(!host||byId('kvAdminReopenPanel'))return;
+  var p=document.createElement('section');p.id='kvAdminReopenPanel';p.setAttribute('data-sec','reaperturas');p.className='bg-slate-900/90 rounded-2xl p-6 border border-amber-700/40 space-y-4 shadow-xl';
+  p.innerHTML='<div><h4 class="text-sm font-extrabold text-amber-300 border-b border-slate-800 pb-3">Corrección administrativa de semanas cerradas</h4><p class="text-xs text-slate-400 mt-2">Reabre una semana completa para incorporar jornadas omitidas. El cierre anterior queda conservado en una auditoría y no se elimina del registro histórico.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-[10px] font-bold text-slate-400 mb-1">Colaborador</label><select id="kvReopenUser" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"><option value="">Cargando...</option></select></div><div><label class="block text-[10px] font-bold text-slate-400 mb-1">Semana cerrada</label><select id="kvReopenArchive" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"><option value="">Selecciona colaborador</option></select></div></div><div id="kvReopenInfo" class="text-xs text-slate-400">Selecciona colaborador y semana.</div><div><label class="block text-[10px] font-bold text-slate-400 mb-1">Motivo obligatorio</label><textarea id="kvReopenReason" rows="2" maxlength="500" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white" placeholder="Ej.: faltó cargar la jornada del 23/12/2026"></textarea></div><button id="kvReopenButton" type="button" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-4 py-2 rounded-lg" disabled>Reabrir semana seleccionada</button>';
+  var grid=host.querySelector('.grid');if(grid)host.insertBefore(p,grid);else host.appendChild(p);
+  byId('kvReopenUser').addEventListener('change',archives);byId('kvReopenArchive').addEventListener('change',info);byId('kvReopenButton').addEventListener('click',reopen);users();
+ }
+ async function users(){
+  if(!window.currentUser||!currentUser.isAdmin)return;var sel=byId('kvReopenUser');
+  try{var snap=await db.collection('usuarios').where('approved','==',true).get();sel.innerHTML='<option value="">Selecciona colaborador</option>';snap.forEach(function(d){var o=document.createElement('option');o.value=d.id;o.textContent=(d.data().name||d.id)+' · '+d.id;sel.appendChild(o);});}
+  catch(e){sel.innerHTML='<option value="">No se pudieron cargar</option>';}
+ }
+ async function archives(){
+  var email=byId('kvReopenUser').value,sel=byId('kvReopenArchive');sel.innerHTML='<option value="">Cargando...</option>';byId('kvReopenButton').disabled=true;
+  if(!email){sel.innerHTML='<option value="">Selecciona colaborador</option>';return;}
+  try{var snap=await db.collection('historial_jornadas').doc(email).collection('archivos_semanales').orderBy('weekStart','desc').get();sel.innerHTML='<option value="">Selecciona semana</option>';snap.forEach(function(d){var a=d.data();if(a.reabierto)return;var o=document.createElement('option');o.value=d.id;o.textContent='Semana '+(a.desde||a.weekStart)+' al '+(a.hasta||a.weekStart)+' · '+(a.registrosCount||0)+' jornadas';sel.appendChild(o);});if(sel.options.length===1)sel.innerHTML='<option value="">No hay semanas cerradas disponibles</option>';}
+  catch(e){sel.innerHTML='<option value="">Error consultando cierres</option>';}
+ }
+ async function info(){var email=byId('kvReopenUser').value,id=byId('kvReopenArchive').value;byId('kvReopenButton').disabled=!id;if(!id){byId('kvReopenInfo').textContent='Selecciona una semana.';return;}try{var d=await db.collection('historial_jornadas').doc(email).collection('archivos_semanales').doc(id).get(),a=d.data()||{},c=a.cierre||{};byId('kvReopenInfo').textContent='Generado: '+(c.generadoEn?new Date(c.generadoEn).toLocaleString('es-VE'):'fecha no disponible')+' · Jornadas: '+(a.registrosCount||0);}catch(e){byId('kvReopenInfo').textContent='No se pudo consultar el cierre.';}}
+ async function reopen(){
+  if(!window.currentUser||!currentUser.isAdmin){alert('Operación exclusiva del administrador.');return;}
+  var email=byId('kvReopenUser').value,id=byId('kvReopenArchive').value,reason=byId('kvReopenReason').value.trim();if(!email||!id||!reason){alert('Selecciona colaborador, semana e indica el motivo.');return;}
+  if(!(await kvConfirm('Se reabrirá la semana completa. El cierre original quedará guardado en auditoría y las jornadas podrán volver a incluirse en el siguiente cálculo. ¿Confirmas?')))return;
+  var parent=db.collection('historial_jornadas').doc(email),archiveRef=parent.collection('archivos_semanales').doc(id),audit=parent.collection('auditoria_reaperturas').doc(id+'-'+Date.now());
+  try{await db.runTransaction(async function(tx){var ps=await tx.get(parent),as=await tx.get(archiveRef);if(!as.exists)throw new Error('El cierre ya no existe.');var a=as.data(),closures=ps.exists&&Array.isArray(ps.data().cierres)?ps.data().cierres:[],week=a.weekStart||id,stamp=new Date().toISOString(),found=false;var updated=closures.map(function(c){if(c.weekStart===week||(c.hasta&&c.hasta===a.hasta)){found=true;return Object.assign({},c,{reabierto:true,reabiertoEn:stamp,reabiertoPor:currentUser.email,motivoReapertura:reason});}return c;});if(!found&&a.cierre)updated.unshift(Object.assign({},a.cierre,{reabierto:true,reabiertoEn:stamp,reabiertoPor:currentUser.email,motivoReapertura:reason}));tx.set(audit,{archive:a,email:email,weekStart:week,archiveId:id,motivo:reason,reabiertoEn:stamp,reabiertoPor:currentUser.email});tx.delete(archiveRef);tx.set(parent,{cierres:updated},{merge:true});});
+  alert('Semana reabierta. El colaborador ya puede completar la jornada pendiente y generar nuevamente el incentivo.');byId('kvReopenReason').value='';await archives();
+  }catch(e){alert('No se pudo reabrir la semana: '+(e.message||e));}
+ }
+ function init(){panel();}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+ var old=window.admShow;if(typeof old==='function')window.admShow=function(){var r=old.apply(this,arguments);if(currentUser&&currentUser.isAdmin)setTimeout(panel,0);return r;};
+ window.kvInitAdminReopenPanel=panel;
 })();
 </script>
 
