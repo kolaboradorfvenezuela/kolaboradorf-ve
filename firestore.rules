@@ -402,8 +402,8 @@ service cloud.firestore {
             'desde', 'hasta', 'createdAt', 'registrosCount', 'cajasEntregadas',
             'cajasDevueltas', 'recordTickets', 'cierre', 'records'
           ]));
-        // Solo el administrador puede reabrir un archivo; la reapertura se conserva en auditoría.
-        allow update: if isAdmin();
+        // El archivo semanal permanece inmutable; la reapertura administrativa se registra aparte.
+        allow update: if false;
         allow delete: if isAdmin() || (appEnabled() && correoEnMigracion());
       }
     }
