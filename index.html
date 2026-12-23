@@ -7355,5 +7355,181 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
 })();
 </script>
 
+
+<script>
+/* KV_REAPERTURA_GESTION_V2: motivos configurables, reapertura transaccional y actividad */
+(function () {
+ 'use strict';
+ var DEFAULT_ADMIN = [
+  'Olvido de registrar una jornada','Error en cajas entregadas','Error en cajas devueltas',
+  'Corrección de fecha de jornada','Corrección de datos de colaborador',
+  'Error en el cálculo del incentivo','Falla técnica durante el cierre semanal',
+  'Duplicidad o inconsistencia en el historial','Solicitud justificada del colaborador',
+  'Otro motivo administrativo'
+ ];
+ var $ = function(id){return document.getElementById(id);};
+ var esc = function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+ var adminReasons = DEFAULT_ADMIN.slice(), reasonsReady = false;
+ function isAdmin(){return !!(window.currentUser && currentUser.isAdmin);}
+ function configRef(){return db.collection('config').doc('motivosReapertura');}
+ async function loadReasons(){
+  try{var s=await configRef().get();var a=s.exists&&Array.isArray(s.data().motivos)?s.data().motivos:DEFAULT_ADMIN;
+   adminReasons=a.map(function(x){return String(x).trim();}).filter(Boolean);
+   if(!adminReasons.length)adminReasons=DEFAULT_ADMIN.slice();
+  }catch(e){adminReasons=DEFAULT_ADMIN.slice();}
+  reasonsReady=true;renderReasonSelect();
+  return adminReasons;
+ }
+ function renderReasonSelect(){
+  var sel=$('kvReopenReason');if(!sel)return;
+  var prior=sel.value;
+  sel.innerHTML='<option value="">Selecciona el motivo</option>'+adminReasons.map(function(x){return '<option value="'+esc(x)+'">'+esc(x)+'</option>';}).join('');
+  if(adminReasons.indexOf(prior)>=0)sel.value=prior;
+ }
+ function renderReasonManager(){
+  var pane=document.querySelector('#admMain [data-sec="sistema"]');if(!pane||$('kvReasonManager'))return;
+  var box=document.createElement('section');box.id='kvReasonManager';
+  box.className='mt-5 rounded-2xl border border-violet-500/25 bg-slate-950/80 p-5 space-y-4 shadow-xl';
+  box.innerHTML='<div><h4 class="text-sm font-extrabold text-violet-200">Motivos administrativos de reapertura</h4><p class="mt-1 text-[11px] text-slate-400">Agrega, edita o elimina las opciones que aparecerán al reabrir semanas. Solo el administrador puede guardar estos cambios.</p></div><div class="flex flex-col sm:flex-row gap-2"><input id="kvReasonNew" maxlength="120" class="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white" placeholder="Escribe un nuevo motivo"><button id="kvReasonAdd" class="rounded-xl bg-violet-700 hover:bg-violet-600 px-4 py-2 text-xs font-bold text-white">Agregar motivo</button></div><div id="kvReasonRows" class="space-y-2"></div><div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800 pt-3"><span id="kvReasonStatus" class="text-[11px] text-slate-400">Cargando motivos...</span><button id="kvReasonSave" class="rounded-xl bg-emerald-700 hover:bg-emerald-600 px-4 py-2 text-xs font-bold text-white">Guardar cambios</button></div>';
+  pane.appendChild(box);
+  var draft=[];
+  function draw(){
+   var host=$('kvReasonRows');host.innerHTML='';
+   if(!draft.length){host.innerHTML='<p class="rounded-xl border border-slate-800 bg-slate-900 p-3 text-xs text-slate-400">No hay motivos. Agrega al menos uno antes de guardar.</p>';return;}
+   draft.forEach(function(v,i){
+    var row=document.createElement('div');row.className='flex items-center gap-2 rounded-xl border border-slate-800 bg-slate-900 p-2';
+    row.innerHTML='<input data-i="'+i+'" maxlength="120" class="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-white" value="'+esc(v)+'"><button data-del="'+i+'" class="rounded-lg border border-red-500/30 bg-red-950/40 px-3 py-2 text-[10px] font-bold text-red-300">Eliminar</button>';
+    row.querySelector('input').addEventListener('input',function(){draft[i]=this.value;});
+    row.querySelector('button').addEventListener('click',function(){draft.splice(i,1);draw();});
+    host.appendChild(row);
+   });
+  }
+  $('kvReasonAdd').addEventListener('click',function(){var v=$('kvReasonNew').value.trim();if(!v)return;if(draft.some(function(x){return x.toLowerCase()===v.toLowerCase();})){alert('Ese motivo ya existe.');return;}draft.push(v);$('kvReasonNew').value='';draw();});
+  $('kvReasonSave').addEventListener('click',async function(){
+   if(!isAdmin())return alert('Solo el administrador puede modificar estos motivos.');
+   draft=draft.map(function(x){return String(x).trim();}).filter(Boolean);
+   if(!draft.length)return alert('Debes conservar al menos un motivo.');
+   if(new Set(draft.map(function(x){return x.toLowerCase();})).size!==draft.length)return alert('No puede haber motivos repetidos.');
+   var b=$('kvReasonSave');b.disabled=true;
+   try{await configRef().set({motivos:draft,actualizadoEn:firebase.firestore.FieldValue.serverTimestamp(),actualizadoPor:currentUser.email},{merge:true});
+    adminReasons=draft.slice();renderReasonSelect();$('kvReasonStatus').textContent='Guardado correctamente · '+draft.length+' motivos';window.kvLog&&kvLog('Ajustes','Actualización de motivos de reapertura');
+   }catch(e){$('kvReasonStatus').textContent='No se pudo guardar: '+(e.message||e);}
+   b.disabled=false;
+  });
+  loadReasons().then(function(){draft=adminReasons.slice();draw();$('kvReasonStatus').textContent='Motivos cargados · '+draft.length;});
+ }
+ function styleReopenPanel(){
+  var old=$('kvAdminReopenPanel');if(!old||old.dataset.kvStyled==='1')return;
+  old.dataset.kvStyled='1';
+  old.className='lg:col-span-2 overflow-hidden rounded-2xl border border-amber-500/25 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 p-5 sm:p-6 shadow-2xl space-y-5';
+  var h=old.querySelector('h4');if(h)h.className='text-sm font-extrabold text-amber-200';
+  var info=$('kvReopenInfo');if(info)info.className='rounded-xl border border-slate-700 bg-slate-950/70 p-3 text-xs text-slate-300';
+  var reason=$('kvReopenReason');if(reason){reason.className='w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-xs text-white';renderReasonSelect();}
+  var other=$('kvReopenReasonOther');if(other)other.className='w-full rounded-xl border border-slate-700 bg-slate-950 p-3 text-xs text-white';
+  var btn=$('kvReopenButton');if(btn)btn.className='w-full rounded-xl bg-amber-600 hover:bg-amber-500 px-4 py-3 text-xs font-extrabold text-white shadow-lg';
+  var reasonWrap=reason&&reason.parentElement;if(reasonWrap)reasonWrap.className='rounded-xl border border-slate-700 bg-slate-950/60 p-4 space-y-2';
+ }
+ async function reopenTransaction(email,id,reason,requestDoc){
+  var parent=db.collection('historial_jornadas').doc(email);
+  var archiveRef=parent.collection('archivos_semanales').doc(id);
+  var audit=parent.collection('auditoria_reaperturas').doc(id+'-'+Date.now());
+  var requestRef=requestDoc?db.collection('solicitudesReapertura').doc(requestDoc):null;
+  await db.runTransaction(async function(tx){
+   var ps=await tx.get(parent),as=await tx.get(archiveRef),rs=requestRef?await tx.get(requestRef):null;
+   if(!as.exists)throw new Error('El cierre semanal ya no existe o fue reabierto.');
+   if(requestRef&&(!rs||!rs.exists||rs.data().estado!=='pendiente'))throw new Error('La solicitud ya fue atendida o no está pendiente.');
+   var a=as.data(),closures=ps.exists&&Array.isArray(ps.data().cierres)?ps.data().cierres:[],week=a.weekStart||id,stamp=new Date().toISOString(),found=false;
+   var updated=closures.map(function(c){if(c.weekStart===week||(c.hasta&&c.hasta===a.hasta)){found=true;return Object.assign({},c,{reabierto:true,reabiertoEn:stamp,reabiertoPor:currentUser.email,motivoReapertura:reason});}return c;});
+   if(!found&&a.cierre)updated.unshift(Object.assign({},a.cierre,{reabierto:true,reabiertoEn:stamp,reabiertoPor:currentUser.email,motivoReapertura:reason}));
+   tx.set(audit,{archive:a,email:email,weekStart:week,archiveId:id,motivo:reason,reabiertoEn:stamp,reabiertoPor:currentUser.email,solicitudId:requestDoc||null});
+   tx.delete(archiveRef);tx.set(parent,{cierres:updated},{merge:true});
+   if(requestRef)tx.update(requestRef,{estado:'aprobada',resueltaEn:firebase.firestore.FieldValue.serverTimestamp(),resueltaPor:currentUser.email});
+  });
+ }
+ function replaceManualHandler(){
+  var b=$('kvReopenButton');if(!b||b.dataset.kvBound==='1')return;b.dataset.kvBound='1';
+  b.onclick=async function(){
+   if(!isAdmin())return alert('Operación exclusiva del administrador.');
+   var email=$('kvReopenUser').value,id=$('kvReopenArchive').value,reason=$('kvReopenReason').value.trim(),extra=$('kvReopenReasonOther').value.trim();
+   if(!email||!id||!reason||(reason==='Otro motivo administrativo'&&!extra))return alert('Selecciona colaborador, semana y motivo. Si eliges «Otro», descríbelo.');
+   if(extra&&reason==='Otro motivo administrativo')reason+=': '+extra;
+   if(!(await kvConfirm('Se reabrirá la semana completa. El cierre original quedará guardado en auditoría. ¿Confirmas?')))return;
+   b.disabled=true;
+   try{await reopenTransaction(email,id,reason,null);alert('Semana reabierta correctamente. La auditoría conserva el cierre original.');$('kvReopenReason').value='';$('kvReopenReasonOther').value='';if(window.kvInitAdminReopenPanel)window.kvInitAdminReopenPanel();$('kvReopenUser').dispatchEvent(new Event('change'));}
+   catch(e){alert('No se pudo reabrir la semana: '+(e.message||e));}
+   b.disabled=false;
+  };
+ }
+ function replaceInbox(){
+  var section=document.querySelector('#admMain [data-sec="reaperturas"]');if(!section||!isAdmin())return;
+  var old=$('kvReopenRequestsInbox');if(old)old.remove();
+  var box=document.createElement('div');box.id='kvReopenRequestsInbox';box.className='mt-5 rounded-2xl border border-sky-500/25 bg-gradient-to-br from-slate-950 to-slate-900 p-5 space-y-4 shadow-xl';
+  box.innerHTML='<div class="flex flex-wrap items-center justify-between gap-3"><div><h4 class="text-sm font-extrabold text-sky-200">Solicitudes de colaboradores</h4><p class="mt-1 text-[11px] text-slate-400">La aprobación reabre la semana en la misma operación y guarda la auditoría.</p></div><button id="kvRefreshRequests" class="rounded-xl bg-slate-800 px-3 py-2 text-[10px] font-bold text-white">Actualizar</button></div><div id="kvRequestsList" class="space-y-3 text-xs text-slate-300">Cargando solicitudes...</div>';
+  section.appendChild(box);
+  async function load(){
+   var list=$('kvRequestsList');list.textContent='Cargando solicitudes...';
+   try{
+    var snap=await db.collection('solicitudesReapertura').where('estado','==','pendiente').limit(50).get();
+    if(snap.empty){list.textContent='No hay solicitudes pendientes.';return;}
+    list.innerHTML='';
+    var docs=snap.docs.slice().sort(function(a,b){var x=a.data().creadaEn,y=b.data().creadaEn;return (y&&y.toMillis?y.toMillis():0)-(x&&x.toMillis?x.toMillis():0);});
+    docs.forEach(function(doc){
+     var a=doc.data(),item=document.createElement('article');item.className='rounded-xl border border-slate-700 bg-slate-900/90 p-4 space-y-2';
+     item.innerHTML='<div class="flex flex-wrap justify-between gap-2"><b class="text-white">'+esc(a.nombre||a.email)+'</b><span class="text-sky-300">'+esc(a.desde||a.weekStart)+' al '+esc(a.hasta||'')+'</span></div><p class="text-slate-300"><b>Motivo:</b> '+esc(a.motivo)+'</p><p class="text-slate-400">'+esc(a.detalle)+'</p><div class="flex flex-wrap gap-2"><button data-action="approve" class="rounded-lg bg-emerald-700 px-3 py-2 font-bold text-white">Aprobar y reabrir semana</button><button data-action="reject" class="rounded-lg bg-slate-700 px-3 py-2 font-bold text-white">Rechazar</button></div>';
+     item.querySelectorAll('button').forEach(function(btn){btn.addEventListener('click',async function(){
+      if(!isAdmin())return;var approve=btn.dataset.action==='approve';
+      if(approve&&!(await kvConfirm('¿Confirmas aprobar la solicitud y reabrir la semana '+(a.desde||a.weekStart)+' al '+(a.hasta||'')+'? Se conservará una copia de auditoría.')))return;
+      if(!approve&&!(await kvConfirm('¿Confirmas rechazar esta solicitud?')))return;
+      item.querySelectorAll('button').forEach(function(x){x.disabled=true;});
+      try{
+       if(approve){await reopenTransaction(a.email,a.archiveId,'Solicitud del colaborador: '+a.motivo+' — '+a.detalle,doc.id);alert('Solicitud aprobada y semana reabierta correctamente.');}
+       else{await doc.ref.update({estado:'rechazada',resueltaEn:firebase.firestore.FieldValue.serverTimestamp(),resueltaPor:currentUser.email});}
+       await load();
+      }catch(e){alert('No se pudo completar la operación: '+(e.message||e));item.querySelectorAll('button').forEach(function(x){x.disabled=false;});}
+     });});
+     list.appendChild(item);
+    });
+   }catch(e){list.textContent='No se pudieron consultar solicitudes: '+(e.message||e);}
+  }
+  $('kvRefreshRequests').addEventListener('click',load);load();
+ }
+ function activityStrip(){
+  var host=$('authHeaderControls');if(!host||!window.currentUser)return;
+  var old=$('kvActivityStrip');if(old)old.remove();
+  var parent=host.parentNode;parent.style.flexWrap='wrap';parent.style.justifyContent='flex-end';
+  var box=document.createElement('div');box.id='kvActivityStrip';box.className='w-full flex flex-wrap items-center justify-end gap-2 rounded-xl border border-sky-500/20 bg-slate-950/80 px-3 py-2 text-[10px] text-slate-300';
+  box.innerHTML='<span class="text-sky-300">Última apertura: <b id="kvLastOpen">--</b></span><span class="text-emerald-300">Ahora: <b id="kvNow">--</b></span><span id="kvDayNight" class="text-amber-200">☀ Día</span><button id="kvWeatherBtn" class="rounded-lg border border-sky-500/30 bg-slate-800 px-2 py-1 text-sky-200">Consultar clima local</button><span id="kvWeather" class="text-sky-200"></span>';
+  host.insertAdjacentElement('afterend',box);
+  var key='kv_last_open_'+(currentUser.email||'guest'),prev=localStorage.getItem(key)||'Primera sesión';
+  $('kvLastOpen').textContent=prev==='Primera sesión'?prev:new Date(prev).toLocaleString('es-VE');
+  localStorage.setItem(key,new Date().toISOString());
+  function tick(){var d=new Date();$('kvNow').textContent=d.toLocaleString('es-VE',{dateStyle:'short',timeStyle:'medium'});$('kvDayNight').textContent=d.getHours()<6||d.getHours()>=18?'☾ Noche':'☀ Día';}
+  tick();if(!window.__kvActivityTimer)window.__kvActivityTimer=setInterval(tick,1000);
+  $('kvWeatherBtn').addEventListener('click',function(){
+   var status=$('kvWeather');if(!navigator.geolocation){status.textContent='Ubicación no disponible en este dispositivo.';return;}
+   status.textContent='Solicitando permiso de ubicación...';
+   navigator.geolocation.getCurrentPosition(function(pos){
+    var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(pos.coords.latitude)+'&longitude='+encodeURIComponent(pos.coords.longitude)+'&current=temperature_2m,weather_code&timezone=auto';
+    fetch(url).then(function(r){if(!r.ok)throw new Error('Servicio no disponible');return r.json();}).then(function(w){status.textContent=w.current?'Temperatura local: '+Math.round(w.current.temperature_2m)+' °C':'No hay datos del clima.';}).catch(function(){status.textContent='No se pudo consultar el clima.';});
+   },function(){status.textContent='No se concedió permiso de ubicación.';},{timeout:8000,maximumAge:3600000});
+  });
+ }
+ function boot(){
+  if(!window.currentUser)return;
+  if(isAdmin()){
+   styleReopenPanel();replaceManualHandler();renderReasonManager();replaceInbox();
+  }
+  activityStrip();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,1900);});
+ else setTimeout(boot,1900);
+ var prior=window.admShow;
+ if(typeof prior==='function')window.admShow=function(name){var r=prior.apply(this,arguments);if(name==='reaperturas'||name==='sistema')setTimeout(boot,100);return r;};
+ var obs=new MutationObserver(function(){if(window.currentUser&&!$('kvActivityStrip'))activityStrip();});
+ if(document.body)obs.observe(document.body,{childList:true,subtree:true});
+ window.addEventListener('online',function(){if(isAdmin())setTimeout(boot,500);});
+})();
+</script>
+
 </body>
 </html>
