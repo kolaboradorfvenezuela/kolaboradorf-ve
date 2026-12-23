@@ -2731,7 +2731,7 @@
             // Mostrar también los cierres antiguos que no tienen copia detallada (antes de esta actualización).
             const archiveWeeks = new Set(cachedWeeklyArchives.map(function (a) { return a.weekStart || a.archiveId; }));
             (cachedCierres || []).forEach(function (c) {
-                if (!c.hasta) return;
+                if (!c.hasta || c.reabierto) return;
                 const parts = c.hasta.split('-').map(Number);
                 const dow = (new Date(parts[0], parts[1] - 1, parts[2]).getDay() + 6) % 7;
                 const monday = ymdLocal(new Date(parts[0], parts[1] - 1, parts[2] - dow));
@@ -2788,7 +2788,7 @@
                 <div class="bg-slate-950 p-3 rounded-xl border ${i === 0 ? 'border-emerald-500/40' : 'border-slate-800'} text-xs space-y-1 shadow-inner">
                     <div class="flex justify-between items-center">
                         <strong class="text-white">Semana ${escapeHTML(c.desde)} al ${escapeHTML(c.hasta)}</strong>
-                        <span class="text-[10px] font-bold ${c.califica ? 'text-emerald-400' : 'text-red-400'}">${c.califica ? 'Califica' : 'No califica'}</span>
+                        <span class="text-[10px] font-bold ${c.reabierto ? 'text-amber-300' : (c.califica ? 'text-emerald-400' : 'text-red-400')}">${c.reabierto ? 'Reabierta por administración' : (c.califica ? 'Califica' : 'No califica')}</span>
                     </div>
                     <div class="grid grid-cols-2 gap-1 text-slate-300 text-[11px]">
                         <span>Incentivo acumulado: <strong class="text-white">$${escapeHTML(Number(c.totalAcumulado || 0).toFixed(2))}</strong></span>
