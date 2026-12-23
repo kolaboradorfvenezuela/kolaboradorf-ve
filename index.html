@@ -7447,7 +7447,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
   });
  }
  function replaceManualHandler(){
-  var b=$('kvReopenButton');if(!b||b.dataset.kvBound==='1')return;b.dataset.kvBound='1';
+  var b=$('kvReopenButton');if(!b||b.dataset.kvBound==='1')return;var clean=b.cloneNode(true);b.parentNode.replaceChild(clean,b);b=clean;b.dataset.kvBound='1';
   b.onclick=async function(){
    if(!isAdmin())return alert('Operación exclusiva del administrador.');
    var email=$('kvReopenUser').value,id=$('kvReopenArchive').value,reason=$('kvReopenReason').value.trim(),extra=$('kvReopenReasonOther').value.trim();
@@ -7525,7 +7525,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
  else setTimeout(boot,1900);
  var prior=window.admShow;
  if(typeof prior==='function')window.admShow=function(name){var r=prior.apply(this,arguments);if(name==='reaperturas'||name==='sistema')setTimeout(boot,100);return r;};
- var obs=new MutationObserver(function(){if(window.currentUser&&!$('kvActivityStrip'))activityStrip();});
+ var obs=new MutationObserver(function(){if(window.currentUser&&!window.__kvReopenBooted){window.__kvReopenBooted=true;setTimeout(boot,250);}else if(window.currentUser&&!$('kvActivityStrip'))activityStrip();});
  if(document.body)obs.observe(document.body,{childList:true,subtree:true});
  window.addEventListener('online',function(){if(isAdmin())setTimeout(boot,500);});
 })();
