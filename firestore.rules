@@ -402,9 +402,14 @@ service cloud.firestore {
             'desde', 'hasta', 'createdAt', 'registrosCount', 'cajasEntregadas',
             'cajasDevueltas', 'recordTickets', 'cierre', 'records'
           ]));
-        allow update: if false;
+        // Solo el administrador puede reabrir un archivo; la reapertura se conserva en auditoría.
+        allow update: if isAdmin();
         allow delete: if isAdmin() || (appEnabled() && correoEnMigracion());
       }
     }
+      match /auditoria_reaperturas/{auditId} {
+        allow read, create: if isAdmin();
+        allow update, delete: if false;
+      }
   }
 }
