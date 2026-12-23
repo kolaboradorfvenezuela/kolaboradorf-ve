@@ -7306,12 +7306,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
   $('kvLastOpen').textContent=prev==='Primera sesión'?prev:stamp(new Date(prev));
   function tick(){var d=new Date();$('kvNow').textContent=stamp(d);var night=d.getHours()<6||d.getHours()>=18;$('kvDayNight').textContent=night?'☾ Noche':'☀ Día';}
   tick();setInterval(tick,1000);
-  if(navigator.geolocation){
-   navigator.geolocation.getCurrentPosition(function(pos){
-    var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(pos.coords.latitude)+'&longitude='+encodeURIComponent(pos.coords.longitude)+'&current=temperature_2m,weather_code&timezone=auto';
-    fetch(url).then(function(x){return x.json()}).then(function(w){if(w.current){var n=document.createElement('span');n.className='text-sky-200';n.textContent=' · '+Math.round(w.current.temperature_2m)+'°C';box.appendChild(n)}}).catch(function(){});
-   },function(){},{timeout:5000,maximumAge:3600000});
-  }
+
  }
  function reportsRequest(){
   var pane=$('kvPaneReports');if(!pane||$('kvReopenRequestCard')||!window.currentUser||currentUser.isAdmin)return;
