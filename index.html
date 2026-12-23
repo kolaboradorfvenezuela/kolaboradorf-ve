@@ -4256,7 +4256,7 @@
         var esc = function (v) { return escapeHTML(v); };
         var TIERS = [300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200];
         var VERSION = '1.0.0';
-        var SECS = [['resumen', 'Resumen', 'chart'], ['colaboradores', 'Colaboradores', 'users'], ['reaperturas', 'Reabrir semanas', 'calendar-clock'], ['soporte', 'Soporte', 'clip'], ['montos', 'Montos', 'dollar'], ['avisos', 'Avisos', 'bell'], ['temas', 'Temas', 'flag'], ['publicidad', 'Publicidad', 'mega'], ['auditoria', 'Auditoría', 'shield'], ['sistema', 'Sistema', 'gear']];
+        var SECS = [['resumen', 'Resumen', 'chart'], ['colaboradores', 'Colaboradores', 'users'], ['reaperturas', 'Reabrir semanas', 'box'], ['soporte', 'Soporte', 'clip'], ['montos', 'Montos', 'dollar'], ['avisos', 'Avisos', 'bell'], ['temas', 'Temas', 'flag'], ['publicidad', 'Publicidad', 'mega'], ['auditoria', 'Auditoría', 'shield'], ['sistema', 'Sistema', 'gear']];
         var cur = 'resumen', lastPending = 0;
         function pd(ymd) { var a = String(ymd || '').split('-').map(Number); return a.length === 3 && a[0] ? new Date(a[0], a[1] - 1, a[2]) : null; }
         function mondayOf(d) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - ((x.getDay() + 6) % 7)); return x; }
@@ -7251,7 +7251,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
 (function () {
  function byId(id){return document.getElementById(id);}
  function panel(){
-  var host=byId('adminSection'); if(!host||byId('kvAdminReopenPanel'))return;
+  var host=byId('adminSection'); if(!host)return;if(byId('kvAdminReopenPanel')){users();return;}
   var p=document.createElement('section');p.id='kvAdminReopenPanel';p.setAttribute('data-sec','reaperturas');p.className='bg-slate-900/90 rounded-2xl p-6 border border-amber-700/40 space-y-4 shadow-xl';
   p.innerHTML='<div><h4 class="text-sm font-extrabold text-amber-300 border-b border-slate-800 pb-3">Corrección administrativa de semanas cerradas</h4><p class="text-xs text-slate-400 mt-2">Reabre una semana completa para incorporar jornadas omitidas. El cierre anterior queda conservado en una auditoría y no se elimina del registro histórico.</p></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-[10px] font-bold text-slate-400 mb-1">Colaborador</label><button id="kvReopenLoadUsers" type="button" class="text-[10px] bg-slate-800 text-slate-200 px-2 py-1 rounded mb-1">Actualizar colaboradores</button><select id="kvReopenUser" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"><option value="">Cargando...</option></select></div><div><label class="block text-[10px] font-bold text-slate-400 mb-1">Semana cerrada</label><select id="kvReopenArchive" class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"><option value="">Selecciona colaborador</option></select></div></div><div id="kvReopenInfo" class="text-xs text-slate-400">Selecciona colaborador y semana.</div><div class="rounded-xl border border-slate-700 bg-slate-950/70 p-3 space-y-2"><label class="block text-[10px] font-bold text-slate-300 mb-1">Motivo administrativo obligatorio</label><select id="kvReopenReason" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-xs text-white"><option value="">Selecciona el motivo</option><option>Olvido de registrar una jornada</option><option>Error en cajas entregadas</option><option>Error en cajas devueltas</option><option>Corrección de fecha de jornada</option><option>Corrección de datos de colaborador</option><option>Error en el cálculo del incentivo</option><option>Falla técnica durante el cierre semanal</option><option>Duplicidad o inconsistencia en el historial</option><option>Solicitud justificada del colaborador</option><option>Otro motivo administrativo</option></select><textarea id="kvReopenReasonOther" rows="2" maxlength="500" class="hidden w-full bg-slate-900 border border-slate-700 rounded-lg p-3 text-xs text-white" placeholder="Describe el motivo administrativo..."></textarea></div><button id="kvReopenButton" type="button" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold px-4 py-2 rounded-lg" disabled>Reabrir semana seleccionada</button>';
   var grid=document.querySelector('#admMain > .grid') || host.querySelector(':scope > .grid');if(grid)grid.appendChild(p);else host.appendChild(p);
@@ -7365,7 +7365,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
  var $ = function(id){return document.getElementById(id);};
  var esc = function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
  var adminReasons = DEFAULT_ADMIN.slice(), reasonsReady = false;
- function isAdmin(){return !!(window.currentUser && currentUser.isAdmin);}
+ function isAdmin(){return !!(typeof currentUser!=='undefined' && currentUser && currentUser.isAdmin);}
  function configRef(){return db.collection('config').doc('motivosReapertura');}
  async function loadReasons(){
   try{var s=await configRef().get();var a=s.exists&&Array.isArray(s.data().motivos)?s.data().motivos:DEFAULT_ADMIN;
@@ -7489,7 +7489,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
   $('kvRefreshRequests').addEventListener('click',load);load();
  }
  function activityStrip(){
-  var host=$('authHeaderControls');if(!host||!window.currentUser)return;
+  var host=$('authHeaderControls');if(!host||typeof currentUser==='undefined'||!currentUser)return;
   var old=$('kvActivityStrip');if(old)old.remove();
   var parent=host.parentNode;parent.style.flexWrap='wrap';parent.style.justifyContent='flex-end';
   var box=document.createElement('div');box.id='kvActivityStrip';box.className='w-full flex flex-wrap items-center justify-end gap-2 rounded-xl border border-sky-500/20 bg-slate-950/80 px-3 py-2 text-[10px] text-slate-300';
@@ -7511,7 +7511,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
   });
  }
  function boot(){
-  if(!window.currentUser)return;
+  if(typeof currentUser==='undefined'||!currentUser)return;
   if(isAdmin()){
    styleReopenPanel();replaceManualHandler();renderReasonManager();replaceInbox();
   }
@@ -7521,7 +7521,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
  else setTimeout(boot,1900);
  var prior=window.admShow;
  if(typeof prior==='function')window.admShow=function(name){var r=prior.apply(this,arguments);if(name==='reaperturas'||name==='sistema')setTimeout(boot,100);return r;};
- var obs=new MutationObserver(function(){if(window.currentUser&&!window.__kvReopenBooted){window.__kvReopenBooted=true;setTimeout(boot,250);}else if(window.currentUser&&!$('kvActivityStrip'))activityStrip();});
+ var obs=new MutationObserver(function(){if(typeof currentUser!=='undefined'&&currentUser&&!window.__kvReopenBooted){window.__kvReopenBooted=true;setTimeout(boot,250);}else if(typeof currentUser!=='undefined'&&currentUser&&!$('kvActivityStrip'))activityStrip();});
  if(document.body)obs.observe(document.body,{childList:true,subtree:true});
  window.addEventListener('online',function(){if(isAdmin())setTimeout(boot,500);});
 })();
