@@ -760,6 +760,13 @@ button.kv-tap{animation:kvTap .34s ease}
 @media(max-width:640px){#kvActivityStrip{top:auto!important;bottom:14px!important;right:12px!important;width:min(340px,calc(100vw - 24px))}}
 @media(prefers-reduced-motion:reduce){#kvActivityStrip,#kvReasonManager .kv-reason-content,#admMain [data-sec]{animation:none!important}}
 
+
+/* KV_ACTIVITY_INLINE_V3 */
+#authHeaderControls{flex-wrap:wrap!important;min-width:0}
+#kvActivityStrip{position:relative!important;inset:auto!important;z-index:1!important;display:none!important;order:5!important;flex:0 0 100%!important;width:100%!important;max-width:100%!important;margin-top:8px!important;padding:10px 13px!important;gap:7px!important;flex-direction:column!important;align-items:stretch!important;border:1px solid rgba(186,230,253,.22)!important;border-radius:16px!important;background:linear-gradient(135deg,rgba(15,23,42,.74),rgba(30,41,59,.52))!important;box-shadow:0 10px 28px rgba(2,6,23,.25),inset 0 1px rgba(255,255,255,.12)!important;backdrop-filter:blur(22px) saturate(155%)!important;-webkit-backdrop-filter:blur(22px) saturate(155%)!important;color:#e2e8f0!important;animation:kvGlassEnter .5s ease both}
+#kvActivityStrip.kv-auth-visible{display:flex!important}
+@media(max-width:640px){#kvActivityStrip{position:relative!important;inset:auto!important;width:100%!important;max-width:100%!important;margin-top:7px!important}}
+
 </style>
 </head>
 <body id="appBody" class="text-slate-100 min-h-screen flex flex-col selection:bg-red-600 selection:text-white transition-colors duration-300">
@@ -7332,7 +7339,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
   if(!box){
    box=document.createElement('aside');box.id='kvActivityStrip';box.setAttribute('aria-label','Información de actividad y clima');
    box.innerHTML='<div class="kv-glass-head"><span class="kv-glass-label">Actividad de cuenta</span><span id="kvDayNight" class="text-amber-200 text-xs font-bold">☀ Día</span></div><div class="kv-glass-meta"><span>Última apertura</span><b id="kvLastOpen" class="text-slate-100">--</b></div><div class="kv-glass-meta"><span>Hora local</span><b id="kvNow" class="kv-glass-time">--</b></div><div class="kv-glass-meta"><span id="kvWeather">Clima local sin consultar</span><button type="button" id="kvWeatherBtn">Consultar clima</button></div>';
-   document.body.appendChild(box);
+   var badge=document.getElementById('userHeaderBadge');if(badge&&badge.parentNode===auth){badge.insertAdjacentElement('afterend',box);}else{auth.appendChild(box);}
    $('kvWeatherBtn').addEventListener('click',function(){
     var out=$('kvWeather');if(!navigator.geolocation){out.textContent='Ubicación no disponible';return;}
     out.textContent='Solicitando permiso…';
