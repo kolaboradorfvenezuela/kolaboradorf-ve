@@ -358,6 +358,41 @@ service cloud.firestore {
         || (appEnabled() && (isOwner(email) || isVerifiedMigrationFrom(email)));
     }
 
+    // Solicitudes de reapertura: el colaborador aprobado crea y consulta solo las propias.
+    // El administrador puede revisar y resolver; solo el flujo administrativo reabre el archivo.
+    match /solicitudesReapertura/{requestId} {
+      allow read: if isAdmin() || (appEnabled() && signedIn()
+        && isApproved(mail()) && resource.data.uid == request.auth.uid);
+      allow create: if appEnabled() && signedIn() && isApproved(mail())
+        && request.resource.data.keys().hasOnly(['uid','email','nombre','archiveId','weekStart','desde','hasta','motivo','detalle','estado','creadaEn'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.email == mail()
+        && request.resource.data.archiveId is string
+        && request.resource.data.weekStart is string
+        && request.resource.data.motivo in [
+          'Olvidé registrar una jornada',
+          'Registré incorrectamente cajas entregadas o devueltas',
+          'Necesito corregir información de una jornada',
+          'El incentivo generado presenta un error',
+          'Otro motivo'
+        ]
+        && request.resource.data.detalle is string
+        && request.resource.data.detalle.size() > 0
+        && request.resource.data.detalle.size() <= 500
+        && request.resource.data.estado == 'pendiente'
+        && request.resource.data.creadaEn == request.time
+        && exists(/databases/$(database)/documents/historial_jornadas/$(mail())/archivos_semanales/$(request.resource.data.archiveId))
+        && get(/databases/$(database)/documents/historial_jornadas/$(mail())/archivos_semanales/$(request.resource.data.archiveId)).data.weekStart == request.resource.data.weekStart;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado','resueltaEn','resueltaPor'])
+        && resource.data.estado == 'pendiente'
+        && request.resource.data.estado in ['aprobada','rechazada']
+        && request.resource.data.resueltaPor == mail()
+        && request.resource.data.resueltaEn == request.time;
+      allow delete: if isAdmin();
+    }
+
+
     // Historial operativo e incentivos: solo su dueño aprobado o el administrador.
     match /historial_jornadas/{email} {
       allow read: if isAdmin() || (appEnabled() && ((isOwner(email) && isApproved(email)) || isVerifiedMigrationFrom(email)));
