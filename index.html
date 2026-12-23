@@ -7495,6 +7495,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
   var box=document.createElement('div');box.id='kvActivityStrip';box.className='w-full flex flex-wrap items-center justify-end gap-2 rounded-xl border border-sky-500/20 bg-slate-950/80 px-3 py-2 text-[10px] text-slate-300';
   box.innerHTML='<span class="text-sky-300">Última apertura: <b id="kvLastOpen">--</b></span><span class="text-emerald-300">Ahora: <b id="kvNow">--</b></span><span id="kvDayNight" class="text-amber-200">☀ Día</span><button id="kvWeatherBtn" class="rounded-lg border border-sky-500/30 bg-slate-800 px-2 py-1 text-sky-200">Consultar clima local</button><span id="kvWeather" class="text-sky-200"></span>';
   host.insertAdjacentElement('afterend',box);
+  box.style.animation='kvIn .55s cubic-bezier(.22,1,.36,1)';
   var key='kv_last_open_'+(currentUser.email||'guest'),prev=localStorage.getItem(key)||'Primera sesión';
   $('kvLastOpen').textContent=prev==='Primera sesión'?prev:new Date(prev).toLocaleString('es-VE');
   localStorage.setItem(key,new Date().toISOString());
