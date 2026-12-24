@@ -994,12 +994,83 @@ button.kv-tap{animation:kvTap .34s ease}
                 </div>
             </div>
 
-            <!-- DESTACADOS: carrusel superior compartido por colaboradores y administradores -->
-            <section id="globalPublicidadContainer" class="hidden w-full overflow-hidden rounded-2xl border border-red-900/40 bg-slate-950 shadow-xl">
-              <div class="flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-red-950 to-slate-950 px-4 py-2.5"><div><p class="text-[9px] font-black uppercase tracking-[.2em] text-red-300">Kolaboradorf VE presenta</p><h3 class="text-sm font-extrabold text-white">Destacados</h3></div><span id="globalPublicidadCounter" class="text-[10px] font-bold text-slate-300"></span></div>
-              <div class="relative"><img id="globalPublicidadImg" src="" alt="Publicidad destacada" class="block aspect-[16/6] sm:aspect-[16/5] w-full object-cover transition-opacity duration-500"><button type="button" onclick="kvAdPrev()" class="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-black/50 px-3 py-2 text-xl text-white" aria-label="Anterior">‹</button><button type="button" onclick="kvAdNext()" class="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-black/50 px-3 py-2 text-xl text-white" aria-label="Siguiente">›</button></div>
-              <div id="globalPublicidadDots" class="flex justify-center gap-2 bg-slate-950 py-2.5"></div>
-            </section>
+            <!-- Panel Operativo -->
+            <div id="workerSection" class="space-y-6">
+                <div id="weekSummary" class="bg-slate-900/90 backdrop-blur-xl rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-xl space-y-5">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div class="min-w-0 space-y-1">
+                            <h3 id="wkGreeting" class="text-xl sm:text-2xl font-black text-white kv-greeting-animated">Hola</h3>
+                            <p id="workerMetaDisplay" class="text-xs text-slate-300"></p>
+                            <p id="wkDate" class="text-xs text-slate-400 capitalize"></p>
+                        </div>
+                        <button id="btnVacationToggle" onclick="toggleVacationMode()" class="self-start sm:self-center bg-amber-600 hover:bg-amber-500 text-white text-[10px] sm:text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-lg shadow-amber-600/20 uppercase tracking-wider"><i class="kv-i kv-i-umbrella"></i> Estoy de vacaciones</button>
+                        <div class="hidden" aria-hidden="true"><span id="workerNameDisplay"></span><span id="activeRoleBadge"></span><span id="workerStatusBadge"></span></div>
+                    </div>
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                        <div class="flex-1 space-y-3">
+                            <div id="wkDays" class="flex gap-2 sm:gap-3"></div>
+                            <p id="wkTx" class="text-xs text-slate-300"></p>
+                        </div>
+                        <div class="flex items-center gap-4"><div id="wkGauge"></div><div class="text-xs text-slate-300 space-y-1"><div class="font-extrabold text-white uppercase tracking-wider text-[11px]">Efectividad de la semana</div><div id="wkEfTx"></div><div class="text-slate-400">Meta: 97%</div></div></div>
+                    </div>
+                </div>
+
+                <div id="vacationAlert" class="hidden bg-amber-500/10 border border-amber-500/30 p-4 rounded-2xl text-amber-300 text-xs text-center font-bold tracking-wide shadow-lg">
+                    <i class="kv-i kv-i-warn"></i> Su cuenta se encuentra en **Modo Vacaciones**. El registro operativo se encuentra temporalmente pausado.
+                </div>
+
+                <!-- Formulario de Jornada -->
+                <div id="operationalContainer" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-1 bg-slate-900/90 backdrop-blur-xl rounded-2xl p-6 border border-slate-800 space-y-5 shadow-xl">
+                        <h4 class="text-sm font-extrabold text-white border-b border-slate-800 pb-3 flex items-center gap-2"><i class="kv-i kv-i-clip"></i> Registro de Jornada Diaria</h4>
+                        <label class="flex items-center gap-3 bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-xs font-semibold cursor-pointer shadow-inner hover:border-slate-700 transition">
+                            <input type="checkbox" id="noLoadCheck" onchange="toggleNoLoad()" class="rounded bg-slate-900 border-slate-700 text-red-600 focus:ring-0 w-4 h-4 cursor-pointer">
+                            <span>No tengo carga asignada hoy (Exprés)</span>
+                        </label>
+
+                        <div id="loadFields" class="space-y-4">
+                            <div class="grid grid-cols-2 gap-3">
+                                <div><label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">Número de Ruta *</label><input type="text" id="inputRuta" placeholder="Ej. 016" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600 shadow-inner"></div>
+                                <div><label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">Fecha</label><input type="date" id="inputFechaJornada" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-red-600 shadow-inner"></div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1.5"><i class="kv-i kv-i-box"></i> Productos Pendientes</label>
+                                <textarea id="inputProductosPendientes" rows="2" placeholder="Ej. Le debo una caja de 2L o una unidad de 2L a la bodega María" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600 shadow-inner resize-none"></textarea>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3 bg-slate-950 p-3.5 rounded-xl border border-slate-800 shadow-inner">
+                                <div><label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1"><i class="kv-i kv-i-clock"></i> Hora Entrada</label><input type="time" id="inputHoraEntrada" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-red-600"></div>
+                                <div><label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1"><i class="kv-i kv-i-flag"></i> Hora Salida</label><input type="time" id="inputHoraSalida" class="w-full bg-slate-900 border border-slate-800 rounded-lg px-2 py-1.5 text-xs text-white focus:outline-none focus:border-red-600"></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div><label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">F1 (Principal) *</label><input type="number" id="inputF1" value="0" required oninput="calculateRealTime()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600 shadow-inner"></div>
+                                <div><label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">F2 (Secundaria)</label><input type="number" id="inputF2" value="0" oninput="calculateRealTime()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600 shadow-inner"></div>
+                                <div><label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">G1</label><input type="number" id="inputG1" value="0" oninput="calculateRealTime()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600 shadow-inner"></div>
+                                <div><label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">G2</label><input type="number" id="inputG2" value="0" oninput="calculateRealTime()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600 shadow-inner"></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div><label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">Devueltas</label><input type="number" id="inputDev" value="0" oninput="calculateRealTime()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600 shadow-inner"></div>
+                                <div><label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">Pepitos (Snacks)</label><input type="number" id="inputPep" value="0" oninput="calculateRealTime()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600 shadow-inner"></div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div><label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">Asignación de vacíos</label><input type="number" id="inputVac" value="0" min="0" oninput="calculateRealTime()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600 shadow-inner"></div>
+                                <div><label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider mb-1.5">Venta de botella (botellas)</label><input type="number" id="inputVta" value="0" min="0" oninput="calculateRealTime()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600 shadow-inner"></div>
+                            </div>
+                            <p class="text-[10px] text-slate-500 leading-relaxed">Cada introducción de vacío cuenta como 1 caja y cada botella vendida como 1 caja: se restan de tus cajas pagadas (igual que los pepitos), pero cuentan como entregadas en tu efectividad. Si no se entregan, anótalas en Devueltas. No es obligatorio llenarlos.</p>
+                        </div>
+                        <button onclick="saveDailyRecord()" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl transition text-xs shadow-lg shadow-emerald-600/30 uppercase tracking-wider mt-2 flex items-center justify-center gap-2"><i class="kv-i kv-i-save"></i> Guardar Registro</button>
+
+                        <!-- SECCIÓN DE PUBLICIDAD: EL RECUADRO SE AJUSTA NATURALMENTE A LA IMAGEN -->
+                        <div id="globalPublicidadContainer" class="hidden w-fit max-w-full mx-auto bg-slate-950 rounded-2xl border border-red-900/40 overflow-hidden shadow-lg shadow-red-950/20 mt-4">
+                            <div class="bg-red-950/80 px-3 py-1.5 border-b border-red-900/40 flex items-center justify-between gap-3"><span class="text-[9px] font-black uppercase tracking-widest text-red-300">Publicidad</span><span id="globalPublicidadCounter" class="text-[9px] text-red-200 font-bold"></span></div>
+                            <div class="bg-slate-950 flex items-center justify-center gap-1 p-2">
+                                <button type="button" onclick="kvAdPrev()" class="shrink-0 text-slate-400 hover:text-white px-1.5 py-3" aria-label="Publicidad anterior">‹</button>
+                                <img id="globalPublicidadImg" src="" alt="Publicidad Corporativa" class="w-auto h-auto max-w-[250px] sm:max-w-[300px] max-h-44 object-contain rounded-xl block mx-auto transition-opacity duration-300">
+                                <button type="button" onclick="kvAdNext()" class="shrink-0 text-slate-400 hover:text-white px-1.5 py-3" aria-label="Publicidad siguiente">›</button>
+                            </div>
+                            <div id="globalPublicidadDots" class="flex justify-center gap-2 pb-2"></div>
+                        </div>
                         <!-- Tráiler oficial en español latino; se muestra solo al activar el tema especial DOOMSDAY. -->
                         <section id="kvDoomsdayTrailer" class="w-full max-w-xl mx-auto mt-4 overflow-hidden rounded-2xl border border-emerald-500/30 bg-slate-950 shadow-xl shadow-emerald-950/30" aria-label="Tráiler oficial doblado de Avengers Doomsday">
                             <div class="px-4 py-3 border-b border-emerald-500/20">
@@ -1130,7 +1201,7 @@ button.kv-tap{animation:kvTap .34s ease}
                         <p class="text-xs text-slate-400 leading-relaxed">Crea varias campañas de publicidad, cada una con sus propias fechas. Las campañas vigentes se alternan automáticamente cada cinco segundos. Puedes volver a publicar para agregar más campañas sin reemplazar las anteriores.</p>
                         
                         <div class="space-y-3 bg-slate-950 p-4 rounded-xl border border-slate-800 shadow-inner">
-                            <label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider">Seleccionar imágenes (máximo 5 anuncios en total)</label>
+                            <label class="block text-[10px] font-bold text-slate-300 uppercase tracking-wider">Seleccionar hasta 6 imágenes para esta programación</label>
                             <input type="file" id="adminAdImageFile" accept="image/*" multiple class="w-full text-xs text-slate-400 file:mr-2 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-red-600 file:text-white hover:file:bg-red-500 cursor-pointer">
                             
                             <div class="flex gap-2 pt-2">
@@ -1733,54 +1804,82 @@ button.kv-tap{animation:kvTap .34s ease}
             } catch (e) {}
         }
 
+        // CARGAR Y SINCRONIZAR PUBLICIDAD GLOBAL
+        var kvAdSlides = [], kvAdIndex = 0, kvAdTimer = null, kvAdDateTimer = null;
+        function kvScheduleAdDateRefresh() {
+            if (kvAdDateTimer) clearTimeout(kvAdDateTimer);
+            var nextMidnight = new Date();
+            nextMidnight.setHours(24, 0, 2, 0);
+            kvAdDateTimer = setTimeout(function () { loadGlobalPublicidad(); }, Math.max(1000, nextMidnight.getTime() - Date.now()));
+        }
+        function showGlobalAdSlide(index) {
+            var img = document.getElementById('globalPublicidadImg');
+            var counter = document.getElementById('globalPublicidadCounter');
+            var dots = document.getElementById('globalPublicidadDots');
+            if (!img || !kvAdSlides.length) return;
+            kvAdIndex = (index + kvAdSlides.length) % kvAdSlides.length;
+            img.style.opacity = '0';
+            window.setTimeout(function () { img.src = kvAdSlides[kvAdIndex]; img.style.opacity = '1'; }, 140);
+            if (counter) counter.textContent = (kvAdIndex + 1) + ' / ' + kvAdSlides.length;
+            if (dots) dots.innerHTML = kvAdSlides.map(function (_, i) { return '<button type="button" aria-label="Ver publicidad ' + (i + 1) + '" onclick="showGlobalAdSlide(' + i + ')" class="w-1.5 h-1.5 rounded-full transition ' + (i === kvAdIndex ? 'bg-red-400 scale-125' : 'bg-slate-600') + '"></button>'; }).join('');
+        }
+        window.showGlobalAdSlide = showGlobalAdSlide;
+        window.kvAdPrev = function () { showGlobalAdSlide(kvAdIndex - 1); };
+        window.kvAdNext = function () { showGlobalAdSlide(kvAdIndex + 1); };
+        async function loadGlobalPublicidad() {
+            const container = document.getElementById('globalPublicidadContainer');
+            const imgElement = document.getElementById('globalPublicidadImg');
+            if (!container || !imgElement) return;
+            try {
+                var todayDate = new Date();
+                var todayKey = todayDate.getFullYear() + '-' + String(todayDate.getMonth() + 1).padStart(2, '0') + '-' + String(todayDate.getDate()).padStart(2, '0');
+                var slides = [];
+                var campaignsSnap = await db.collection('config').doc('publicidad').collection('anuncios').get();
+                campaignsSnap.forEach(function (doc) {
+                    var campaign = doc.data() || {};
+                    if (campaign.desde && todayKey < campaign.desde) return;
+                    if (campaign.hasta && todayKey > campaign.hasta) return;
+                    (Array.isArray(campaign.images) ? campaign.images : []).forEach(function (item) {
+                        var src = typeof item === 'string' ? item : item && item.imageUrl;
+                        if (typeof src === 'string' && src.indexOf('data:image/') === 0) slides.push(src);
+                    });
+                });
+                // Compatibilidad con la publicidad antigua, sin borrar ni modificar sus datos.
+                var legacySnap = await db.collection('config').doc('publicidad').get();
+                if (legacySnap.exists) {
+                    var legacy = legacySnap.data() || {};
+                    var legacyValid = (!legacy.desde || todayKey >= legacy.desde) && (!legacy.hasta || todayKey <= legacy.hasta);
+                    if (legacyValid) {
+                        var oldSlides = Array.isArray(legacy.images) ? legacy.images : [];
+                        oldSlides.forEach(function (item) {
+                            var src = typeof item === 'string' ? item : item && item.imageUrl;
+                            if (typeof src === 'string' && src.indexOf('data:image/') === 0) slides.push(src);
+                        });
+                        if (!oldSlides.length && typeof legacy.imageUrl === 'string' && legacy.imageUrl.indexOf('data:image/') === 0) slides.push(legacy.imageUrl);
+                    }
+                }
+                kvAdSlides = slides;
+                if (kvAdTimer) clearInterval(kvAdTimer);
+                kvAdTimer = null;
+                if (slides.length) {
+                    kvAdIndex = 0;
+                    container.classList.remove('hidden');
+                    showGlobalAdSlide(0);
+                    if (slides.length > 1) kvAdTimer = setInterval(function () { showGlobalAdSlide(kvAdIndex + 1); }, 5000);
+                } else {
+                    container.classList.add('hidden');
+                    imgElement.removeAttribute('src');
+                    var counter = document.getElementById('globalPublicidadCounter'); if (counter) counter.textContent = '';
+                    var dots = document.getElementById('globalPublicidadDots'); if (dots) dots.innerHTML = '';
+                }
+                kvScheduleAdDateRefresh();
+            } catch (e) {
+                console.warn('No se pudo actualizar el carrusel publicitario:', e);
+                if (container) container.classList.add('hidden');
+                kvScheduleAdDateRefresh();
+            }
+        }
 
-        // CARRUSEL DESTACADOS: máximo cinco anuncios, con creatividades locales de muestra.
-        var kvAdSlides=[],kvAdIndex=0,kvAdTimer=null,kvAdDateTimer=null;
-        function kvDemoAd(title,subtitle,eyebrow,a,b,symbol){
-            var svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 560"><defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+b+'"/></linearGradient><radialGradient id="r"><stop stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="1600" height="560" fill="url(#g)"/><circle cx="1270" cy="275" r="380" fill="url(#r)"/><path d="M900 560L1380 0h220v560z" fill="#fff" opacity=".09"/><circle cx="1270" cy="275" r="160" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3"/><text x="110" y="145" fill="#fff" font-family="Arial" font-size="24" font-weight="bold" letter-spacing="8">'+eyebrow+'</text><text x="105" y="275" fill="#fff" font-family="Arial" font-size="82" font-weight="900">'+title+'</text><text x="112" y="345" fill="#fff" font-family="Arial" font-size="34">'+subtitle+'</text><text x="1270" y="310" fill="#fff" font-family="Arial" font-size="100" font-weight="bold" text-anchor="middle">'+symbol+'</text><text x="112" y="465" fill="#fff" fill-opacity=".7" font-family="Arial" font-size="18" letter-spacing="5">CREATIVIDAD DE DEMOSTRACIÓN</text></svg>';
-            return 'data:image/svg+xml;charset=UTF-8,'+encodeURIComponent(svg);
-        }
-        function kvDemoAds(){return [
-          {src:kvDemoAd('AVENTURA SIN LÍMITES','Historias que inspiran nuevos caminos','ESTRENO DESTACADO','#102a56','#2479a8','✦'),title:'Aventura sin límites'},
-          {src:kvDemoAd('SABOR QUE UNE','Comparte momentos extraordinarios','CAMPAÑA SABOR','#7b1422','#e05a36','★'),title:'Sabor que une'},
-          {src:kvDemoAd('TECNOLOGÍA PARA TI','Una forma más inteligente de avanzar','INNOVACIÓN','#14233d','#536b91','◇'),title:'Tecnología para ti'},
-          {src:kvDemoAd('VIAJA MÁS LEJOS','Cada destino comienza con una idea','EXPERIENCIAS','#07564e','#21a58b','✧'),title:'Viaja más lejos'},
-          {src:kvDemoAd('TEMPORADA ESPECIAL','Celebra cada momento con algo único','EDICIÓN LIMITADA','#54236f','#bd5b91','❖'),title:'Temporada especial'}
-        ];}
-        function showGlobalAdSlide(i){
-          var img=document.getElementById('globalPublicidadImg'),counter=document.getElementById('globalPublicidadCounter'),dots=document.getElementById('globalPublicidadDots');
-          if(!img||!kvAdSlides.length)return;
-          kvAdIndex=(i+kvAdSlides.length)%kvAdSlides.length;
-          img.style.transition='opacity .42s ease, transform .62s cubic-bezier(.22,.61,.36,1)';
-          img.style.opacity='0';img.style.transform='translateX(24px) scale(1.015)';
-          window.setTimeout(function(){
-            img.src=kvAdSlides[kvAdIndex].src;
-            img.alt=kvAdSlides[kvAdIndex].title||'Publicidad destacada';
-            img.style.transform='translateX(-12px) scale(1.015)';
-            requestAnimationFrame(function(){img.style.opacity='1';img.style.transform='translateX(0) scale(1)';});
-          },240);
-          if(counter)counter.textContent=(kvAdIndex+1)+' / '+kvAdSlides.length;
-          if(dots)dots.innerHTML=kvAdSlides.map(function(_,n){return '<button type="button" aria-label="Ver destacado '+(n+1)+'" onclick="showGlobalAdSlide('+n+')" class="h-1.5 rounded-full transition-all duration-300 '+(n===kvAdIndex?'w-6 bg-red-400':'w-1.5 bg-slate-600')+'"></button>';}).join('');
-        }
-        window.showGlobalAdSlide=showGlobalAdSlide;window.kvAdPrev=function(){showGlobalAdSlide(kvAdIndex-1);};window.kvAdNext=function(){showGlobalAdSlide(kvAdIndex+1);};
-        async function loadGlobalPublicidad(){
-          var box=document.getElementById('globalPublicidadContainer'),img=document.getElementById('globalPublicidadImg');
-          if(!box||!img)return;
-          // El carrusel debe ser hermano de los paneles, nunca quedar dentro de la columna operativa desplazable.
-          var main=document.getElementById('mainAppView'),nav=document.getElementById('adminNavTabs');
-          if(main&&box.parentElement!==main){
-            if(nav&&nav.parentElement===main)main.insertBefore(box,nav.nextSibling);
-            else main.insertBefore(box,main.firstChild);
-          }
-          try{
-            var d=new Date(),todayKey=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),slides=[];
-            var snap=await db.collection('config').doc('publicidad').collection('anuncios').get();
-            snap.forEach(function(doc){var a=doc.data()||{};if(a.activo===false||(a.desde&&todayKey<a.desde)||(a.hasta&&todayKey>a.hasta))return;(Array.isArray(a.images)?a.images:[]).forEach(function(x){var src=typeof x==='string'?x:x&&x.imageUrl;if(src&&src.indexOf('data:image/')===0&&slides.length<5)slides.push({src:src,title:a.nombre||'Publicidad'});});});
-            if(!slides.length){var legacy=await db.collection('config').doc('publicidad').get();if(legacy.exists){var a=legacy.data()||{};(Array.isArray(a.images)?a.images:[]).concat(a.imageUrl?[a.imageUrl]:[]).forEach(function(x){var src=typeof x==='string'?x:x&&x.imageUrl;if(src&&src.indexOf('data:image/')===0&&slides.length<5)slides.push({src:src,title:'Publicidad'});});}}
-            kvAdSlides=slides.length?slides:kvDemoAds();if(kvAdTimer)clearInterval(kvAdTimer);kvAdIndex=0;box.classList.remove('hidden');showGlobalAdSlide(0);if(kvAdSlides.length>1)kvAdTimer=setInterval(function(){showGlobalAdSlide(kvAdIndex+1);},6500);
-            if(kvAdDateTimer)clearTimeout(kvAdDateTimer);var midnight=new Date();midnight.setHours(24,0,2,0);kvAdDateTimer=setTimeout(loadGlobalPublicidad,Math.max(1000,midnight-Date.now()));
-          }catch(e){console.warn('Destacados:',e);kvAdSlides=kvDemoAds();box.classList.remove('hidden');showGlobalAdSlide(0);if(kvAdTimer)clearInterval(kvAdTimer);kvAdTimer=setInterval(function(){showGlobalAdSlide(kvAdIndex+1);},6500);}
-        }
         async function removeAdminAd() {
             if (!(await kvConfirm("¿Deseas eliminar todas las programaciones publicitarias? Esta acción no borrará otros datos de la aplicación."))) return;
             try {
@@ -5435,7 +5534,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
                 window.__adData = []; window.__adKB = 0;
                 var files = Array.prototype.slice.call(fi.files || []);
                 if (!files.length) { loadAd(); return; }
-                if (files.length > 5) { fi.value = ''; alert('Destacados permite un máximo de cinco anuncios.'); return; }
+                if (files.length > 6) { fi.value = ''; alert('Puedes seleccionar un máximo de seis imágenes por programación. Para agregar más, crea otra programación.'); return; }
                 try {
                     window.__adData = await Promise.all(files.map(compressAdFile));
                     window.__adKB = window.__adData.reduce(function (a, x) { return a + x.kb; }, 0);
@@ -5445,13 +5544,6 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
                 } catch (e) { window.__adData = []; fi.value = ''; alert(e.message || 'No se pudieron preparar las imágenes.'); }
             });
             window.uploadAndSaveAdminAd = async function () {
-                if (Array.isArray(window.__adData) && window.__adData.length > 5) { alert('El máximo es de cinco anuncios.'); return; }
-                try {
-                    var checkSnap = await db.collection('config').doc('publicidad').collection('anuncios').get();
-                    var currentTotal = checkSnap.docs.reduce(function(n,doc){var x=doc.data()||{};return n+(Array.isArray(x.images)?x.images.length:0);},0);
-                    if (currentTotal + (window.__adData||[]).length > 5) { alert('Ya existen ' + currentTotal + ' anuncios. El límite total es cinco. Elimina una campaña antes de publicar más.'); return; }
-                } catch(checkError) { alert('No se pudo verificar el límite: ' + (checkError.code || checkError.message)); return; }
-
                 if (!Array.isArray(window.__adData) || !window.__adData.length) { alert('Selecciona al menos una imagen.'); return; }
                 var d = $('adDesde').value, h = $('adHasta').value;
                 var title = ($('adNombre').value || '').trim() || ('Publicidad ' + d);
