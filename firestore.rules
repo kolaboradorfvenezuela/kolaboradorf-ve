@@ -384,11 +384,14 @@ service cloud.firestore {
         && exists(/databases/$(database)/documents/historial_jornadas/$(mail())/archivos_semanales/$(request.resource.data.archiveId))
         && get(/databases/$(database)/documents/historial_jornadas/$(mail())/archivos_semanales/$(request.resource.data.archiveId)).data.weekStart == request.resource.data.weekStart;
       allow update: if isAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado','resueltaEn','resueltaPor'])
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['estado','resueltaEn','resueltaPor','respuestaAdmin'])
         && resource.data.estado == 'pendiente'
         && request.resource.data.estado in ['aprobada','rechazada']
         && request.resource.data.resueltaPor == mail()
-        && request.resource.data.resueltaEn == request.time;
+        && request.resource.data.resueltaEn == request.time
+        && request.resource.data.respuestaAdmin is string
+        && request.resource.data.respuestaAdmin.size() > 0
+        && request.resource.data.respuestaAdmin.size() <= 500;
       allow delete: if isAdmin();
     }
 
@@ -442,7 +445,9 @@ service cloud.firestore {
         allow delete: if isAdmin() || (appEnabled() && correoEnMigracion());
       }
       match /auditoria_reaperturas/{auditId} {
-        allow read, create: if isAdmin();
+        // El administrador crea y consulta auditorías; el colaborador aprobado solo lee las de su propio historial.
+        allow read: if isAdmin() || (appEnabled() && signedIn() && isApproved(email) && isOwner(email));
+        allow create: if isAdmin();
         allow update, delete: if false;
       }
     }
