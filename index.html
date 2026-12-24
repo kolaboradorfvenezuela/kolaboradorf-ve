@@ -2828,7 +2828,15 @@ button.kv-tap{animation:kvTap .34s ease}
                 box.innerHTML = '<p class="text-[11px] text-slate-400 text-center py-1">Aún no has generado ningún incentivo semanal.</p>';
                 return;
             }
-            box.innerHTML = cachedCierres.map((c, i) => `
+            // Una sola tarjeta vigente por semana: el cierre más reciente prevalece sobre el marcado como reabierto.
+            const latestByWeek = new Map();
+            cachedCierres.forEach(function(c) {
+                const key = String(c.weekStart || (typeof lunesDe === 'function' ? lunesDe(c.hasta || c.desde) : '') || c.desde || c.hasta || '');
+                if (!key) return;
+                if (!latestByWeek.has(key) || (latestByWeek.get(key).reabierto && !c.reabierto)) latestByWeek.set(key,c);
+            });
+            const visibleClosures = Array.from(latestByWeek.values());
+            box.innerHTML = visibleClosures.map((c, i) => `
                 <div class="bg-slate-950 p-3 rounded-xl border ${i === 0 ? 'border-emerald-500/40' : 'border-slate-800'} text-xs space-y-1 shadow-inner">
                     <div class="flex justify-between items-center">
                         <strong class="text-white">Semana ${escapeHTML(c.desde)} al ${escapeHTML(c.hasta)}</strong>
@@ -5733,7 +5741,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
         var CARD = 'bg-slate-900/90 backdrop-blur-xl rounded-2xl p-4 border border-slate-800 shadow-xl space-y-3';
         var INP = 'w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-red-600';
         var tb = document.createElement('div'); tb.id = 'kvWTabs';
-        tb.innerHTML = '<button type="button" data-w="op" class="on">Operativa</button><button type="button" data-w="calc">Calculadora</button><button type="button" data-w="sop">Soporte</button><button type="button" data-w="reports" class="kv-tab-reports"><i class="kv-i kv-i-chart"></i> Reportes</button>';
+        tb.innerHTML = '<button type="button" data-w="op" class="on">Operatividad</button><button type="button" data-w="reports" class="kv-tab-reports"><i class="kv-i kv-i-chart"></i> Reportes</button><button type="button" data-w="calc">Calculadora</button><button type="button" data-w="sop">Soporte</button><button type="button" data-w="tickets">Seguimiento de tickets</button>';
         if (wk) ws.insertBefore(tb, wk);
         var calc = document.createElement('div'); calc.id = 'kvPaneCalc'; calc.className = 'kv-hide-tab';
         calc.innerHTML = '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 w-full"><div class="' + CARD + '"><div class="flex justify-between items-center"><h4 class="text-sm font-extrabold text-white">Calculadora USD ⇄ Bs.</h4><span class="text-[11px] text-slate-400">Tasa BCV: <b id="calcRate" class="text-white">--</b></span></div>' +
@@ -5754,7 +5762,9 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
             '<div class="' + CARD + '"><div class="flex items-center justify-between gap-2"><div><h4 class="text-sm font-extrabold text-white">Mis incentivos generados</h4><p class="text-[10px] text-slate-400">Resumen de tu semana más reciente</p></div><i class="kv-i kv-i-dollar"></i></div><div id="kvReportsIncentive"></div></div>' +
             '<div class="' + CARD + ' kv-report-history-card"><div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3"><div><h4 class="text-sm font-extrabold text-white">Historial semanal</h4><p class="text-[11px] text-slate-400 mt-1">Todos tus cierres organizados por año, mes y semana. Selecciona una semana para ver sus jornadas y detalles.</p></div><button type="button" id="kvReportsRefreshHistory" class="shrink-0 text-[10px] bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-3 py-2 rounded-lg font-bold">Actualizar historial</button></div><div id="kvReportsWeeklyHistory" class="space-y-4"><p class="text-[11px] text-slate-400 text-center py-4">Cargando historial semanal...</p></div></div>' +
             '</div>';
-        if (oc) { oc.parentNode.insertBefore(calc, oc.nextSibling); oc.parentNode.insertBefore(sop, calc.nextSibling); oc.parentNode.insertBefore(reports, sop.nextSibling); }
+        var tickets = document.createElement('div'); tickets.id = 'kvPaneTickets'; tickets.className = 'kv-hide-tab';
+        tickets.innerHTML = '<div class="space-y-4 w-full"><div><h3 class="text-base sm:text-lg font-black text-white">Seguimiento de tickets</h3><p class="text-[10px] sm:text-xs text-slate-400 mt-1">Consulta el estado y la respuesta del administrador sobre tus solicitudes de reapertura.</p></div><div class="' + CARD + '"><div class="flex items-center justify-between gap-2"><h4 class="text-sm font-extrabold text-white">Mis solicitudes</h4><button type="button" id="kvTicketsRefresh" class="text-[10px] bg-slate-800 border border-slate-700 text-slate-200 px-3 py-2 rounded-lg font-bold">Actualizar</button></div><div id="kvTicketsList" class="space-y-3 text-xs text-slate-300"><p class="text-slate-400">Pulsa Actualizar para consultar tus tickets.</p></div></div></div>';
+        if (oc) { oc.parentNode.insertBefore(calc, oc.nextSibling); oc.parentNode.insertBefore(sop, calc.nextSibling); oc.parentNode.insertBefore(reports, sop.nextSibling); oc.parentNode.insertBefore(tickets, reports.nextSibling); }
 
         // Reorganización solicitada: trasladar herramientas y reportes sin borrar sus datos ni lógica.
         // 1) El simulador de cajas netas/ganancias pasa a Calculadora.
@@ -5802,11 +5812,49 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
 
         window.kvWTab = function (t) {
             op.forEach(function (e) { e.classList.toggle('kv-hide-tab', t !== 'op'); });
-            calc.classList.toggle('kv-hide-tab', t !== 'calc'); sop.classList.toggle('kv-hide-tab', t !== 'sop'); reports.classList.toggle('kv-hide-tab', t !== 'reports');
+            calc.classList.toggle('kv-hide-tab', t !== 'calc'); sop.classList.toggle('kv-hide-tab', t !== 'sop'); reports.classList.toggle('kv-hide-tab', t !== 'reports'); tickets.classList.toggle('kv-hide-tab', t !== 'tickets');
             Array.prototype.forEach.call(tb.children, function (b) { b.classList.toggle('on', b.getAttribute('data-w') === t); });
             if (on()) inc('t_' + t); if (t === 'sop') loadMine(); if (t === 'calc') calcRate();
             if (t === 'reports') { renderReports(); if (typeof loadWeeklyArchives === 'function') loadWeeklyArchives().then(function () { renderReports(); renderWeeklyArchives(); }).catch(function () {}); if (typeof loadCierres === 'function') loadCierres().then(function () { renderReports(); renderWeeklyArchives(); }).catch(function () {}); }
+            if (t === 'tickets') loadReopenTickets();
         };
+        async function loadReopenTickets() {
+            var list = $('kvTicketsList');
+            if (!list || !currentUser || currentUser.isAdmin) return;
+            list.innerHTML = '<p class="text-slate-400">Cargando tus tickets...</p>';
+            try {
+                var authUser = firebase.auth().currentUser;
+                if (!authUser || !authUser.uid) throw new Error('No se pudo identificar tu sesión.');
+                var snap = await db.collection('solicitudesReapertura').where('uid', '==', String(authUser.uid)).limit(50).get();
+                if (snap.empty) { list.innerHTML = '<p class="text-slate-400 text-center py-4">Todavía no has enviado solicitudes de reapertura.</p>'; return; }
+                var docs = snap.docs.slice().sort(function(a,b) {
+                    var x=a.data().creadaEn, y=b.data().creadaEn;
+                    var tx=x&&x.toMillis?x.toMillis():0, ty=y&&y.toMillis?y.toMillis():0;
+                    return ty-tx;
+                });
+                list.innerHTML = '';
+                for (var i=0;i<docs.length;i++) {
+                    var doc=docs[i], a=doc.data()||{}, article=document.createElement('article');
+                    var status=a.estado==='aprobada'?'Aprobada':(a.estado==='rechazada'?'Rechazada':'Pendiente');
+                    var statusClass=a.estado==='aprobada'?'text-emerald-300':(a.estado==='rechazada'?'text-rose-300':'text-amber-300');
+                    var created=a.creadaEn&&a.creadaEn.toDate?a.creadaEn.toDate().toLocaleString('es-VE'):'Fecha no disponible';
+                    article.className='rounded-xl border border-slate-700 bg-slate-950/80 p-4 space-y-2';
+                    article.innerHTML='<div class="flex flex-wrap justify-between gap-2"><b class="text-amber-300">RAP-'+esc(doc.id.toUpperCase())+'</b><b class="'+statusClass+'">'+status+'</b></div><p class="text-slate-200"><b>Semana:</b> '+esc(a.desde||a.weekStart)+' al '+esc(a.hasta||'')+'</p><p><b>Motivo:</b> '+esc(a.motivo)+'</p><p class="text-slate-400">'+esc(a.detalle)+'</p><p class="text-[10px] text-slate-500">Enviado: '+esc(created)+'</p>'+(a.respuestaAdmin?'<div class="rounded-lg border border-sky-500/20 bg-sky-500/5 p-3 text-slate-200"><b class="text-sky-300">Respuesta del administrador:</b><p class="mt-1">'+esc(a.respuestaAdmin)+'</p></div>':'');
+                    var auditBox=document.createElement('div');
+                    auditBox.className='text-[10px] text-slate-400';
+                    try {
+                        var auditSnap=await db.collection('historial_jornadas').doc(String(a.email||'').toLowerCase()).collection('auditoria_reaperturas').where('solicitudId','==',doc.id).limit(5).get();
+                        if(!auditSnap.empty) {
+                            var audits=[]; auditSnap.forEach(function(ad){var z=ad.data()||{};audits.push('Reapertura registrada el '+(z.reabiertoEn?new Date(z.reabiertoEn).toLocaleString('es-VE'):'fecha no disponible')+'. Motivo: '+String(z.motivo||'Solicitud aprobada'));});
+                            auditBox.textContent=audits.join(' ');
+                        }
+                    } catch(auditError) { auditBox.textContent=''; }
+                    article.appendChild(auditBox); list.appendChild(article);
+                }
+            } catch(e) { list.innerHTML='<p class="text-amber-300">No se pudieron cargar tus tickets: '+esc(e.message||e)+'</p>'; }
+        }
+        var ticketRefresh=$('kvTicketsRefresh');
+        if(ticketRefresh) ticketRefresh.addEventListener('click',loadReopenTickets);
         function reportWeekStart(value) {
             if (!value) return '';
             var p = String(value).slice(0, 10).split('-').map(Number);
