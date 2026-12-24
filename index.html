@@ -7563,6 +7563,8 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
   if(typeof currentUser==='undefined'||!currentUser)return;
   if(isAdmin()){
    styleReopenPanel();replaceManualHandler();renderReasonManager();replaceInbox();
+  }else{
+   reportsRequest();
   }
   activityStrip();
  }
@@ -7570,7 +7572,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
  else setTimeout(boot,1900);
  var prior=window.admShow;
  if(typeof prior==='function')window.admShow=function(name){var r=prior.apply(this,arguments);if(name==='reaperturas'||name==='sistema')setTimeout(boot,100);return r;};
- var obs=new MutationObserver(function(){if(typeof currentUser!=='undefined'&&currentUser&&!window.__kvReopenBooted){window.__kvReopenBooted=true;setTimeout(boot,250);}else if(typeof currentUser!=='undefined'&&currentUser&&!$('kvActivityStrip'))activityStrip();});
+ var obs=new MutationObserver(function(){if(typeof currentUser!=='undefined'&&currentUser){if(!window.__kvReopenBooted)window.__kvReopenBooted=true;setTimeout(boot,180);}});
  if(document.body)obs.observe(document.body,{childList:true,subtree:true});
  window.addEventListener('online',function(){if(isAdmin())setTimeout(boot,500);});
 })();
