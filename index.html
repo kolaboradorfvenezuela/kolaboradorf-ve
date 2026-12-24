@@ -7359,11 +7359,14 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
    if(!id||!detail){$('kvRequestStatus').textContent='Selecciona la semana y explica obligatoriamente el motivo.';return}
    var btn=$('kvRequestSend');btn.disabled=true;
    try{
+    var authUser=firebase.auth().currentUser;
+    if(!authUser||!authUser.uid)throw new Error('No se pudo identificar tu sesión de Firebase. Cierra sesión e inicia nuevamente.');
+    if(String(authUser.email||'').toLowerCase()!==String(email).toLowerCase())throw new Error('La sesión de Firebase no coincide con el colaborador activo. Cierra sesión e inicia nuevamente.');
     var ar=await db.collection('historial_jornadas').doc(email).collection('archivos_semanales').doc(id).get();
     if(!ar.exists)throw new Error('La semana seleccionada ya no está archivada.');
     var data=ar.data(),start=new Date((data.weekStart||id)+'T12:00:00'),min=monday(new Date());min.setDate(min.getDate()-14);var cur=monday(new Date());
     if(start<min||start>=cur)throw new Error('La semana ya no está dentro del plazo permitido.');
-    await db.collection('solicitudesReapertura').add({uid:currentUser.uid,email:email,nombre:currentUser.name||email,archiveId:id,weekStart:data.weekStart||id,desde:data.desde||'',hasta:data.hasta||'',motivo:reason,detalle:detail,estado:'pendiente',creadaEn:firebase.firestore.FieldValue.serverTimestamp()});
+    await db.collection('solicitudesReapertura').add({uid:authUser.uid,email:email,nombre:currentUser.name||email,archiveId:id,weekStart:data.weekStart||id,desde:data.desde||'',hasta:data.hasta||'',motivo:reason,detalle:detail,estado:'pendiente',creadaEn:firebase.firestore.FieldValue.serverTimestamp()});
     $('kvRequestStatus').textContent='Solicitud enviada. El administrador podrá revisarla en Centro de Mando.';
     $('kvRequestDetail').value='';btn.textContent='Solicitud enviada';
    }catch(e){$('kvRequestStatus').textContent='No se pudo enviar: '+(e.message||e);btn.disabled=false}
