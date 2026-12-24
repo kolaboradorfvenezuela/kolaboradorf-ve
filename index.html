@@ -257,7 +257,7 @@
         @keyframes kvToastIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
         @keyframes kvToastOut { to { opacity: 0; transform: translateX(24px); } }
         @keyframes kvBar { from { width: 100%; } to { width: 0; } }
-        #kvToasts { position: fixed; top: 84px; right: 16px; z-index: 70; display: flex; flex-direction: column; gap: 10px; width: min(370px, calc(100vw - 32px)); pointer-events: none; }
+        #kvToasts { position: fixed; top: 84px; left: 16px; right: auto; z-index: 70; display: flex; flex-direction: column; gap: 10px; width: min(370px, calc(100vw - 32px)); pointer-events: none; }
         .kv-toast { pointer-events: auto; cursor: pointer; position: relative; overflow: hidden; display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px 15px; border-radius: 14px; font: 600 13px/1.4 Inter, sans-serif; color: #e2e8f0; white-space: pre-line;
             background: rgba(15,23,42,.88); border: 1px solid rgba(255,255,255,.12); border-left: 4px solid currentColor; box-shadow: 0 12px 30px rgba(0,0,0,.45); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); animation: kvToastIn .35s var(--kv-ease) backwards; }
         .kv-toast.kv-out { animation: kvToastOut .25s ease forwards; }
@@ -7348,28 +7348,35 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
   var card=document.createElement('section');card.id='kvReopenRequestCard';card.className='rounded-2xl border border-sky-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 p-5 shadow-xl space-y-3';
   card.innerHTML='<div class="flex items-center gap-3"><div class="rounded-xl bg-sky-500/15 p-3 text-sky-300 text-xl">▣</div><div><h4 class="text-sm font-extrabold text-white">¿Necesitas corregir una semana cerrada?</h4><p class="text-[11px] text-slate-400">Solicita al administrador que revise una reapertura.</p></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-[10px] text-slate-300 font-bold mb-1">Semana (solo las dos anteriores)</label><select id="kvRequestWeek" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white"><option value="">Cargando semanas...</option></select></div><div><label class="block text-[10px] text-slate-300 font-bold mb-1">Motivo de la solicitud</label><select id="kvRequestReason" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white">'+REASONS.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'</select></div></div><textarea id="kvRequestDetail" maxlength="500" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white" placeholder="Explica brevemente qué necesitas corregir. Obligatorio."></textarea><button id="kvRequestSend" type="button" class="w-full rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs py-3 transition">Enviar solicitud al administrador</button><p id="kvRequestStatus" class="text-[11px] text-slate-400" aria-live="polite"></p>';
   pane.appendChild(card);
-  var sel=$('kvRequestWeek'),email=currentUser.email,earliest=monday(new Date());earliest.setDate(earliest.getDate()-14);var latest=monday(new Date());
+  var sel=$('kvRequestWeek'),email=String(currentUser.email||'').toLowerCase(),latest=monday(new Date()),earliest=new Date(latest);earliest.setDate(earliest.getDate()-14);
   db.collection('historial_jornadas').doc(email).collection('archivos_semanales').orderBy('weekStart','desc').get().then(function(snap){
    sel.innerHTML='<option value="">Selecciona una semana cerrada</option>';
-   snap.forEach(function(doc){var a=doc.data(),d=new Date((a.weekStart||doc.id)+'T12:00:00');if(isNaN(d)||d<earliest||d>=latest)return;var o=document.createElement('option');o.value=doc.id;o.textContent=(a.desde||a.weekStart)+' al '+(a.hasta||a.weekStart);sel.appendChild(o)});
+   snap.forEach(function(doc){var a=doc.data()||{},raw=a.weekStart||doc.id,d=new Date(raw+'T12:00:00');if(isNaN(d.getTime())||d<earliest||d>=latest)return;var o=document.createElement('option');o.value=doc.id;o.textContent=(a.desde||raw)+' al '+(a.hasta||raw);sel.appendChild(o)});
    if(sel.options.length===1)sel.innerHTML='<option value="">No hay semanas elegibles cerradas</option>';
   }).catch(function(){sel.innerHTML='<option value="">No se pudieron cargar las semanas</option>'});
   $('kvRequestSend').addEventListener('click',async function(){
-   var id=sel.value,detail=$('kvRequestDetail').value.trim(),reason=$('kvRequestReason').value;
-   if(!id||!detail){$('kvRequestStatus').textContent='Selecciona la semana y explica obligatoriamente el motivo.';return}
-   var btn=$('kvRequestSend');btn.disabled=true;
+   var id=sel.value,detail=$('kvRequestDetail').value.trim(),reason=$('kvRequestReason').value,btn=$('kvRequestSend');
+   if(!id||!detail){if(window.kvToast)window.kvToast('Selecciona una semana y explica obligatoriamente el motivo.','warn');else $('kvRequestStatus').textContent='Selecciona la semana y explica obligatoriamente el motivo.';return}
+   btn.disabled=true;
    try{
-    var authUser=firebase.auth().currentUser;
-    if(!authUser||!authUser.uid)throw new Error('No se pudo identificar tu sesión de Firebase. Cierra sesión e inicia nuevamente.');
-    if(String(authUser.email||'').toLowerCase()!==String(email).toLowerCase())throw new Error('La sesión de Firebase no coincide con el colaborador activo. Cierra sesión e inicia nuevamente.');
+    var authUser=firebase.auth().currentUser,uid=authUser&&authUser.uid?String(authUser.uid):'';
+    if(!uid)throw new Error('No se pudo identificar tu sesión de Firebase. Cierra sesión e inicia nuevamente.');
+    if(String(authUser.email||'').toLowerCase()!==email)throw new Error('La sesión de Firebase no coincide con el colaborador activo. Cierra sesión e inicia nuevamente.');
     var ar=await db.collection('historial_jornadas').doc(email).collection('archivos_semanales').doc(id).get();
     if(!ar.exists)throw new Error('La semana seleccionada ya no está archivada.');
-    var data=ar.data(),start=new Date((data.weekStart||id)+'T12:00:00'),min=monday(new Date());min.setDate(min.getDate()-14);var cur=monday(new Date());
-    if(start<min||start>=cur)throw new Error('La semana ya no está dentro del plazo permitido.');
-    await db.collection('solicitudesReapertura').add({uid:authUser.uid,email:email,nombre:currentUser.name||email,archiveId:id,weekStart:data.weekStart||id,desde:data.desde||'',hasta:data.hasta||'',motivo:reason,detalle:detail,estado:'pendiente',creadaEn:firebase.firestore.FieldValue.serverTimestamp()});
-    $('kvRequestStatus').textContent='Solicitud enviada. El administrador podrá revisarla en Centro de Mando.';
-    $('kvRequestDetail').value='';btn.textContent='Solicitud enviada';
-   }catch(e){$('kvRequestStatus').textContent='No se pudo enviar: '+(e.message||e);btn.disabled=false}
+    var data=ar.data()||{},weekStart=String(data.weekStart||id),startDate=new Date(weekStart+'T12:00:00'),currentMonday=monday(new Date()),firstAllowed=new Date(currentMonday);firstAllowed.setDate(firstAllowed.getDate()-14);
+    if(isNaN(startDate.getTime())||startDate<firstAllowed||startDate>=currentMonday)throw new Error('La semana ya no está dentro de las dos semanas anteriores permitidas.');
+    var requestRef=db.collection('solicitudesReapertura').doc(),ticket='RAP-'+requestRef.id.toUpperCase();
+    await requestRef.set({uid:uid,ticket:ticket,email:email,nombre:String(currentUser.name||email),archiveId:id,weekStart:weekStart,desde:String(data.desde||''),hasta:String(data.hasta||''),motivo:String(reason||''),detalle:detail,estado:'pendiente',creadaEn:firebase.firestore.FieldValue.serverTimestamp()});
+    sel.value='';$('kvRequestReason').selectedIndex=0;$('kvRequestDetail').value='';$('kvRequestStatus').textContent='';
+    btn.disabled=false;btn.textContent='Enviar solicitud al administrador';
+    if(window.kvToast)window.kvToast('Solicitud enviada correctamente. Número de ticket: '+ticket,'ok');
+    else $('kvRequestStatus').textContent='Solicitud enviada correctamente. Número de ticket: '+ticket;
+   }catch(e){
+    if(window.kvToast)window.kvToast('No se pudo enviar: '+(e.message||e),'err');
+    else $('kvRequestStatus').textContent='No se pudo enviar: '+(e.message||e);
+    btn.disabled=false;
+   }
   });
  }
  function adminInbox(){
@@ -7377,7 +7384,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
   var box=document.createElement('div');box.id='kvReopenRequestsInbox';box.className='mt-5 rounded-2xl border border-sky-500/25 bg-slate-950/70 p-4 space-y-3';
   box.innerHTML='<div class="flex justify-between items-center gap-2"><div><h4 class="text-sm font-extrabold text-sky-200">Solicitudes de colaboradores</h4><p class="text-[10px] text-slate-400">Revisa, aprueba o rechaza peticiones.</p></div><button id="kvRefreshRequests" class="text-[10px] rounded-lg bg-slate-800 px-3 py-2 text-white">Actualizar</button></div><div id="kvRequestsList" class="space-y-2 text-xs text-slate-300">Cargando solicitudes...</div>';
   section.appendChild(box);
-  async function load(){var list=$('kvRequestsList');try{var snap=await db.collection('solicitudesReapertura').where('estado','==','pendiente').limit(50).get();if(snap.empty){list.textContent='No hay solicitudes pendientes.';return}list.innerHTML='';snap.forEach(function(doc){var a=doc.data(),item=document.createElement('article');item.className='rounded-xl border border-slate-700 bg-slate-900 p-3 space-y-2';item.innerHTML='<div class="flex flex-wrap justify-between gap-2"><b>'+esc(a.nombre||a.email)+'</b><span class="text-sky-300">'+esc(a.desde||a.weekStart)+' al '+esc(a.hasta||'')+'</span></div><p><b>Motivo:</b> '+esc(a.motivo)+'</p><p>'+esc(a.detalle)+'</p><div class="flex gap-2"><button data-action="approve" class="rounded-lg bg-emerald-700 px-3 py-2 text-white font-bold">Aprobar solicitud</button><button data-action="reject" class="rounded-lg bg-slate-700 px-3 py-2 text-white font-bold">Rechazar</button></div>';item.querySelectorAll('button').forEach(function(b){b.addEventListener('click',async function(){var state=b.dataset.action==='approve'?'aprobada':'rechazada';try{await doc.ref.update({estado:state,resueltaEn:firebase.firestore.FieldValue.serverTimestamp(),resueltaPor:currentUser.email});if(state==='aprobada'){var u=$('kvReopenUser'),w=$('kvReopenArchive');if(u&&w){u.value=a.email;if(typeof window.kvInitAdminReopenPanel==='function')window.kvInitAdminReopenPanel();u.dispatchEvent(new Event('change'));setTimeout(function(){if(w){w.value=a.archiveId;w.dispatchEvent(new Event('change'))}},900)}alert('Solicitud aprobada. Completa la reapertura desde el formulario administrativo, verifica el motivo y confirma la operación.')}await load()}catch(e){alert('No se pudo resolver: '+(e.message||e))}})});list.appendChild(item)})}catch(e){list.textContent='No se pudieron consultar solicitudes: '+(e.message||e)}}
+  async function load(){var list=$('kvRequestsList');try{var snap=await db.collection('solicitudesReapertura').where('estado','==','pendiente').limit(50).get();if(snap.empty){list.textContent='No hay solicitudes pendientes.';return}list.innerHTML='';snap.forEach(function(doc){var a=doc.data(),item=document.createElement('article');item.className='rounded-xl border border-slate-700 bg-slate-900 p-3 space-y-2';item.innerHTML='<div class="flex flex-wrap justify-between gap-2"><b>'+esc(a.nombre||a.email)+'</b><span class="text-sky-300">'+esc(a.desde||a.weekStart)+' al '+esc(a.hasta||'')+'</span></div><p class="text-amber-300 font-bold">Ticket: '+esc(a.ticket||('RAP-'+doc.id.toUpperCase()))+'</p><p><b>Motivo:</b> '+esc(a.motivo)+'</p><p>'+esc(a.detalle)+'</p><div class="flex gap-2"><button data-action="approve" class="rounded-lg bg-emerald-700 px-3 py-2 text-white font-bold">Aprobar solicitud</button><button data-action="reject" class="rounded-lg bg-slate-700 px-3 py-2 text-white font-bold">Rechazar</button></div>';item.querySelectorAll('button').forEach(function(b){b.addEventListener('click',async function(){var state=b.dataset.action==='approve'?'aprobada':'rechazada';try{await doc.ref.update({estado:state,resueltaEn:firebase.firestore.FieldValue.serverTimestamp(),resueltaPor:currentUser.email});if(state==='aprobada'){var u=$('kvReopenUser'),w=$('kvReopenArchive');if(u&&w){u.value=a.email;if(typeof window.kvInitAdminReopenPanel==='function')window.kvInitAdminReopenPanel();u.dispatchEvent(new Event('change'));setTimeout(function(){if(w){w.value=a.archiveId;w.dispatchEvent(new Event('change'))}},900)}alert('Solicitud aprobada. Completa la reapertura desde el formulario administrativo, verifica el motivo y confirma la operación.')}await load()}catch(e){alert('No se pudo resolver: '+(e.message||e))}})});list.appendChild(item)})}catch(e){list.textContent='No se pudieron consultar solicitudes: '+(e.message||e)}}
   $('kvRefreshRequests').addEventListener('click',load);load();
  }
  function init(){if(currentUser){reportsRequest();if(currentUser.isAdmin)adminInbox()}}
