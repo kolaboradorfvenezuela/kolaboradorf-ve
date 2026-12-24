@@ -767,6 +767,16 @@ button.kv-tap{animation:kvTap .34s ease}
 #kvActivityStrip.kv-auth-visible{display:flex!important}
 @media(max-width:640px){#kvActivityStrip{position:relative!important;inset:auto!important;width:100%!important;max-width:100%!important;margin-top:7px!important}}
 
+
+/* KV_ACTIVITY_COMPACT_V4: tarjeta breve integrada al encabezado */
+#kvActivityStrip{padding:6px 9px!important;gap:5px 12px!important;min-height:0!important;border-radius:12px!important;box-shadow:0 5px 16px rgba(2,6,23,.20),inset 0 1px rgba(255,255,255,.10)!important}
+#kvActivityStrip .kv-glass-head{flex:0 0 auto;gap:6px!important}
+#kvActivityStrip .kv-glass-label{font-size:8px!important;letter-spacing:.08em!important}
+#kvActivityStrip .kv-glass-meta{flex:0 1 auto;gap:5px!important;margin:0!important;font-size:9px!important;white-space:nowrap}
+#kvActivityStrip .kv-glass-time{font-size:10px!important}
+#kvActivityStrip button{padding:3px 7px!important;border-radius:8px!important;font-size:9px!important}
+@media(max-width:640px){#kvActivityStrip{padding:6px 8px!important;gap:5px 9px!important}#kvActivityStrip .kv-glass-meta{font-size:8px!important}}
+
 </style>
 </head>
 <body id="appBody" class="text-slate-100 min-h-screen flex flex-col selection:bg-red-600 selection:text-white transition-colors duration-300">
@@ -7333,32 +7343,9 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
  function monday(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));x.setHours(0,0,0,0);return x}
  function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
  function stamp(d){return d.toLocaleString('es-VE',{dateStyle:'short',timeStyle:'short'})}
- function headerClock(){
-  var host=$('authHeaderControls');if(!host)return;
-  var box=$('kvActivityStrip');
-  if(!box){
-   box=document.createElement('aside');box.id='kvActivityStrip';box.setAttribute('aria-label','Información de actividad y clima');
-   box.innerHTML='<div class="kv-glass-head"><span class="kv-glass-label">Actividad de cuenta</span><span id="kvDayNight" class="text-amber-200 text-xs font-bold">☀ Día</span></div><div class="kv-glass-meta"><span>Última apertura</span><b id="kvLastOpen" class="text-slate-100">--</b></div><div class="kv-glass-meta"><span>Hora local</span><b id="kvNow" class="kv-glass-time">--</b></div><div class="kv-glass-meta"><span id="kvWeather">Clima local sin consultar</span><button type="button" id="kvWeatherBtn">Consultar clima</button></div>';
-   var badge=document.getElementById('userHeaderBadge');if(badge&&badge.parentNode===auth){badge.insertAdjacentElement('afterend',box);}else{auth.appendChild(box);}
-   $('kvWeatherBtn').addEventListener('click',function(){
-    var out=$('kvWeather');if(!navigator.geolocation){out.textContent='Ubicación no disponible';return;}
-    out.textContent='Solicitando permiso…';
-    navigator.geolocation.getCurrentPosition(function(pos){
-     var url='https://api.open-meteo.com/v1/forecast?latitude='+encodeURIComponent(pos.coords.latitude)+'&longitude='+encodeURIComponent(pos.coords.longitude)+'&current=temperature_2m&timezone=auto';
-     fetch(url).then(function(r){if(!r.ok)throw new Error('No disponible');return r.json()}).then(function(data){out.textContent=data.current?'Clima local · '+Math.round(data.current.temperature_2m)+' °C':'Clima no disponible'}).catch(function(){out.textContent='No se pudo consultar el clima'});
-    },function(){out.textContent='Permiso de ubicación no concedido'},{timeout:9000,maximumAge:3600000});
-   });
-  }
-  var authenticated=!host.classList.contains('hidden')&&!!window.currentUser;
-  box.classList.toggle('kv-auth-visible',authenticated);
-  if(!authenticated)return;
-  var key='kv_last_open_'+((window.currentUser&&currentUser.email)||'guest'),prev=localStorage.getItem(key)||'';
-  if(!box.dataset.openRecorded){$('kvLastOpen').textContent=prev?stamp(new Date(prev)):'Primera sesión';localStorage.setItem(key,new Date().toISOString());box.dataset.openRecorded='1';}
-  function tick(){if(!$('kvNow'))return;var d=new Date();$('kvNow').textContent=d.toLocaleString('es-VE',{dateStyle:'medium',timeStyle:'medium'});$('kvDayNight').textContent=d.getHours()<6||d.getHours()>=18?'☾ Noche':'☀ Día';}
-  tick();if(!window.__kvGlassClock){window.__kvGlassClock=setInterval(tick,1000);}
- }
+ function headerClock(){ return; /* Reloj único gestionado al final del documento. */ }
  function reportsRequest(){
-  var pane=$('kvPaneReports');if(!pane||$('kvReopenRequestCard')||!window.currentUser||currentUser.isAdmin)return;
+  var pane=$('kvPaneReports');if(!pane||$('kvReopenRequestCard')||!currentUser||currentUser.isAdmin)return;
   var card=document.createElement('section');card.id='kvReopenRequestCard';card.className='rounded-2xl border border-sky-500/30 bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950 p-5 shadow-xl space-y-3';
   card.innerHTML='<div class="flex items-center gap-3"><div class="rounded-xl bg-sky-500/15 p-3 text-sky-300 text-xl">▣</div><div><h4 class="text-sm font-extrabold text-white">¿Necesitas corregir una semana cerrada?</h4><p class="text-[11px] text-slate-400">Solicita al administrador que revise una reapertura.</p></div></div><div class="grid grid-cols-1 sm:grid-cols-2 gap-3"><div><label class="block text-[10px] text-slate-300 font-bold mb-1">Semana (solo las dos anteriores)</label><select id="kvRequestWeek" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white"><option value="">Cargando semanas...</option></select></div><div><label class="block text-[10px] text-slate-300 font-bold mb-1">Motivo de la solicitud</label><select id="kvRequestReason" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white">'+REASONS.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')+'</select></div></div><textarea id="kvRequestDetail" maxlength="500" rows="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-white" placeholder="Explica brevemente qué necesitas corregir. Obligatorio."></textarea><button id="kvRequestSend" type="button" class="w-full rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs py-3 transition">Enviar solicitud al administrador</button><p id="kvRequestStatus" class="text-[11px] text-slate-400" aria-live="polite"></p>';
   pane.appendChild(card);
@@ -7391,10 +7378,10 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
   async function load(){var list=$('kvRequestsList');try{var snap=await db.collection('solicitudesReapertura').where('estado','==','pendiente').limit(50).get();if(snap.empty){list.textContent='No hay solicitudes pendientes.';return}list.innerHTML='';snap.forEach(function(doc){var a=doc.data(),item=document.createElement('article');item.className='rounded-xl border border-slate-700 bg-slate-900 p-3 space-y-2';item.innerHTML='<div class="flex flex-wrap justify-between gap-2"><b>'+esc(a.nombre||a.email)+'</b><span class="text-sky-300">'+esc(a.desde||a.weekStart)+' al '+esc(a.hasta||'')+'</span></div><p><b>Motivo:</b> '+esc(a.motivo)+'</p><p>'+esc(a.detalle)+'</p><div class="flex gap-2"><button data-action="approve" class="rounded-lg bg-emerald-700 px-3 py-2 text-white font-bold">Aprobar solicitud</button><button data-action="reject" class="rounded-lg bg-slate-700 px-3 py-2 text-white font-bold">Rechazar</button></div>';item.querySelectorAll('button').forEach(function(b){b.addEventListener('click',async function(){var state=b.dataset.action==='approve'?'aprobada':'rechazada';try{await doc.ref.update({estado:state,resueltaEn:firebase.firestore.FieldValue.serverTimestamp(),resueltaPor:currentUser.email});if(state==='aprobada'){var u=$('kvReopenUser'),w=$('kvReopenArchive');if(u&&w){u.value=a.email;if(typeof window.kvInitAdminReopenPanel==='function')window.kvInitAdminReopenPanel();u.dispatchEvent(new Event('change'));setTimeout(function(){if(w){w.value=a.archiveId;w.dispatchEvent(new Event('change'))}},900)}alert('Solicitud aprobada. Completa la reapertura desde el formulario administrativo, verifica el motivo y confirma la operación.')}await load()}catch(e){alert('No se pudo resolver: '+(e.message||e))}})});list.appendChild(item)})}catch(e){list.textContent='No se pudieron consultar solicitudes: '+(e.message||e)}}
   $('kvRefreshRequests').addEventListener('click',load);load();
  }
- function init(){if(window.currentUser){headerClock();reportsRequest();if(currentUser.isAdmin)adminInbox()}}
+ function init(){if(currentUser){headerClock();reportsRequest();if(currentUser.isAdmin)adminInbox()}}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(init,1200)});else setTimeout(init,1200);
  var prior=window.admShow;if(typeof prior==='function')window.admShow=function(){var v=prior.apply(this,arguments);setTimeout(adminInbox,100);return v};
- var observer=new MutationObserver(function(){if(window.currentUser){headerClock();reportsRequest();if(currentUser.isAdmin)adminInbox()}});
+ var observer=new MutationObserver(function(){if(currentUser){headerClock();reportsRequest();if(currentUser.isAdmin)adminInbox()}});
  observer.observe(document.body,{childList:true,subtree:true});
 })();
 </script>
@@ -7566,8 +7553,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
   }else{
    reportsRequest();
   }
-  activityStrip();
- }
+  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,1900);});
  else setTimeout(boot,1900);
  var prior=window.admShow;
