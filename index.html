@@ -7522,7 +7522,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
   var btn=$('kvReopenButton');if(btn)btn.className='w-full rounded-xl bg-amber-600 hover:bg-amber-500 px-4 py-3 text-xs font-extrabold text-white shadow-lg';
   var reasonWrap=reason&&reason.parentElement;if(reasonWrap)reasonWrap.className='rounded-xl border border-slate-700 bg-slate-950/60 p-4 space-y-2';
  }
- async function reopenTransaction(email,id,reason,requestDoc){
+ async function reopenTransaction(email,id,reason,requestDoc,adminReply){
   var parent=db.collection('historial_jornadas').doc(email);
   var archiveRef=parent.collection('archivos_semanales').doc(id);
   var audit=parent.collection('auditoria_reaperturas').doc(id+'-'+Date.now());
@@ -7536,7 +7536,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
    if(!found&&a.cierre)updated.unshift(Object.assign({},a.cierre,{reabierto:true,reabiertoEn:stamp,reabiertoPor:currentUser.email,motivoReapertura:reason}));
    tx.set(audit,{archive:a,email:email,weekStart:week,archiveId:id,motivo:reason,reabiertoEn:stamp,reabiertoPor:currentUser.email,solicitudId:requestDoc||null});
    tx.delete(archiveRef);tx.set(parent,{cierres:updated},{merge:true});
-   if(requestRef)tx.update(requestRef,{estado:'aprobada',resueltaEn:firebase.firestore.FieldValue.serverTimestamp(),resueltaPor:currentUser.email});
+   if(requestRef)tx.update(requestRef,{estado:'aprobada',resueltaEn:firebase.firestore.FieldValue.serverTimestamp(),resueltaPor:currentUser.email,respuestaAdmin:String(adminReply||'Solicitud aprobada y semana reabierta correctamente.').slice(0,500)});
   });
  }
  function replaceManualHandler(){
@@ -7571,12 +7571,16 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
      item.innerHTML='<div class="flex flex-wrap justify-between gap-2"><b class="text-white">'+esc(a.nombre||a.email)+'</b><span class="text-sky-300">'+esc(a.desde||a.weekStart)+' al '+esc(a.hasta||'')+'</span></div><p class="text-amber-300 font-bold">Ticket: '+esc(a.ticket||('RAP-'+doc.id.toUpperCase()))+'</p><p class="text-slate-300"><b>Motivo:</b> '+esc(a.motivo)+'</p><p class="text-slate-400">'+esc(a.detalle)+'</p><div class="flex flex-wrap gap-2"><button data-action="approve" class="rounded-lg bg-emerald-700 px-3 py-2 font-bold text-white">Aprobar y reabrir semana</button><button data-action="reject" class="rounded-lg bg-slate-700 px-3 py-2 font-bold text-white">Rechazar</button></div>';
      item.querySelectorAll('button').forEach(function(btn){btn.addEventListener('click',async function(){
       if(!isAdmin())return;var approve=btn.dataset.action==='approve';
+      var adminReply=window.prompt(approve?'Escribe la respuesta que verá el colaborador al aprobar y reabrir la semana:':'Explica brevemente por qué se rechaza la solicitud (obligatorio):',approve?'Solicitud aprobada. La semana fue reabierta para realizar las correcciones.':'');
+      if(adminReply===null)return;
+      adminReply=String(adminReply).trim();
+      if(!adminReply)return alert('Debes escribir una respuesta para el colaborador.');
       if(approve&&!(await kvConfirm('¿Confirmas aprobar la solicitud y reabrir la semana '+(a.desde||a.weekStart)+' al '+(a.hasta||'')+'? Se conservará una copia de auditoría.')))return;
       if(!approve&&!(await kvConfirm('¿Confirmas rechazar esta solicitud?')))return;
       item.querySelectorAll('button').forEach(function(x){x.disabled=true;});
       try{
-       if(approve){await reopenTransaction(a.email,a.archiveId,'Solicitud del colaborador: '+a.motivo+' — '+a.detalle,doc.id);alert('Solicitud aprobada y semana reabierta correctamente.');}
-       else{await doc.ref.update({estado:'rechazada',resueltaEn:firebase.firestore.FieldValue.serverTimestamp(),resueltaPor:currentUser.email});}
+       if(approve){await reopenTransaction(a.email,a.archiveId,'Solicitud del colaborador: '+a.motivo+' — '+a.detalle,doc.id,adminReply);alert('Solicitud aprobada y semana reabierta correctamente.');}
+       else{await doc.ref.update({estado:'rechazada',resueltaEn:firebase.firestore.FieldValue.serverTimestamp(),resueltaPor:currentUser.email,respuestaAdmin:adminReply.slice(0,500)});}
        await load();
       }catch(e){alert('No se pudo completar la operación: '+(e.message||e));item.querySelectorAll('button').forEach(function(x){x.disabled=false;});}
      });});
