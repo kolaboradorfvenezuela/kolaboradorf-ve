@@ -1,6 +1,6 @@
 // Kolaboradorf VE — shell offline y recursos estáticos permitidos; nunca cachea datos privados.
-const CACHE = 'kolaboradorf-shell-v4';
-const OLD_CACHES = ['kolaboradorf-shell-v3', 'kolaboradorf-shell-v2', 'kolaboradorf-shell-v1'];
+const CACHE = 'kolaboradorf-shell-v5';
+const OLD_CACHES = ['kolaboradorf-shell-v4', 'kolaboradorf-shell-v3', 'kolaboradorf-shell-v2', 'kolaboradorf-shell-v1'];
 const TIMEOUT_MS = 6000;
 
 const EXTERNAL_STATIC = [
