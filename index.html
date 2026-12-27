@@ -226,6 +226,60 @@ a.btn.primary[href*="mode=register"]:active,.cta a.btn[href*="mode=register"]:ac
 @media(max-width:850px){.delivery-art{width:118%;left:-7%;height:calc(100% - 65px)}.route-float{right:1%;top:4%}}
 @media(max-width:560px){.delivery-art{width:155%;left:-23%;inset:28px -23% 30px;height:calc(100% - 58px)}.route-float{padding:7px 10px}.route-brand-copy>b{font-size:13px}.route-brand-copy>small{font-size:6px}}
 @media(prefers-reduced-motion:reduce){.phone-result,.result-phone,.data-beam,.data-signal,.scene-footer span{animation:none!important}}
+
+/* kv-responsive-nav-enhancement: menú retráctil y adaptación de pantalla */
+html{min-height:100%;scroll-padding-top:82px}
+body{min-height:100vh;min-height:100svh}
+.shell{width:min(1320px,calc(100% - clamp(30px,6vw,88px)))}
+.hero{min-height:calc(100svh - 76px);display:flex;align-items:center}
+.hero-grid{width:100%}
+@media(min-width:851px){
+  .mobile-menu{display:none!important}
+  .navlinks{display:flex!important;position:static;max-width:none;overflow:visible;padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none}
+}
+@media(max-width:850px){
+  html{scroll-padding-top:72px}
+  .shell{width:calc(100% - 36px)}
+  header{z-index:100}
+  .nav{height:70px;gap:12px}
+  .mobile-menu{display:flex;flex:0 0 42px}
+  .navlinks,
+  .navlinks:not(.mobile-open){
+    display:none!important;position:absolute;top:calc(100% + 8px);left:0;right:0;
+    max-width:none;max-height:min(70svh,480px);overflow-y:auto;overflow-x:hidden;
+    flex-direction:column;align-items:stretch;gap:2px;padding:9px;
+    border:1px solid var(--line);border-radius:15px;
+    background:rgba(8,13,24,.98);box-shadow:0 18px 40px #0009;
+    backdrop-filter:blur(18px)
+  }
+  .navlinks.mobile-open{display:flex!important}
+  .navlinks a{display:block;width:100%;padding:13px 14px}
+  .hero{min-height:calc(100svh - 70px);padding:48px 0 42px}
+  section{padding:clamp(48px,8vw,72px) 0}
+  .visual{min-width:0}
+}
+@media(max-width:560px){
+  .shell{width:calc(100% - 30px)}
+  .nav{height:64px}
+  .hero{min-height:calc(100svh - 64px);padding:38px 0 34px}
+  .hero-grid{gap:24px}
+  .hero h1{font-size:clamp(37px,10vw,44px);line-height:1.08}
+  .lead{max-width:100%;line-height:1.7}
+  .hero-actions .btn{flex:1 1 100%;width:100%}
+  .visual{min-height:clamp(300px,88vw,360px)}
+  .cta{padding:clamp(24px,7vw,34px)}
+  .foot{gap:16px}
+}
+@media(min-width:851px) and (max-width:1100px){
+  .shell{width:calc(100% - 52px)}
+  .navlinks{gap:14px;font-size:12px}
+  .hero-grid{gap:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero{scroll-behavior:auto}
+}
+/* fin kv-responsive-nav-enhancement */
+
 </style>
 
 </head>
@@ -412,6 +466,52 @@ window.addEventListener("hashchange",()=>showLandingSpace(location.hash.slice(1)
 showLandingSpace(location.hash.slice(1)||"inicio",false);
 
 </script>
+
+<script>
+/* kv-responsive-nav-enhancement: cierre por inactividad, exterior y teclado */
+(function(){
+  'use strict';
+  var btn=document.getElementById('mobileMenuBtn');
+  var nav=document.getElementById('siteNav');
+  if(!btn||!nav)return;
+  var timer=null;
+  var idleDelay=4500;
+  function isOpen(){return btn.getAttribute('aria-expanded')==='true'}
+  function cancelTimer(){if(timer){clearTimeout(timer);timer=null}}
+  function closeMenu(){
+    cancelTimer();
+    btn.setAttribute('aria-expanded','false');
+    btn.setAttribute('aria-label',document.documentElement.lang==='en'?'Open menu':'Abrir menú');
+    nav.classList.remove('mobile-open');
+  }
+  function scheduleClose(){
+    cancelTimer();
+    if(isOpen())timer=setTimeout(closeMenu,idleDelay);
+  }
+  function noteActivity(){if(isOpen())scheduleClose()}
+  btn.addEventListener('click',function(){
+    if(isOpen())closeMenu();
+    else scheduleClose();
+  });
+  nav.addEventListener('pointerdown',noteActivity);
+  nav.addEventListener('pointermove',noteActivity,{passive:true});
+  nav.addEventListener('keydown',noteActivity);
+  nav.addEventListener('focusin',noteActivity);
+  nav.addEventListener('click',function(e){
+    if(e.target&&e.target.closest('a'))closeMenu();
+    else noteActivity();
+  });
+  document.addEventListener('pointerdown',function(e){
+    if(isOpen()&&!nav.contains(e.target)&&!btn.contains(e.target))closeMenu();
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&isOpen()){closeMenu();btn.focus()}
+  });
+  window.addEventListener('resize',function(){if(window.innerWidth>850)closeMenu()});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)closeMenu()});
+})();
+</script>
+
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
