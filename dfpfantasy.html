@@ -254,6 +254,22 @@ main,header,footer{position:relative;z-index:1}
 @media(max-width:600px){.av-stage{min-height:84vh;border-radius:19px}.av-content{padding:24px 0}.av-content h2{letter-spacing:-1.8px}.av-controls{align-items:flex-start}.book-page{min-height:350px;padding:32px 8px}.book-controls{align-items:stretch}.book-controls button{flex:1}}
 @media(prefers-reduced-motion:reduce){.av-stage:before,.av-stage:after,.av-content,.book-page{animation:none!important}.av-progress span{transition:none}}
 
+
+/* Accesos superiores para las experiencias especiales */
+.nav-media-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-media-btn{border:1px solid rgba(145,218,255,.32);border-radius:11px;padding:10px 12px;background:linear-gradient(120deg,rgba(28,86,132,.48),rgba(15,47,78,.62));color:#d9efff;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer;transition:.25s}
+.nav-media-btn:hover{transform:translateY(-2px);border-color:#8bdfff88;background:#1c5684aa}
+.nav-media-btn.book{border-color:#e7d6a955;color:#eadbb9;background:linear-gradient(120deg,#7b633022,#1c568455)}
+.book-overlay{position:fixed;inset:0;z-index:1250;display:none;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 40%,#174a70f5,#030914 80%);overflow:auto}
+.book-overlay.open{display:grid}
+.book-modal{width:min(900px,100%);max-height:92vh;overflow:auto;border:1px solid #9cddf566;border-radius:26px;padding:clamp(18px,4vw,38px);background:linear-gradient(145deg,#12395c,#061323);box-shadow:0 30px 100px #000b}
+.book-modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;color:#bceaff;font-size:10px;font-weight:800;letter-spacing:2px}
+.book-close{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff0c;color:#fff;font-size:22px;cursor:pointer}
+.book-modal .digital-book{width:100%;box-shadow:none}
+@media(max-width:1120px){.navlinks{gap:10px;font-size:10px}.nav-media-btn{padding:9px 10px;font-size:10px}.nav-cta{font-size:10px;padding:9px 10px}}
+@media(max-width:850px){.navlinks{display:none}.nav{gap:10px}.nav-media-actions{margin-left:auto}.nav-cta{display:none}}
+@media(max-width:480px){.nav-media-actions{gap:5px}.nav-media-btn{padding:9px 8px;font-size:9px}.book-modal{padding:14px}.book-modal .digital-book{padding:20px 15px}}
+
 </style>
 </head>
 <body>
@@ -263,6 +279,7 @@ main,header,footer{position:relative;z-index:1}
 <header><div class="shell nav">
 <a class="brand" href="index.html" aria-label="Volver a Kolaboradorf VE"><span class="brand-mark">✦</span><span>DFPfantasy<small>CorVe · Venezuela</small></span></a>
 <nav class="navlinks" aria-label="Navegación"><a href="#historia">Nuestra historia</a><a href="#identidad">Identidad</a><a href="#valores">Valores</a><a href="#ecosistema">Ecosistema</a><a href="#galeria">Creaciones</a><a href="#universo">Universo</a><a href="#museo">Museo</a><a href="#ruta">Ruta</a><a href="#manifiesto">Manifiesto</a><a href="#contacto">Contacto</a></nav>
+<div class="nav-media-actions"><button class="nav-media-btn" type="button" id="open-presentation">▶ Audiovisual</button><button class="nav-media-btn book" type="button" id="open-book">✦ Libro digital</button></div>
 <a class="nav-cta" href="index.html">Volver a Kolaboradorf VE ↗</a>
 </div></header>
 <main>
@@ -271,7 +288,7 @@ main,header,footer{position:relative;z-index:1}
 <h1>La imaginación cobra vida cuando tiene <span class="shine">un propósito.</span></h1>
 <p>Somos una identidad creativa que transforma ideas y necesidades reales en soluciones digitales, con responsabilidad, cercanía y una forma propia de contar historias.</p>
 <div class="tagline">«Cada diseño tiene una historia.»</div>
-<div class="hero-actions"><a class="btn btn-main" href="#historia">Descubre nuestra historia ↓</a><a class="btn btn-ghost" href="#ecosistema">Explora nuestro ecosistema</a><button class="btn av-launch" type="button" id="open-presentation">▶ Ver presentación audiovisual</button><a class="btn btn-ghost" href="#libro-digital">Abrir libro digital ✦</a></div>
+<div class="hero-actions"><a class="btn btn-main" href="#historia">Descubre nuestra historia ↓</a><a class="btn btn-ghost" href="#ecosistema">Explora nuestro ecosistema</a></div>
 </div>
 <div class="hero-art reveal delay1"><div class="portal"><div class="orbit"></div><div class="orbit two"></div><div class="portal-core"><div><strong>DFPfantasy</strong><span>CREATIVIDAD · PROPÓSITO</span></div></div></div><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i></div>
 </section>
@@ -366,13 +383,11 @@ main,header,footer{position:relative;z-index:1}
 </section>
 
 
-<section class="section book-section" id="libro-digital"><div class="shell">
-<div class="section-head reveal"><div class="kicker">Libro digital · Nuestra historia</div><h2>Una historia hecha de ideas, esfuerzo y propósito.</h2><p>Avanza por las páginas y descubre el recorrido que da sentido a DFPfantasy CorVe.</p></div>
-<div class="digital-book reveal" aria-label="Libro digital interactivo">
+<div class="book-overlay" id="book-overlay" role="dialog" aria-modal="true" aria-label="Libro digital DFPfantasy CorVe"><div class="book-modal"><div class="book-modal-head"><span>DFPFANTASY CORVE · LIBRO DIGITAL</span><button type="button" class="book-close" id="book-close" aria-label="Cerrar libro digital">×</button></div><div class="digital-book" aria-label="Libro digital interactivo">
 <div class="book-topline"><span>DFPfantasy CorVe</span><span>Edición digital · 2026</span></div>
 <article class="book-page" id="book-page" aria-live="polite"><div class="book-chapter">Prólogo</div><h3>Todo gran universo comienza con una idea.</h3><p>Esta es la historia de una identidad creativa que nació de la curiosidad, creció entre experiencias reales y encontró en la tecnología una forma de convertir necesidades en soluciones.</p><div class="book-ornament">✦</div></article>
 <div class="book-controls"><small id="book-counter">Página 1 de 7</small><div><button type="button" id="book-prev" disabled>← Anterior</button> <button class="primary" type="button" id="book-next">Siguiente →</button></div></div>
-</div></div></section>
+</div></div></div>
 <section class="section" id="museo"><div class="shell">
 <div class="section-head reveal"><div class="kicker">Museo digital</div><h2>Cada creación tiene algo que contar.</h2><p>Explora el proyecto que ya forma parte de nuestro camino y descubre cómo se organiza el espacio para futuras ideas, sin anunciar proyectos que todavía no existen.</p></div>
 <div class="museum-grid">
@@ -407,7 +422,7 @@ main,header,footer{position:relative;z-index:1}
 <div class="av-overlay" id="av-overlay" role="dialog" aria-modal="true" aria-label="Presentación audiovisual DFPfantasy">
 <div class="av-stage"><div class="av-top"><span>DFPFANTASY CORVE · PRESENTACIÓN</span><button class="av-close" id="av-close" type="button" aria-label="Cerrar presentación">×</button></div>
 <div class="av-content" id="av-content"><div class="av-kicker">UNA IDENTIDAD NACIDA EN VENEZUELA</div><h2>Cada diseño tiene una historia.</h2><p>Bienvenido a DFPfantasy CorVe: un universo donde la imaginación se encuentra con las necesidades reales y las ideas descubren su propósito.</p></div>
-<div class="av-controls"><div style="flex:1;min-width:170px"><small id="av-counter">Escena 1 de 6</small><div class="av-progress"><span id="av-progress-fill"></span></div><small id="av-audio-status">Sonido desactivado</small></div><div class="av-buttons"><button id="av-prev" type="button" disabled>←</button><button id="av-play" class="primary" type="button">Reproducir</button><button id="av-next" type="button">Siguiente →</button><button id="av-voice" type="button">▶ Narración</button><button id="av-sound" type="button">♫ Ambiente: OFF</button></div></div>
+<div class="av-controls"><div style="flex:1;min-width:170px"><small id="av-counter">Lámina 1 de 6</small><div class="av-progress"><span id="av-progress-fill"></span></div><small id="av-audio-status">Voz neutra del dispositivo · Lista para reproducir</small></div><div class="av-buttons"><button id="av-prev" type="button" disabled>← Anterior</button><button id="av-play" class="primary" type="button">Reproducir presentación</button><button id="av-next" type="button">Siguiente →</button><button id="av-sound" type="button">♫ Ambiente: OFF</button></div></div>
 </div></div>
 <script>
 (function(){var items=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(function(x){x.classList.add('visible')});return}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -35px 0px'});items.forEach(function(x){if(!x.classList.contains('visible'))io.observe(x)})})();
@@ -547,19 +562,20 @@ main,header,footer{position:relative;z-index:1}
  ];
  var overlay=document.getElementById('av-overlay'),content=document.getElementById('av-content'),counter=document.getElementById('av-counter'),fill=document.getElementById('av-progress-fill'),prev=document.getElementById('av-prev'),next=document.getElementById('av-next'),play=document.getElementById('av-play'),voice=document.getElementById('av-voice'),sound=document.getElementById('av-sound'),status=document.getElementById('av-audio-status');
  if(!overlay)return;
- var index=0,timer=null,playing=false,audioCtx=null,oscillators=[],gain=null;
- function render(){var d=scenes[index];content.innerHTML='<div class="av-kicker">'+d.k+'</div><h2>'+d.t+'</h2><p>'+d.p+'</p>';counter.textContent='Escena '+(index+1)+' de '+scenes.length;fill.style.width=((index+1)/scenes.length*100)+'%';prev.disabled=index===0;next.textContent=index===scenes.length-1?'Volver al inicio ↺':'Siguiente →';}
- function stop(){playing=false;clearInterval(timer);timer=null;play.textContent='Reproducir';}
- function go(n){index=(n+scenes.length)%scenes.length;render();if(playing){stop();start()}}
- function start(){if(index===scenes.length-1)index=0;playing=true;play.textContent='Pausar';render();timer=setInterval(function(){if(index<scenes.length-1){index++;render()}else stop()},6500)}
- function close(){stop();overlay.classList.remove('open');if(window.speechSynthesis)window.speechSynthesis.cancel();stopSound()}
- document.getElementById('open-presentation').addEventListener('click',function(){overlay.classList.add('open');index=0;render();play.focus()});
+ var index=0,playing=false,audioCtx=null,oscillators=[],gain=null,speechSupported=('speechSynthesis'in window)&&('SpeechSynthesisUtterance'in window);
+ function render(){var d=scenes[index];content.innerHTML='<div class="av-kicker">'+d.k+'</div><h2>'+d.t+'</h2><p>'+d.p+'</p>';counter.textContent='Lámina '+(index+1)+' de '+scenes.length;fill.style.width=((index+1)/scenes.length*100)+'%';prev.disabled=index===0;next.textContent=index===scenes.length-1?'Finalizar':'Siguiente →';}
+ function speakCurrent(){if(!playing)return;if(!speechSupported){status.textContent='Este navegador no ofrece voz del dispositivo. La presentación continuará visualmente.';fallbackAdvance();return}window.speechSynthesis.cancel();var d=scenes[index],u=new SpeechSynthesisUtterance(d.t+'. '+d.p);u.lang='es-ES';u.rate=.96;u.pitch=1;u.volume=1;u.onstart=function(){status.textContent='Narrando lámina '+(index+1)+' · Voz en español del dispositivo'};u.onend=function(){if(!playing)return;if(index<scenes.length-1){index++;render();speakCurrent()}else{playing=false;play.textContent='Reproducir desde el inicio';status.textContent='Presentación finalizada · Has llegado a la última lámina'}};u.onerror=function(){if(playing){status.textContent='La voz del dispositivo no pudo continuar.';playing=false;play.textContent='Reintentar reproducción'}};window.speechSynthesis.speak(u);}
+ function fallbackAdvance(){window.setTimeout(function(){if(!playing)return;if(index<scenes.length-1){index++;render();fallbackAdvance()}else{playing=false;play.textContent='Reproducir desde el inicio'}},6500)}
+ function stop(){playing=false;if(speechSupported)window.speechSynthesis.cancel();play.textContent='Continuar presentación'}
+ function go(n){if(speechSupported)window.speechSynthesis.cancel();index=Math.max(0,Math.min(scenes.length-1,n));render();if(playing)speakCurrent()}
+ function start(){if(!speechSupported){playing=true;play.textContent='Pausar';status.textContent='Voz no disponible; reproducción visual activada.';fallbackAdvance();return}if(index===scenes.length-1)index=0;playing=true;play.textContent='Pausar';render();speakCurrent()}
+ function close(){stop();overlay.classList.remove('open');stopSound()}
+ document.getElementById('open-presentation').addEventListener('click',function(){overlay.classList.add('open');index=0;render();status.textContent='Voz neutra del dispositivo · Pulsa Reproducir presentación';play.textContent='Reproducir presentación';play.focus()});
  document.getElementById('av-close').addEventListener('click',close);
  overlay.addEventListener('click',function(e){if(e.target===overlay)close()});
  document.addEventListener('keydown',function(e){if(!overlay.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1)});
- prev.addEventListener('click',function(){go(index-1)});next.addEventListener('click',function(){go(index===scenes.length-1?0:index+1)});
+ prev.addEventListener('click',function(){go(index-1)});next.addEventListener('click',function(){if(index===scenes.length-1){stop();index=0;render();status.textContent='Presentación lista para comenzar de nuevo'}else go(index+1)});
  play.addEventListener('click',function(){if(playing)stop();else start()});
- voice.addEventListener('click',function(){if(!('speechSynthesis'in window)){status.textContent='La narración no está disponible en este navegador.';return}window.speechSynthesis.cancel();var d=scenes[index],u=new SpeechSynthesisUtterance(d.t+'. '+d.p);u.lang='es-ES';u.rate=.92;u.pitch=1;window.speechSynthesis.speak(u);status.textContent='Narración activada · '+d.k});
  function stopSound(){if(audioCtx){try{oscillators.forEach(function(o){o.stop()})}catch(e){}oscillators=[];audioCtx.close();audioCtx=null;gain=null}sound.textContent='♫ Ambiente: OFF'}
  function startSound(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC){status.textContent='El audio ambiental no está disponible en este navegador.';return}audioCtx=new AC();gain=audioCtx.createGain();gain.gain.value=.025;gain.connect(audioCtx.destination);[110,164.81,220].forEach(function(freq,i){var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=i===1?'sine':'triangle';o.frequency.value=freq;g.gain.value=i===0?.45:.18;o.connect(g);g.connect(gain);o.start();oscillators.push(o)});sound.textContent='♫ Ambiente: ON';status.textContent='Ambiente sonoro original activado'}
  sound.addEventListener('click',function(){if(audioCtx)stopSound();else startSound()});
@@ -575,7 +591,7 @@ main,header,footer{position:relative;z-index:1}
   {k:'CAPÍTULO V · MISIÓN Y VISIÓN',t:'Construir hoy con la mirada puesta en mañana.',p:'Nuestra misión es convertir necesidades reales en soluciones digitales, creativas y personalizadas. Nuestra visión es crecer como una corporación sostenible y respetada, capaz de aportar desde Venezuela hacia nuevos caminos.'},
   {k:'EPÍLOGO · LA HISTORIA CONTINÚA',t:'Cada diseño tiene una historia.',p:'DFPfantasy CorVe no es una historia terminada. Es una invitación a seguir aprendiendo, creando y avanzando paso a paso, con propósito, responsabilidad y fe en lo que todavía podemos construir.'}
  ];
- var page=document.getElementById('book-page'),counter=document.getElementById('book-counter'),back=document.getElementById('book-prev'),forward=document.getElementById('book-next');if(!page)return;var i=0;
+ var page=document.getElementById('book-page'),counter=document.getElementById('book-counter'),back=document.getElementById('book-prev'),forward=document.getElementById('book-next'),bookOverlay=document.getElementById('book-overlay');if(!page)return;var i=0;document.getElementById('open-book').addEventListener('click',function(){bookOverlay.classList.add('open');document.getElementById('book-next').focus()});document.getElementById('book-close').addEventListener('click',function(){bookOverlay.classList.remove('open')});bookOverlay.addEventListener('click',function(e){if(e.target===bookOverlay)bookOverlay.classList.remove('open')});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bookOverlay.classList.contains('open'))bookOverlay.classList.remove('open')});
  function show(){var d=pages[i];page.innerHTML='<div class="book-chapter">'+d.k+'</div><h3>'+d.t+'</h3><p>'+d.p+'</p><div class="book-ornament">✦</div>';page.style.animation='none';void page.offsetWidth;page.style.animation='';counter.textContent='Página '+(i+1)+' de '+pages.length;back.disabled=i===0;forward.disabled=i===pages.length-1}
  back.addEventListener('click',function(){if(i>0){i--;show()}});forward.addEventListener('click',function(){if(i<pages.length-1){i++;show()}});
  show();
