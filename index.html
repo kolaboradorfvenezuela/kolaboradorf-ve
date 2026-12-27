@@ -490,8 +490,7 @@ showLandingSpace(location.hash.slice(1)||"inicio",false);
   }
   function noteActivity(){if(isOpen())scheduleClose()}
   btn.addEventListener('click',function(){
-    if(isOpen())closeMenu();
-    else scheduleClose();
+    setTimeout(function(){if(isOpen())scheduleClose();else cancelTimer()},0);
   });
   nav.addEventListener('pointerdown',noteActivity);
   nav.addEventListener('pointermove',noteActivity,{passive:true});
