@@ -2,7 +2,7 @@
   "name": "Kolaboradorf VE",
   "short_name": "Kolaboradorf",
   "description": "Control operativo de distribución e incentivos",
-  "start_url": "./",
+  "start_url": "./app.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -29,5 +29,5 @@
       "purpose": "any maskable"
     }
   ],
-  "id": "./"
+  "id": "./app.html"
 }
