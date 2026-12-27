@@ -413,6 +413,8 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time
         && ((request.auth.token.firebase.sign_in_provider == 'anonymous'
           && request.resource.data.event in ['sesion_inicio','visita_pagina','seccion_vista','registro_iniciado','clic_publicidad','clic_cta','uso_simulador','sesion_fin'])
+          || ((isAdmin() || (request.auth.token.email is string && isApproved(mail())))
+            && request.resource.data.event in ['sesion_inicio','visita_pagina','seccion_vista','registro_iniciado','clic_publicidad','clic_cta','uso_simulador','sesion_fin'])
           || (request.resource.data.event == 'registro_completado' && request.auth.token.email is string));
       allow update, delete: if false;
     }
