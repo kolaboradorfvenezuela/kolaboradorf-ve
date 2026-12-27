@@ -62,12 +62,65 @@ footer{padding:35px 0;color:#91a8bf;font-size:11px}.foot{display:flex;justify-co
 @media(max-width:800px){.lab-grid,.heart-panel{grid-template-columns:1fr}.lab-feature{min-height:330px}.heart-panel{padding:25px;gap:10px}.heart-orbit{height:230px}}
 @media(prefers-reduced-motion:reduce){.lab-card{transform:none!important}}
 
+
+/* Experiencia ampliada DFPfantasy CorVe */
+html{scroll-behavior:smooth}
+.welcome-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 42%,#174c70ee,#071426 68%);transition:opacity .8s ease,visibility .8s ease}
+.welcome-screen.dismissed{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-inner{width:min(650px,100%);text-align:center;position:relative;padding:42px 28px}
+.welcome-seal{width:96px;height:96px;border:1px solid #b7eaff88;border-radius:30px;display:grid;place-items:center;margin:0 auto 28px;font-size:43px;color:#f0ddb0;box-shadow:0 0 55px #54c9f755, inset 0 0 35px #78d8ff22;animation:core 4s infinite}
+.welcome-inner h2{font:800 clamp(34px,6vw,58px)/1.08 Manrope;letter-spacing:-2px;margin:0 0 16px}
+.welcome-inner p{color:#b7c9dc;line-height:1.8;max-width:520px;margin:0 auto 25px}
+.welcome-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.welcome-skip{border:0;background:transparent;color:#b9cadd;padding:13px 18px;cursor:pointer;font-weight:700;font-size:12px}
+.cursor-glow{position:fixed;z-index:0;pointer-events:none;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#55c9ff16,transparent 68%);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+@media(hover:hover) and (pointer:fine){.cursor-glow{opacity:1}}
+.gallery-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+.gallery-card{min-height:300px;border:1px solid var(--line);border-radius:23px;overflow:hidden;background:linear-gradient(145deg,#143b5d,#08182b);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:25px;transition:.35s}
+.gallery-card:hover{transform:translateY(-8px);border-color:#8cdef788;box-shadow:0 24px 55px #0005}
+.gallery-art{position:absolute;inset:0 0 28% 0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,#3c89b488,transparent 43%),linear-gradient(145deg,#1a4b70,#08182b)}
+.gallery-art:before,.gallery-art:after{content:"";position:absolute;width:175px;height:175px;border:1px solid #b4eaff66;border-radius:50%;box-shadow:0 0 45px #60d0fa33}
+.gallery-art:after{width:225px;height:75px;transform:rotate(-35deg);border-color:#e8d6a766}
+.gallery-art span{position:relative;z-index:1;font:800 19px Manrope;text-shadow:0 3px 25px #000}
+.gallery-card h3,.gallery-card p,.gallery-card .gallery-status{position:relative;z-index:1}
+.gallery-card h3{font-size:20px;margin:0 0 8px}.gallery-card p{font-size:12px;line-height:1.7;color:#b4c6d9;margin:0}
+.gallery-status{font-size:9px;letter-spacing:1.8px;color:#e9d8ad;font-weight:800;text-transform:uppercase;margin-bottom:9px}
+.gallery-card.future{background:linear-gradient(145deg,#102b45,#081522);border-style:dashed}
+.universe-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:stretch}
+.universe-nodes{display:grid;gap:12px}
+.universe-node{width:100%;text-align:left;padding:19px;border-radius:16px;border:1px solid var(--line);background:#102b45;color:#edf7ff;cursor:pointer;transition:.25s}
+.universe-node:hover,.universe-node.active{border-color:#8bdfff99;background:linear-gradient(110deg,#1c5279,#102b45);transform:translateX(4px)}
+.universe-node strong{display:block;font:800 15px Manrope;margin-bottom:5px}.universe-node span{font-size:11px;color:#afc3d7}
+.universe-detail{border:1px solid #8bdfff44;border-radius:22px;padding:32px;background:radial-gradient(circle at 90% 0%,#286b9144,transparent 45%),linear-gradient(145deg,#143957,#08182b);min-height:260px;display:flex;flex-direction:column;justify-content:center}
+.universe-detail .kicker{margin-bottom:12px}.universe-detail h3{font:800 29px Manrope;margin:0 0 12px}.universe-detail p{color:#b6c8da;line-height:1.85;font-size:14px;margin:0}
+.future-line{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+.future-step{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#143653,#091a2c);position:relative}
+.future-step .horizon{color:#e8d6a8;font:800 11px Manrope;letter-spacing:1.5px}.future-step h3{font-size:19px;margin:12px 0 8px}.future-step p{font-size:12px;color:#afc1d4;line-height:1.75;margin:0}
+.service-note{margin:25px auto 0;max-width:760px;color:#91abc3;font-size:11px;line-height:1.7;text-align:center}
+.manifesto{border:1px solid #e7d6aa55;border-radius:28px;padding:clamp(28px,5vw,58px);background:radial-gradient(ellipse at 50% 0%,#275d7d66,transparent 60%),linear-gradient(145deg,#112f4a,#081729);text-align:center;box-shadow:0 25px 75px #0004}
+.manifesto blockquote{font:700 clamp(20px,3vw,30px)/1.65 Manrope;letter-spacing:-.5px;max-width:850px;margin:25px auto;color:#eaf5ff}
+.manifesto blockquote em{color:#e8d6a8;font-style:normal}
+.contact-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px}
+.contact-aside,.contact-form{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#143653,#091a2c);padding:28px}
+.contact-aside h3{font-size:23px;margin:12px 0}.contact-aside p{color:#b1c3d6;line-height:1.8;font-size:13px}
+.contact-form label{display:block;font-size:11px;color:#c9d9e8;font-weight:700;margin:0 0 7px}
+.contact-form input,.contact-form textarea{width:100%;padding:13px 14px;border-radius:11px;border:1px solid #91c9e833;background:#061628;color:#f3f8ff;font:13px "DM Sans";margin-bottom:16px;outline:none}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#83d8f5}
+.contact-form textarea{min-height:110px;resize:vertical}
+.form-status{font-size:12px;line-height:1.6;color:#bdeaff;min-height:20px;margin-top:12px}
+.sound-note{font-size:10px;color:#819ab2;margin-top:12px}
+@media(max-width:800px){.gallery-grid{grid-template-columns:1fr 1fr}.universe-layout,.contact-layout{grid-template-columns:1fr}.future-line{grid-template-columns:1fr}}
+@media(max-width:520px){.gallery-grid{grid-template-columns:1fr}.gallery-card{min-height:270px}.welcome-inner{padding:25px 12px}}
+
 </style>
 </head>
 <body>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="welcome-screen" id="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+<div class="welcome-inner"><div class="welcome-seal">✦</div><div class="kicker">DFPfantasy CorVe presenta</div><h2 id="welcome-title">Bienvenido a un mundo donde las ideas encuentran su propósito.</h2><p>Una historia de imaginación, tecnología, esfuerzo y sueños construidos paso a paso.</p><div class="welcome-actions"><button class="btn btn-main" id="welcome-enter" type="button">Entrar a DFPfantasy ✦</button><button class="welcome-skip" id="welcome-skip" type="button">Ir directamente al contenido</button></div></div></div>
 <header><div class="shell nav">
 <a class="brand" href="index.html" aria-label="Volver a Kolaboradorf VE"><span class="brand-mark">✦</span><span>DFPfantasy<small>CorVe · Venezuela</small></span></a>
-<nav class="navlinks" aria-label="Navegación"><a href="#historia">Nuestra historia</a><a href="#identidad">Identidad</a><a href="#valores">Valores</a><a href="#ecosistema">Ecosistema</a><a href="#laboratorio">Laboratorio</a></nav>
+<nav class="navlinks" aria-label="Navegación"><a href="#historia">Nuestra historia</a><a href="#identidad">Identidad</a><a href="#valores">Valores</a><a href="#ecosistema">Ecosistema</a><a href="#galeria">Creaciones</a><a href="#universo">Universo</a><a href="#manifiesto">Manifiesto</a><a href="#contacto">Contacto</a></nav>
 <a class="nav-cta" href="index.html">Volver a Kolaboradorf VE ↗</a>
 </div></header>
 <main>
@@ -120,11 +173,98 @@ footer{padding:35px 0;color:#91a8bf;font-size:11px}.foot{display:flex;justify-co
 <p class="heart-note">Con fe, con familia y con propósito: seguimos construyendo.</p></div>
 </div></section>
 
-<section class="closing"><div class="kicker">DFPfantasy CorVe · Venezuela</div><h2>Los sueños también se construyen, paso a paso.</h2><p>Cada proyecto representa una idea, un esfuerzo y la decisión de seguir avanzando. Lo que hoy imaginamos puede convertirse en una herramienta que mañana ayude a alguien.</p><div class="tagline">Cada diseño tiene una historia.</div><div class="hero-actions" style="justify-content:center"><a class="btn btn-main" href="index.html">Volver a Kolaboradorf VE ↗</a></div></section>
+<section class="closing"><div class="kicker">DFPfantasy CorVe · Venezuela</div><h2>Los sueños también se construyen, paso a paso.</h2><p>Cada proyecto representa una idea, un esfuerzo y la decisión de seguir avanzando. Lo que hoy imaginamos puede convertirse en una herramienta que mañana ayude a alguien.</p><div class="tagline">Cada diseño tiene una historia.</div><div class="hero-actions" style="justify-content:center"><a class="btn btn-main" href="index.html">Volver a Kolaboradorf VE ↗</a></div>
+<section class="section" id="galeria"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Galería de creaciones</div><h2>Ideas que ya comenzaron a tomar forma.</h2><p>Un primer vistazo a nuestro camino creativo. Esta galería crecerá a medida que cada proyecto esté listo para presentarse.</p></div>
+<div class="gallery-grid">
+<article class="gallery-card reveal"><div class="gallery-art"><span>KOLABORADORF VE</span></div><div class="gallery-status">Proyecto destacado · En evolución</div><h3>Kolaboradorf VE</h3><p>Aplicación creada desde la experiencia real del reparto para organizar información y apoyar la operatividad de sus colaboradores.</p></article>
+<article class="gallery-card future reveal delay1"><div class="gallery-art"><span>✧ DFP</span></div><div class="gallery-status">Próximamente</div><h3>Nuevas experiencias</h3><p>Espacio reservado para futuras creaciones digitales de la familia DFPfantasy.</p></article>
+<article class="gallery-card future reveal delay2"><div class="gallery-art"><span>∞</span></div><div class="gallery-status">En exploración</div><h3>Ideas por descubrir</h3><p>Conceptos, experimentos y prototipos que podrán convertirse en nuevos proyectos.</p></article>
+</div></div></section>
+
+<section class="section" id="universo"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Universo DFPfantasy</div><h2>Conoce cómo se conecta nuestro mundo.</h2><p>Selecciona cada esfera para descubrir el papel que cumple dentro de esta historia.</p></div>
+<div class="universe-layout reveal"><div class="universe-nodes">
+<button class="universe-node active" type="button" data-universe="corporacion"><strong>✦ DFPfantasy CorVe</strong><span>La estructura que impulsa y respalda.</span></button>
+<button class="universe-node" type="button" data-universe="sello"><strong>✧ DFPfantasy</strong><span>La identidad creativa y narrativa.</span></button>
+<button class="universe-node" type="button" data-universe="producto"><strong>◎ Kolaboradorf VE</strong><span>La primera aplicación estrella.</span></button>
+</div><div class="universe-detail" aria-live="polite"><div class="kicker">La corporación matriz</div><h3>DFPfantasy CorVe</h3><p>Es el hogar corporativo de esta visión: el espacio que organiza, acompaña y da dirección a los proyectos que forman parte del ecosistema.</p></div></div>
+</div></section>
+
+<section class="section" id="servicios"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Áreas de creación</div><h2>Lo que nos inspira a construir.</h2><p>Más que un catálogo de promesas, estas son las áreas creativas y tecnológicas que orientan nuestro trabajo.</p></div>
+<div class="pillars">
+<article class="pillar reveal"><div class="pillar-icon">⌘</div><h3>Soluciones digitales</h3><p>Herramientas y aplicaciones pensadas para responder a necesidades concretas.</p></article>
+<article class="pillar reveal delay1"><div class="pillar-icon">◈</div><h3>Diseño de experiencias</h3><p>Interfaces, identidad visual y recorridos digitales con intención y claridad.</p></article>
+<article class="pillar reveal delay2"><div class="pillar-icon">⌁</div><h3>Prototipos e innovación</h3><p>Exploración de ideas, pruebas y mejoras para dar forma a nuevas posibilidades.</p></article>
+</div><p class="service-note">Estas áreas describen nuestra orientación creativa y no constituyen una oferta comercial, disponibilidad de contratación ni servicios publicados.</p>
+</div></section>
+
+<section class="section" id="futuro"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Mirada hacia adelante</div><h2>El futuro también se diseña.</h2><p>Una ruta de aspiraciones, no una promesa de fechas: queremos crecer con bases firmes y sin perder nuestra esencia.</p></div>
+<div class="future-line">
+<article class="future-step reveal"><div class="horizon">PRÓXIMO HORIZONTE</div><h3>Consolidar lo esencial</h3><p>Fortalecer nuestros primeros productos, cuidar su calidad y escuchar a quienes los utilizan.</p></article>
+<article class="future-step reveal delay1"><div class="horizon">CRECIMIENTO</div><h3>Ampliar el universo</h3><p>Dar espacio a nuevas ideas, proyectos y experiencias digitales con identidad propia.</p></article>
+<article class="future-step reveal delay2"><div class="horizon">VISIÓN A LARGO PLAZO</div><h3>De Venezuela hacia nuevos caminos</h3><p>Construir una corporación sostenible, respetada y capaz de aportar valor más allá de nuestras fronteras.</p></article>
+</div></div></section>
+
+<section class="section" id="manifiesto"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Nuestro manifiesto</div><h2>Esto es lo que elegimos ser.</h2></div>
+<div class="manifesto reveal"><div class="kicker">Una declaración de principios</div>
+<blockquote>Creemos en las ideas que nacen de la vida real. En crear con imaginación y actuar con responsabilidad. En la tecnología que ayuda, no que invade. En el respeto, la familia, la humildad y la autenticidad. Creemos que el talento venezolano merece espacios para crecer. Y que cada sueño, por grande que parezca, puede avanzar <em>un paso a la vez.</em></blockquote>
+<div class="tagline">Cada diseño tiene una historia.</div></div>
+</div></section>
+
+<section class="section" id="contacto"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Hablemos de ideas</div><h2>Todo proyecto comienza con una conversación.</h2><p>Cuéntanos qué tienes en mente. Puedes preparar tu mensaje aquí y copiarlo para compartirlo por el canal de contacto oficial.</p></div>
+<div class="contact-layout reveal">
+<div class="contact-aside"><div class="pillar-icon">✉</div><h3>Una idea puede ser el comienzo.</h3><p>Nos interesa conocer necesidades reales, propuestas creativas y oportunidades para construir algo útil.</p><p>Estamos dando forma a nuestros canales oficiales de contacto. Por ahora, este espacio te permite preparar tu solicitud sin publicar direcciones ni datos de contacto no verificados.</p></div>
+<form class="contact-form" id="contact-form"><label for="contact-name">Tu nombre</label><input id="contact-name" name="name" autocomplete="name" required maxlength="90" placeholder="¿Cómo te llamas?"><label for="contact-topic">¿Sobre qué deseas conversar?</label><input id="contact-topic" name="topic" required maxlength="120" placeholder="Idea, proyecto o consulta"><label for="contact-message">Cuéntanos un poco más</label><textarea id="contact-message" name="message" required maxlength="1500" placeholder="Escribe aquí tu mensaje..."></textarea><button class="btn btn-main" type="submit">Preparar y copiar mensaje ↗</button><div class="form-status" id="contact-status" role="status" aria-live="polite"></div></form>
+</div></div></section>
+</section>
 </main>
 <footer><div class="shell foot"><div><strong>DFPfantasy CorVe</strong><div>Una identidad nacida en Venezuela.</div></div><div>Creatividad · Tecnología · Imaginación con propósito</div><div>© 2026 DFPfantasy CorVe. Todos los derechos reservados.</div></div></footer>
 <script>
 (function(){var items=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(function(x){x.classList.add('visible')});return}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -35px 0px'});items.forEach(function(x){if(!x.classList.contains('visible'))io.observe(x)})})();
 (function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('.lab-card').forEach(function(card){card.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateY('+(x*4)+'deg) rotateX('+(-y*4)+'deg) translateY(-3px)'}) ;card.addEventListener('pointerleave',function(){card.style.transform=''})})})();
+
+(function(){
+ var screen=document.getElementById('welcome-screen');
+ function dismiss(){if(screen)screen.classList.add('dismissed');try{sessionStorage.setItem('dfpfantasy-welcome-seen','1')}catch(e){}}
+ try{if(sessionStorage.getItem('dfpfantasy-welcome-seen')==='1')dismiss()}catch(e){}
+ document.getElementById('welcome-enter').addEventListener('click',dismiss);
+ document.getElementById('welcome-skip').addEventListener('click',dismiss);
+})();
+(function(){
+ var glow=document.querySelector('.cursor-glow');
+ if(glow && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  window.addEventListener('pointermove',function(e){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
+ }
+})();
+(function(){
+ var data={
+  corporacion:{label:'La corporación matriz',title:'DFPfantasy CorVe',body:'Es el hogar corporativo de esta visión: el espacio que organiza, acompaña y da dirección a los proyectos que forman parte del ecosistema.'},
+  sello:{label:'La identidad creativa',title:'DFPfantasy',body:'Es nuestro sello visual, creativo y narrativo. La forma de dar personalidad a las ideas y contar la historia que hay detrás de cada experiencia.'},
+  producto:{label:'La primera aplicación estrella',title:'Kolaboradorf VE',body:'Es la primera solución digital destacada del ecosistema, concebida desde la experiencia cotidiana del reparto para apoyar la organización y la operatividad.'}
+ };
+ var nodes=document.querySelectorAll('[data-universe]'),detail=document.querySelector('.universe-detail');
+ nodes.forEach(function(node){node.addEventListener('click',function(){
+  nodes.forEach(function(n){n.classList.remove('active')});node.classList.add('active');
+  var d=data[node.getAttribute('data-universe')];detail.innerHTML='<div class="kicker">'+d.label+'</div><h3>'+d.title+'</h3><p>'+d.body+'</p>';
+ })});
+})();
+(function(){
+ var form=document.getElementById('contact-form'),status=document.getElementById('contact-status');
+ if(!form)return;
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=document.getElementById('contact-name').value.trim(),topic=document.getElementById('contact-topic').value.trim(),message=document.getElementById('contact-message').value.trim();
+  if(!name||!topic||!message){status.textContent='Completa los tres campos para preparar tu mensaje.';return}
+  var payload='Mensaje para DFPfantasy CorVe\nNombre: '+name+'\nTema: '+topic+'\n\n'+message;
+  var fallback=function(){var temp=document.createElement('textarea');temp.value=payload;temp.style.position='fixed';temp.style.opacity='0';document.body.appendChild(temp);temp.select();try{document.execCommand('copy');status.textContent='Mensaje preparado. Si no se copió automáticamente, selecciona y copia el texto del formulario.'}catch(err){status.textContent='No fue posible copiar automáticamente. Puedes seleccionar tu mensaje y copiarlo manualmente.'}document.body.removeChild(temp)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(payload).then(function(){status.textContent='¡Mensaje copiado! Ya puedes pegarlo en el canal oficial de contacto cuando esté disponible.'}).catch(fallback)}else{fallback()}
+ });
+})();
+
 </script>
 </body></html>
