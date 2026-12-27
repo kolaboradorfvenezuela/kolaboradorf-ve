@@ -112,6 +112,44 @@ html{scroll-behavior:smooth}
 @media(max-width:800px){.gallery-grid{grid-template-columns:1fr 1fr}.universe-layout,.contact-layout{grid-template-columns:1fr}.future-line{grid-template-columns:1fr}}
 @media(max-width:520px){.gallery-grid{grid-template-columns:1fr}.gallery-card{min-height:270px}.welcome-inner{padding:25px 12px}}
 
+
+/* Nuevas experiencias interactivas: museo, ruta, simulador e inspiración */
+.museum-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+.museum-card{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#143b5d,#08182b);min-height:270px;display:flex;flex-direction:column;transition:.3s}
+.museum-card:hover{transform:translateY(-7px);border-color:#8bdfff88;box-shadow:0 20px 45px #0005}
+.museum-art{height:145px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle,#347eaa88,transparent 55%),linear-gradient(145deg,#1b4c70,#09182a)}
+.museum-art:before,.museum-art:after{content:"";position:absolute;border:1px solid #b5eaff66;border-radius:50%;width:125px;height:125px;box-shadow:0 0 35px #5ecdfb22}
+.museum-art:after{width:180px;height:58px;border-color:#e7d6aa66;transform:rotate(35deg)}
+.museum-art span{z-index:1;font:800 18px Manrope;text-align:center;padding:12px}
+.museum-body{padding:21px;display:flex;flex-direction:column;flex:1}
+.museum-body .kicker{font-size:9px}.museum-body h3{font-size:19px;margin:9px 0}.museum-body p{color:#afc2d5;font-size:12px;line-height:1.7;margin:0 0 15px}
+.museum-more{margin-top:auto;align-self:flex-start;border:1px solid #8bdfff66;border-radius:10px;background:#5ecdfb12;color:#dff6ff;padding:10px 13px;font-size:11px;font-weight:800;cursor:pointer}
+.museum-detail{display:none;margin-top:14px;padding:14px;border-radius:13px;background:#071426;border:1px solid var(--line);color:#bfd0e1;font-size:12px;line-height:1.75}
+.museum-card.open .museum-detail{display:block}
+.route-panel{border:1px solid var(--line);border-radius:24px;padding:28px;background:linear-gradient(145deg,#143957,#08182b)}
+.route-track{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative}
+.route-stop{border:1px solid #8bdfff44;border-radius:17px;padding:19px;background:#0a2036;position:relative;cursor:pointer;text-align:left;color:var(--white);min-height:142px;transition:.25s}
+.route-stop.active,.route-stop:hover{border-color:#e7d6aa99;background:linear-gradient(145deg,#1a4c70,#0b2035);transform:translateY(-4px)}
+.route-stop b{display:block;color:#e7d6aa;font:800 11px Manrope;letter-spacing:1px;margin-bottom:12px}
+.route-stop strong{font:800 15px Manrope;display:block;margin-bottom:7px}
+.route-stop span{color:#aebfd1;font-size:11px;line-height:1.6}
+.route-explain{margin-top:18px;padding:17px;border-radius:15px;background:#071426aa;color:#b9cadd;font-size:13px;line-height:1.8;min-height:70px}
+.idea-lab{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px}
+.idea-controls,.idea-result{border:1px solid var(--line);border-radius:22px;padding:25px;background:linear-gradient(145deg,#143957,#08182b)}
+.idea-controls label{display:block;color:#c7d8e9;font-size:11px;font-weight:800;margin:15px 0 7px}
+.idea-controls select{width:100%;padding:13px;border-radius:11px;border:1px solid #83cde755;background:#07182b;color:#edf7ff;font:inherit;font-size:12px}
+.idea-controls button{margin-top:18px;width:100%;cursor:pointer}
+.idea-result{display:flex;flex-direction:column;justify-content:center;min-height:280px;background:radial-gradient(circle at 90% 10%,#286b9144,transparent 50%),linear-gradient(145deg,#143957,#08182b)}
+.idea-result h3{font:800 25px Manrope;margin:12px 0}
+.idea-result p{color:#b4c6d9;line-height:1.8;font-size:13px}
+.idea-disclaimer{color:#91a9bf;font-size:10px;line-height:1.6;margin-top:14px}
+.inspiration-card{position:relative;overflow:hidden;text-align:center;padding:55px 30px;border:1px solid #e7d6aa55;border-radius:26px;background:radial-gradient(ellipse at 50% 0%,#2b719055,transparent 65%),linear-gradient(145deg,#143957,#08182b)}
+.inspiration-card:before{content:"✦";position:absolute;right:7%;top:10%;font-size:45px;color:#e7d6aa66;animation:float 6s infinite}
+.inspiration-quote{font:700 clamp(21px,3vw,31px)/1.45 Manrope;max-width:780px;margin:12px auto 20px;color:#eff8ff}
+.inspiration-card button{cursor:pointer}
+@media(max-width:850px){.museum-grid{grid-template-columns:1fr 1fr}.idea-lab{grid-template-columns:1fr}}
+@media(max-width:620px){.museum-grid,.route-track{grid-template-columns:1fr}.route-stop{min-height:0}.inspiration-card{padding:42px 20px}}
+
 </style>
 </head>
 <body>
@@ -120,7 +158,7 @@ html{scroll-behavior:smooth}
 <div class="welcome-inner"><div class="welcome-seal">✦</div><div class="kicker">DFPfantasy CorVe presenta</div><h2 id="welcome-title">Bienvenido a un mundo donde las ideas encuentran su propósito.</h2><p>Una historia de imaginación, tecnología, esfuerzo y sueños construidos paso a paso.</p><div class="welcome-actions"><button class="btn btn-main" id="welcome-enter" type="button">Entrar a DFPfantasy ✦</button><button class="welcome-skip" id="welcome-skip" type="button">Ir directamente al contenido</button></div></div></div>
 <header><div class="shell nav">
 <a class="brand" href="index.html" aria-label="Volver a Kolaboradorf VE"><span class="brand-mark">✦</span><span>DFPfantasy<small>CorVe · Venezuela</small></span></a>
-<nav class="navlinks" aria-label="Navegación"><a href="#historia">Nuestra historia</a><a href="#identidad">Identidad</a><a href="#valores">Valores</a><a href="#ecosistema">Ecosistema</a><a href="#galeria">Creaciones</a><a href="#universo">Universo</a><a href="#manifiesto">Manifiesto</a><a href="#contacto">Contacto</a></nav>
+<nav class="navlinks" aria-label="Navegación"><a href="#historia">Nuestra historia</a><a href="#identidad">Identidad</a><a href="#valores">Valores</a><a href="#ecosistema">Ecosistema</a><a href="#galeria">Creaciones</a><a href="#universo">Universo</a><a href="#museo">Museo</a><a href="#ruta">Ruta</a><a href="#manifiesto">Manifiesto</a><a href="#contacto">Contacto</a></nav>
 <a class="nav-cta" href="index.html">Volver a Kolaboradorf VE ↗</a>
 </div></header>
 <main>
@@ -222,6 +260,35 @@ html{scroll-behavior:smooth}
 <form class="contact-form" id="contact-form"><label for="contact-name">Tu nombre</label><input id="contact-name" name="name" autocomplete="name" required maxlength="90" placeholder="¿Cómo te llamas?"><label for="contact-topic">¿Sobre qué deseas conversar?</label><input id="contact-topic" name="topic" required maxlength="120" placeholder="Idea, proyecto o consulta"><label for="contact-message">Cuéntanos un poco más</label><textarea id="contact-message" name="message" required maxlength="1500" placeholder="Escribe aquí tu mensaje..."></textarea><button class="btn btn-main" type="submit">Preparar y copiar mensaje ↗</button><div class="form-status" id="contact-status" role="status" aria-live="polite"></div></form>
 </div></div></section>
 </section>
+
+<section class="section" id="museo"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Museo digital</div><h2>Cada creación tiene algo que contar.</h2><p>Explora el proyecto que ya forma parte de nuestro camino y descubre cómo se organiza el espacio para futuras ideas, sin anunciar proyectos que todavía no existen.</p></div>
+<div class="museum-grid">
+<article class="museum-card reveal"><div class="museum-art"><span>KOLABORADORF VE</span></div><div class="museum-body"><div class="kicker">Proyecto destacado</div><h3>Una solución nacida de la experiencia real.</h3><p>Una aplicación enfocada en apoyar la organización y operatividad del trabajo de reparto.</p><button class="museum-more" type="button" aria-expanded="false">Ver historia del proyecto +</button><div class="museum-detail">Kolaboradorf VE es la primera aplicación estrella del ecosistema DFPfantasy CorVe. Su punto de partida fue una necesidad cotidiana: convertir la experiencia del trabajo real en una herramienta digital útil. Su desarrollo prioriza la claridad, la continuidad operativa y la mejora progresiva.</div></div></article>
+<article class="museum-card reveal delay1"><div class="museum-art"><span>✧ CONCEPTOS</span></div><div class="museum-body"><div class="kicker">Espacio reservado</div><h3>Próximas experiencias.</h3><p>Un lugar para presentar nuevas creaciones cuando tengan forma y estén listas para compartirse.</p><button class="museum-more" type="button" aria-expanded="false">Ver propósito +</button><div class="museum-detail">Este espacio está reservado para proyectos futuros. No representa un producto disponible ni una fecha de lanzamiento: es una ventana preparada para mostrar novedades reales cuando corresponda.</div></div></article>
+<article class="museum-card reveal delay2"><div class="museum-art"><span>∞ EXPLORACIÓN</span></div><div class="museum-body"><div class="kicker">Ideas en desarrollo</div><h3>Del concepto al prototipo.</h3><p>Un espacio para compartir procesos creativos, pruebas y aprendizajes.</p><button class="museum-more" type="button" aria-expanded="false">Ver propósito +</button><div class="museum-detail">Aquí podrán mostrarse conceptos y prototipos cuando existan y se autorice su publicación. La intención es contar el proceso con transparencia, sin presentar exploraciones como productos terminados.</div></div></article>
+</div></div></section>
+<section class="section" id="ruta"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Ruta de evolución</div><h2>Una historia que sigue avanzando.</h2><p>Selecciona cada etapa para conocer el sentido de nuestro recorrido creativo.</p></div>
+<div class="route-panel reveal"><div class="route-track">
+<button class="route-stop active" type="button" data-route="inicio"><b>01 · ORIGEN</b><strong>Primeras ideas</strong><span>Exploración digital y creatividad.</span></button>
+<button class="route-stop" type="button" data-route="experiencia"><b>02 · EXPERIENCIA</b><strong>Necesidades reales</strong><span>Trabajo, aprendizaje y observación.</span></button>
+<button class="route-stop" type="button" data-route="proposito"><b>03 · PROPÓSITO</b><strong>Crear soluciones</strong><span>Una visión que continúa creciendo.</span></button>
+</div><div class="route-explain" id="route-explain" aria-live="polite">Todo comenzó con pequeños proyectos y la curiosidad de experimentar con ideas digitales. Aquellas primeras experiencias fueron la semilla de una identidad creativa.</div></div>
+</div></section>
+<section class="section" id="simulador"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Laboratorio de ideas</div><h2>Imagina una solución y dale un primer rumbo.</h2><p>Este pequeño simulador es demostrativo: combina tus elecciones y propone un punto de partida creativo.</p></div>
+<div class="idea-lab reveal"><div class="idea-controls">
+<label for="idea-need">¿Qué quieres mejorar?</label><select id="idea-need"><option value="organizar">Organizar un proceso</option><option value="comunicar">Comunicar una idea</option><option value="simplificar">Simplificar una tarea</option><option value="conectar">Conectar personas</option></select>
+<label for="idea-format">¿Qué formato imaginas?</label><select id="idea-format"><option value="app">Una aplicación digital</option><option value="web">Una experiencia web</option><option value="visual">Una experiencia visual</option><option value="prototype">Un prototipo interactivo</option></select>
+<label for="idea-style">¿Qué sensación debería transmitir?</label><select id="idea-style"><option value="clear">Claridad y confianza</option><option value="magic">Magia e imaginación</option><option value="tech">Tecnología y dinamismo</option><option value="elegant">Elegancia y exclusividad</option></select>
+<button class="btn btn-main" id="idea-generate" type="button">Crear mi punto de partida ✦</button>
+</div><div class="idea-result" aria-live="polite"><div class="kicker">Tu concepto inicial</div><h3 id="idea-title">Toda gran idea comienza con una pregunta.</h3><p id="idea-copy">Selecciona tus preferencias y pulsa el botón para generar una orientación creativa inicial.</p><div class="idea-disclaimer">La propuesta es una inspiración automática, no un diseño final, presupuesto, compromiso comercial ni confirmación de desarrollo.</div></div></div>
+</div></section>
+<section class="section"><div class="shell">
+<div class="inspiration-card reveal"><div class="kicker">Un instante de inspiración</div><div class="inspiration-quote" id="inspiration-quote">«Las ideas más valiosas nacen cuando observamos con atención lo que otros necesitan.»</div><button class="btn btn-ghost" type="button" id="inspiration-next">Otra inspiración ✧</button></div>
+</div></section>
+
 </main>
 <footer><div class="shell foot"><div><strong>DFPfantasy CorVe</strong><div>Una identidad nacida en Venezuela.</div></div><div>Creatividad · Tecnología · Imaginación con propósito</div><div>© 2026 DFPfantasy CorVe. Todos los derechos reservados.</div></div></footer>
 <script>
@@ -264,6 +331,53 @@ html{scroll-behavior:smooth}
   var fallback=function(){var temp=document.createElement('textarea');temp.value=payload;temp.style.position='fixed';temp.style.opacity='0';document.body.appendChild(temp);temp.select();try{document.execCommand('copy');status.textContent='Mensaje preparado. Si no se copió automáticamente, selecciona y copia el texto del formulario.'}catch(err){status.textContent='No fue posible copiar automáticamente. Puedes seleccionar tu mensaje y copiarlo manualmente.'}document.body.removeChild(temp)};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(payload).then(function(){status.textContent='¡Mensaje copiado! Ya puedes pegarlo en el canal oficial de contacto cuando esté disponible.'}).catch(fallback)}else{fallback()}
  });
+})();
+
+
+(function(){
+ document.querySelectorAll('.museum-more').forEach(function(button){
+  button.addEventListener('click',function(){
+   var card=button.closest('.museum-card'),opened=card.classList.toggle('open');
+   button.textContent=opened?'Cerrar detalle −':'Ver historia del proyecto +';
+   button.setAttribute('aria-expanded',opened?'true':'false');
+  });
+ });
+})();
+(function(){
+ var data={
+  inicio:'Todo comenzó con pequeños proyectos y la curiosidad de experimentar con ideas digitales. Aquellas primeras experiencias fueron la semilla de una identidad creativa.',
+  experiencia:'La creatividad se encontró con la vida cotidiana: el trabajo, los estudios, la familia y la observación de necesidades concretas. La experiencia real se convirtió en una fuente de ideas.',
+  proposito:'Con Kolaboradorf VE, una necesidad real tomó forma como solución digital. El camino continúa con la intención de crear herramientas útiles, éticas y hechas con propósito.'
+ };
+ document.querySelectorAll('[data-route]').forEach(function(button){
+  button.addEventListener('click',function(){
+   document.querySelectorAll('[data-route]').forEach(function(b){b.classList.remove('active')});
+   button.classList.add('active');
+   document.getElementById('route-explain').textContent=data[button.getAttribute('data-route')];
+  });
+ });
+})();
+(function(){
+ var need=document.getElementById('idea-need'),format=document.getElementById('idea-format'),style=document.getElementById('idea-style'),btn=document.getElementById('idea-generate');
+ if(!btn)return;
+ var needs={organizar:'ordenar pasos, reducir confusiones y mostrar el avance de forma sencilla',comunicar:'transmitir el mensaje con claridad y facilitar que las personas encuentren la información',simplificar:'quitar pasos innecesarios y convertir una tarea compleja en una experiencia más simple',conectar:'facilitar el intercambio, la colaboración y el acceso a información compartida'};
+ var formats={app:'una aplicación digital',web:'una experiencia web',visual:'una experiencia visual',prototype:'un prototipo interactivo'};
+ var styles={clear:'claridad y confianza',magic:'magia e imaginación',tech:'tecnología y dinamismo',elegant:'elegancia y exclusividad'};
+ btn.addEventListener('click',function(){
+  document.getElementById('idea-title').textContent='Una idea con dirección ✦';
+  document.getElementById('idea-copy').textContent='Punto de partida: crear '+formats[format.value]+' que ayude a '+needs[need.value]+', con una identidad que transmita '+styles[style.value]+'. Primer paso recomendado: describir a quién ayudará, qué dificultad resolverá y cómo sabremos que funciona.';
+ });
+})();
+(function(){
+ var quotes=[
+ '«Las ideas más valiosas nacen cuando observamos con atención lo que otros necesitan.»',
+ '«La imaginación abre caminos; la responsabilidad nos ayuda a construirlos.»',
+ '«Una gran solución no tiene que empezar siendo grande: tiene que empezar teniendo sentido.»',
+ '«Crear también es escuchar, aprender y atreverse a mejorar.»',
+ '«Cada paso constante puede acercar un sueño a la realidad.»'
+ ];
+ var index=0,quote=document.getElementById('inspiration-quote'),button=document.getElementById('inspiration-next');
+ if(button)button.addEventListener('click',function(){index=(index+1)%quotes.length;quote.textContent=quotes[index]});
 })();
 
 </script>
