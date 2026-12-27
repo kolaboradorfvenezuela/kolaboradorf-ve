@@ -412,4 +412,28 @@ window.addEventListener("hashchange",()=>showLandingSpace(location.hash.slice(1)
 showLandingSpace(location.hash.slice(1)||"inicio",false);
 
 </script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+<script>
+(function(){'use strict';try{
+var cfg={apiKey:'AIzaSyBzMXFLJhTuPSPdKGsVqCqfQRhP_NiGYBA',authDomain:'kolaboradorf-ve.firebaseapp.com',projectId:'kolaboradorf-ve',messagingSenderId:'846070913325',appId:'1:846070913325:web:a26cdc0050ed5db0a6dba4'};
+if(!firebase.apps.length)firebase.initializeApp(cfg);
+var auth=firebase.auth(),db=firebase.firestore();
+function rid(){try{if(crypto.randomUUID)return crypto.randomUUID()}catch(e){}return 'kv-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,12)}
+function get(store,key){try{var v=store.getItem(key);if(!v){v=rid();store.setItem(key,v)}return v}catch(e){return rid()}}
+var visitor=get(localStorage,'kv_landing_visitor'),session=get(sessionStorage,'kv_landing_session'),ua=navigator.userAgent||'';
+var device=/ipad|tablet/i.test(ua)?'tablet':(/mobi|android|iphone/i.test(ua)?'movil':'pc');
+var browser=/Edg\//.test(ua)?'Edge':(/Firefox\//.test(ua)?'Firefox':(/Chrome\//.test(ua)?'Chrome':(/Safari\//.test(ua)?'Safari':'Otro')));
+var source=(new URLSearchParams(location.search).get('utm_source')||document.referrer||'directo').slice(0,120),section=location.hash.slice(1)||'inicio',ready=auth.currentUser?Promise.resolve():auth.signInAnonymously().then(function(){});
+function track(event,sec){return ready.then(function(){return db.collection('landingEvents').add({event:event,visitorId:visitor,sessionId:session,section:String(sec||section||'inicio').slice(0,40),device:device,browser:browser,source:source,createdAt:firebase.firestore.FieldValue.serverTimestamp()})}).catch(function(){});}
+ready.then(function(){track('sesion_inicio');track('visita_pagina');track('seccion_vista',section)}).catch(function(){});
+window.kvLandingAnalytics={track:track};
+if(typeof window.showLandingSpace==='function'){var prior=window.showLandingSpace;window.showLandingSpace=function(id){section=id||'inicio';var r=prior.apply(this,arguments);track('seccion_vista',section);return r;};}
+document.addEventListener('click',function(e){var el=e.target&&e.target.closest?e.target.closest('a,button'):null;if(!el)return;var href=el.getAttribute('href')||'';if(/app\.html\?mode=register/i.test(href))track('registro_iniciado');else if(el.classList.contains('kv-campaign-link'))track('clic_publicidad');else if(el.classList.contains('btn')&&href)track('clic_cta');},true);
+['delivered','returned'].forEach(function(id){var el=document.getElementById(id);if(el)el.addEventListener('change',function(){track('uso_simulador','demo')})});
+var ended=false;function finish(){if(ended)return;ended=true;track('sesion_fin');}
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')finish()});window.addEventListener('pagehide',finish);
+}catch(e){if(console&&console.warn)console.warn('Analítica no disponible',e)}})();
+</script>
 </body></html>
