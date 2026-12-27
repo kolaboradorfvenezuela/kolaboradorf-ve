@@ -5503,6 +5503,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
                 acc.olvidoActivo = d.olvidoActivo !== false;
                 accesoReady = true;
                 applyAcceso(); updSw();
+                if (new URLSearchParams(window.location.search).get('mode') === 'forgot' && typeof window.switchAuthMode === 'function') window.switchAuthMode('forgot');
             }, function () {
                 accesoReady = true; acc.registroActivo = false; acc.olvidoActivo = false;
                 applyAcceso(); updSw();
