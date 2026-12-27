@@ -60,6 +60,15 @@ footer{padding:35px 0 45px;border-top:1px solid var(--line);color:#8190a5;font-s
 @media(max-width:560px){.shell{width:min(100% - 30px,1160px)}.nav{height:66px}.brand img{width:36px}.brand{font-size:14px}.navright .btn{display:none}.hero{padding:54px 0 50px}.hero h1{font-size:43px}.lead{font-size:15px}.visual{min-height:350px}.halo{width:290px;height:290px}.device{width:94%;padding:10px}.screen{padding:14px}.metric strong{font-size:19px}.float-card{bottom:8px;right:0}.grid3,.steps{grid-template-columns:1fr}section{padding:62px 0}.cta{padding:32px 24px}.foot{align-items:flex-start;flex-direction:column}.trust{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 </style>
+<script>
+/* Compatibilidad con instalaciones PWA anteriores cuyo acceso inicial era la raíz del sitio. */
+(function () {
+  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+  if (standalone && !/\/app\.html$/.test(window.location.pathname)) {
+    window.location.replace(new URL('./app.html', window.location.href).href);
+  }
+})();
+</script>
 </head>
 <body>
 <div class="ambient"><i class="orb one"></i><i class="orb two"></i></div>
