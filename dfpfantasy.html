@@ -377,6 +377,15 @@ main,header,footer{position:relative;z-index:1}
   .nav>.nav-media-actions{grid-template-columns:1fr}
 }
 
+
+
+/* Los accesos especiales vuelven al bloque principal de acciones */
+.hero-media-actions{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:12px;width:100%;margin-top:4px}
+.hero-media-actions .nav-media-btn{min-width:168px;min-height:44px;padding:11px 17px;border-radius:12px;font-family:Manrope,sans-serif;font-size:11px;font-weight:800;letter-spacing:.4px;box-shadow:0 8px 24px #020b1644}
+.hero-media-actions .nav-media-btn:not(.book){border-color:#79d8f477;color:#dff7ff;background:linear-gradient(115deg,#1b5c83dd,#102e4ddd)}
+.hero-media-actions .nav-media-btn.book{border-color:#e7d6aa88;color:#f0dfb8;background:linear-gradient(115deg,#66522c99,#173d5bdd)}
+@media(max-width:700px){.hero-media-actions{gap:9px}.hero-media-actions .nav-media-btn{flex:1 1 145px;min-width:0}}
+
 </style>
 </head>
 <body>
@@ -386,7 +395,7 @@ main,header,footer{position:relative;z-index:1}
 <header><div class="shell nav">
 <a class="brand" href="index.html" aria-label="Volver a Kolaboradorf VE"><span class="brand-mark">✦</span><span>DFPfantasy<small>CorVe · Venezuela</small></span></a>
 <nav class="navlinks" aria-label="Navegación"><a href="#historia">Nuestra historia</a><a href="#identidad">Identidad</a><a href="#valores">Valores</a><a href="#ecosistema">Ecosistema</a><a href="#galeria">Creaciones</a><a href="#universo">Universo</a><a href="#museo">Museo</a><a href="#ruta">Ruta</a><a href="#manifiesto">Manifiesto</a><a href="#contacto">Contacto</a></nav>
-<div class="nav-media-actions"><button class="nav-media-btn" type="button" id="open-presentation">▶ Audiovisual</button><button class="nav-media-btn book" type="button" id="open-book">✦ Libro digital</button></div>
+
 <a class="nav-cta" href="index.html">Volver a Kolaboradorf VE ↗</a>
 </div></header>
 <main>
@@ -395,7 +404,7 @@ main,header,footer{position:relative;z-index:1}
 <h1>La imaginación cobra vida cuando tiene <span class="shine">un propósito.</span></h1>
 <p>Somos una identidad creativa que transforma ideas y necesidades reales en soluciones digitales, con responsabilidad, cercanía y una forma propia de contar historias.</p>
 <div class="tagline">«Cada diseño tiene una historia.»</div>
-<div class="hero-actions"><a class="btn btn-main" href="#historia">Descubre nuestra historia ↓</a><a class="btn btn-ghost" href="#ecosistema">Explora nuestro ecosistema</a></div>
+<div class="hero-actions"><a class="btn btn-main" href="#historia">Descubre nuestra historia ↓</a><a class="btn btn-ghost" href="#ecosistema">Explora nuestro ecosistema</a><div class="hero-media-actions"><button class="nav-media-btn" type="button" id="open-presentation">▶ Audiovisual</button><button class="nav-media-btn book" type="button" id="open-book">✦ Libro digital</button></div></div>
 </div>
 <div class="hero-art reveal delay1"><div class="portal"><div class="orbit"></div><div class="orbit two"></div><div class="portal-core"><div><strong>DFPfantasy</strong><span>CREATIVIDAD · PROPÓSITO</span></div></div></div><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i></div>
 </section>
