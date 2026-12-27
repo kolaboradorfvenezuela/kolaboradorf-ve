@@ -134,15 +134,7 @@ a.btn.primary[href*="mode=register"]:hover,.cta a.btn[href*="mode=register"]:hov
 a.btn.primary[href*="mode=register"]:active,.cta a.btn[href*="mode=register"]:active{transform:translateY(-1px) scale(.98)}
 @media(prefers-reduced-motion:reduce){a.btn.primary[href*="mode=register"],.cta a.btn[href*="mode=register"],a.btn.primary[href*="mode=register"]:before,.cta a.btn[href*="mode=register"]:before{animation:none}}
 </style>
-<script>
-/* Compatibilidad con instalaciones PWA anteriores cuyo acceso inicial era la raíz del sitio. */
-(function () {
-  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-  if (standalone && !/\/app\.html$/.test(window.location.pathname)) {
-    window.location.replace(new URL('./app.html', window.location.href).href);
-  }
-})();
-</script>
+
 </head>
 <body>
 <div class="ambient"><i class="orb one"></i><i class="orb two"></i></div>
