@@ -125,15 +125,7 @@ footer{padding:35px 0 45px;border-top:1px solid var(--line);color:#8190a5;font-s
 @media(max-width:560px){.brand.app-wordmark .wordmark-main{font-size:17px}.app-wordmark small{font-size:7px}.navlinks{max-width:45vw;gap:12px}.navlinks a{font-size:10px}.delivery-stage{min-height:230px}.warehouse{left:-22px;transform:scale(.57)}.delivery-worker{left:26%;transform:scale(.62);transform-origin:bottom}.soda-crates{left:43%;transform:scale(.62);transform-origin:bottom}.delivery-van{right:4%;transform:scale(.56);transform-origin:bottom right}.route-float{padding:9px 11px}.route-float b{font-size:11px}}
 
 </style>
-<script>
-/* Compatibilidad con instalaciones PWA anteriores cuyo acceso inicial era la raíz del sitio. */
-(function () {
-  var standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-  if (standalone && !/\/app\.html$/.test(window.location.pathname)) {
-    window.location.replace(new URL('./app.html', window.location.href).href);
-  }
-})();
-</script>
+
 </head>
 <body>
 <div class="ambient"><i class="orb one"></i><i class="orb two"></i></div>
