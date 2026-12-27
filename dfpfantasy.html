@@ -30,12 +30,44 @@ footer{padding:35px 0;color:#91a8bf;font-size:11px}.foot{display:flex;justify-co
 @media(max-width:700px){.shell{width:min(100% - 30px,560px)}.nav{height:66px}.navlinks{display:none}.brand{font-size:14px}.nav-cta{padding:10px 12px;font-size:10px}.hero{grid-template-columns:1fr;padding:70px 0 45px;min-height:auto;gap:8px}.hero-art{height:340px}.portal{width:275px}.hero h1{letter-spacing:-2.5px}.hero p{font-size:15px}.section{padding:72px 0}.section-head{margin-bottom:34px}.story{grid-template-columns:1fr}.story-art{min-height:300px}.story-symbol{font-size:48px}.timeline{grid-template-columns:1fr}.pillars,.ecosystem{grid-template-columns:1fr}.values{grid-template-columns:1fr 1fr}.pillar{min-height:0}.value{padding:19px 15px;min-height:205px}.eco-visual{height:150px}.closing{padding:75px 18px}.foot{justify-content:center;text-align:center}}
 @media(max-width:390px){.values{grid-template-columns:1fr}.hero-actions .btn{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* Nueva experiencia híbrida: cinematográfica, tecnológica y elegante */
+.creative-lab{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#1b568355,transparent 58%)}
+.lab-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch}
+.lab-feature,.lab-mini{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:25px;background:linear-gradient(145deg,#153d60dd,#08182bdc);box-shadow:0 24px 65px #0004}
+.lab-feature{min-height:390px;padding:34px;display:flex;flex-direction:column;justify-content:flex-end}
+.lab-feature:before{content:"";position:absolute;width:330px;height:330px;border:1px solid #8edfff66;border-radius:50%;right:-45px;top:-65px;box-shadow:0 0 0 22px #8edfff0b,0 0 0 54px #8edfff08,0 0 70px #59c9f333;animation:portal 8s ease-in-out infinite}
+.lab-feature:after{content:"✦";position:absolute;right:95px;top:45px;font-size:100px;color:#e8d6a8;text-shadow:0 0 40px #e8d6a866;animation:float 6s ease-in-out infinite}
+.lab-feature>*{position:relative;z-index:1}
+.lab-feature .lab-label,.lab-mini .lab-label{color:#a6e6ff;font-size:10px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+.lab-feature h3{font-size:clamp(28px,3.5vw,42px);line-height:1.12;max-width:450px;margin:13px 0}
+.lab-feature p,.lab-mini p{color:#b5c7d9;font-size:13px;line-height:1.8;max-width:520px}
+.lab-stack{display:grid;gap:22px}
+.lab-mini{min-height:184px;padding:27px;display:flex;flex-direction:column;justify-content:flex-end}
+.lab-mini:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #a6e7ff55;border-radius:50%;right:-32px;top:-45px;box-shadow:0 0 45px #5ecdfb22,inset 0 0 35px #5ecdfb18}
+.lab-mini:nth-child(2):before{border-radius:28px;transform:rotate(35deg);border-color:#e7d6aa66}
+.lab-mini>*{position:relative;z-index:1}
+.lab-mini h3{font-size:21px;margin:10px 0 0}
+.heart-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:center;padding:42px;border:1px solid #e7d6aa33;border-radius:28px;background:linear-gradient(135deg,#163b5bba,#091a2d)}
+.heart-orbit{height:290px;display:grid;place-items:center;position:relative}
+.heart-orbit:before,.heart-orbit:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #9ce5ff55;border-radius:50%;box-shadow:0 0 55px #5bcaf333;animation:rotate 28s linear infinite}
+.heart-orbit:after{width:165px;height:165px;border-style:dashed;border-color:#e7d6aa77;animation-direction:reverse;animation-duration:20s}
+.heart-core{width:112px;height:112px;border-radius:34px;display:grid;place-items:center;background:linear-gradient(145deg,#28648b,#0b2038);border:1px solid #b6eaff88;color:#f0dfb4;font-size:42px;box-shadow:0 0 55px #5ecdfb55;z-index:1}
+.heart-copy h2{font-size:clamp(30px,4vw,44px);line-height:1.13;letter-spacing:-1.8px;margin:12px 0}
+.heart-copy p{color:#b5c7d9;line-height:1.9;font-size:14px}
+.heart-note{color:#e8d6a8;font-weight:700;font-size:12px;letter-spacing:.4px}
+.lab-card{transform-style:preserve-3d;transition:transform .25s ease,border-color .3s}
+.lab-card:hover{border-color:#8bdfff88}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-13px) rotate(8deg)}}
+@media(max-width:800px){.lab-grid,.heart-panel{grid-template-columns:1fr}.lab-feature{min-height:330px}.heart-panel{padding:25px;gap:10px}.heart-orbit{height:230px}}
+@media(prefers-reduced-motion:reduce){.lab-card{transform:none!important}}
+
 </style>
 </head>
 <body>
 <header><div class="shell nav">
 <a class="brand" href="index.html" aria-label="Volver a Kolaboradorf VE"><span class="brand-mark">✦</span><span>DFPfantasy<small>CorVe · Venezuela</small></span></a>
-<nav class="navlinks" aria-label="Navegación"><a href="#historia">Nuestra historia</a><a href="#identidad">Identidad</a><a href="#valores">Valores</a><a href="#ecosistema">Ecosistema</a></nav>
+<nav class="navlinks" aria-label="Navegación"><a href="#historia">Nuestra historia</a><a href="#identidad">Identidad</a><a href="#valores">Valores</a><a href="#ecosistema">Ecosistema</a><a href="#laboratorio">Laboratorio</a></nav>
 <a class="nav-cta" href="index.html">Volver a Kolaboradorf VE ↗</a>
 </div></header>
 <main>
@@ -72,10 +104,27 @@ footer{padding:35px 0;color:#91a8bf;font-size:11px}.foot{display:flex;justify-co
 <article class="eco reveal delay1"><div class="eco-visual"><span>DFPfantasy</span></div><div class="eco-copy"><h3>El sello creativo</h3><p>Nuestra identidad visual, creativa y narrativa. El espacio donde las ideas encuentran una voz y una forma propia.</p></div></article>
 <article class="eco reveal delay2"><div class="eco-visual"><span>KOLABORADORF VE</span></div><div class="eco-copy"><h3>La primera solución</h3><p>Nuestra primera aplicación estrella, creada desde la experiencia real del reparto para apoyar y dar control a quienes trabajan en esta actividad.</p></div></article></div>
 </div></section>
+
+<section class="section creative-lab" id="laboratorio"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Ideas en movimiento</div><h2>Un laboratorio donde la imaginación toma forma.</h2><p>Diseñamos cada experiencia desde cero: observamos, imaginamos, probamos y mejoramos hasta convertir una necesidad en algo claro, útil y memorable.</p></div>
+<div class="lab-grid">
+<article class="lab-feature lab-card reveal"><div class="lab-label">01 · Visión creativa</div><h3>No diseñamos por diseñar. Creamos con intención.</h3><p>Cada color, interacción y detalle debe tener una razón. La tecnología es el medio; las personas y sus necesidades son el centro.</p></article>
+<div class="lab-stack">
+<article class="lab-mini lab-card reveal delay1"><div class="lab-label">02 · Experiencia digital</div><h3>Claridad que se siente.</h3><p>Interfaces cercanas, visuales y fáciles de comprender.</p></article>
+<article class="lab-mini lab-card reveal delay2"><div class="lab-label">03 · Evolución constante</div><h3>Siempre hay una mejor versión.</h3><p>Escuchar, aprender y perfeccionar también forma parte de crear.</p></article>
+</div></div></div></section>
+<section class="section"><div class="shell heart-panel reveal">
+<div class="heart-orbit"><div class="heart-core">♡</div></div>
+<div class="heart-copy"><div class="kicker">El corazón detrás de cada idea</div><h2>Los grandes proyectos también nacen del amor y del esfuerzo.</h2>
+<p>Detrás de esta identidad hay horas de trabajo, aprendizajes, momentos de duda y muchas ganas de salir adelante. Hay familia, apoyo, fe y gratitud. Creemos que el talento crece cuando se acompaña de humildad, constancia y respeto por los demás.</p>
+<p class="heart-note">Con fe, con familia y con propósito: seguimos construyendo.</p></div>
+</div></section>
+
 <section class="closing"><div class="kicker">DFPfantasy CorVe · Venezuela</div><h2>Los sueños también se construyen, paso a paso.</h2><p>Cada proyecto representa una idea, un esfuerzo y la decisión de seguir avanzando. Lo que hoy imaginamos puede convertirse en una herramienta que mañana ayude a alguien.</p><div class="tagline">Cada diseño tiene una historia.</div><div class="hero-actions" style="justify-content:center"><a class="btn btn-main" href="index.html">Volver a Kolaboradorf VE ↗</a></div></section>
 </main>
 <footer><div class="shell foot"><div><strong>DFPfantasy CorVe</strong><div>Una identidad nacida en Venezuela.</div></div><div>Creatividad · Tecnología · Imaginación con propósito</div><div>© 2026 DFPfantasy CorVe. Todos los derechos reservados.</div></div></footer>
 <script>
 (function(){var items=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(function(x){x.classList.add('visible')});return}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -35px 0px'});items.forEach(function(x){if(!x.classList.contains('visible'))io.observe(x)})})();
+(function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('.lab-card').forEach(function(card){card.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateY('+(x*4)+'deg) rotateX('+(-y*4)+'deg) translateY(-3px)'}) ;card.addEventListener('pointerleave',function(){card.style.transform=''})})})();
 </script>
 </body></html>
