@@ -299,6 +299,84 @@ main,header,footer{position:relative;z-index:1}
 @media(max-width:850px){.navlinks{display:none}.nav{gap:10px}.nav-media-actions{margin-left:auto}.nav-cta{display:none}}
 @media(max-width:480px){.nav-media-actions{gap:5px}.nav-media-btn{padding:9px 8px;font-size:9px}.book-modal{padding:14px}.book-modal .digital-book{padding:20px 15px}}
 
+
+
+/* Ajuste de identidad y alineación de los accesos Audiovisual / Libro digital */
+.nav>.nav-media-actions{
+  grid-column:2 / 4;
+  grid-row:2;
+  justify-self:stretch;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(168px,190px));
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  margin:0;
+}
+.nav>.nav-media-actions .nav-media-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  width:100%;
+  min-width:0;
+  min-height:42px;
+  padding:10px 16px;
+  border-radius:12px;
+  font-family:Manrope,sans-serif;
+  font-size:11px;
+  font-weight:800;
+  line-height:1.2;
+  letter-spacing:.45px;
+  text-align:center;
+  white-space:nowrap;
+  box-shadow:0 7px 22px #020b1644;
+}
+.nav>.nav-media-actions .nav-media-btn:not(.book){
+  border-color:#79d8f477;
+  color:#dff7ff;
+  background:linear-gradient(115deg,#1b5c83dd,#102e4ddd);
+}
+.nav>.nav-media-actions .nav-media-btn.book{
+  border-color:#e7d6aa88;
+  color:#f0dfb8;
+  background:linear-gradient(115deg,#66522c99,#173d5bdd);
+}
+.nav>.nav-media-actions .nav-media-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px #0006,0 0 20px #5bcaf322;
+}
+.nav>.nav-media-actions .nav-media-btn:focus-visible{
+  outline:2px solid var(--ice);
+  outline-offset:3px;
+}
+@media(max-width:850px){
+  .nav>.nav-media-actions{
+    grid-column:1 / 3;
+    grid-row:3;
+    justify-self:center;
+    width:min(100%,420px);
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+}
+@media(max-width:480px){
+  .nav>.nav-media-actions{
+    width:100%;
+    gap:8px;
+  }
+  .nav>.nav-media-actions .nav-media-btn{
+    min-height:40px;
+    padding:9px 8px;
+    font-size:10px;
+    letter-spacing:.2px;
+  }
+}
+@media(max-width:350px){
+  .nav>.nav-media-actions{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 <body>
