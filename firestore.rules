@@ -181,7 +181,6 @@ service cloud.firestore {
       allow create: if appEnabled()
         && request.resource.data.keys().hasOnly(['ownerUid', 'createdAt', 'expiresAt', 'active', 'used', 'predecessorToken'])
         && request.resource.data.ownerUid is string
-        && request.resource.data.durationSeconds is int && request.resource.data.durationSeconds >= 0 && request.resource.data.durationSeconds <= 86400
         && request.resource.data.createdAt == request.time
         && request.resource.data.expiresAt is timestamp
         && request.resource.data.expiresAt > request.time
@@ -410,6 +409,7 @@ service cloud.firestore {
         && request.resource.data.device in ['movil','tablet','pc']
         && request.resource.data.browser in ['Edge','Firefox','Chrome','Safari','Otro']
         && request.resource.data.source is string && request.resource.data.source.size() <= 120
+        && request.resource.data.durationSeconds is int && request.resource.data.durationSeconds >= 0 && request.resource.data.durationSeconds <= 86400
         && request.resource.data.createdAt == request.time
         && ((request.auth.token.firebase.sign_in_provider == 'anonymous'
           && request.resource.data.event in ['sesion_inicio','visita_pagina','seccion_vista','registro_iniciado','clic_publicidad','clic_cta','uso_simulador','sesion_fin'])
