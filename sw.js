@@ -1,7 +1,8 @@
-// Kolaboradorf VE — shell offline y recursos estáticos permitidos; nunca cachea datos privados.
-const CACHE = 'kolaboradorf-shell-v5';
-const OLD_CACHES = ['kolaboradorf-shell-v4', 'kolaboradorf-shell-v3', 'kolaboradorf-shell-v2', 'kolaboradorf-shell-v1'];
+// Kolaboradorf VE — cachea únicamente el shell de la aplicación privada; la landing pública siempre se sirve desde la red.
+const CACHE = 'kolaboradorf-app-shell-v6';
+const OLD_CACHES = ['kolaboradorf-shell-v5', 'kolaboradorf-shell-v4', 'kolaboradorf-shell-v3', 'kolaboradorf-shell-v2', 'kolaboradorf-shell-v1'];
 const TIMEOUT_MS = 6000;
+const APP_SHELL = './app.html';
 
 const EXTERNAL_STATIC = [
   'https://cdn.tailwindcss.com/',
@@ -28,30 +29,28 @@ async function cacheStaticExternal(url) {
       const cache = await caches.open(CACHE);
       await cache.put(url, response.clone());
     }
-  } catch (error) {
-    // Una CDN inaccesible no debe impedir instalar la aplicación.
-  }
+  } catch (error) {}
 }
 
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     try {
-      const shellResponse = await withTimeout(new Request('./', { cache: 'reload' }));
-      if (!shellResponse || !shellResponse.ok) throw new Error('No se pudo guardar el shell principal.');
-      await cache.put('./', shellResponse.clone());
+      const shellResponse = await withTimeout(new Request(APP_SHELL, { cache: 'reload' }));
+      if (!shellResponse || !shellResponse.ok) throw new Error('No se pudo guardar el shell de la aplicación.');
+      await cache.put(APP_SHELL, shellResponse.clone());
     } catch (error) {
       let priorShell = null;
       for (const name of OLD_CACHES) {
         const old = await caches.open(name);
-        priorShell = await old.match('./');
+        priorShell = await old.match('./') || await old.match(APP_SHELL);
         if (priorShell) break;
       }
       if (!priorShell) {
         await caches.delete(CACHE);
         throw error;
       }
-      await cache.put('./', priorShell);
+      await cache.put(APP_SHELL, priorShell);
     }
 
     const localAssets = ['./manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png'];
@@ -69,12 +68,10 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    const shell = await cache.match('./');
+    const shell = await cache.match(APP_SHELL);
     if (shell) {
       const names = await caches.keys();
-      await Promise.all(names
-        .filter(name => name.startsWith('kolaboradorf-shell-') && name !== CACHE)
-        .map(name => caches.delete(name)));
+      await Promise.all(names.filter(name => name.startsWith('kolaboradorf-') && name !== CACHE).map(name => caches.delete(name)));
     }
     await self.clients.claim();
   })());
@@ -86,21 +83,20 @@ self.addEventListener('fetch', event => {
   const url = new URL(request.url);
 
   if (request.mode === 'navigate' && url.origin === self.location.origin) {
+    // La landing y cualquier otra ruta pública nunca reciben el shell privado de la aplicación.
+    if (!url.pathname.endsWith('/app.html')) return;
     event.respondWith((async () => {
       const cache = await caches.open(CACHE);
       try {
         const response = await withTimeout(request);
         if (response && response.ok) {
-          await cache.put('./', response.clone());
+          await cache.put(APP_SHELL, response.clone());
           return response;
         }
       } catch (error) {}
-      const saved = await cache.match('./') || await caches.match('./');
+      const saved = await cache.match(APP_SHELL);
       if (saved) return saved;
-      return new Response(
-        '<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kolaboradorf VE</title><body style="margin:0;background:#030712;color:#fff;font:16px Arial;padding:32px"><h2>Kolaboradorf VE</h2><p>No se pudo cargar la aplicación. Conéctate a internet y vuelve a intentarlo.</p><button onclick="location.reload()">Reintentar</button></body></html>',
-        { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
-      );
+      return new Response('<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kolaboradorf VE</title><body style="margin:0;background:#030712;color:#fff;font:16px Arial;padding:32px"><h2>Kolaboradorf VE</h2><p>No se pudo cargar la aplicación sin conexión. Conéctate a internet y vuelve a intentarlo.</p><button onclick="location.reload()">Reintentar</button></body></html>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}});
     })());
     return;
   }
@@ -111,7 +107,6 @@ self.addEventListener('fetch', event => {
     !url.pathname.includes('/api/') &&
     /\.(?:js|css|svg|png|webp|ico|woff2?|ttf|webmanifest)$/i.test(url.pathname) &&
     !/firebase-messaging-sw\.js$/i.test(url.pathname);
-
   if (!externalAllowed && !sameOriginStatic) return;
 
   event.respondWith((async () => {
