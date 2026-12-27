@@ -6924,7 +6924,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
 /* Guía PWA adaptable al sistema operativo; se abre solo en el primer ingreso aprobado. */
 (function () {
     var deferredInstallPrompt = null;
-    var appUrl = 'https://kolaboradorfvenezuela.github.io/kolaboradorf-ve/';
+    var appUrl = 'https://kolaboradorfvenezuela.github.io/kolaboradorf-ve/app.html';
     function platformKind() {
         var ua = navigator.userAgent || '', platform = navigator.userAgentData && navigator.userAgentData.platform || navigator.platform || '';
         if (/iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(platform) && navigator.maxTouchPoints > 1)) return 'ios';
@@ -7072,7 +7072,7 @@ var manualId = null, sched = [], curSch = false, fxOn = true;
 
     window.shareReferralInvite = async function () {
         var input = document.getElementById('referralLinkValue'); if (!input || !input.value) return;
-        var officialAppUrl = 'https://kolaboradorfvenezuela.github.io/kolaboradorf-ve/';
+        var officialAppUrl = 'https://kolaboradorfvenezuela.github.io/kolaboradorf-ve/app.html';
         var msg = '¡Te invitamos a formar parte de Kolaboradorf VE!\n\n' +
             'ENLACE DE REGISTRO PERSONAL (un solo registro; vence en un máximo de 48 horas):\n' + input.value + '\n\n' +
             'Cuando completes el registro, avisa al administrador para que revise y apruebe tu solicitud. Tu cuenta quedará pendiente y no podrás ingresar hasta recibir la aprobación.\n\n' +
