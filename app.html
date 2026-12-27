@@ -2316,7 +2316,7 @@ button.kv-tap{animation:kvTap .34s ease}
                     await db.collection('landingEvents').add({
                         event: 'registro_completado', visitorId: kvVisitor, sessionId: kvSession,
                         section: 'registro', device: /ipad|tablet/i.test(kvAgent) ? 'tablet' : (/mobi|android|iphone/i.test(kvAgent) ? 'movil' : 'pc'),
-                        browser: /Edg\\//.test(kvAgent) ? 'Edge' : (/Firefox\\//.test(kvAgent) ? 'Firefox' : (/Chrome\\//.test(kvAgent) ? 'Chrome' : (/Safari\\//.test(kvAgent) ? 'Safari' : 'Otro'))),
+                        browser: /Edg\//.test(kvAgent) ? 'Edge' : (/Firefox\//.test(kvAgent) ? 'Firefox' : (/Chrome\//.test(kvAgent) ? 'Chrome' : (/Safari\//.test(kvAgent) ? 'Safari' : 'Otro'))),
                         source: 'landing', createdAt: firebase.firestore.FieldValue.serverTimestamp()
                     });
                 } catch (kvAnalyticsError) { /* La analítica no debe interrumpir el registro. */ }
