@@ -403,7 +403,7 @@ service cloud.firestore {
       allow read: if isAdmin();
       allow create: if signedIn()
         && request.resource.data.keys().hasOnly(['event','visitorId','sessionId','section','device','browser','source','durationSeconds','createdAt'])
-        && request.resource.data.keys().hasAll(['event','visitorId','sessionId','section','device','browser','source','createdAt'])
+        && request.resource.data.keys().hasAll(['event','visitorId','sessionId','section','device','browser','source','durationSeconds','createdAt'])
         && request.resource.data.visitorId is string && request.resource.data.visitorId.size() >= 8 && request.resource.data.visitorId.size() <= 80
         && request.resource.data.sessionId is string && request.resource.data.sessionId.size() >= 8 && request.resource.data.sessionId.size() <= 80
         && request.resource.data.section is string && request.resource.data.section.size() <= 40
