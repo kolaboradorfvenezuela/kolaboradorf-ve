@@ -1,5 +1,5 @@
 // Kolaboradorf VE — cachea únicamente el shell de la aplicación privada; la landing pública siempre se sirve desde la red.
-const CACHE = 'kolaboradorf-app-shell-v6';
+const CACHE = 'kolaboradorf-app-shell-v7';
 const OLD_CACHES = ['kolaboradorf-shell-v5', 'kolaboradorf-shell-v4', 'kolaboradorf-shell-v3', 'kolaboradorf-shell-v2', 'kolaboradorf-shell-v1'];
 const TIMEOUT_MS = 6000;
 const APP_SHELL = './app.html';
