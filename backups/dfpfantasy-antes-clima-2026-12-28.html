@@ -1,0 +1,826 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071426">
+<link rel="icon" type="image/png" href="dfpfantasy_logo_transparente.png">
+<link rel="apple-touch-icon" href="dfpfantasy_logo_transparente.png">
+<meta name="description" content="DFPfantasy CorVe: creatividad, tecnología e imaginación con propósito. Cada diseño tiene una historia.">
+<title>DFPfantasy CorVe | Cada diseño tiene una historia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#071426;--navy2:#0b1e35;--blue:#12375c;--blue2:#1c5684;--ice:#b8e8ff;--cyan:#5fd5ee;--gold:#e7c987;--white:#f4f8ff;--muted:#a9bbcf;--line:rgba(180,216,245,.17);--ease:cubic-bezier(.2,.75,.25,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--navy);color:var(--white);font-family:"DM Sans",sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.shell{width:min(1160px,calc(100% - 44px));margin:auto}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 15% 12%,rgba(37,117,177,.28),transparent 34%),radial-gradient(ellipse at 86% 42%,rgba(35,91,145,.2),transparent 34%),linear-gradient(145deg,#061222,#0a1d33 54%,#071426)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.17;background-image:linear-gradient(rgba(180,220,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(180,220,255,.08) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+header{position:sticky;top:0;z-index:20;background:rgba(5,17,32,.78);backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.nav{min-height:76px;padding:12px 0;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{display:flex;align-items:center;gap:12px;font:800 16px Manrope,sans-serif;letter-spacing:-.4px}.brand-logo-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.brand-logo{display:block;width:104px;height:auto;object-fit:contain;filter:drop-shadow(0 0 9px #59c9ff35)}.brand-logo-wrap small{display:block;color:#9db5ce;font:600 9px "DM Sans";letter-spacing:2px;text-transform:uppercase}.brand small{display:block;color:#9db5ce;font:600 9px "DM Sans";letter-spacing:2px;text-transform:uppercase}.navlinks{display:flex;flex:1;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px 15px;color:#c0d1e3;font-size:13.5px;font-weight:600;line-height:1.25}.navlinks a{white-space:nowrap;transition:color .25s,text-shadow .25s}.navlinks a:hover{color:#fff;text-shadow:0 0 16px #65d9f4aa}.nav-cta{padding:11px 16px;border:1px solid rgba(145,218,255,.4);border-radius:12px;background:linear-gradient(120deg,rgba(28,86,132,.75),rgba(15,47,78,.8));font-size:12px;font-weight:800;box-shadow:0 8px 26px #020b1677;transition:.25s}.nav-cta:hover{transform:translateY(-3px);box-shadow:0 12px 32px #3bbce633}
+.hero{min-height:690px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:50px;padding:86px 0 72px;position:relative}.eyebrow{display:inline-flex;align-items:center;gap:9px;border:1px solid #6cc9f455;background:#4bb7e512;color:#b9eaff;border-radius:99px;padding:9px 14px;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}.eyebrow i{width:7px;height:7px;border-radius:50%;background:#7be4f4;box-shadow:0 0 14px #65d9f4;animation:blink 2s infinite}
+h1,h2,h3{font-family:Manrope,sans-serif}h1{font-size:clamp(48px,6.2vw,78px);line-height:1.02;letter-spacing:-4px;margin:26px 0 22px;max-width:720px}.shine{background:linear-gradient(100deg,#fff 5%,#b9e9ff 42%,#e7d6a7 80%,#fff);background-size:220% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:shimmer 7s linear infinite}.hero p{max-width:620px;color:#b1c3d7;font-size:17px;line-height:1.85}.tagline{color:#e9d7a9;font:700 14px Manrope,sans-serif;letter-spacing:.4px;margin-top:25px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 19px;border-radius:12px;font-size:12px;font-weight:800;transition:transform .25s var(--ease),box-shadow .25s}.btn:hover{transform:translateY(-4px)}.btn-main{background:linear-gradient(120deg,#2c75a9,#17466f);border:1px solid #83d7f4aa;box-shadow:0 12px 34px #1d82b644}.btn-ghost{border:1px solid var(--line);background:#ffffff08;color:#e4f3ff}
+.hero-art{height:480px;position:relative;display:grid;place-items:center;perspective:1000px}.portal{width:min(390px,80vw);aspect-ratio:1;border-radius:50%;position:relative;border:1px solid #8bdcff55;box-shadow:0 0 0 18px #8bdcff08,0 0 0 48px #8bdcff05,0 0 90px #4ac6f333,inset 0 0 70px #56c7ff22;animation:portal 9s ease-in-out infinite}.portal:before,.portal:after{content:"";position:absolute;inset:22px;border:1px dashed #b3eaff55;border-radius:50%;animation:rotate 34s linear infinite}.portal:after{inset:55px;border-style:solid;border-color:#e8d39b55;animation-direction:reverse;animation-duration:45s}.portal-core{position:absolute;inset:25%;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,#2e709a 0,#143a60 43%,#081a2d 75%);box-shadow:0 0 70px #5ed6ff55,inset 0 0 35px #a8eaff22;animation:core 5s ease-in-out infinite}.portal-core strong{font:800 clamp(22px,3vw,34px) Manrope;letter-spacing:-1.5px;text-shadow:0 4px 24px #0008}.portal-core span{display:block;font-size:9px;letter-spacing:3px;color:#d5efff;margin-top:8px}.hero-brand-logo{position:relative;z-index:1;display:block;width:clamp(170px,22vw,245px);max-width:78%;height:auto;object-fit:contain;filter:drop-shadow(0 0 12px #67d9ff55) drop-shadow(0 0 24px #e7c98722);animation:brandFloat 5.5s ease-in-out infinite}.portal-core:before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,#65d5f344 0,rgba(231,201,135,.13) 38%,transparent 72%);animation:brandHalo 4.8s ease-in-out infinite;pointer-events:none}@keyframes brandFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}@keyframes brandHalo{0%,100%{opacity:.48;transform:scale(.92)}50%{opacity:1;transform:scale(1.12)}}.orbit{position:absolute;border:1px solid #8fdcff55;border-radius:50%;inset:-22px;transform:rotate(-28deg) scaleY(.36);animation:rotate 24s linear infinite}.orbit.two{inset:-47px;transform:rotate(48deg) scaleY(.48);animation-direction:reverse;animation-duration:32s}.spark{position:absolute;width:5px;height:5px;border-radius:50%;background:#e9d7a9;box-shadow:0 0 16px #e9d7a9;animation:spark 3s ease-in-out infinite}.spark.s1{top:12%;left:20%}.spark.s2{right:10%;top:27%;animation-delay:-1s}.spark.s3{bottom:13%;left:18%;animation-delay:-2s}.spark.s4{right:19%;bottom:10%;animation-delay:-.5s}
+.section{padding:100px 0;position:relative}.section-head{text-align:center;max-width:780px;margin:0 auto 52px}.kicker{color:#8fdcf7;font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}.section h2{font-size:clamp(32px,4.4vw,52px);line-height:1.12;letter-spacing:-2px;margin:14px 0}.section-head p{color:var(--muted);line-height:1.8;font-size:15px}.story{display:grid;grid-template-columns:.85fr 1.15fr;gap:50px;align-items:center}.story-art{min-height:430px;border:1px solid var(--line);border-radius:28px;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 38%,#2d7097aa,transparent 38%),linear-gradient(145deg,#14395a,#08182b 72%);box-shadow:0 25px 70px #0005}.story-art:before{content:"";position:absolute;width:280px;height:280px;border-radius:50%;border:1px solid #8bdcff55;left:50%;top:48%;transform:translate(-50%,-50%);box-shadow:0 0 60px #4ac6f333,inset 0 0 50px #4ac6f322;animation:portal 8s infinite}.story-art:after{content:"2010 — HOY";position:absolute;left:0;right:0;bottom:36px;text-align:center;color:#e7d6aa;font:800 12px Manrope;letter-spacing:5px}.story-symbol{position:absolute;inset:0;display:grid;place-items:center;font:800 62px Manrope;color:#e9f8ff;text-shadow:0 0 35px #6ed7ff}.story-copy h2{font-size:clamp(32px,4vw,46px);letter-spacing:-2px;margin:0 0 22px}.story-copy p{color:#b1c3d7;line-height:1.9;font-size:15px}.story-copy p strong{color:#f1e0b7}
+.timeline{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}.time-card{padding:20px;border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#16395888,#0a1a2d99)}.time-card b{display:block;color:#9de3fa;font:800 18px Manrope;margin-bottom:7px}.time-card span{font-size:12px;line-height:1.6;color:#aebfd1}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.pillar{position:relative;overflow:hidden;padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(25,66,101,.72),rgba(8,24,42,.92));min-height:255px;transition:transform .35s,border-color .35s,box-shadow .35s}.pillar:hover{transform:translateY(-9px);border-color:#81d9f477;box-shadow:0 25px 55px #0005}.pillar:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;right:-75px;top:-75px;background:#62cfff18;filter:blur(10px)}.pillar-icon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#65c8ed19;border:1px solid #7edaff44;color:#b5ebff;font-size:21px}.pillar h3{font-size:20px;margin:20px 0 10px}.pillar p{font-size:13px;line-height:1.75;color:#adbed1;margin:0}
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.value{padding:24px 20px;border-radius:19px;border:1px solid var(--line);background:linear-gradient(155deg,#133452b8,#091a2d);transition:.3s;min-height:220px}.value:hover{transform:translateY(-8px) scale(1.015);border-color:#86ddf677}.value .num{font:800 12px Manrope;color:#e7d6aa;letter-spacing:2px}.value h3{font-size:17px;margin:17px 0 10px}.value p{color:#aebfd1;font-size:12px;line-height:1.75;margin:0}
+.ecosystem{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.eco{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:#0b2035;transition:.35s}.eco:hover{transform:translateY(-8px);box-shadow:0 25px 60px #0005;border-color:#7ddcff77}.eco-visual{height:175px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 48%,#347eaa88,transparent 42%),linear-gradient(135deg,#173d60,#08182a)}.eco-visual:before,.eco-visual:after{content:"";position:absolute;width:145px;height:145px;border:1px solid #a6e7ff55;border-radius:50%;animation:rotate 22s linear infinite}.eco-visual:after{width:190px;height:70px;transform:rotate(45deg);border-color:#e7d6aa55}.eco-visual span{z-index:1;font:800 20px Manrope;letter-spacing:-.8px;text-shadow:0 3px 25px #000}.eco-app-link{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;padding:17px 24px;border:1px solid #ff626b66;border-radius:16px;background:linear-gradient(135deg,rgba(229,43,54,.18),rgba(8,24,42,.72));box-shadow:0 12px 35px #0005,0 0 25px #e52b3622;transition:transform .3s,border-color .3s,box-shadow .3s}.eco-app-link:hover,.eco-app-link:focus-visible{transform:translateY(-4px);border-color:#ff727b;box-shadow:0 18px 42px #0007,0 0 28px #e52b3655;outline:none}.eco-app-wordmark{display:inline-flex;align-items:baseline;gap:5px;white-space:nowrap;font:900 clamp(17px,2vw,22px)/1 Manrope;letter-spacing:-.8px;color:#fff;text-shadow:0 3px 20px #000}.eco-app-wordmark b{color:#ff626b}@media(max-width:700px){.eco-app-link{padding:15px 19px}.eco-app-wordmark{font-size:19px}}.eco-copy{padding:24px}.eco-copy h3{margin:0 0 10px;font-size:20px}.eco-copy p{color:#adbed1;font-size:13px;line-height:1.75;margin:0}
+.closing{padding:105px 25px;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 100%,#1b568355,transparent 58%),linear-gradient(145deg,#0b2037,#071426)}.closing h2{font-size:clamp(36px,5vw,62px);line-height:1.08;letter-spacing:-2.5px;max-width:850px;margin:18px auto}.closing p{max-width:700px;margin:0 auto;color:#b3c5d9;line-height:1.85}.closing .tagline{margin-top:25px;font-size:16px}
+footer{padding:35px 0;color:#91a8bf;font-size:11px}.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.foot strong{color:#e7d6aa;font:800 13px Manrope}.foot a{color:#b9eaff}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .85s var(--ease),transform .85s var(--ease)}.reveal.visible{opacity:1;transform:none}.reveal.delay1{transition-delay:.12s}.reveal.delay2{transition-delay:.24s}.reveal.delay3{transition-delay:.36s}
+@keyframes rotate{to{transform:rotate(360deg)}}@keyframes portal{0%,100%{transform:scale(.98);filter:brightness(.9)}50%{transform:scale(1.025);filter:brightness(1.18)}}@keyframes core{0%,100%{transform:scale(.96);filter:brightness(.9)}50%{transform:scale(1.04);filter:brightness(1.2)}}@keyframes shimmer{to{background-position:220% center}}@keyframes blink{50%{opacity:.35}}@keyframes spark{0%,100%{transform:scale(.7);opacity:.45}50%{transform:scale(1.5);opacity:1}}
+@media(max-width:900px){.nav{gap:12px}.navlinks{gap:9px 11px;font-size:12.5px}.hero{gap:20px}.values{grid-template-columns:repeat(2,1fr)}.story{gap:28px}}
+@media(max-width:700px){.brand-logo{width:92px}.shell{width:min(100% - 30px,560px)}.nav{height:66px}.navlinks{display:none}.brand{font-size:14px}.nav-cta{padding:10px 12px;font-size:10px}.hero{grid-template-columns:1fr;padding:70px 0 45px;min-height:auto;gap:8px}.hero-art{height:340px}.portal{width:275px}.hero h1{letter-spacing:-2.5px}.hero p{font-size:15px}.section{padding:72px 0}.section-head{margin-bottom:34px}.story{grid-template-columns:1fr}.story-art{min-height:300px}.story-symbol{font-size:48px}.timeline{grid-template-columns:1fr}.pillars,.ecosystem{grid-template-columns:1fr}.values{grid-template-columns:1fr 1fr}.pillar{min-height:0}.value{padding:19px 15px;min-height:205px}.eco-visual{height:150px}.closing{padding:75px 18px}.foot{justify-content:center;text-align:center}}
+@media(max-width:390px){.values{grid-template-columns:1fr}.hero-actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* Nueva experiencia híbrida: cinematográfica, tecnológica y elegante */
+.creative-lab{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#1b568355,transparent 58%)}
+.lab-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:22px;align-items:stretch}
+.lab-feature,.lab-mini{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:25px;background:linear-gradient(145deg,#153d60dd,#08182bdc);box-shadow:0 24px 65px #0004}
+.lab-feature{min-height:390px;padding:34px;display:flex;flex-direction:column;justify-content:flex-end}
+.lab-feature:before{content:"";position:absolute;width:330px;height:330px;border:1px solid #8edfff66;border-radius:50%;right:-45px;top:-65px;box-shadow:0 0 0 22px #8edfff0b,0 0 0 54px #8edfff08,0 0 70px #59c9f333;animation:portal 8s ease-in-out infinite}
+.lab-feature:after{content:"✦";position:absolute;right:95px;top:45px;font-size:100px;color:#e8d6a8;text-shadow:0 0 40px #e8d6a866;animation:float 6s ease-in-out infinite}
+.lab-feature>*{position:relative;z-index:1}
+.lab-feature .lab-label,.lab-mini .lab-label{color:#a6e6ff;font-size:10px;letter-spacing:2px;font-weight:800;text-transform:uppercase}
+.lab-feature h3{font-size:clamp(28px,3.5vw,42px);line-height:1.12;max-width:450px;margin:13px 0}
+.lab-feature p,.lab-mini p{color:#b5c7d9;font-size:13px;line-height:1.8;max-width:520px}
+.lab-stack{display:grid;gap:22px}
+.lab-mini{min-height:184px;padding:27px;display:flex;flex-direction:column;justify-content:flex-end}
+.lab-mini:before{content:"";position:absolute;width:180px;height:180px;border:1px solid #a6e7ff55;border-radius:50%;right:-32px;top:-45px;box-shadow:0 0 45px #5ecdfb22,inset 0 0 35px #5ecdfb18}
+.lab-mini:nth-child(2):before{border-radius:28px;transform:rotate(35deg);border-color:#e7d6aa66}
+.lab-mini>*{position:relative;z-index:1}
+.lab-mini h3{font-size:21px;margin:10px 0 0}
+.heart-panel{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:center;padding:42px;border:1px solid #e7d6aa33;border-radius:28px;background:linear-gradient(135deg,#163b5bba,#091a2d)}
+.heart-orbit{height:290px;display:grid;place-items:center;position:relative}
+.heart-orbit:before,.heart-orbit:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #9ce5ff55;border-radius:50%;box-shadow:0 0 55px #5bcaf333;animation:rotate 28s linear infinite}
+.heart-orbit:after{width:165px;height:165px;border-style:dashed;border-color:#e7d6aa77;animation-direction:reverse;animation-duration:20s}
+.heart-core{width:112px;height:112px;border-radius:34px;display:grid;place-items:center;background:linear-gradient(145deg,#28648b,#0b2038);border:1px solid #b6eaff88;color:#f0dfb4;font-size:42px;box-shadow:0 0 55px #5ecdfb55;z-index:1}
+.heart-copy h2{font-size:clamp(30px,4vw,44px);line-height:1.13;letter-spacing:-1.8px;margin:12px 0}
+.heart-copy p{color:#b5c7d9;line-height:1.9;font-size:14px}
+.heart-note{color:#e8d6a8;font-weight:700;font-size:12px;letter-spacing:.4px}
+.lab-card{transform-style:preserve-3d;transition:transform .25s ease,border-color .3s}
+.lab-card:hover{border-color:#8bdfff88}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-13px) rotate(8deg)}}
+@media(max-width:800px){.lab-grid,.heart-panel{grid-template-columns:1fr}.lab-feature{min-height:330px}.heart-panel{padding:25px;gap:10px}.heart-orbit{height:230px}}
+@media(prefers-reduced-motion:reduce){.lab-card{transform:none!important}}
+
+
+/* Experiencia ampliada DFPfantasy CorVe */
+html{scroll-behavior:smooth}
+.welcome-screen{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 50% 42%,#174c70ee,#071426 68%);transition:opacity .8s ease,visibility .8s ease}
+.welcome-screen.dismissed{opacity:0;visibility:hidden;pointer-events:none}
+.welcome-inner{width:min(650px,100%);text-align:center;position:relative;padding:42px 28px}
+.welcome-seal{width:96px;height:96px;border:1px solid #b7eaff88;border-radius:30px;display:grid;place-items:center;margin:0 auto 28px;font-size:43px;color:#f0ddb0;box-shadow:0 0 55px #54c9f755, inset 0 0 35px #78d8ff22;animation:core 4s infinite}
+.welcome-inner h2{font:800 clamp(34px,6vw,58px)/1.08 Manrope;letter-spacing:-2px;margin:0 0 16px}
+.welcome-inner p{color:#b7c9dc;line-height:1.8;max-width:520px;margin:0 auto 25px}
+.welcome-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.welcome-skip{border:0;background:transparent;color:#b9cadd;padding:13px 18px;cursor:pointer;font-weight:700;font-size:12px}
+.cursor-glow{position:fixed;z-index:0;pointer-events:none;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,#55c9ff16,transparent 68%);transform:translate(-50%,-50%);opacity:0;transition:opacity .3s}
+@media(hover:hover) and (pointer:fine){.cursor-glow{opacity:1}}
+.gallery-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+.gallery-card{min-height:300px;border:1px solid var(--line);border-radius:23px;overflow:hidden;background:linear-gradient(145deg,#143b5d,#08182b);position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:25px;transition:.35s}
+.gallery-card:hover{transform:translateY(-8px);border-color:#8cdef788;box-shadow:0 24px 55px #0005}
+.gallery-art{position:absolute;inset:0 0 28% 0;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle at 50% 45%,#3c89b488,transparent 43%),linear-gradient(145deg,#1a4b70,#08182b)}
+.gallery-art:before,.gallery-art:after{content:"";position:absolute;width:175px;height:175px;border:1px solid #b4eaff66;border-radius:50%;box-shadow:0 0 45px #60d0fa33}
+.gallery-art:after{width:225px;height:75px;transform:rotate(-35deg);border-color:#e8d6a766}
+.gallery-art span{position:relative;z-index:1;font:800 19px Manrope;text-shadow:0 3px 25px #000}
+.gallery-card h3,.gallery-card p,.gallery-card .gallery-status{position:relative;z-index:1}
+.gallery-card h3{font-size:20px;margin:0 0 8px}.gallery-card p{font-size:12px;line-height:1.7;color:#b4c6d9;margin:0}
+.gallery-status{font-size:9px;letter-spacing:1.8px;color:#e9d8ad;font-weight:800;text-transform:uppercase;margin-bottom:9px}
+.gallery-card.future{background:linear-gradient(145deg,#102b45,#081522);border-style:dashed}
+.universe-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:stretch}
+.universe-nodes{display:grid;gap:12px}
+.universe-node{width:100%;text-align:left;padding:19px;border-radius:16px;border:1px solid var(--line);background:#102b45;color:#edf7ff;cursor:pointer;transition:.25s}
+.universe-node:hover,.universe-node.active{border-color:#8bdfff99;background:linear-gradient(110deg,#1c5279,#102b45);transform:translateX(4px)}
+.universe-node strong{display:block;font:800 15px Manrope;margin-bottom:5px}.universe-node span{font-size:11px;color:#afc3d7}
+.universe-detail{border:1px solid #8bdfff44;border-radius:22px;padding:32px;background:radial-gradient(circle at 90% 0%,#286b9144,transparent 45%),linear-gradient(145deg,#143957,#08182b);min-height:260px;display:flex;flex-direction:column;justify-content:center}
+.universe-detail .kicker{margin-bottom:12px}.universe-detail h3{font:800 29px Manrope;margin:0 0 12px}.universe-detail p{color:#b6c8da;line-height:1.85;font-size:14px;margin:0}
+.future-line{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;position:relative}
+.future-step{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#143653,#091a2c);position:relative}
+.future-step .horizon{color:#e8d6a8;font:800 11px Manrope;letter-spacing:1.5px}.future-step h3{font-size:19px;margin:12px 0 8px}.future-step p{font-size:12px;color:#afc1d4;line-height:1.75;margin:0}
+.service-note{margin:25px auto 0;max-width:760px;color:#91abc3;font-size:11px;line-height:1.7;text-align:center}
+.manifesto{border:1px solid #e7d6aa55;border-radius:28px;padding:clamp(28px,5vw,58px);background:radial-gradient(ellipse at 50% 0%,#275d7d66,transparent 60%),linear-gradient(145deg,#112f4a,#081729);text-align:center;box-shadow:0 25px 75px #0004}
+.manifesto blockquote{font:700 clamp(20px,3vw,30px)/1.65 Manrope;letter-spacing:-.5px;max-width:850px;margin:25px auto;color:#eaf5ff}
+.manifesto blockquote em{color:#e8d6a8;font-style:normal}
+.contact-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:25px}
+.contact-aside,.contact-form{border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#143653,#091a2c);padding:28px}
+.contact-aside h3{font-size:23px;margin:12px 0}.contact-aside p{color:#b1c3d6;line-height:1.8;font-size:13px}
+.contact-form label{display:block;font-size:11px;color:#c9d9e8;font-weight:700;margin:0 0 7px}
+.contact-form input,.contact-form textarea{width:100%;padding:13px 14px;border-radius:11px;border:1px solid #91c9e833;background:#061628;color:#f3f8ff;font:13px "DM Sans";margin-bottom:16px;outline:none}
+.contact-form input:focus,.contact-form textarea:focus{border-color:#83d8f5}
+.contact-form textarea{min-height:110px;resize:vertical}
+.form-status{font-size:12px;line-height:1.6;color:#bdeaff;min-height:20px;margin-top:12px}
+.sound-note{font-size:10px;color:#819ab2;margin-top:12px}
+@media(max-width:800px){.gallery-grid{grid-template-columns:1fr 1fr}.universe-layout,.contact-layout{grid-template-columns:1fr}.future-line{grid-template-columns:1fr}}
+@media(max-width:520px){.gallery-grid{grid-template-columns:1fr}.gallery-card{min-height:270px}.welcome-inner{padding:25px 12px}}
+
+
+/* Nuevas experiencias interactivas: museo, ruta, simulador e inspiración */
+.museum-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px}
+.museum-card{border:1px solid var(--line);border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#143b5d,#08182b);min-height:270px;display:flex;flex-direction:column;transition:.3s}
+.museum-card:hover{transform:translateY(-7px);border-color:#8bdfff88;box-shadow:0 20px 45px #0005}
+.museum-art{height:145px;display:grid;place-items:center;position:relative;overflow:hidden;background:radial-gradient(circle,#347eaa88,transparent 55%),linear-gradient(145deg,#1b4c70,#09182a)}
+.museum-art:before,.museum-art:after{content:"";position:absolute;border:1px solid #b5eaff66;border-radius:50%;width:125px;height:125px;box-shadow:0 0 35px #5ecdfb22}
+.museum-art:after{width:180px;height:58px;border-color:#e7d6aa66;transform:rotate(35deg)}
+.museum-art span{z-index:1;font:800 18px Manrope;text-align:center;padding:12px}
+.museum-body{padding:21px;display:flex;flex-direction:column;flex:1}
+.museum-body .kicker{font-size:9px}.museum-body h3{font-size:19px;margin:9px 0}.museum-body p{color:#afc2d5;font-size:12px;line-height:1.7;margin:0 0 15px}
+.museum-more{margin-top:auto;align-self:flex-start;border:1px solid #8bdfff66;border-radius:10px;background:#5ecdfb12;color:#dff6ff;padding:10px 13px;font-size:11px;font-weight:800;cursor:pointer}
+.museum-detail{display:none;margin-top:14px;padding:14px;border-radius:13px;background:#071426;border:1px solid var(--line);color:#bfd0e1;font-size:12px;line-height:1.75}
+.museum-card.open .museum-detail{display:block}
+.route-panel{border:1px solid var(--line);border-radius:24px;padding:28px;background:linear-gradient(145deg,#143957,#08182b)}
+.route-track{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;position:relative}
+.route-stop{border:1px solid #8bdfff44;border-radius:17px;padding:19px;background:#0a2036;position:relative;cursor:pointer;text-align:left;color:var(--white);min-height:142px;transition:.25s}
+.route-stop.active,.route-stop:hover{border-color:#e7d6aa99;background:linear-gradient(145deg,#1a4c70,#0b2035);transform:translateY(-4px)}
+.route-stop b{display:block;color:#e7d6aa;font:800 11px Manrope;letter-spacing:1px;margin-bottom:12px}
+.route-stop strong{font:800 15px Manrope;display:block;margin-bottom:7px}
+.route-stop span{color:#aebfd1;font-size:11px;line-height:1.6}
+.route-explain{margin-top:18px;padding:17px;border-radius:15px;background:#071426aa;color:#b9cadd;font-size:13px;line-height:1.8;min-height:70px}
+.idea-lab{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px}
+.idea-controls,.idea-result{border:1px solid var(--line);border-radius:22px;padding:25px;background:linear-gradient(145deg,#143957,#08182b)}
+.idea-controls label{display:block;color:#c7d8e9;font-size:11px;font-weight:800;margin:15px 0 7px}
+.idea-controls select{width:100%;padding:13px;border-radius:11px;border:1px solid #83cde755;background:#07182b;color:#edf7ff;font:inherit;font-size:12px}
+.idea-controls button{margin-top:18px;width:100%;cursor:pointer}
+.idea-result{display:flex;flex-direction:column;justify-content:center;min-height:280px;background:radial-gradient(circle at 90% 10%,#286b9144,transparent 50%),linear-gradient(145deg,#143957,#08182b)}
+.idea-result h3{font:800 25px Manrope;margin:12px 0}
+.idea-result p{color:#b4c6d9;line-height:1.8;font-size:13px}
+.idea-disclaimer{color:#91a9bf;font-size:10px;line-height:1.6;margin-top:14px}
+.inspiration-card{position:relative;overflow:hidden;text-align:center;padding:55px 30px;border:1px solid #e7d6aa55;border-radius:26px;background:radial-gradient(ellipse at 50% 0%,#2b719055,transparent 65%),linear-gradient(145deg,#143957,#08182b)}
+.inspiration-card:before{content:"✦";position:absolute;right:7%;top:10%;font-size:45px;color:#e7d6aa66;animation:float 6s infinite}
+.inspiration-quote{font:700 clamp(21px,3vw,31px)/1.45 Manrope;max-width:780px;margin:12px auto 20px;color:#eff8ff}
+.inspiration-card button{cursor:pointer}
+@media(max-width:850px){.museum-grid{grid-template-columns:1fr 1fr}.idea-lab{grid-template-columns:1fr}}
+@media(max-width:620px){.museum-grid,.route-track{grid-template-columns:1fr}.route-stop{min-height:0}.inspiration-card{padding:42px 20px}}
+
+
+/* DFPfantasy · pulido cinematográfico */
+:root{--dfp-gold:#e7d6aa;--dfp-cyan:#8de5ff}
+html{scroll-behavior:smooth}
+body{background-image:radial-gradient(ellipse at 12% 18%,rgba(28,111,161,.13),transparent 34%),radial-gradient(ellipse at 88% 66%,rgba(205,169,94,.08),transparent 30%)}
+.ambient{isolation:isolate}
+.dfp-particle{position:absolute;z-index:-1;width:3px;height:3px;border-radius:50%;background:#bceeff;box-shadow:0 0 12px 3px #65cfff88;opacity:0;pointer-events:none;animation:dfpDrift var(--dur,12s) linear infinite;animation-delay:var(--delay,0s)}
+@keyframes dfpDrift{0%{transform:translate3d(0,20px,0) scale(.5);opacity:0}15%{opacity:.65}85%{opacity:.45}100%{transform:translate3d(var(--dx,35px),-100vh,0) scale(1.2);opacity:0}}
+.btn,.navlinks a,.nav-cta{position:relative;isolation:isolate;overflow:hidden}
+.btn-main:after,.dfp-hero-btn:after,.nav-cta:after{content:"";position:absolute;inset:-2px;pointer-events:none;background:linear-gradient(110deg,transparent 25%,#fff7 48%,#e7d6aa88 52%,transparent 72%);transform:translateX(-140%);transition:transform .8s ease;z-index:-1}
+.btn-main:hover:after,.dfp-hero-btn:hover:after,.nav-cta:hover:after{transform:translateX(140%)}
+.portal,.portal-core,.welcome-seal{filter:drop-shadow(0 0 18px #54c8ff25)}
+.portal{animation:dfpPortalFloat 8s ease-in-out infinite}
+@keyframes dfpPortalFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-9px) rotate(1deg)}}
+.value,.eco-card,.museum-card,.lab-feature,.lab-mini,.route-stop,.inspiration-card,.idea-lab,.story-art{transition:transform .45s cubic-bezier(.2,.8,.2,1),border-color .45s,box-shadow .45s}
+.value:hover,.eco-card:hover,.museum-card:hover,.lab-feature:hover,.lab-mini:hover,.route-stop:hover{transform:translateY(-7px);border-color:#8de5ff99;box-shadow:0 18px 48px #020b1877,0 0 24px #4bcaff16}
+.museum-card:before,.eco-card:before,.lab-feature:before,.lab-mini:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#ffffff0b 48%,#e7d6aa18 52%,transparent 75%);transform:translateX(-120%);transition:transform .9s ease}
+.museum-card:hover:before,.eco-card:hover:before,.lab-feature:hover:before,.lab-mini:hover:before{transform:translateX(120%)}
+.dfp-cinema-in{animation:dfpCinemaIn .9s cubic-bezier(.2,.75,.25,1) both}
+@keyframes dfpCinemaIn{from{opacity:0;transform:translateY(26px) scale(.985);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+.inspiration-quote{transition:opacity .25s,transform .25s}
+.inspiration-quote.dfp-quote-out{opacity:0;transform:translateY(8px)}
+@media(max-width:700px){.portal{animation:none}.value:hover,.eco-card:hover,.museum-card:hover,.lab-feature:hover,.lab-mini:hover,.route-stop:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.dfp-particle{display:none!important}.portal{animation:none!important}.dfp-cinema-in{animation:none!important}}
+
+
+/* GRAN EXPERIENCIA CINEMATOGRÁFICA DFPfantasy */
+.welcome-screen{overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#1d6389 0%,#0b2a49 28%,#061426 68%,#030a14 100%)}
+.welcome-screen:before,.welcome-screen:after{content:"";position:absolute;inset:-35%;pointer-events:none;border-radius:50%}
+.welcome-screen:before{background:repeating-conic-gradient(from 0deg at 50% 50%,#8ee5ff00 0deg,#8ee5ff0d 3deg,#8ee5ff00 7deg,#e7d6aa0a 10deg,#e7d6aa00 14deg);animation:dfpRays 48s linear infinite;mask-image:radial-gradient(circle,#000 0%,transparent 68%)}
+.welcome-screen:after{inset:8%;border:1px solid #a8e9ff22;box-shadow:0 0 0 24px #a8e9ff08,0 0 0 60px #e7d6aa06, inset 0 0 100px #63d4ff12;animation:dfpHalo 5s ease-in-out infinite}
+.welcome-inner{z-index:1;animation:dfpIntroRise 1.25s cubic-bezier(.16,.8,.2,1) both}
+.welcome-seal{position:relative;width:112px;height:112px;border-radius:36px;font-size:52px;background:linear-gradient(145deg,#286b91aa,#071b30);animation:dfpSeal 5s ease-in-out infinite;box-shadow:0 0 25px #5ed6ff77,0 0 80px #5ed6ff44,inset 0 0 35px #b8edff25}
+.welcome-seal:before,.welcome-seal:after{content:"";position:absolute;inset:-14px;border:1px solid #9ce8ff88;border-radius:42px;transform:rotate(45deg);animation:dfpSealRing 18s linear infinite}
+.welcome-seal:after{inset:-26px;border-color:#e7d6aa77;border-radius:50%;transform:none;animation-direction:reverse;animation-duration:28s}
+.welcome-inner h2{text-shadow:0 0 35px #7bdcff55,0 8px 35px #0009}
+.hero{isolation:isolate}
+.hero-art:before{content:"";position:absolute;width:min(540px,110%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#54cfff28 0%,#2d82b51b 34%,#e7d6aa0b 52%,transparent 70%);filter:blur(8px);animation:dfpAura 6s ease-in-out infinite}
+.hero-art:after{content:"";position:absolute;width:min(480px,100%);aspect-ratio:1;border-radius:50%;border:1px solid #9ce8ff25;box-shadow:0 0 0 18px #8bdcff08,0 0 0 42px #8bdcff06,0 0 0 78px #e7d6aa05;animation:dfpHalo 7s ease-in-out infinite;pointer-events:none}
+.portal{z-index:1;border-width:2px;box-shadow:0 0 0 18px #8bdcff0b,0 0 0 48px #8bdcff07,0 0 110px #4ac6f366,0 0 180px #4ac6f322,inset 0 0 85px #56c7ff33}
+.portal:before{border-width:2px;box-shadow:0 0 30px #8bdcff22}
+.portal-core{background:radial-gradient(circle at 45% 35%,#5ab0d1 0,#24648a 25%,#143a60 55%,#061629 83%);box-shadow:0 0 35px #5ed6ff88,0 0 100px #5ed6ff55,inset 0 0 50px #c0efff33}
+.portal-core:after{content:"";position:absolute;inset:-16px;border:1px solid #e7d6aa66;border-radius:50%;animation:dfpSealRing 22s linear infinite}
+.orbit{box-shadow:0 0 22px #66d8ff22}
+.closing{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 110%,#277db077,transparent 54%),radial-gradient(ellipse at 50% -10%,#d8b66b18,transparent 48%),linear-gradient(145deg,#0b2037,#050f1e)}
+.closing:before{content:"";position:absolute;z-index:-1;left:50%;top:50%;width:min(850px,120vw);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #8bdcff22;border-radius:50%;box-shadow:0 0 0 28px #8bdcff07,0 0 0 70px #e7d6aa05,0 0 100px #4ac6f322;animation:dfpHalo 8s ease-in-out infinite}
+.closing h2{background:linear-gradient(100deg,#fff 10%,#b9e9ff 42%,#e7d6a7 72%,#fff);background-size:220% auto;color:transparent;background-clip:text;-webkit-background-clip:text;animation:shimmer 8s linear infinite;text-shadow:none}
+.closing .tagline{text-shadow:0 0 18px #e7d6aa88,0 0 42px #5bcfff55}
+.dfp-particle-field{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.dfp-particle{position:absolute;bottom:-12vh;width:4px;height:4px;border-radius:50%;background:#bceeff;box-shadow:0 0 14px 4px #65cfff99;opacity:0;animation:dfpDrift var(--dur,13s) linear infinite;animation-delay:var(--delay,0s)}
+.dfp-particle.gold{width:3px;height:3px;background:#f0d99e;box-shadow:0 0 15px 4px #e7c98799}
+main,header,footer{position:relative;z-index:1}
+.gallery-card,.museum-card,.value,.eco,.pillar,.lab-feature,.lab-mini,.route-stop,.idea-lab,.inspiration-card,.story-art{transform-style:preserve-3d;backface-visibility:hidden}
+.gallery-card:after,.museum-card:after,.value:after,.eco:after,.pillar:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 20%,#ffffff0d 45%,#e7d6aa20 50%,transparent 75%);transform:translateX(-130%);transition:transform 1s ease}
+.gallery-card:hover:after,.museum-card:hover:after,.value:hover:after,.eco:hover:after,.pillar:hover:after{transform:translateX(130%)}
+.dfp-cinema-in{will-change:transform,opacity,filter}
+@keyframes dfpRays{to{transform:rotate(360deg)}}
+@keyframes dfpHalo{0%,100%{transform:scale(.97);opacity:.65}50%{transform:scale(1.04);opacity:1}}
+@keyframes dfpIntroRise{from{opacity:0;transform:translateY(34px) scale(.96);filter:blur(10px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes dfpSeal{0%,100%{transform:translateY(0) rotate(-4deg);filter:brightness(.9)}50%{transform:translateY(-10px) rotate(4deg);filter:brightness(1.3)}}
+@keyframes dfpSealRing{to{transform:rotate(405deg)}}
+@keyframes dfpAura{0%,100%{transform:scale(.92);opacity:.6}50%{transform:scale(1.08);opacity:1}}
+@media(max-width:700px){.welcome-screen:after{inset:3%}.welcome-inner{padding:30px 10px}.welcome-seal{width:88px;height:88px}.hero-art:after{width:300px}.closing{padding-left:20px;padding-right:20px}}
+@media(prefers-reduced-motion:reduce){.welcome-screen:before,.welcome-screen:after,.welcome-inner,.welcome-seal,.welcome-seal:before,.welcome-seal:after,.hero-art:before,.hero-art:after,.portal-core:after,.closing:before,.closing h2{animation:none!important}.dfp-particle-field{display:none!important}}
+
+
+/* Presentación audiovisual y libro digital */
+.av-launch{cursor:pointer;border:1px solid #e7d6a977;background:linear-gradient(120deg,#7b6330aa,#1c5684);color:#fff}
+.av-overlay{position:fixed;inset:0;z-index:1200;display:none;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 40%,#174a70f5,#030914 78%);overflow:auto}
+.av-overlay.open{display:grid}
+.av-stage{width:min(1000px,100%);min-height:min(690px,90vh);position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(24px,5vw,58px);border:1px solid #9cddf566;border-radius:28px;overflow:hidden;background:linear-gradient(145deg,#12395cdd,#061323f5);box-shadow:0 30px 100px #000a}
+.av-stage:before,.av-stage:after{content:"";position:absolute;border:1px solid #8bdfff55;border-radius:50%;width:420px;height:420px;right:-120px;top:-160px;box-shadow:0 0 0 30px #7bdcff09,0 0 90px #51c9f533;animation:portal 9s ease-in-out infinite;pointer-events:none}
+.av-stage:after{width:250px;height:250px;right:auto;left:-100px;top:auto;bottom:-140px;border-color:#e7d6aa55;animation-direction:reverse}
+.av-top,.av-content,.av-controls{position:relative;z-index:1}
+.av-top{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#bceaff;font-size:10px;letter-spacing:2px;font-weight:800}
+.av-close{border:1px solid #ffffff33;background:#ffffff0c;color:#fff;border-radius:50%;width:42px;height:42px;font-size:22px;cursor:pointer}
+.av-content{max-width:760px;margin:auto 0;padding:38px 0;animation:avRise .75s ease both}
+.av-content .av-kicker{color:#e7d6aa;font-size:10px;letter-spacing:3px;font-weight:800}
+.av-content h2{font-size:clamp(38px,7vw,76px);line-height:1.04;letter-spacing:-3px;margin:20px 0}
+.av-content p{max-width:660px;color:#c1d2e4;font-size:clamp(15px,2vw,19px);line-height:1.9}
+.av-progress{height:3px;background:#ffffff1b;border-radius:9px;overflow:hidden;margin:18px 0}
+.av-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#60d5ee,#e7c987);transition:width .35s}
+.av-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.av-controls small{color:#9eb6cc;font-size:11px}
+.av-buttons{display:flex;gap:8px;flex-wrap:wrap}
+.av-buttons button,.book-controls button{border:1px solid #8bdfff66;background:#123a5b;color:#effaff;border-radius:12px;padding:12px 15px;font-size:12px;font-weight:800;cursor:pointer}
+.av-buttons button.primary,.book-controls button.primary{background:linear-gradient(120deg,#286f9e,#17466f);border-color:#9cdef4}
+.av-buttons button:disabled,.book-controls button:disabled{opacity:.35;cursor:not-allowed}
+.book-section{background:radial-gradient(ellipse at 50% 45%,#17456b66,transparent 65%)}
+.digital-book{width:min(850px,100%);margin:auto;padding:clamp(22px,5vw,52px);border:1px solid #e7d6aa66;border-radius:26px;background:linear-gradient(145deg,#143957,#07182a);box-shadow:0 30px 80px #0006;position:relative;overflow:hidden}
+.digital-book:before{content:"";position:absolute;top:0;bottom:0;left:18px;width:1px;background:linear-gradient(transparent,#e7d6aa66,transparent)}
+.book-topline{display:flex;justify-content:space-between;gap:15px;color:#e7d6aa;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase}
+.book-page{min-height:310px;display:flex;flex-direction:column;justify-content:center;padding:36px 18px;animation:bookTurn .5s ease both}
+.book-page .book-chapter{color:#9ee6ff;font-size:10px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
+.book-page h3{font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-1.8px;margin:16px 0}
+.book-page p{max-width:680px;color:#bfd0e2;font-size:15px;line-height:1.95;margin:0}
+.book-page .book-ornament{color:#e7d6aa;font-size:32px;margin-top:25px}
+.book-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #ffffff1a;padding-top:20px}
+.book-controls small{color:#9eb6cc;font-size:11px}
+@keyframes avRise{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes bookTurn{from{opacity:.2;transform:perspective(900px) rotateY(-8deg) translateX(12px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.av-stage{min-height:84vh;border-radius:19px}.av-content{padding:24px 0}.av-content h2{letter-spacing:-1.8px}.av-controls{align-items:flex-start}.book-page{min-height:350px;padding:32px 8px}.book-controls{align-items:stretch}.book-controls button{flex:1}}
+@media(prefers-reduced-motion:reduce){.av-stage:before,.av-stage:after,.av-content,.book-page{animation:none!important}.av-progress span{transition:none}}
+
+
+
+/* Navegación superior reorganizada: aprovecha el ancho y mantiene todos los accesos */
+.nav{height:auto;min-height:94px;padding:10px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;align-items:center;column-gap:24px;row-gap:8px}
+.nav>.brand{grid-column:1;grid-row:1 / span 2;align-self:center}
+.nav>.navlinks{grid-column:2;grid-row:1;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 17px;min-width:0;font-size:11px;line-height:1.3}
+.nav>.nav-cta{grid-column:3;grid-row:1;justify-self:end;white-space:nowrap}
+.nav>.nav-media-actions{grid-column:2 / 4;grid-row:2;justify-self:center;display:flex;align-items:center;gap:10px;margin:0}
+.nav-media-btn{min-width:132px;padding:9px 15px;border-radius:10px;font:700 11px "DM Sans",sans-serif;letter-spacing:.2px}
+.navlinks a{white-space:nowrap}
+@media(max-width:1120px){
+ .nav{column-gap:14px}
+ .nav>.navlinks{gap:7px 11px;font-size:10px}
+ .nav>.nav-cta{font-size:10px;padding:9px 11px}
+ .nav-media-btn{min-width:122px}
+}
+@media(max-width:850px){
+ .nav{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto auto;row-gap:10px;padding:12px 0}
+ .nav>.brand{grid-column:1;grid-row:1 / span 1}
+ .nav>.nav-cta{grid-column:2;grid-row:1;display:inline-flex}
+ .nav>.navlinks{grid-column:1 / 3;grid-row:2;display:flex;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding:3px 0 7px;scrollbar-width:thin}
+ .nav>.nav-media-actions{grid-column:1 / 3;grid-row:3;justify-self:start}
+}
+@media(max-width:480px){
+ .nav{column-gap:8px}
+ .nav>.nav-cta{font-size:9px;padding:8px 9px}
+ .nav>.navlinks{gap:8px 14px}
+ .nav-media-btn{min-width:0;padding:9px 12px;font-size:10px}
+}
+
+/* Accesos superiores para las experiencias especiales */
+.nav-media-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.nav-media-btn{border:1px solid rgba(145,218,255,.32);border-radius:11px;padding:10px 12px;background:linear-gradient(120deg,rgba(28,86,132,.48),rgba(15,47,78,.62));color:#d9efff;font-size:11px;font-weight:800;white-space:nowrap;cursor:pointer;transition:.25s}
+.nav-media-btn:hover{transform:translateY(-2px);border-color:#8bdfff88;background:#1c5684aa}
+.nav-media-btn.book{border-color:#e7d6a955;color:#eadbb9;background:linear-gradient(120deg,#7b633022,#1c568455)}
+.book-overlay{position:fixed;inset:0;z-index:1250;display:none;place-items:center;padding:22px;background:radial-gradient(ellipse at 50% 40%,#174a70f5,#030914 80%);overflow:auto}
+.book-overlay.open{display:grid}
+.book-modal{width:min(900px,100%);max-height:92vh;overflow:auto;border:1px solid #9cddf566;border-radius:26px;padding:clamp(18px,4vw,38px);background:linear-gradient(145deg,#12395c,#061323);box-shadow:0 30px 100px #000b}
+.book-modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;color:#bceaff;font-size:10px;font-weight:800;letter-spacing:2px}
+.book-close{width:40px;height:40px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff0c;color:#fff;font-size:22px;cursor:pointer}
+.book-modal .digital-book{width:100%;box-shadow:none}
+@media(max-width:1120px){.navlinks{gap:10px;font-size:10px}.nav-media-btn{padding:9px 10px;font-size:10px}.nav-cta{font-size:10px;padding:9px 10px}}
+@media(max-width:850px){.navlinks{display:none}.nav{gap:10px}.nav-media-actions{margin-left:auto}.nav-cta{display:none}}
+@media(max-width:480px){.nav-media-actions{gap:5px}.nav-media-btn{padding:9px 8px;font-size:9px}.book-modal{padding:14px}.book-modal .digital-book{padding:20px 15px}}
+
+
+
+/* Ajuste de identidad y alineación de los accesos Audiovisual / Libro digital */
+.nav>.nav-media-actions{
+  grid-column:2 / 4;
+  grid-row:2;
+  justify-self:stretch;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(168px,190px));
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  margin:0;
+}
+.nav>.nav-media-actions .nav-media-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  width:100%;
+  min-width:0;
+  min-height:42px;
+  padding:10px 16px;
+  border-radius:12px;
+  font-family:Manrope,sans-serif;
+  font-size:11px;
+  font-weight:800;
+  line-height:1.2;
+  letter-spacing:.45px;
+  text-align:center;
+  white-space:nowrap;
+  box-shadow:0 7px 22px #020b1644;
+}
+.nav>.nav-media-actions .nav-media-btn:not(.book){
+  border-color:#79d8f477;
+  color:#dff7ff;
+  background:linear-gradient(115deg,#1b5c83dd,#102e4ddd);
+}
+.nav>.nav-media-actions .nav-media-btn.book{
+  border-color:#e7d6aa88;
+  color:#f0dfb8;
+  background:linear-gradient(115deg,#66522c99,#173d5bdd);
+}
+.nav>.nav-media-actions .nav-media-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 28px #0006,0 0 20px #5bcaf322;
+}
+.nav>.nav-media-actions .nav-media-btn:focus-visible{
+  outline:2px solid var(--ice);
+  outline-offset:3px;
+}
+@media(max-width:850px){
+  .nav>.nav-media-actions{
+    grid-column:1 / 3;
+    grid-row:3;
+    justify-self:center;
+    width:min(100%,420px);
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+  }
+}
+@media(max-width:480px){
+  .nav>.nav-media-actions{
+    width:100%;
+    gap:8px;
+  }
+  .nav>.nav-media-actions .nav-media-btn{
+    min-height:40px;
+    padding:9px 8px;
+    font-size:10px;
+    letter-spacing:.2px;
+  }
+}
+@media(max-width:350px){
+  .nav>.nav-media-actions{grid-template-columns:1fr}
+}
+
+
+
+/* Los accesos especiales vuelven al bloque principal de acciones */
+.hero-media-actions{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:12px;width:100%;margin-top:4px}
+.hero-media-actions .nav-media-btn{min-width:168px;min-height:44px;padding:11px 17px;border-radius:12px;font-family:Manrope,sans-serif;font-size:11px;font-weight:800;letter-spacing:.4px;box-shadow:0 8px 24px #020b1644}
+.hero-media-actions .nav-media-btn:not(.book){border-color:#79d8f477;color:#dff7ff;background:linear-gradient(115deg,#1b5c83dd,#102e4ddd)}
+.hero-media-actions .nav-media-btn.book{border-color:#e7d6aa88;color:#f0dfb8;background:linear-gradient(115deg,#66522c99,#173d5bdd)}
+@media(max-width:700px){.hero-media-actions{gap:9px}.hero-media-actions .nav-media-btn{flex:1 1 145px;min-width:0}}
+
+
+/* Ajustes de lectura, aparición progresiva y gran cierre audiovisual */
+.navlinks a{padding:7px 0;position:relative}
+.navlinks a:after{content:"";position:absolute;left:0;right:100%;bottom:1px;height:1px;background:linear-gradient(90deg,#5fd5ee,#e7c987);transition:right .3s ease}
+.navlinks a:hover:after{right:0}
+.story-copy .kicker,.story-copy h2,.story-copy>p,.story-copy .time-card,
+#identidad .section-head .kicker,#identidad .section-head h2,#identidad .section-head p,
+#identidad .pillar{will-change:opacity,transform,filter}
+.story-copy .time-card{transition-delay:.12s}
+.story-copy .time-card.delay1{transition-delay:.25s}
+.story-copy .time-card.delay2{transition-delay:.38s}
+.reveal{transform:translateY(38px) scale(.985);filter:blur(4px);transition:opacity .95s var(--ease),transform .95s var(--ease),filter .95s var(--ease)}
+.reveal.visible{filter:blur(0)}
+.av-content.is-finale{max-width:820px;text-align:center;margin:auto;padding:30px 0}
+.av-content.is-finale .av-finale-mark{width:88px;height:88px;margin:0 auto 28px;border:1px solid #e7d6aa99;border-radius:28px;display:grid;place-items:center;color:#f0dfb4;font-size:44px;background:radial-gradient(circle,#367da5aa,#0b2038);box-shadow:0 0 35px #5fd5ee55,0 0 90px #e7c98722;animation:avFinaleSeal 4s ease-in-out infinite}
+.av-content.is-finale .av-kicker{color:#e9d7a9;letter-spacing:4px}
+.av-content.is-finale h2{max-width:790px;margin:18px auto 22px;font-size:clamp(40px,7.2vw,78px);line-height:1.02;background:linear-gradient(105deg,#fff 8%,#a9e8ff 48%,#f0dca9 88%);color:transparent;background-clip:text;-webkit-background-clip:text;text-shadow:0 15px 50px #52c9f322}
+.av-content.is-finale p{max-width:690px;margin:0 auto;color:#d0dfec}
+.av-finale-signature{margin-top:30px;color:#e8d6a8;font:800 10px Manrope,sans-serif;letter-spacing:2.6px}
+.av-finale-signature span{color:#5fd5ee;padding:0 8px}
+.av-stage:has(.av-content.is-finale){border-color:#e7d6a977;box-shadow:0 30px 120px #000b,0 0 65px #48bfe522}
+@keyframes avFinaleSeal{0%,100%{transform:translateY(0) rotate(-4deg);box-shadow:0 0 35px #5fd5ee55,0 0 90px #e7c98722}50%{transform:translateY(-8px) rotate(4deg);box-shadow:0 0 55px #5fd5ee88,0 0 115px #e7c98733}}
+@media(max-width:700px){.nav{align-items:flex-start}.navlinks{display:none}.av-content.is-finale{padding:18px 0}.av-content.is-finale .av-finale-mark{width:72px;height:72px;font-size:36px}.av-finale-signature{font-size:8px;letter-spacing:1.5px;line-height:1.8}}
+@media(prefers-reduced-motion:reduce){.reveal{filter:none;transform:none}.av-content.is-finale .av-finale-mark{animation:none}}
+
+
+
+/* Diseño verdaderamente adaptable y navegación hamburguesa */
+.menu-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:44px;height:44px;padding:10px;border:1px solid rgba(145,218,255,.38);border-radius:12px;background:linear-gradient(145deg,#153d60,#0a1b30);cursor:pointer;box-shadow:0 8px 24px #0004}
+.menu-toggle span{display:block;width:19px;height:2px;border-radius:3px;background:#dff6ff;transition:transform .25s ease,opacity .2s ease}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.navlinks a:focus-visible,.menu-toggle:focus-visible{outline:2px solid var(--ice);outline-offset:4px;border-radius:6px}
+@media(max-width:1050px){
+  header{z-index:100}
+  .nav{position:relative;display:flex;min-height:76px;height:auto;padding:10px 0;align-items:center;justify-content:space-between;gap:14px}
+  .nav>.brand{flex:1;min-width:0}
+  .nav>.menu-toggle{display:flex;flex:0 0 44px;order:3}
+  .nav>.nav-cta{display:none}
+  .nav>.navlinks{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;z-index:120;grid-column:auto;grid-row:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;flex-wrap:nowrap;gap:0;max-height:calc(100vh - 90px);overflow-y:auto;padding:10px;border:1px solid rgba(145,218,255,.25);border-radius:0 0 18px 18px;background:rgba(5,17,32,.97);backdrop-filter:blur(22px);box-shadow:0 24px 45px #0009;font-size:14px}
+  .nav.menu-open>.navlinks{display:flex}
+  .nav>.navlinks a{display:block;width:100%;padding:13px 12px;border-bottom:1px solid rgba(180,216,245,.09);white-space:normal}
+  .nav>.navlinks a:last-child{border-bottom:0}
+  .nav>.navlinks a:after{display:none}
+}
+@media(max-width:700px){
+  .shell{width:min(100% - 32px,620px)}
+  .brand-logo{width:clamp(78px,22vw,100px)}
+  .brand-logo-wrap small{font-size:8px;letter-spacing:1.5px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:18px;padding:56px 0 42px}
+  .hero h1{font-size:clamp(39px,10vw,58px);letter-spacing:-2px;overflow-wrap:anywhere}
+  .hero p{font-size:15px;line-height:1.75}
+  .hero-art{height:clamp(260px,75vw,360px);min-width:0}
+  .portal{width:min(72vw,285px)}
+  .hero-brand-logo{width:clamp(145px,43vw,205px)}
+  .section{padding:68px 0}
+  .section-head{padding:0 4px}
+  .section h2{font-size:clamp(29px,7.8vw,42px);letter-spacing:-1.2px}
+  .story,.lab-grid,.heart-panel{grid-template-columns:minmax(0,1fr)}
+  .pillars,.ecosystem{grid-template-columns:minmax(0,1fr)}
+  .values{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .timeline{grid-template-columns:minmax(0,1fr)}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-card{min-width:0}
+  .hero-actions,.hero-media-actions{width:100%}
+  .hero-actions .btn,.hero-media-actions .nav-media-btn{flex:1 1 100%;min-width:0}
+  .closing{padding:68px 16px}
+  .foot{justify-content:center;text-align:center}
+}
+@media(max-width:420px){
+  .values,.gallery-grid{grid-template-columns:minmax(0,1fr)}
+  .value{min-height:0}
+  .hero h1{font-size:clamp(36px,10.5vw,46px)}
+  .hero-art{height:255px}
+  .portal{width:235px}
+  .story-art{min-height:250px}
+  .lab-feature{padding:24px;min-height:300px}
+  .heart-panel{padding:20px}
+  .av-controls,.book-controls{gap:8px}
+  .av-controls button,.book-controls button{min-width:0}
+}
+@media(min-width:1051px){
+  .nav{display:flex;min-height:82px;height:auto;align-items:center;gap:20px;padding:12px 0}
+  .nav>.brand{flex:0 0 auto}
+  .nav>.navlinks{display:flex;flex:1;min-width:0;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 13px;font-size:11px}
+  .nav>.nav-cta{display:inline-flex;flex:0 0 auto}
+  .menu-toggle{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.menu-toggle span{transition:none}}
+
+</style>
+</head>
+<body>
+<div class="cursor-glow" aria-hidden="true"></div>
+<div class="welcome-screen" id="welcome-screen" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+<div class="welcome-inner"><div class="welcome-seal">✦</div><div class="kicker">DFPfantasy CorVe presenta</div><h2 id="welcome-title">Bienvenido a un mundo donde las ideas encuentran su propósito.</h2><p>Una historia de imaginación, tecnología, esfuerzo y sueños construidos paso a paso.</p><div class="welcome-actions"><button class="btn btn-main" id="welcome-enter" type="button">Entrar a DFPfantasy ✦</button><button class="welcome-skip" id="welcome-skip" type="button">Ir directamente al contenido</button></div></div></div>
+<header><div class="shell nav">
+<a class="brand" href="#inicio" aria-label="Ir al inicio de DFPfantasy CorVe"><span class="brand-logo-wrap"><img class="brand-logo" src="dfpfantasy_logo_transparente.png" alt="Logo original de DFPfantasy"><small>CorVe · Venezuela</small></span></a>
+<button class="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="navlinks" id="main-nav" aria-label="Navegación"><a href="#historia">Nuestra historia</a><a href="#identidad">Identidad</a><a href="#valores">Valores</a><a href="#ecosistema">Ecosistema</a><a href="#galeria">Creaciones</a><a href="#universo">Universo</a><a href="#museo">Museo</a><a href="#ruta">Ruta</a><a href="#manifiesto">Manifiesto</a><a href="#contacto">Contacto</a></nav>
+
+<a class="nav-cta" href="index.html">Volver a Kolaboradorf VE ↗</a>
+</div></header>
+<main>
+<section class="shell hero" id="inicio">
+<div class="reveal visible"><div class="eyebrow"><i></i> Una identidad nacida en Venezuela</div>
+<h1>La imaginación cobra vida cuando tiene <span class="shine">un propósito.</span></h1>
+<p>Somos una identidad creativa que transforma ideas y necesidades reales en soluciones digitales, con responsabilidad, cercanía y una forma propia de contar historias.</p>
+<div class="tagline">«Cada diseño tiene una historia.»</div>
+<div class="hero-actions"><a class="btn btn-main" href="#historia">Descubre nuestra historia ↓</a><a class="btn btn-ghost" href="#ecosistema">Explora nuestro ecosistema</a><div class="hero-media-actions"><button class="nav-media-btn" type="button" id="open-presentation">▶ Audiovisual</button><button class="nav-media-btn book" type="button" id="open-book">✦ Libro digital</button></div></div>
+</div>
+<div class="hero-art reveal delay1"><div class="portal"><div class="orbit"></div><div class="orbit two"></div><div class="portal-core"><img class="hero-brand-logo" src="dfpfantasy_logo_transparente.png" alt="Logo original de DFPfantasy"></div></div><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i></div>
+</section>
+<section class="section" id="historia"><div class="shell story">
+<div class="story-art reveal"><div class="story-symbol">✦</div></div>
+<div class="story-copy reveal delay1"><div class="kicker">Nuestra historia</div><h2>Todo comenzó con las ganas de crear.</h2>
+<p>Entre 2010 y 2012 comenzaron a tomar forma pequeños proyectos y páginas digitales experimentales, como <strong>DFP Dexter, DFP Music y DFP Video</strong>. Eran los primeros intentos de darle forma a las ideas y encontrarles un lugar.</p>
+<p>Con los años, esa creatividad se unió a la vida real: el trabajo diario en el reparto de bebidas gaseosas, el esfuerzo de superación como estudiante universitario y el apoyo incondicional de la familia, ese pilar que ayuda a corregir, mejorar y sostener cada paso.</p>
+<p>De una necesidad real nació nuestra primera gran solución: una aplicación personalizada, construida desde la experiencia cotidiana y no desde un escritorio distante. Así, <strong>DFPfantasy CorVe</strong> evolucionó de un nombre creativo a una corporación con propósito.</p>
+<div class="timeline"><div class="time-card reveal"><b>2010–2012</b><span>Las primeras ideas, proyectos y experiencias digitales.</span></div><div class="time-card reveal delay1"><b>La experiencia real</b><span>Trabajo, aprendizaje, superación y familia.</span></div><div class="time-card reveal delay2"><b>Un propósito</b><span>Ideas convertidas en soluciones útiles para las personas.</span></div></div>
+</div></div></section>
+<section class="section" id="identidad"><div class="shell"><div class="section-head reveal"><div class="kicker">Lo que nos mueve</div><h2>Una idea, una dirección y un propósito.</h2><p>Creemos en la creatividad que se convierte en algo útil y en el valor de construir con honestidad, dedicación y sentido humano.</p></div>
+<div class="pillars"><article class="pillar reveal"><div class="pillar-icon">◎</div><h3>Nuestra misión</h3><p>Transformar ideas y necesidades reales en soluciones digitales, creativas y personalizadas, hechas con responsabilidad, cercanía y diseño; facilitar la vida de las personas y demostrar que el ingenio venezolano puede crear herramientas de gran valor.</p></article>
+<article class="pillar reveal delay1"><div class="pillar-icon">✧</div><h3>Nuestra visión</h3><p>En cinco años, con la bendición de Dios y la Virgen, consolidarnos como una corporación rentable, respetada y sostenible en Venezuela y más allá, reconocida por crear productos digitales útiles, éticos y con alma propia.</p></article>
+<article class="pillar reveal delay2"><div class="pillar-icon">⌁</div><h3>Nuestro propósito</h3><p>Demostrar hoy que los sueños sí se pueden cumplir e inspirar mañana a seguir trabajando por lo que se quiere alcanzar. Cada proyecto, pantalla y trazo lleva un esfuerzo detrás.</p></article></div>
+</div></section>
+<section class="section" id="valores"><div class="shell"><div class="section-head reveal"><div class="kicker">Nuestros valores</div><h2>Principios que no negociamos.</h2><p>Son la base de cada idea, cada decisión y cada proyecto que lleva nuestra identidad.</p></div>
+<div class="values"><article class="value reveal"><div class="num">01 / CREAR</div><h3>Imaginación con responsabilidad</h3><p>Crear sin límites, pero con los pies en la tierra. La imaginación también necesita compromiso.</p></article>
+<article class="value reveal delay1"><div class="num">02 / RESPETAR</div><h3>Ética y respeto</h3><p>Cero invasión, cero abuso. Todo se construye de forma limpia, consciente y honesta.</p></article>
+<article class="value reveal delay2"><div class="num">03 / UNIR</div><h3>Unión y familia</h3><p>El amor, el respaldo mutuo y el trabajo en equipo son la fuerza que sostiene cada paso.</p></article>
+<article class="value reveal delay3"><div class="num">04 / SER</div><h3>Autenticidad</h3><p>No copiar fórmulas genéricas. Diseñar soluciones pensadas para personas y necesidades reales.</p></article></div>
+</div></section>
+<section class="section" id="ecosistema"><div class="shell"><div class="section-head reveal"><div class="kicker">Nuestro ecosistema</div><h2>Tres identidades. Una misma historia.</h2><p>Un espacio creativo y tecnológico donde cada proyecto tiene su lugar y un propósito que lo conecta con los demás.</p></div>
+<div class="ecosystem"><article class="eco reveal"><div class="eco-visual"><span>DFPfantasy CorVe</span></div><div class="eco-copy"><h3>La corporación</h3><p>La corporación matriz que respalda, organiza y protege todos los proyectos que forman parte de nuestro camino.</p></div></article>
+<article class="eco reveal delay1"><div class="eco-visual"><span>DFPfantasy</span></div><div class="eco-copy"><h3>El sello creativo</h3><p>Nuestra identidad visual, creativa y narrativa. El espacio donde las ideas encuentran una voz y una forma propia.</p></div></article>
+<article class="eco reveal delay2"><div class="eco-visual"><a class="eco-app-link" href="landing.html" aria-label="Visitar la página de inicio de Kolaboradorf VE"><span class="eco-app-wordmark">Kolaboradorf <b>VE</b></span></a></div><div class="eco-copy"><h3>La primera solución</h3><p>Nuestra primera aplicación estrella, creada desde la experiencia real del reparto para apoyar y dar control a quienes trabajan en esta actividad.</p></div></article></div>
+</div></section>
+
+<section class="section creative-lab" id="laboratorio"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Ideas en movimiento</div><h2>Un laboratorio donde la imaginación toma forma.</h2><p>Diseñamos cada experiencia desde cero: observamos, imaginamos, probamos y mejoramos hasta convertir una necesidad en algo claro, útil y memorable.</p></div>
+<div class="lab-grid">
+<article class="lab-feature lab-card reveal"><div class="lab-label">01 · Visión creativa</div><h3>No diseñamos por diseñar. Creamos con intención.</h3><p>Cada color, interacción y detalle debe tener una razón. La tecnología es el medio; las personas y sus necesidades son el centro.</p></article>
+<div class="lab-stack">
+<article class="lab-mini lab-card reveal delay1"><div class="lab-label">02 · Experiencia digital</div><h3>Claridad que se siente.</h3><p>Interfaces cercanas, visuales y fáciles de comprender.</p></article>
+<article class="lab-mini lab-card reveal delay2"><div class="lab-label">03 · Evolución constante</div><h3>Siempre hay una mejor versión.</h3><p>Escuchar, aprender y perfeccionar también forma parte de crear.</p></article>
+</div></div></div></section>
+<section class="section"><div class="shell heart-panel reveal">
+<div class="heart-orbit"><div class="heart-core">♡</div></div>
+<div class="heart-copy"><div class="kicker">El corazón detrás de cada idea</div><h2>Los grandes proyectos también nacen del amor y del esfuerzo.</h2>
+<p>Detrás de esta identidad hay horas de trabajo, aprendizajes, momentos de duda y muchas ganas de salir adelante. Hay familia, apoyo, fe y gratitud. Creemos que el talento crece cuando se acompaña de humildad, constancia y respeto por los demás.</p>
+<p class="heart-note">Con fe, con familia y con propósito: seguimos construyendo.</p></div>
+</div></section>
+
+<section class="closing"><div class="kicker">DFPfantasy CorVe · Venezuela</div><h2>Los sueños también se construyen, paso a paso.</h2><p>Cada proyecto representa una idea, un esfuerzo y la decisión de seguir avanzando. Lo que hoy imaginamos puede convertirse en una herramienta que mañana ayude a alguien.</p><div class="tagline">Cada diseño tiene una historia.</div><div class="hero-actions" style="justify-content:center"><a class="btn btn-main" href="index.html">Volver a Kolaboradorf VE ↗</a></div>
+<section class="section" id="galeria"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Galería de creaciones</div><h2>Ideas que ya comenzaron a tomar forma.</h2><p>Un primer vistazo a nuestro camino creativo. Esta galería crecerá a medida que cada proyecto esté listo para presentarse.</p></div>
+<div class="gallery-grid">
+<article class="gallery-card reveal"><div class="gallery-art"><span>KOLABORADORF VE</span></div><div class="gallery-status">Proyecto destacado · En evolución</div><h3>Kolaboradorf VE</h3><p>Aplicación creada desde la experiencia real del reparto para organizar información y apoyar la operatividad de sus colaboradores.</p></article>
+<article class="gallery-card future reveal delay1"><div class="gallery-art"><span>✧ DFP</span></div><div class="gallery-status">Próximamente</div><h3>Nuevas experiencias</h3><p>Espacio reservado para futuras creaciones digitales de la familia DFPfantasy.</p></article>
+<article class="gallery-card future reveal delay2"><div class="gallery-art"><span>∞</span></div><div class="gallery-status">En exploración</div><h3>Ideas por descubrir</h3><p>Conceptos, experimentos y prototipos que podrán convertirse en nuevos proyectos.</p></article>
+</div></div></section>
+
+<section class="section" id="universo"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Universo DFPfantasy</div><h2>Conoce cómo se conecta nuestro mundo.</h2><p>Selecciona cada esfera para descubrir el papel que cumple dentro de esta historia.</p></div>
+<div class="universe-layout reveal"><div class="universe-nodes">
+<button class="universe-node active" type="button" data-universe="corporacion"><strong>✦ DFPfantasy CorVe</strong><span>La estructura que impulsa y respalda.</span></button>
+<button class="universe-node" type="button" data-universe="sello"><strong>✧ DFPfantasy</strong><span>La identidad creativa y narrativa.</span></button>
+<button class="universe-node" type="button" data-universe="producto"><strong>◎ Kolaboradorf VE</strong><span>La primera aplicación estrella.</span></button>
+</div><div class="universe-detail" aria-live="polite"><div class="kicker">La corporación matriz</div><h3>DFPfantasy CorVe</h3><p>Es el hogar corporativo de esta visión: el espacio que organiza, acompaña y da dirección a los proyectos que forman parte del ecosistema.</p></div></div>
+</div></section>
+
+<section class="section" id="servicios"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Áreas de creación</div><h2>Lo que nos inspira a construir.</h2><p>Más que un catálogo de promesas, estas son las áreas creativas y tecnológicas que orientan nuestro trabajo.</p></div>
+<div class="pillars">
+<article class="pillar reveal"><div class="pillar-icon">⌘</div><h3>Soluciones digitales</h3><p>Herramientas y aplicaciones pensadas para responder a necesidades concretas.</p></article>
+<article class="pillar reveal delay1"><div class="pillar-icon">◈</div><h3>Diseño de experiencias</h3><p>Interfaces, identidad visual y recorridos digitales con intención y claridad.</p></article>
+<article class="pillar reveal delay2"><div class="pillar-icon">⌁</div><h3>Prototipos e innovación</h3><p>Exploración de ideas, pruebas y mejoras para dar forma a nuevas posibilidades.</p></article>
+</div><p class="service-note">Estas áreas describen nuestra orientación creativa y no constituyen una oferta comercial, disponibilidad de contratación ni servicios publicados.</p>
+</div></section>
+
+<section class="section" id="futuro"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Mirada hacia adelante</div><h2>El futuro también se diseña.</h2><p>Una ruta de aspiraciones, no una promesa de fechas: queremos crecer con bases firmes y sin perder nuestra esencia.</p></div>
+<div class="future-line">
+<article class="future-step reveal"><div class="horizon">PRÓXIMO HORIZONTE</div><h3>Consolidar lo esencial</h3><p>Fortalecer nuestros primeros productos, cuidar su calidad y escuchar a quienes los utilizan.</p></article>
+<article class="future-step reveal delay1"><div class="horizon">CRECIMIENTO</div><h3>Ampliar el universo</h3><p>Dar espacio a nuevas ideas, proyectos y experiencias digitales con identidad propia.</p></article>
+<article class="future-step reveal delay2"><div class="horizon">VISIÓN A LARGO PLAZO</div><h3>De Venezuela hacia nuevos caminos</h3><p>Construir una corporación sostenible, respetada y capaz de aportar valor más allá de nuestras fronteras.</p></article>
+</div></div></section>
+
+<section class="section" id="manifiesto"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Nuestro manifiesto</div><h2>Esto es lo que elegimos ser.</h2></div>
+<div class="manifesto reveal"><div class="kicker">Una declaración de principios</div>
+<blockquote>Creemos en las ideas que nacen de la vida real. En crear con imaginación y actuar con responsabilidad. En la tecnología que ayuda, no que invade. En el respeto, la familia, la humildad y la autenticidad. Creemos que el talento venezolano merece espacios para crecer. Y que cada sueño, por grande que parezca, puede avanzar <em>un paso a la vez.</em></blockquote>
+<div class="tagline">Cada diseño tiene una historia.</div></div>
+</div></section>
+
+<section class="section" id="contacto"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Hablemos de ideas</div><h2>Todo proyecto comienza con una conversación.</h2><p>Cuéntanos qué tienes en mente. Puedes preparar tu mensaje aquí y copiarlo para compartirlo por el canal de contacto oficial.</p></div>
+<div class="contact-layout reveal">
+<div class="contact-aside"><div class="pillar-icon">✉</div><h3>Una idea puede ser el comienzo.</h3><p>Nos interesa conocer necesidades reales, propuestas creativas y oportunidades para construir algo útil.</p><p>Estamos dando forma a nuestros canales oficiales de contacto. Por ahora, este espacio te permite preparar tu solicitud sin publicar direcciones ni datos de contacto no verificados.</p></div>
+<form class="contact-form" id="contact-form"><label for="contact-name">Tu nombre</label><input id="contact-name" name="name" autocomplete="name" required maxlength="90" placeholder="¿Cómo te llamas?"><label for="contact-topic">¿Sobre qué deseas conversar?</label><input id="contact-topic" name="topic" required maxlength="120" placeholder="Idea, proyecto o consulta"><label for="contact-message">Cuéntanos un poco más</label><textarea id="contact-message" name="message" required maxlength="1500" placeholder="Escribe aquí tu mensaje..."></textarea><button class="btn btn-main" type="submit">Preparar y copiar mensaje ↗</button><div class="form-status" id="contact-status" role="status" aria-live="polite"></div></form>
+</div></div></section>
+</section>
+
+
+<div class="book-overlay" id="book-overlay" role="dialog" aria-modal="true" aria-label="Libro digital DFPfantasy CorVe"><div class="book-modal"><div class="book-modal-head"><span>DFPFANTASY CORVE · LIBRO DIGITAL</span><button type="button" class="book-close" id="book-close" aria-label="Cerrar libro digital">×</button></div><div class="digital-book" aria-label="Libro digital interactivo">
+<div class="book-topline"><span>DFPfantasy CorVe</span><span>Edición digital · 2026</span></div>
+<article class="book-page" id="book-page" aria-live="polite"><div class="book-chapter">Prólogo</div><h3>Todo gran universo comienza con una idea.</h3><p>Esta es la historia de una identidad creativa que nació de la curiosidad, creció entre experiencias reales y encontró en la tecnología una forma de convertir necesidades en soluciones.</p><div class="book-ornament">✦</div></article>
+<div class="book-controls"><small id="book-counter">Página 1 de 7</small><div><button type="button" id="book-prev" disabled>← Anterior</button> <button class="primary" type="button" id="book-next">Siguiente →</button></div></div>
+</div></div></div>
+<section class="section" id="museo"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Museo digital</div><h2>Cada creación tiene algo que contar.</h2><p>Explora el proyecto que ya forma parte de nuestro camino y descubre cómo se organiza el espacio para futuras ideas, sin anunciar proyectos que todavía no existen.</p></div>
+<div class="museum-grid">
+<article class="museum-card reveal"><div class="museum-art"><span>KOLABORADORF VE</span></div><div class="museum-body"><div class="kicker">Proyecto destacado</div><h3>Una solución nacida de la experiencia real.</h3><p>Una aplicación enfocada en apoyar la organización y operatividad del trabajo de reparto.</p><button class="museum-more" type="button" aria-expanded="false">Ver historia del proyecto +</button><div class="museum-detail">Kolaboradorf VE es la primera aplicación estrella del ecosistema DFPfantasy CorVe. Su punto de partida fue una necesidad cotidiana: convertir la experiencia del trabajo real en una herramienta digital útil. Su desarrollo prioriza la claridad, la continuidad operativa y la mejora progresiva.</div></div></article>
+<article class="museum-card reveal delay1"><div class="museum-art"><span>✧ CONCEPTOS</span></div><div class="museum-body"><div class="kicker">Espacio reservado</div><h3>Próximas experiencias.</h3><p>Un lugar para presentar nuevas creaciones cuando tengan forma y estén listas para compartirse.</p><button class="museum-more" type="button" aria-expanded="false">Ver propósito +</button><div class="museum-detail">Este espacio está reservado para proyectos futuros. No representa un producto disponible ni una fecha de lanzamiento: es una ventana preparada para mostrar novedades reales cuando corresponda.</div></div></article>
+<article class="museum-card reveal delay2"><div class="museum-art"><span>∞ EXPLORACIÓN</span></div><div class="museum-body"><div class="kicker">Ideas en desarrollo</div><h3>Del concepto al prototipo.</h3><p>Un espacio para compartir procesos creativos, pruebas y aprendizajes.</p><button class="museum-more" type="button" aria-expanded="false">Ver propósito +</button><div class="museum-detail">Aquí podrán mostrarse conceptos y prototipos cuando existan y se autorice su publicación. La intención es contar el proceso con transparencia, sin presentar exploraciones como productos terminados.</div></div></article>
+</div></div></section>
+<section class="section" id="ruta"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Ruta de evolución</div><h2>Una historia que sigue avanzando.</h2><p>Selecciona cada etapa para conocer el sentido de nuestro recorrido creativo.</p></div>
+<div class="route-panel reveal"><div class="route-track">
+<button class="route-stop active" type="button" data-route="inicio"><b>01 · ORIGEN</b><strong>Primeras ideas</strong><span>Exploración digital y creatividad.</span></button>
+<button class="route-stop" type="button" data-route="experiencia"><b>02 · EXPERIENCIA</b><strong>Necesidades reales</strong><span>Trabajo, aprendizaje y observación.</span></button>
+<button class="route-stop" type="button" data-route="proposito"><b>03 · PROPÓSITO</b><strong>Crear soluciones</strong><span>Una visión que continúa creciendo.</span></button>
+</div><div class="route-explain" id="route-explain" aria-live="polite">Todo comenzó con pequeños proyectos y la curiosidad de experimentar con ideas digitales. Aquellas primeras experiencias fueron la semilla de una identidad creativa.</div></div>
+</div></section>
+<section class="section" id="simulador"><div class="shell">
+<div class="section-head reveal"><div class="kicker">Laboratorio de ideas</div><h2>Imagina una solución y dale un primer rumbo.</h2><p>Este pequeño simulador es demostrativo: combina tus elecciones y propone un punto de partida creativo.</p></div>
+<div class="idea-lab reveal"><div class="idea-controls">
+<label for="idea-need">¿Qué quieres mejorar?</label><select id="idea-need"><option value="organizar">Organizar un proceso</option><option value="comunicar">Comunicar una idea</option><option value="simplificar">Simplificar una tarea</option><option value="conectar">Conectar personas</option></select>
+<label for="idea-format">¿Qué formato imaginas?</label><select id="idea-format"><option value="app">Una aplicación digital</option><option value="web">Una experiencia web</option><option value="visual">Una experiencia visual</option><option value="prototype">Un prototipo interactivo</option></select>
+<label for="idea-style">¿Qué sensación debería transmitir?</label><select id="idea-style"><option value="clear">Claridad y confianza</option><option value="magic">Magia e imaginación</option><option value="tech">Tecnología y dinamismo</option><option value="elegant">Elegancia y exclusividad</option></select>
+<button class="btn btn-main" id="idea-generate" type="button">Crear mi punto de partida ✦</button>
+</div><div class="idea-result" aria-live="polite"><div class="kicker">Tu concepto inicial</div><h3 id="idea-title">Toda gran idea comienza con una pregunta.</h3><p id="idea-copy">Selecciona tus preferencias y pulsa el botón para generar una orientación creativa inicial.</p><div class="idea-disclaimer">La propuesta es una inspiración automática, no un diseño final, presupuesto, compromiso comercial ni confirmación de desarrollo.</div></div></div>
+</div></section>
+<section class="section"><div class="shell">
+<div class="inspiration-card reveal"><div class="kicker">Un instante de inspiración</div><div class="inspiration-quote" id="inspiration-quote">«Las ideas más valiosas nacen cuando observamos con atención lo que otros necesitan.»</div><button class="btn btn-ghost" type="button" id="inspiration-next">Otra inspiración ✧</button></div>
+</div></section>
+
+</main>
+<footer><div class="shell foot"><div><strong>DFPfantasy CorVe</strong><div>Una identidad nacida en Venezuela.</div></div><div>Creatividad · Tecnología · Imaginación con propósito</div><div>© 2026 DFPfantasy CorVe. Todos los derechos reservados.</div></div></footer>
+
+<div class="av-overlay" id="av-overlay" role="dialog" aria-modal="true" aria-label="Presentación audiovisual DFPfantasy">
+<div class="av-stage"><div class="av-top"><span>DFPFANTASY CORVE · PRESENTACIÓN</span><button class="av-close" id="av-close" type="button" aria-label="Cerrar presentación">×</button></div>
+<div class="av-content" id="av-content"><div class="av-kicker">UNA IDENTIDAD NACIDA EN VENEZUELA</div><h2>Cada diseño tiene una historia.</h2><p>Bienvenido a DFPfantasy CorVe: un universo donde la imaginación se encuentra con las necesidades reales y las ideas descubren su propósito.</p></div>
+<div class="av-controls"><div style="flex:1;min-width:170px"><small id="av-counter">Lámina 1 de 6</small><div class="av-progress"><span id="av-progress-fill"></span></div><small id="av-audio-status">Voz neutra del dispositivo · Lista para reproducir</small></div><div class="av-buttons"><button id="av-prev" type="button" disabled>← Anterior</button><button id="av-play" class="primary" type="button">Reproducir presentación</button><button id="av-next" type="button">Siguiente →</button><button id="av-sound" type="button">♫ Ambiente: OFF</button></div></div>
+</div></div>
+<script>
+(function(){var items=document.querySelectorAll('.reveal');if(!('IntersectionObserver'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){items.forEach(function(x){x.classList.add('visible')});return}var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -35px 0px'});items.forEach(function(x){if(!x.classList.contains('visible'))io.observe(x)})})();
+(function(){if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;document.querySelectorAll('.lab-card').forEach(function(card){card.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(900px) rotateY('+(x*4)+'deg) rotateX('+(-y*4)+'deg) translateY(-3px)'}) ;card.addEventListener('pointerleave',function(){card.style.transform=''})})})();
+
+(function(){
+ var screen=document.getElementById('welcome-screen');
+ function dismiss(){if(screen)screen.classList.add('dismissed');try{sessionStorage.setItem('dfpfantasy-welcome-seen','1')}catch(e){}}
+ try{if(sessionStorage.getItem('dfpfantasy-welcome-seen')==='1')dismiss()}catch(e){}
+ document.getElementById('welcome-enter').addEventListener('click',dismiss);
+ document.getElementById('welcome-skip').addEventListener('click',dismiss);
+})();
+(function(){
+ var glow=document.querySelector('.cursor-glow');
+ if(glow && window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+  window.addEventListener('pointermove',function(e){glow.style.left=e.clientX+'px';glow.style.top=e.clientY+'px'},{passive:true});
+ }
+})();
+(function(){
+ var data={
+  corporacion:{label:'La corporación matriz',title:'DFPfantasy CorVe',body:'Es el hogar corporativo de esta visión: el espacio que organiza, acompaña y da dirección a los proyectos que forman parte del ecosistema.'},
+  sello:{label:'La identidad creativa',title:'DFPfantasy',body:'Es nuestro sello visual, creativo y narrativo. La forma de dar personalidad a las ideas y contar la historia que hay detrás de cada experiencia.'},
+  producto:{label:'La primera aplicación estrella',title:'Kolaboradorf VE',body:'Es la primera solución digital destacada del ecosistema, concebida desde la experiencia cotidiana del reparto para apoyar la organización y la operatividad.'}
+ };
+ var nodes=document.querySelectorAll('[data-universe]'),detail=document.querySelector('.universe-detail');
+ nodes.forEach(function(node){node.addEventListener('click',function(){
+  nodes.forEach(function(n){n.classList.remove('active')});node.classList.add('active');
+  var d=data[node.getAttribute('data-universe')];detail.innerHTML='<div class="kicker">'+d.label+'</div><h3>'+d.title+'</h3><p>'+d.body+'</p>';
+ })});
+})();
+(function(){
+ var form=document.getElementById('contact-form'),status=document.getElementById('contact-status');
+ if(!form)return;
+ form.addEventListener('submit',function(e){
+  e.preventDefault();
+  var name=document.getElementById('contact-name').value.trim(),topic=document.getElementById('contact-topic').value.trim(),message=document.getElementById('contact-message').value.trim();
+  if(!name||!topic||!message){status.textContent='Completa los tres campos para preparar tu mensaje.';return}
+  var payload='Mensaje para DFPfantasy CorVe\nNombre: '+name+'\nTema: '+topic+'\n\n'+message;
+  var fallback=function(){var temp=document.createElement('textarea');temp.value=payload;temp.style.position='fixed';temp.style.opacity='0';document.body.appendChild(temp);temp.select();try{document.execCommand('copy');status.textContent='Mensaje preparado. Si no se copió automáticamente, selecciona y copia el texto del formulario.'}catch(err){status.textContent='No fue posible copiar automáticamente. Puedes seleccionar tu mensaje y copiarlo manualmente.'}document.body.removeChild(temp)};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(payload).then(function(){status.textContent='¡Mensaje copiado! Ya puedes pegarlo en el canal oficial de contacto cuando esté disponible.'}).catch(fallback)}else{fallback()}
+ });
+})();
+
+
+(function(){
+ document.querySelectorAll('.museum-more').forEach(function(button){
+  button.addEventListener('click',function(){
+   var card=button.closest('.museum-card'),opened=card.classList.toggle('open');
+   button.textContent=opened?'Cerrar detalle −':'Ver historia del proyecto +';
+   button.setAttribute('aria-expanded',opened?'true':'false');
+  });
+ });
+})();
+(function(){
+ var data={
+  inicio:'Todo comenzó con pequeños proyectos y la curiosidad de experimentar con ideas digitales. Aquellas primeras experiencias fueron la semilla de una identidad creativa.',
+  experiencia:'La creatividad se encontró con la vida cotidiana: el trabajo, los estudios, la familia y la observación de necesidades concretas. La experiencia real se convirtió en una fuente de ideas.',
+  proposito:'Con Kolaboradorf VE, una necesidad real tomó forma como solución digital. El camino continúa con la intención de crear herramientas útiles, éticas y hechas con propósito.'
+ };
+ document.querySelectorAll('[data-route]').forEach(function(button){
+  button.addEventListener('click',function(){
+   document.querySelectorAll('[data-route]').forEach(function(b){b.classList.remove('active')});
+   button.classList.add('active');
+   document.getElementById('route-explain').textContent=data[button.getAttribute('data-route')];
+  });
+ });
+})();
+(function(){
+ var need=document.getElementById('idea-need'),format=document.getElementById('idea-format'),style=document.getElementById('idea-style'),btn=document.getElementById('idea-generate');
+ if(!btn)return;
+ var needs={organizar:'ordenar pasos, reducir confusiones y mostrar el avance de forma sencilla',comunicar:'transmitir el mensaje con claridad y facilitar que las personas encuentren la información',simplificar:'quitar pasos innecesarios y convertir una tarea compleja en una experiencia más simple',conectar:'facilitar el intercambio, la colaboración y el acceso a información compartida'};
+ var formats={app:'una aplicación digital',web:'una experiencia web',visual:'una experiencia visual',prototype:'un prototipo interactivo'};
+ var styles={clear:'claridad y confianza',magic:'magia e imaginación',tech:'tecnología y dinamismo',elegant:'elegancia y exclusividad'};
+ btn.addEventListener('click',function(){
+  document.getElementById('idea-title').textContent='Una idea con dirección ✦';
+  document.getElementById('idea-copy').textContent='Punto de partida: crear '+formats[format.value]+' que ayude a '+needs[need.value]+', con una identidad que transmita '+styles[style.value]+'. Primer paso recomendado: describir a quién ayudará, qué dificultad resolverá y cómo sabremos que funciona.';
+ });
+})();
+(function(){
+ var quotes=[
+ '«Las ideas más valiosas nacen cuando observamos con atención lo que otros necesitan.»',
+ '«La imaginación abre caminos; la responsabilidad nos ayuda a construirlos.»',
+ '«Una gran solución no tiene que empezar siendo grande: tiene que empezar teniendo sentido.»',
+ '«Crear también es escuchar, aprender y atreverse a mejorar.»',
+ '«Cada paso constante puede acercar un sueño a la realidad.»'
+ ];
+ var index=0,quote=document.getElementById('inspiration-quote'),button=document.getElementById('inspiration-next');
+ if(button)button.addEventListener('click',function(){index=(index+1)%quotes.length;quote.textContent=quotes[index]});
+})();
+
+
+
+/* Efectos cinematográficos: partículas, profundidad y entrada por escenas */
+(function(){
+ var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(!reduce){
+  var field=document.createElement('div');field.className='dfp-particle-field';field.setAttribute('aria-hidden','true');document.body.prepend(field);
+  for(var i=0;i<42;i++){
+   var p=document.createElement('i');p.className='dfp-particle'+(i%4===0?' gold':'');
+   p.style.left=(2+Math.random()*96)+'%';
+   p.style.setProperty('--dur',(11+Math.random()*17)+'s');
+   p.style.setProperty('--delay',(-Math.random()*24)+'s');
+   p.style.setProperty('--dx',(-75+Math.random()*150)+'px');
+   p.style.opacity='.8';field.appendChild(p);
+  }
+  if('IntersectionObserver'in window){
+   var observer=new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){if(entry.isIntersecting){entry.target.classList.add('dfp-cinema-in');observer.unobserve(entry.target)}});
+   },{threshold:.13,rootMargin:'0px 0px -45px 0px'});
+   document.querySelectorAll('.section .shell,.closing,.inspiration-card,.creative-lab').forEach(function(el){observer.observe(el)});
+  }
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches){
+   document.querySelectorAll('.gallery-card,.museum-card,.value,.eco,.pillar,.lab-feature,.lab-mini,.route-stop').forEach(function(card){
+    card.addEventListener('pointermove',function(e){
+     var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+     card.style.transform='perspective(1000px) rotateY('+(x*3.5)+'deg) rotateX('+(-y*3.5)+'deg) translateY(-4px)';
+    });
+    card.addEventListener('pointerleave',function(){card.style.transform=''});
+   });
+  }
+ }
+ var quote=document.getElementById('inspiration-quote'),next=document.getElementById('inspiration-next');
+ if(quote&&next)next.addEventListener('click',function(){quote.classList.add('dfp-quote-out');window.setTimeout(function(){quote.classList.remove('dfp-quote-out')},260)});
+})();
+
+
+
+/* Presentación audiovisual original y libro digital interactivo */
+(function(){
+ var scenes=[
+  {k:'UNA IDENTIDAD NACIDA EN VENEZUELA',t:'Cada diseño tiene una historia.',p:'Bienvenido a DFPfantasy CorVe: un universo donde la imaginación se encuentra con las necesidades reales y las ideas descubren su propósito.'},
+  {k:'EL ORIGEN · 2010–2012',t:'Primero fue la curiosidad.',p:'Entre 2010 y 2012 comenzaron a tomar forma proyectos experimentales como DFP Dexter, DFP Music y DFP Video. Eran pequeñas exploraciones que alimentaban una misma pasión: crear.'},
+  {k:'LA VIDA REAL COMO INSPIRACIÓN',t:'Las mejores ideas nacen de observar.',p:'El trabajo cotidiano, los estudios, el aprendizaje y la familia formaron parte de un camino donde la experiencia real empezó a revelar necesidades que podían transformarse en oportunidades.'},
+  {k:'EL PRIMER GRAN PASO',t:'Una necesidad se convirtió en solución.',p:'Kolaboradorf VE nació de una experiencia concreta: crear una herramienta digital propia para apoyar la organización y la operatividad del trabajo de reparto.'},
+  {k:'NUESTRA ESENCIA',t:'Tecnología con responsabilidad.',p:'Creemos en la imaginación acompañada de ética, respeto, humildad y constancia. La tecnología debe ayudar, acercar y resolver; nunca invadir ni perder de vista a las personas.'},
+  {k:'GRACIAS POR ACOMPAÑARNOS',t:'Esto no termina aquí. Apenas comienza.',p:'Gracias por recorrer esta historia y acercarte a nuestra esencia. DFPfantasy CorVe seguirá avanzando con imaginación, responsabilidad y propósito, convirtiendo necesidades reales en nuevas posibilidades. Porque detrás de cada idea hay esfuerzo, detrás de cada creación hay una historia y lo mejor todavía está por escribirse. Cada diseño tiene una historia.'}
+ ];
+ var overlay=document.getElementById('av-overlay'),content=document.getElementById('av-content'),counter=document.getElementById('av-counter'),fill=document.getElementById('av-progress-fill'),prev=document.getElementById('av-prev'),next=document.getElementById('av-next'),play=document.getElementById('av-play'),voice=document.getElementById('av-voice'),sound=document.getElementById('av-sound'),status=document.getElementById('av-audio-status');
+ if(!overlay)return;
+ var index=0,playing=false,audioCtx=null,oscillators=[],gain=null,speechSupported=('speechSynthesis'in window)&&('SpeechSynthesisUtterance'in window);
+ function render(){var d=scenes[index],last=index===scenes.length-1;content.innerHTML=(last?'<div class="av-finale-mark" aria-hidden="true">✦</div>':'')+'<div class="av-kicker">'+d.k+'</div><h2>'+d.t+'</h2><p>'+d.p+'</p>'+(last?'<div class="av-finale-signature">DFPFANTASY CORVE <span>·</span> CADA DISEÑO TIENE UNA HISTORIA</div>':'');if(last)content.classList.add('is-finale');else content.classList.remove('is-finale');counter.textContent='Lámina '+(index+1)+' de '+scenes.length;fill.style.width=((index+1)/scenes.length*100)+'%';prev.disabled=index===0;next.textContent=last?'Volver al inicio ↺':'Siguiente →';}
+ function speakCurrent(){if(!playing)return;if(!speechSupported){status.textContent='Este navegador no ofrece voz del dispositivo. La presentación continuará visualmente.';fallbackAdvance();return}window.speechSynthesis.cancel();var d=scenes[index],u=new SpeechSynthesisUtterance(d.t+'. '+d.p);u.lang='es-ES';u.rate=.96;u.pitch=1;u.volume=1;u.onstart=function(){status.textContent='Narrando lámina '+(index+1)+' · Voz en español del dispositivo'};u.onend=function(){if(!playing)return;if(index<scenes.length-1){index++;render();speakCurrent()}else{playing=false;play.textContent='Reproducir desde el inicio';status.textContent='Gracias por acompañarnos · La historia continúa'}};u.onerror=function(){if(playing){status.textContent='La voz del dispositivo no pudo continuar.';playing=false;play.textContent='Reintentar reproducción'}};window.speechSynthesis.speak(u);}
+ function fallbackAdvance(){window.setTimeout(function(){if(!playing)return;if(index<scenes.length-1){index++;render();fallbackAdvance()}else{playing=false;play.textContent='Reproducir desde el inicio'}},6500)}
+ function stop(){playing=false;if(speechSupported)window.speechSynthesis.cancel();play.textContent='Continuar presentación'}
+ function go(n){if(speechSupported)window.speechSynthesis.cancel();index=Math.max(0,Math.min(scenes.length-1,n));render();if(playing)speakCurrent()}
+ function start(){if(!speechSupported){playing=true;play.textContent='Pausar';status.textContent='Voz no disponible; reproducción visual activada.';fallbackAdvance();return}if(index===scenes.length-1)index=0;playing=true;play.textContent='Pausar';render();speakCurrent()}
+ function close(){stop();overlay.classList.remove('open');stopSound()}
+ document.getElementById('open-presentation').addEventListener('click',function(){overlay.classList.add('open');index=0;render();status.textContent='Voz neutra del dispositivo · Pulsa Reproducir presentación';play.textContent='Reproducir presentación';play.focus()});
+ document.getElementById('av-close').addEventListener('click',close);
+ overlay.addEventListener('click',function(e){if(e.target===overlay)close()});
+ document.addEventListener('keydown',function(e){if(!overlay.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(index+1);if(e.key==='ArrowLeft')go(index-1)});
+ prev.addEventListener('click',function(){go(index-1)});next.addEventListener('click',function(){if(index===scenes.length-1){stop();index=0;render();status.textContent='Una nueva oportunidad para volver a vivir la historia'}else go(index+1)});
+ play.addEventListener('click',function(){if(playing)stop();else start()});
+ function stopSound(){if(audioCtx){try{oscillators.forEach(function(o){o.stop()})}catch(e){}oscillators=[];audioCtx.close();audioCtx=null;gain=null}sound.textContent='♫ Ambiente: OFF'}
+ function startSound(){var AC=window.AudioContext||window.webkitAudioContext;if(!AC){status.textContent='El audio ambiental no está disponible en este navegador.';return}audioCtx=new AC();gain=audioCtx.createGain();gain.gain.value=.025;gain.connect(audioCtx.destination);[110,164.81,220].forEach(function(freq,i){var o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=i===1?'sine':'triangle';o.frequency.value=freq;g.gain.value=i===0?.45:.18;o.connect(g);g.connect(gain);o.start();oscillators.push(o)});sound.textContent='♫ Ambiente: ON';status.textContent='Ambiente sonoro original activado'}
+ sound.addEventListener('click',function(){if(audioCtx)stopSound();else startSound()});
+ render();
+})();
+(function(){
+ var pages=[
+  {k:'PRÓLOGO',t:'Todo gran universo comienza con una idea.',p:'Esta es la historia de una identidad creativa que nació de la curiosidad, creció entre experiencias reales y encontró en la tecnología una forma de convertir necesidades en soluciones.'},
+  {k:'CAPÍTULO I · LOS PRIMEROS PASOS',t:'La imaginación encontró sus primeras formas.',p:'Entre 2010 y 2012 surgieron pequeñas experiencias experimentales: DFP Dexter, DFP Music y DFP Video. No eran el destino final, sino los primeros pasos de una inquietud que seguía creciendo.'},
+  {k:'CAPÍTULO II · APRENDER DE LA VIDA',t:'La experiencia también enseña a crear.',p:'El trabajo diario, los estudios, la superación personal y el apoyo familiar acompañaron el desarrollo de esta visión. Las necesidades observadas en la vida real se convirtieron en inspiración para imaginar soluciones.'},
+  {k:'CAPÍTULO III · UNA SOLUCIÓN CON PROPÓSITO',t:'Kolaboradorf VE: del trabajo real a lo digital.',p:'La primera gran solución del ecosistema nació de una necesidad concreta. Kolaboradorf VE representa el esfuerzo por transformar la experiencia cotidiana en una herramienta digital útil, pensada desde la realidad de quienes realizan el trabajo.'},
+  {k:'CAPÍTULO IV · LO QUE NOS DEFINE',t:'Crear con imaginación y actuar con responsabilidad.',p:'Nuestra esencia reúne imaginación responsable, ética, respeto, familia, unidad y autenticidad. Creemos en una tecnología que acompaña a las personas, protege su confianza y aporta valor sin perder la humildad.'},
+  {k:'CAPÍTULO V · MISIÓN Y VISIÓN',t:'Construir hoy con la mirada puesta en mañana.',p:'Nuestra misión es convertir necesidades reales en soluciones digitales, creativas y personalizadas. Nuestra visión es crecer como una corporación sostenible y respetada, capaz de aportar desde Venezuela hacia nuevos caminos.'},
+  {k:'EPÍLOGO · LA HISTORIA CONTINÚA',t:'Cada diseño tiene una historia.',p:'DFPfantasy CorVe no es una historia terminada. Es una invitación a seguir aprendiendo, creando y avanzando paso a paso, con propósito, responsabilidad y fe en lo que todavía podemos construir.'}
+ ];
+ var page=document.getElementById('book-page'),counter=document.getElementById('book-counter'),back=document.getElementById('book-prev'),forward=document.getElementById('book-next'),bookOverlay=document.getElementById('book-overlay');if(!page)return;var i=0;document.getElementById('open-book').addEventListener('click',function(){bookOverlay.classList.add('open');document.getElementById('book-next').focus()});document.getElementById('book-close').addEventListener('click',function(){bookOverlay.classList.remove('open')});bookOverlay.addEventListener('click',function(e){if(e.target===bookOverlay)bookOverlay.classList.remove('open')});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&bookOverlay.classList.contains('open'))bookOverlay.classList.remove('open')});
+ function show(){var d=pages[i];page.innerHTML='<div class="book-chapter">'+d.k+'</div><h3>'+d.t+'</h3><p>'+d.p+'</p><div class="book-ornament">✦</div>';page.style.animation='none';void page.offsetWidth;page.style.animation='';counter.textContent='Página '+(i+1)+' de '+pages.length;back.disabled=i===0;forward.disabled=i===pages.length-1}
+ back.addEventListener('click',function(){if(i>0){i--;show()}});forward.addEventListener('click',function(){if(i<pages.length-1){i++;show()}});
+ show();
+})();
+
+
+/* Control accesible del menú adaptable */
+(function(){
+ var nav=document.querySelector('header .nav'),toggle=document.querySelector('.menu-toggle'),menu=document.getElementById('main-nav');
+ if(!nav||!toggle||!menu)return;
+ function closeMenu(){nav.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menú')}
+ toggle.addEventListener('click',function(){
+  var open=toggle.getAttribute('aria-expanded')!=='true';
+  nav.classList.toggle('menu-open',open);toggle.setAttribute('aria-expanded',open?'true':'false');toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+ });
+ menu.querySelectorAll('a').forEach(function(link){link.addEventListener('click',closeMenu)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
+ window.addEventListener('resize',function(){if(window.innerWidth>1050)closeMenu()});
+})();
+
+</script>
+</body></html>
