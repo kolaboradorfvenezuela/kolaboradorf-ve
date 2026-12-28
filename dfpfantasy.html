@@ -413,6 +413,72 @@ main,header,footer{position:relative;z-index:1}
 @media(max-width:700px){.nav{align-items:flex-start}.navlinks{display:none}.av-content.is-finale{padding:18px 0}.av-content.is-finale .av-finale-mark{width:72px;height:72px;font-size:36px}.av-finale-signature{font-size:8px;letter-spacing:1.5px;line-height:1.8}}
 @media(prefers-reduced-motion:reduce){.reveal{filter:none;transform:none}.av-content.is-finale .av-finale-mark{animation:none}}
 
+
+
+/* Diseño verdaderamente adaptable y navegación hamburguesa */
+.menu-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:44px;height:44px;padding:10px;border:1px solid rgba(145,218,255,.38);border-radius:12px;background:linear-gradient(145deg,#153d60,#0a1b30);cursor:pointer;box-shadow:0 8px 24px #0004}
+.menu-toggle span{display:block;width:19px;height:2px;border-radius:3px;background:#dff6ff;transition:transform .25s ease,opacity .2s ease}
+.menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.navlinks a:focus-visible,.menu-toggle:focus-visible{outline:2px solid var(--ice);outline-offset:4px;border-radius:6px}
+@media(max-width:1050px){
+  header{z-index:100}
+  .nav{position:relative;display:flex;min-height:76px;height:auto;padding:10px 0;align-items:center;justify-content:space-between;gap:14px}
+  .nav>.brand{flex:1;min-width:0}
+  .nav>.menu-toggle{display:flex;flex:0 0 44px;order:3}
+  .nav>.nav-cta{display:none}
+  .nav>.navlinks{display:none;position:absolute;top:calc(100% + 1px);left:0;right:0;z-index:120;grid-column:auto;grid-row:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;flex-wrap:nowrap;gap:0;max-height:calc(100vh - 90px);overflow-y:auto;padding:10px;border:1px solid rgba(145,218,255,.25);border-radius:0 0 18px 18px;background:rgba(5,17,32,.97);backdrop-filter:blur(22px);box-shadow:0 24px 45px #0009;font-size:14px}
+  .nav.menu-open>.navlinks{display:flex}
+  .nav>.navlinks a{display:block;width:100%;padding:13px 12px;border-bottom:1px solid rgba(180,216,245,.09);white-space:normal}
+  .nav>.navlinks a:last-child{border-bottom:0}
+  .nav>.navlinks a:after{display:none}
+}
+@media(max-width:700px){
+  .shell{width:min(100% - 32px,620px)}
+  .brand-logo{width:clamp(78px,22vw,100px)}
+  .brand-logo-wrap small{font-size:8px;letter-spacing:1.5px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:18px;padding:56px 0 42px}
+  .hero h1{font-size:clamp(39px,10vw,58px);letter-spacing:-2px;overflow-wrap:anywhere}
+  .hero p{font-size:15px;line-height:1.75}
+  .hero-art{height:clamp(260px,75vw,360px);min-width:0}
+  .portal{width:min(72vw,285px)}
+  .hero-brand-logo{width:clamp(145px,43vw,205px)}
+  .section{padding:68px 0}
+  .section-head{padding:0 4px}
+  .section h2{font-size:clamp(29px,7.8vw,42px);letter-spacing:-1.2px}
+  .story,.lab-grid,.heart-panel{grid-template-columns:minmax(0,1fr)}
+  .pillars,.ecosystem{grid-template-columns:minmax(0,1fr)}
+  .values{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .timeline{grid-template-columns:minmax(0,1fr)}
+  .gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery-card{min-width:0}
+  .hero-actions,.hero-media-actions{width:100%}
+  .hero-actions .btn,.hero-media-actions .nav-media-btn{flex:1 1 100%;min-width:0}
+  .closing{padding:68px 16px}
+  .foot{justify-content:center;text-align:center}
+}
+@media(max-width:420px){
+  .values,.gallery-grid{grid-template-columns:minmax(0,1fr)}
+  .value{min-height:0}
+  .hero h1{font-size:clamp(36px,10.5vw,46px)}
+  .hero-art{height:255px}
+  .portal{width:235px}
+  .story-art{min-height:250px}
+  .lab-feature{padding:24px;min-height:300px}
+  .heart-panel{padding:20px}
+  .av-controls,.book-controls{gap:8px}
+  .av-controls button,.book-controls button{min-width:0}
+}
+@media(min-width:1051px){
+  .nav{display:flex;min-height:82px;height:auto;align-items:center;gap:20px;padding:12px 0}
+  .nav>.brand{flex:0 0 auto}
+  .nav>.navlinks{display:flex;flex:1;min-width:0;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 13px;font-size:11px}
+  .nav>.nav-cta{display:inline-flex;flex:0 0 auto}
+  .menu-toggle{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){.menu-toggle span{transition:none}}
+
 </style>
 </head>
 <body>
@@ -421,7 +487,8 @@ main,header,footer{position:relative;z-index:1}
 <div class="welcome-inner"><div class="welcome-seal">✦</div><div class="kicker">DFPfantasy CorVe presenta</div><h2 id="welcome-title">Bienvenido a un mundo donde las ideas encuentran su propósito.</h2><p>Una historia de imaginación, tecnología, esfuerzo y sueños construidos paso a paso.</p><div class="welcome-actions"><button class="btn btn-main" id="welcome-enter" type="button">Entrar a DFPfantasy ✦</button><button class="welcome-skip" id="welcome-skip" type="button">Ir directamente al contenido</button></div></div></div>
 <header><div class="shell nav">
 <a class="brand" href="index.html" aria-label="Volver a Kolaboradorf VE"><span class="brand-logo-wrap"><img class="brand-logo" src="dfpfantasy_logo_transparente.png" alt="Logo original de DFPfantasy"><small>CorVe · Venezuela</small></span></a>
-<nav class="navlinks" aria-label="Navegación"><a href="#historia">Nuestra historia</a><a href="#identidad">Identidad</a><a href="#valores">Valores</a><a href="#ecosistema">Ecosistema</a><a href="#galeria">Creaciones</a><a href="#universo">Universo</a><a href="#museo">Museo</a><a href="#ruta">Ruta</a><a href="#manifiesto">Manifiesto</a><a href="#contacto">Contacto</a></nav>
+<button class="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="main-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+<nav class="navlinks" id="main-nav" aria-label="Navegación"><a href="#historia">Nuestra historia</a><a href="#identidad">Identidad</a><a href="#valores">Valores</a><a href="#ecosistema">Ecosistema</a><a href="#galeria">Creaciones</a><a href="#universo">Universo</a><a href="#museo">Museo</a><a href="#ruta">Ruta</a><a href="#manifiesto">Manifiesto</a><a href="#contacto">Contacto</a></nav>
 
 <a class="nav-cta" href="index.html">Volver a Kolaboradorf VE ↗</a>
 </div></header>
@@ -738,6 +805,21 @@ main,header,footer{position:relative;z-index:1}
  function show(){var d=pages[i];page.innerHTML='<div class="book-chapter">'+d.k+'</div><h3>'+d.t+'</h3><p>'+d.p+'</p><div class="book-ornament">✦</div>';page.style.animation='none';void page.offsetWidth;page.style.animation='';counter.textContent='Página '+(i+1)+' de '+pages.length;back.disabled=i===0;forward.disabled=i===pages.length-1}
  back.addEventListener('click',function(){if(i>0){i--;show()}});forward.addEventListener('click',function(){if(i<pages.length-1){i++;show()}});
  show();
+})();
+
+
+/* Control accesible del menú adaptable */
+(function(){
+ var nav=document.querySelector('header .nav'),toggle=document.querySelector('.menu-toggle'),menu=document.getElementById('main-nav');
+ if(!nav||!toggle||!menu)return;
+ function closeMenu(){nav.classList.remove('menu-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','Abrir menú')}
+ toggle.addEventListener('click',function(){
+  var open=toggle.getAttribute('aria-expanded')!=='true';
+  nav.classList.toggle('menu-open',open);toggle.setAttribute('aria-expanded',open?'true':'false');toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+ });
+ menu.querySelectorAll('a').forEach(function(link){link.addEventListener('click',closeMenu)});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()});
+ window.addEventListener('resize',function(){if(window.innerWidth>1050)closeMenu()});
 })();
 
 </script>
