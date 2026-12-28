@@ -2308,6 +2308,30 @@ button.kv-tap{animation:kvTap .34s ease}
                 }
 
 
+                // Notificación administrativa: se envía solo después de guardar correctamente la solicitud pendiente.
+                // Un fallo de correo no revierte ni interrumpe el registro del colaborador.
+                try {
+                    await emailjs.send('service_p63esgd', 'template_sy9zyxr', {
+                        correo_destinatario: 'kolaboradorfvenezuela@gmail.com',
+                        tipo_comunicacion: 'NOTIFICACIÓN ADMINISTRATIVA',
+                        titulo_comunicado: 'Nueva solicitud de registro pendiente',
+                        nombre_destinatario: 'Equipo administrativo',
+                        mensaje_principal: 'Se ha registrado una nueva solicitud de incorporación en Kolaboradorf VE. El solicitante todavía no tiene acceso: la evaluación y aprobación deben realizarse manualmente desde el panel administrativo. Solicitante: ' + pendingVerificationData.name + '.',
+                        etiqueta_destacado: 'Estado de la solicitud',
+                        valor_destacado: 'PENDIENTE DE REVISIÓN',
+                        detalle_1_titulo: 'Nombre del solicitante',
+                        detalle_1_valor: pendingVerificationData.name,
+                        detalle_2_titulo: 'Correo · Cargo · Empresa',
+                        detalle_2_valor: userEmail + ' · ' + pendingVerificationData.role + ' · ' + (pendingVerificationData.empresa || 'No indicado'),
+                        instrucciones_siguientes: 'Ingresa a Kolaboradorf VE, abre el panel administrativo y revisa los datos de la solicitud. Esta notificación no concede acceso ni modifica el estado de aprobación.',
+                        url_accion: 'https://kolaboradorfvenezuela.github.io/kolaboradorf-ve/',
+                        texto_boton: 'Abrir Kolaboradorf VE',
+                        fecha_comunicacion: new Date().toLocaleString('es-VE')
+                    });
+                } catch (adminNoticeError) {
+                    console.warn('La solicitud quedó registrada, pero no se pudo enviar la notificación administrativa:', adminNoticeError);
+                }
+
                 try {
                     var kvVisitor = localStorage.getItem('kv_landing_visitor') || ('kv-' + Date.now().toString(36));
                     var kvSession = sessionStorage.getItem('kv_landing_session') || ('kv-' + Date.now().toString(36));
